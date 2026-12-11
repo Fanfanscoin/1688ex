@@ -1,0 +1,603 @@
+{
+  "date": "2026-12-04",
+  "articles": {
+    "search-console-live-test-vs-index-status": {
+      "source": "https://support.google.com/webmasters/answer/9012289",
+      "locales": {
+        "zh-hans": {
+          "title": "Search Console 实时测试通过，为何页面仍未显示已收录？",
+          "description": "把实时可抓取结果、已知索引状态和实际搜索展示分开记录。",
+          "lead": "Search Console 的实时网址测试检查 Google 现在能否访问和处理页面；页面索引状态反映 Google 已有的记录。实时测试通过不等于已经收录，更不代表获得展示。1688ex.com 曾出现首页已收录、关于页仍未知的差异，因此逐个重要 URL 检查比只看总数更有用。",
+          "sections": [
+            [
+              "先核对哪个网址？",
+              "复制最终规范网址，而非浏览器跳转前的旧地址。记录响应状态、页面正文、canonical、robots 指令、站内链接和 sitemap 收录。对多语言页还要看可见正文是否为目标语言，以及 hreflang 指向的版本是否存在。"
+            ],
+            [
+              "实时测试究竟证明什么？",
+              "它提供当下抓取与渲染的诊断，能发现访问、资源或索引许可方面的问题；不重新计算该页目前在索引中的结果。保存测试日期和截图，避免把“可编入索引”写成“已经编入索引”。"
+            ],
+            [
+              "何时申请编入索引？",
+              "若重要页面已经可访问、内容完整、规范网址正确且实时测试无阻碍，可从网址检查请求一次索引。请求进入处理队列，不保证收录速度或排名；重复按按钮通常不比修好页面更有价值。"
+            ],
+            [
+              "本站应怎样留证？",
+              "以首页、关于、服务、方法和磐石案例为样本，逐页记录检查时间、Google 已知状态、实时测试、站点地图和内部入口。对于曾显示“未知”的关于页，先验证线上内容再观察后续抓取，而不是从一张截图推断全站异常。"
+            ],
+            [
+              "最后看什么成效？",
+              "页面进入索引后，再按查询、页面、国家和设备观察展示与点击。被收录也不意味着每个关键词都排名。张富强网站的服务咨询和搜索曝光应分开记录，不用一次品牌词截图代替长期数据。"
+            ]
+          ],
+          "source_label": "Google Search Console：网址检查工具",
+          "related": [
+            [
+              "/zh-hans/method/",
+              "实施方法"
+            ],
+            [
+              "/zh-hans/cases/psmt5/",
+              "磐石案例"
+            ],
+            [
+              "/zh-hans/articles/new-search-console-small-data/",
+              "收录基线"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "Search Console 即時測試通過，為何頁面仍未顯示已收錄？",
+          "description": "區分目前可檢索、既有索引紀錄與搜尋曝光。",
+          "lead": "Search Console 的即時網址測試檢查 Google 此刻能否讀取頁面；索引狀態則是既有紀錄。即時通過不代表已收錄或已有曝光。1688ex.com 曾見首頁收錄而關於頁顯示未知，重要 URL 應逐頁核對。",
+          "sections": [
+            [
+              "先用哪個網址檢查？",
+              "使用最終的標準網址，記錄狀態碼、可見正文、canonical、robots 指令、站內連結和 sitemap。繁體中文頁還要核對內容用語及對應語言版本是否真的存在。"
+            ],
+            [
+              "即時結果可以證明什麼？",
+              "它診斷目前的抓取與呈現，協助找出存取、資源或索引權限問題，卻不會立即改寫 Google 既有索引狀態。保存檢查時間，勿把「可編入索引」報成「已編入索引」。"
+            ],
+            [
+              "何時提出收錄請求？",
+              "重要頁面已能開啟、內容完整、標準網址正確且即時測試無阻礙時，可提出一次請求。這表示排入處理，不保證收錄或排名；頻繁重送不能取代修正內容。"
+            ],
+            [
+              "本站如何建立紀錄？",
+              "抽樣首頁、關於、服務、方法及案例，分別記下已知狀態、即時結果、站點地圖和內部入口。對曾顯示未知的關於頁，應先核對線上頁面，再觀察後續檢索。"
+            ],
+            [
+              "收錄後如何量度？",
+              "用查詢、頁面、地區及裝置查看曝光與點擊，台灣和香港分開觀察。收錄不等於每個字詞都有排名；諮詢也應與曝光分列，避免用單次畫面宣稱長期成效。"
+            ]
+          ],
+          "source_label": "Google Search Console：網址檢查工具",
+          "related": [
+            [
+              "/zh-hant/method/",
+              "實施方法"
+            ],
+            [
+              "/zh-hant/cases/psmt5/",
+              "磐石案例"
+            ],
+            [
+              "/zh-hant/articles/new-search-console-small-data/",
+              "收錄基線"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Live URL Test Passed but Google Has Not Indexed the Page: What Next?",
+          "description": "Separate present crawlability from Google's stored index status and search traffic.",
+          "lead": "Search Console's live URL test checks what Google can access now. The indexed-page status describes what Google already knows. A successful live test cannot prove the page is in the index or has impressions. On 1688ex.com, an indexed home and an about page once marked unknown showed why each priority URL needs its own record.",
+          "sections": [
+            [
+              "Which URL should be inspected?",
+              "Use the final canonical URL, not an address that redirects. Record HTTP status, visible body, canonical, robots directives, internal links and sitemap membership. For a language version, check that the visible content and alternate destinations match the intended audience."
+            ],
+            [
+              "What does a live test establish?",
+              "It diagnoses current crawling and rendering and can surface access, resource or index-permission issues. It does not immediately replace Google's stored index state. Save the test date and do not report ‘URL can be indexed’ as ‘URL is indexed’."
+            ],
+            [
+              "When is an indexing request useful?",
+              "After a priority page is accessible, complete and canonically consistent, use URL Inspection to request indexing once if the live test shows no blocking issue. A request joins processing; it is not a commitment to index, rank or do so by a deadline."
+            ],
+            [
+              "How should this site document the case?",
+              "Sample home, profile, services, method and Panshi case separately. For each, record known status, live result, sitemap presence, internal route and date. Recheck the formerly unknown profile page after confirming its public HTML instead of inferring a sitewide fault."
+            ],
+            [
+              "Which outcome comes after indexing?",
+              "Use query, page, country and device dimensions to track impressions and clicks. Indexing is only eligibility, not guaranteed ranking for every phrase. Keep qualified enquiries separate from search visibility and label one-off screenshots as snapshots."
+            ]
+          ],
+          "source_label": "Google Search Console: URL Inspection",
+          "related": [
+            [
+              "/en/method/",
+              "Method"
+            ],
+            [
+              "/en/cases/psmt5/",
+              "Panshi case"
+            ],
+            [
+              "/en/articles/new-search-console-small-data/",
+              "Index baseline"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Live-Test bestanden, aber Google hat die Seite nicht indexiert: Was nun?",
+          "description": "Aktuelle Abrufbarkeit, gespeicherten Indexstatus und Suchleistung trennen.",
+          "lead": "Der Live-Test der Search Console prüft, ob Google eine URL jetzt abrufen kann. Der Indexstatus beschreibt vorhandene Daten. Ein bestandener Test belegt weder Indexierung noch Impressionen. Bei 1688ex.com war die Startseite erfasst, während eine Profilseite als unbekannt erschien; wichtige URLs brauchen eigene Prüfprotokolle.",
+          "sections": [
+            [
+              "Welche URL gehört ins Prüfwerkzeug?",
+              "Die endgültige Canonical-URL verwenden, nicht die Weiterleitungsadresse. HTTP-Status, sichtbaren Inhalt, Canonical, Robots-Regeln, interne Links und Sitemap-Eintrag festhalten. Für deutsche Seiten die tatsächliche Sprache und vorhandene Alternativversionen prüfen."
+            ],
+            [
+              "Was belegt der Live-Test genau?",
+              "Er zeigt mögliche Zugriffs-, Ressourcen-, Rendering- und Indexierungsprobleme zum Prüfzeitpunkt. Er aktualisiert nicht sofort den gespeicherten Indexstatus. Datum notieren und ‘indexierbar’ nicht als ‘indexiert’ ausgeben."
+            ],
+            [
+              "Wann sollte man Indexierung beantragen?",
+              "Ist eine wichtige Seite erreichbar, inhaltlich vollständig und technisch konsistent, kann nach unauffälligem Live-Test einmal eine Indexierung beantragt werden. Das ist eine Warteschlange, keine Zusage für Zeitpunkt, Aufnahme oder Platzierung."
+            ],
+            [
+              "Wie dokumentiert 1688ex.com die Prüfung?",
+              "Startseite, Profil, Leistungen, Methode und Panshi-Fall getrennt erfassen: bekannter Status, Live-Ergebnis, Sitemap, interne Verlinkung und Datum. Bei einer bisher unbekannten Profilseite zuerst das öffentliche HTML prüfen."
+            ],
+            [
+              "Welche Kennzahlen folgen später?",
+              "Nach der Indexierung Impressionen und Klicks nach Anfrage, Seite, Land und Gerät auswerten. Aufnahme allein sichert keine Position. Kontaktanfragen gesondert zählen und einzelne Such-Screenshots nicht als Langzeitbeleg behandeln."
+            ]
+          ],
+          "source_label": "Google Search Console: URL-Prüfung",
+          "related": [
+            [
+              "/de/method/",
+              "Methode"
+            ],
+            [
+              "/de/cases/psmt5/",
+              "Panshi-Fall"
+            ],
+            [
+              "/de/articles/new-search-console-small-data/",
+              "Index-Basis"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "Search Consoleのライブテストが成功しても未登録なのはなぜ？",
+          "description": "現在の取得可否と保存済みの登録状態を分けて見ます。",
+          "lead": "Search ConsoleのライブテストはGoogleが今ページを取得できるかを調べます。インデックスの状態は既存の記録です。テスト成功だけでは登録や検索表示を証明しません。1688ex.comでもトップは登録され、プロフィールは一時「不明」でした。重要なURLを個別に調べます。",
+          "sections": [
+            [
+              "どのURLを検査する？",
+              "転送前ではなく最終的な正規URLを使います。HTTP状態、画面に見える本文、canonical、robots、内部リンク、サイトマップを記録します。日本語版では本文の言語と代替ページの存在も確認します。"
+            ],
+            [
+              "ライブテストは何を示す？",
+              "検査時点の取得とレンダリングを診断し、アクセスやリソース、登録許可の問題を見つける手段です。保存済みの登録状態を即座に更新しません。「登録可能」を「登録済み」と報告しないよう日時を残します。"
+            ],
+            [
+              "登録リクエストを送る時期は？",
+              "重要ページが公開され、内容が揃い、正規URLが正しく、ライブテストで問題が見えない場合に一度依頼します。処理待ちに入るだけで、登録日や順位の保証ではありません。"
+            ],
+            [
+              "このサイトではどう記録する？",
+              "トップ、プロフィール、サービス、方法、Panshiの事例を個別に記録します。既知の状態、ライブ結果、サイトマップ、内部導線、日付を並べ、かつて不明だったプロフィールの公開HTMLを先に確かめます。"
+            ],
+            [
+              "登録後に何を見る？",
+              "検索語、ページ、国、端末別に表示回数とクリックを追います。登録はすべての語句の上位表示を意味しません。問い合わせ数と検索での露出も別に集計します。"
+            ]
+          ],
+          "source_label": "Google Search Console：URL検査",
+          "related": [
+            [
+              "/ja/method/",
+              "方法"
+            ],
+            [
+              "/ja/cases/psmt5/",
+              "Panshi事例"
+            ],
+            [
+              "/ja/articles/new-search-console-small-data/",
+              "登録状況"
+            ]
+          ]
+        },
+        "th": {
+          "title": "ทดสอบ URL แบบสดผ่านแล้ว แต่ Google ยังไม่จัดทำดัชนี ควรทำอย่างไร?",
+          "description": "แยกผลการเข้าถึงปัจจุบันออกจากสถานะดัชนีและยอดแสดงผล",
+          "lead": "การทดสอบ URL แบบสดใน Search Console ตรวจว่า Google เข้าถึงหน้าได้ในขณะนี้ ส่วนสถานะดัชนีคือข้อมูลที่ระบบมีอยู่แล้ว การทดสอบผ่านจึงไม่ยืนยันว่าหน้าถูกจัดทำดัชนีหรือมีการแสดงผล ที่ 1688ex.com หน้าแรกเคยอยู่ในดัชนี แต่หน้าโปรไฟล์ยังขึ้นว่าไม่รู้จัก จึงต้องตรวจ URL สำคัญแยกกัน",
+          "sections": [
+            [
+              "ควรตรวจ URL ใด?",
+              "ใช้ URL canonical สุดท้าย ไม่ใช่ที่อยู่ก่อนเปลี่ยนเส้นทาง บันทึกสถานะ HTTP เนื้อหาที่เห็นจริง canonical คำสั่ง robots ลิงก์ภายใน และการอยู่ใน sitemap สำหรับหน้าภาษาไทยตรวจด้วยว่าเนื้อหาและหน้าภาษาอื่นมีอยู่จริง"
+            ],
+            [
+              "ผลทดสอบสดบอกอะไร?",
+              "ช่วยวินิจฉัยการดึงข้อมูล การแสดงผล และปัญหาการเข้าถึงทรัพยากร ณ เวลานั้น แต่ไม่เปลี่ยนสถานะดัชนีที่บันทึกไว้ทันที ต้องเก็บวันที่และอย่ารายงานว่า ‘จัดทำดัชนีได้’ เป็น ‘จัดทำดัชนีแล้ว’"
+            ],
+            [
+              "ควรขอจัดทำดัชนีเมื่อใด?",
+              "เมื่อหน้าสำคัญเปิดได้ เนื้อหาครบ URL มาตรฐานถูกต้อง และการทดสอบไม่พบสิ่งกีดขวาง จึงส่งคำขอหนึ่งครั้ง คำขอคือการเข้าคิว ไม่ใช่คำรับประกันว่าจะจัดทำดัชนีหรือได้อันดับเมื่อไร"
+            ],
+            [
+              "เว็บไซต์นี้เก็บหลักฐานอย่างไร?",
+              "แยกบันทึกหน้าแรก โปรไฟล์ บริการ วิธีทำงาน และกรณี Panshi โดยเก็บสถานะเดิม ผลสด sitemap ลิงก์ภายใน และวันที่ สำหรับหน้าโปรไฟล์ที่เคยไม่รู้จัก ให้ตรวจ HTML สาธารณะก่อนสรุปว่าเป็นปัญหาทั้งเว็บ"
+            ],
+            [
+              "หลังเข้าดัชนีดูอะไรต่อ?",
+              "ติดตามการแสดงผลและคลิกตามคำค้น หน้า ประเทศ และอุปกรณ์ การเข้าดัชนีไม่ได้รับประกันอันดับทุกคำ แยกจำนวนผู้ติดต่อจากตัวชี้วัดการค้นหา และระบุว่าภาพหน้าจอครั้งเดียวเป็นเพียงตัวอย่าง"
+            ]
+          ],
+          "source_label": "Google Search Console: เครื่องมือตรวจสอบ URL",
+          "related": [
+            [
+              "/th/method/",
+              "วิธีทำงาน"
+            ],
+            [
+              "/th/cases/psmt5/",
+              "กรณี Panshi"
+            ],
+            [
+              "/th/articles/new-search-console-small-data/",
+              "ข้อมูลดัชนี"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Teste de URL em tempo real passou, mas a página não foi indexada: e agora?",
+          "description": "Separe acesso atual, estado armazenado do índice e desempenho na busca.",
+          "lead": "O teste ao vivo do Search Console verifica o que o Google consegue acessar agora. O status de indexação descreve o registro existente. Passar no teste não comprova inclusão no índice nem impressões. No 1688ex.com, a home foi indexada enquanto o perfil apareceu como desconhecido; cada URL prioritária precisa de verificação própria.",
+          "sections": [
+            [
+              "Qual URL verificar?",
+              "Use a URL canônica final, não um endereço que redireciona. Registre HTTP, corpo visível, canonical, robots, links internos e presença no sitemap. Na versão brasileira, confira idioma do conteúdo e existência das páginas alternativas."
+            ],
+            [
+              "O que o teste ao vivo demonstra?",
+              "Ele diagnostica rastreamento e renderização no momento e ajuda a encontrar problemas de acesso, recursos ou permissão de indexação. Não substitui imediatamente o estado guardado no índice. Salve data e não confunda ‘pode ser indexada’ com ‘foi indexada’."
+            ],
+            [
+              "Quando solicitar indexação?",
+              "Se a página importante abre, está completa, usa canônica coerente e o teste ao vivo não encontra bloqueio, faça uma solicitação. Isso entra em processamento; não promete prazo, indexação ou posição. Repetir pedidos não corrige conteúdo fraco."
+            ],
+            [
+              "Como registrar o caso deste site?",
+              "Amostre home, perfil, serviços, método e caso Panshi separadamente. Anote estado conhecido, resultado ao vivo, sitemap, caminho interno e data. Para o perfil antes desconhecido, confira primeiro o HTML público."
+            ],
+            [
+              "O que medir depois?",
+              "Após indexação, observe impressões e cliques por consulta, página, país e dispositivo. Estar no índice não garante posição para cada termo. Meça contatos qualificados separadamente e trate uma captura de busca como amostra pontual."
+            ]
+          ],
+          "source_label": "Google Search Console: Inspeção de URL",
+          "related": [
+            [
+              "/pt-br/method/",
+              "Método"
+            ],
+            [
+              "/pt-br/cases/psmt5/",
+              "Caso Panshi"
+            ],
+            [
+              "/pt-br/articles/new-search-console-small-data/",
+              "Base de indexação"
+            ]
+          ]
+        }
+      }
+    },
+    "multilingual-url-change-redirect-checklist": {
+      "source": "https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes",
+      "locales": {
+        "zh-hans": {
+          "title": "多语言网站改 URL 时，怎样避免旧页面和语言版本失联？",
+          "description": "先列一对一迁移表，再核对跳转、canonical、hreflang 与站内链接。",
+          "lead": "改语言目录、文章 slug 或站点结构时，不能只把新页面上线。旧 URL 需要映射到最相关的新 URL，内部链接、canonical、hreflang 和 sitemap 也要一致更新。1688ex.com 有七种语言；若一次改动影响所有版本，按语言逐页核对比统一跳到首页更可靠。",
+          "sections": [
+            [
+              "迁移表应包含什么？",
+              "每行列旧 URL、对应的新 URL、语言、页面意图、旧状态和负责人。只有内容真正对应时才建立一对一永久跳转；被删且没有替代内容的页面应按实际情况处理，不能把所有旧文章都导向首页。"
+            ],
+            [
+              "新页面上线前查什么？",
+              "确认目标返回 200、正文可读、title 与 H1 对应任务、自引用 canonical 指向最终 URL。语言切换器和 hreflang 要改为各语言真实存在的新地址，避免一部分指向旧目录、一部分指向新目录。"
+            ],
+            [
+              "跳转上线后如何验证？",
+              "逐条访问旧地址，检查永久跳转、最终目标、是否有跳转链或循环。再扫描首页、方法页和相关内链，确保站内直接链接新 URL。不要只用一条首页地址代表整批文章的迁移。"
+            ],
+            [
+              "sitemap 该怎样处理？",
+              "提交最终可收录 URL，移除已迁走的旧 URL；实际内容有实质变更时才更新 lastmod。新站点地图有助发现，但不会代替旧址跳转或保证索引。保留迁移前后文件与测试记录，便于发现缺页。"
+            ],
+            [
+              "怎样衡量迁移完成？",
+              "用 Search Console 的页面索引、查询与页面报告观察新 URL 的抓取、展示和点击，同时监测旧 URL 是否仍被访问。不同国家与语言分别记录，留出重新抓取时间；不把短期波动直接归因于文案。"
+            ]
+          ],
+          "source_label": "Google Search Central：更改 URL 的网站迁移",
+          "related": [
+            [
+              "/zh-hans/method/",
+              "实施方法"
+            ],
+            [
+              "/zh-hans/cases/psmt5/",
+              "磐石案例"
+            ],
+            [
+              "/zh-hans/articles/new-search-console-small-data/",
+              "收录基线"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "多語網站更改 URL，如何避免舊頁與語言版本失聯？",
+          "description": "建立逐頁對應表，核對轉址、canonical、hreflang 和內部連結。",
+          "lead": "調整語言目錄或文章網址時，除了上線新頁，還須把舊 URL 對應到真正相關的新頁，同步修改內部連結、canonical、hreflang 與 sitemap。1688ex.com 有七種語言，應逐語逐頁檢查，而非把所有舊址導向首頁。",
+          "sections": [
+            [
+              "對應表須記錄哪些欄位？",
+              "列出舊址、新址、語言、頁面目的及負責人。內容相符時才設定一對一永久轉址；若舊文沒有適合的替代頁，不應為了保留流量而轉去無關的首頁。"
+            ],
+            [
+              "新頁上線前檢查什麼？",
+              "確認新址回傳 200、正文可讀、標題與主標題相符，canonical 指向自身。語言切換與 hreflang 必須指向實際存在的新版本，台灣與香港用語若不同也需核對可見內容。"
+            ],
+            [
+              "轉址後如何驗收？",
+              "逐條打開舊址，查永久轉址、最終目的地、連鎖轉址和循環。再掃描首頁、方法頁和內部連結，讓站內直接連到新頁；一條首頁測試不足以代表整批頁面。"
+            ],
+            [
+              "站點地圖怎樣更新？",
+              "只列最終可收錄 URL，移除已遷走的舊址。lastmod 應反映真正內容改動，不是每天統一蓋新日期。地圖有助發現，不能代替轉址或保證收錄。"
+            ],
+            [
+              "遷移後看哪些數據？",
+              "以 Search Console 觀察新頁的檢索、曝光與點擊，同時查看舊址是否仍有流量。依語言、地區與頁面分開紀錄，待重新抓取後再評估，避免把短期變動誤認為成效。"
+            ]
+          ],
+          "source_label": "Google Search Central：網址變更遷移",
+          "related": [
+            [
+              "/zh-hant/method/",
+              "實施方法"
+            ],
+            [
+              "/zh-hant/cases/psmt5/",
+              "磐石案例"
+            ],
+            [
+              "/zh-hant/articles/new-search-console-small-data/",
+              "收錄基線"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Changing Multilingual URLs: A Redirect Checklist for Every Language",
+          "description": "Map old pages to matching new pages and update all discovery signals together.",
+          "lead": "Changing a language folder or article slug requires more than publishing the new page. Map each old URL to a relevant new URL, then update internal links, canonicals, hreflang and the sitemap. With seven language sections on 1688ex.com, test every locale route; sending every retired article to the home page does not preserve its purpose.",
+          "sections": [
+            [
+              "What belongs in the migration map?",
+              "Record old URL, destination, language, page intent, current status and owner. Use a one-to-one permanent redirect when the destination serves the same task. If no relevant replacement exists, handle the removed page honestly rather than pointing it to an unrelated home."
+            ],
+            [
+              "What should be checked before launch?",
+              "The new destination should return 200, show readable content and have a title, H1 and self canonical that describe its task. Update visible language-switch links and hreflang to real counterpart pages so old and new folders are not mixed."
+            ],
+            [
+              "How do you test the redirects?",
+              "Request each old URL and verify the permanent redirect, final destination and absence of loops or long chains. Crawl the home, method and article links so internal navigation points directly to the new address, not through the redirect."
+            ],
+            [
+              "How should the sitemap change?",
+              "Include the final indexable URLs and remove replaced old addresses. Set lastmod only when the page itself changed meaningfully. A sitemap helps discovery but cannot substitute for redirects or guarantee inclusion in the index. Keep before-and-after manifests."
+            ],
+            [
+              "What does post-migration monitoring show?",
+              "Track new URLs in Search Console's index and performance reports while watching requests for old URLs. Break out page, query, country and language. Allow for recrawling, and do not treat a brief traffic change as proof that one headline caused it."
+            ]
+          ],
+          "source_label": "Google Search Central: site move with URL changes",
+          "related": [
+            [
+              "/en/method/",
+              "Method"
+            ],
+            [
+              "/en/cases/psmt5/",
+              "Panshi case"
+            ],
+            [
+              "/en/articles/new-search-console-small-data/",
+              "Index baseline"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Mehrsprachige URLs ändern: Weiterleitungen für jede Sprachversion prüfen",
+          "description": "Alte und neue Seiten einzeln zuordnen, Canonical und hreflang mitziehen.",
+          "lead": "Wer Sprachverzeichnisse oder Artikeladressen ändert, muss mehr tun als neue Seiten veröffentlichen. Alte URLs benötigen passende Ziele; interne Links, Canonical, hreflang und Sitemap müssen gleichzeitig stimmen. Bei den sieben Sprachbereichen von 1688ex.com wird jede Route einzeln getestet, statt alles zur Startseite umzuleiten.",
+          "sections": [
+            [
+              "Was steht in der Zuordnungstabelle?",
+              "Pro Zeile alte URL, neue URL, Sprache, Seitenaufgabe, Status und Verantwortliche erfassen. Eine dauerhafte Eins-zu-eins-Weiterleitung ist sinnvoll, wenn die neue Seite denselben Bedarf erfüllt. Ohne passenden Ersatz keine themenfremde Startseite als Ziel einsetzen."
+            ],
+            [
+              "Was vor dem Umschalten prüfen?",
+              "Das Ziel muss 200 liefern, lesbaren Text besitzen und passende Titel, H1 sowie selbstreferenzielles Canonical haben. Sprachmenü und hreflang auf tatsächlich vorhandene neue Gegenstücke umstellen; alte und neue Verzeichnisse nicht mischen."
+            ],
+            [
+              "Wie werden Redirects geprüft?",
+              "Jede alte Adresse abrufen und permanenten Status, endgültiges Ziel, Ketten und Schleifen prüfen. Danach Startseite, Methodenseite und Artikel verlinkungstechnisch kontrollieren, damit interne Links direkt zum neuen Ziel führen."
+            ],
+            [
+              "Was gehört in die Sitemap?",
+              "Nur endgültige indexierbare URLs aufnehmen und ersetzte alte entfernen. lastmod nur bei wesentlichen Seitenänderungen setzen. Die Sitemap unterstützt das Auffinden, ersetzt jedoch weder Redirects noch garantiert sie Indexierung. Alte und neue Dateilisten aufbewahren."
+            ],
+            [
+              "Welche Daten nach der Migration?",
+              "Neue URLs in den Indexierungs- und Leistungsberichten verfolgen und Zugriffe auf alte Adressen beobachten. Anfrage, Seite, Land und Sprache getrennt auswerten und Zeit für erneutes Crawling lassen, bevor kurzfristige Schwankungen bewertet werden."
+            ]
+          ],
+          "source_label": "Google Search Central: Websiteumzug mit URL-Änderungen",
+          "related": [
+            [
+              "/de/method/",
+              "Methode"
+            ],
+            [
+              "/de/cases/psmt5/",
+              "Panshi-Fall"
+            ],
+            [
+              "/de/articles/new-search-console-small-data/",
+              "Index-Basis"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "多言語サイトのURL変更で、旧ページと各言語版をどうつなぐ？",
+          "description": "旧URLと新URLを対応づけ、転送と代替リンクを同時に点検します。",
+          "lead": "言語フォルダーや記事のslugを変えるとき、新ページを公開するだけでは足りません。旧URLから内容が対応する新URLへの転送を設計し、内部リンク、canonical、hreflang、サイトマップも更新します。1688ex.comの7言語では、全旧ページをトップへ送らず言語ごとに検査します。",
+          "sections": [
+            [
+              "移行表に必要な項目は？",
+              "旧URL、新URL、言語、ページの目的、状態、担当者を一行ずつ記録します。内容が本当に対応する場合に恒久的な一対一転送を設定します。代替がない記事を無関係なトップへ送るべきではありません。"
+            ],
+            [
+              "公開前に新ページをどう調べる？",
+              "新URLが200を返し、本文を読めて、title、H1、自己参照canonicalが一致するか確認します。言語切替とhreflangも実在する新URLへ向け、古いフォルダーを混在させません。"
+            ],
+            [
+              "転送後の検査手順は？",
+              "旧URLを一つずつ開き、恒久転送、最終到達先、転送の連鎖やループを確認します。トップ、方法、関連記事の内部リンクは転送を経ずに新URLへ直接向けます。"
+            ],
+            [
+              "サイトマップはどう更新する？",
+              "最終的な登録対象URLを載せ、置き換えられた旧URLを外します。lastmodは実質的な変更があった場合だけ正確に更新します。サイトマップは発見を助けますが、転送の代わりにも登録の保証にもなりません。"
+            ],
+            [
+              "移行後に何を測る？",
+              "Search Consoleで新URLの登録、表示回数、クリックを追い、旧URLへのアクセスも見ます。国、言語、検索語、ページを分け、再クロールの時間を考慮して短期変動を判断します。"
+            ]
+          ],
+          "source_label": "Google Search Central：URL変更を伴うサイト移行",
+          "related": [
+            [
+              "/ja/method/",
+              "方法"
+            ],
+            [
+              "/ja/cases/psmt5/",
+              "Panshi事例"
+            ],
+            [
+              "/ja/articles/new-search-console-small-data/",
+              "登録状況"
+            ]
+          ]
+        },
+        "th": {
+          "title": "เปลี่ยน URL เว็บไซต์หลายภาษาอย่างไรไม่ให้หน้าเก่าขาดจากหน้าใหม่?",
+          "description": "ทำตารางคู่ URL แล้วตรวจการเปลี่ยนเส้นทาง canonical และ hreflang",
+          "lead": "การเปลี่ยนโฟลเดอร์ภาษาและชื่อบทความไม่จบที่การเผยแพร่หน้าใหม่ ต้องจับคู่ URL เก่ากับหน้าใหม่ที่ตอบเรื่องเดียวกัน และปรับลิงก์ภายใน canonical hreflang กับ sitemap เว็บไซต์ 1688ex.com มีเจ็ดภาษา จึงควรตรวจทีละเส้นทาง แทนการส่งบทความเก่าทั้งหมดไปหน้าแรก",
+          "sections": [
+            [
+              "ตารางย้ายหน้าควรมีอะไร?",
+              "บันทึก URL เก่า URL ใหม่ ภาษา จุดประสงค์ของหน้า สถานะ และผู้รับผิดชอบ ใช้การเปลี่ยนเส้นทางถาวรแบบหนึ่งต่อหนึ่งเมื่อเนื้อหาตรงกัน หากไม่มีหน้าทดแทน อย่าส่งคนไปหน้าแรกที่ไม่ตอบคำถามเดิม"
+            ],
+            [
+              "ก่อนเปิดหน้าใหม่ตรวจอะไร?",
+              "หน้าเป้าหมายควรตอบ 200 มีเนื้อหาอ่านได้ title และ H1 ตรงเรื่อง และ canonical ชี้ตัวเอง ปรับตัวสลับภาษาและ hreflang ไปยังหน้าภาษาอื่นที่มีอยู่จริง อย่าปล่อยโฟลเดอร์เก่าและใหม่ปะปน"
+            ],
+            [
+              "หลังเปิดการเปลี่ยนเส้นทางตรวจอย่างไร?",
+              "เปิด URL เก่าทีละรายการ ตรวจสถานะถาวร ปลายทางสุดท้าย การต่อหลายชั้นและวงวน จากนั้นตรวจลิงก์หน้าแรก หน้าวิธีทำงาน และบทความให้ชี้หน้าใหม่โดยตรง"
+            ],
+            [
+              "sitemap ควรแก้แบบไหน?",
+              "ใส่เฉพาะ URL สุดท้ายที่ต้องการให้จัดทำดัชนี เอาที่เก่าซึ่งถูกแทนออก และปรับ lastmod เฉพาะเมื่อหน้าเปลี่ยนสาระจริง sitemap ช่วยให้พบหน้า แต่ไม่แทนการเปลี่ยนเส้นทางหรือรับประกันดัชนี"
+            ],
+            [
+              "หลังย้ายติดตามผลอะไร?",
+              "ดูสถานะดัชนีและประสิทธิภาพของ URL ใหม่ใน Search Console พร้อมตรวจการเข้าถึง URL เก่า แยกข้อมูลตามหน้า คำค้น ประเทศ และภาษา เผื่อเวลาให้เก็บข้อมูลใหม่ก่อนตัดสินความผันผวนระยะสั้น"
+            ]
+          ],
+          "source_label": "Google Search Central: การย้ายเว็บไซต์โดยเปลี่ยน URL",
+          "related": [
+            [
+              "/th/method/",
+              "วิธีทำงาน"
+            ],
+            [
+              "/th/cases/psmt5/",
+              "กรณี Panshi"
+            ],
+            [
+              "/th/articles/new-search-console-small-data/",
+              "ข้อมูลดัชนี"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Mudança de URLs em site multilíngue: como manter cada idioma conectado?",
+          "description": "Mapeie páginas antigas e novas e verifique redirecionamentos e alternâncias.",
+          "lead": "Trocar a pasta de idioma ou o slug de um artigo exige mais que publicar uma nova página. Cada URL antiga precisa de um destino relevante; links internos, canonical, hreflang e sitemap devem ser atualizados juntos. Nos sete idiomas de 1688ex.com, teste rota por rota, sem enviar todos os artigos antigos à home.",
+          "sections": [
+            [
+              "O que incluir no mapa de migração?",
+              "Registre URL antiga e nova, idioma, intenção da página, status e responsável. Use redirecionamento permanente um a um quando o destino responde à mesma tarefa. Se não houver substituto pertinente, não envie o visitante a uma home sem relação."
+            ],
+            [
+              "O que conferir antes da publicação?",
+              "O destino deve retornar 200, ter corpo legível, title e H1 coerentes e canonical para si mesmo. Atualize menu de idiomas e hreflang para páginas equivalentes que realmente existem, sem misturar pastas antigas e novas."
+            ],
+            [
+              "Como testar os redirecionamentos?",
+              "Acesse cada URL antiga e confira status permanente, destino final, cadeias e ciclos. Depois revise home, método e artigos para que os links internos apontem diretamente para a URL nova, sem passar pelo redirecionamento."
+            ],
+            [
+              "Como alterar o sitemap?",
+              "Liste URLs finais indexáveis e retire as antigas substituídas. Atualize lastmod apenas quando o conteúdo mudar de modo relevante. O sitemap ajuda a descoberta, mas não substitui os redirects nem garante indexação. Guarde manifestos anterior e posterior."
+            ],
+            [
+              "Como acompanhar o resultado?",
+              "Use relatórios de indexação e desempenho do Search Console para as URLs novas e monitore acessos às antigas. Separe consulta, página, país e idioma; aguarde novo rastreamento antes de interpretar oscilações curtas."
+            ]
+          ],
+          "source_label": "Google Search Central: migração com mudança de URLs",
+          "related": [
+            [
+              "/pt-br/method/",
+              "Método"
+            ],
+            [
+              "/pt-br/cases/psmt5/",
+              "Caso Panshi"
+            ],
+            [
+              "/pt-br/articles/new-search-console-small-data/",
+              "Base de indexação"
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

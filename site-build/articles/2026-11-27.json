@@ -1,0 +1,547 @@
+{
+  "date": "2026-11-27",
+  "articles": {
+    "hreflang-reciprocal-check": {
+      "source": "https://developers.google.com/search/docs/specialty/international/localized-versions",
+      "locales": {
+        "zh-hans": {
+          "title": "多语言网站 hreflang 怎么检查？从互返链接开始",
+          "description": "用七语言站点的实际结构解释 hreflang 自引用、互返、等价页面和检查清单，不把语言标签当排名捷径。",
+          "lead": "hreflang 的第一步不是加一串语言代码，而是为同一内容准备可访问的语言 URL。每个等价页面都应列出自己和其他版本，并让对应页返回同一组关系；上线后还要核对正文语言、规范网址与站内入口。",
+          "sections": [
+            [
+              "怎样判断两页是语言版本？",
+              "先比较页面任务：服务说明应对应服务说明，案例应对应同一案例。仅有相似关键词、却回答不同问题的页面不应硬配成语言版本。1688ex.com 的七语言目录各保留独立 URL；2026 年 11 月 27 日改稿前，站点地图基线为 112 个可索引地址。"
+            ],
+            [
+              "互返和自引用要怎样检查？",
+              "以一组七个等价页面为例，每页都列出包括自身在内的七个绝对地址，语言代码和目标 URL 一一对应。若 A 页指向 B 页，B 页也应指回 A 页；漏掉返回链接会削弱这组标注的可信度。检查时逐页抓取 HTML，不只看首页。"
+            ],
+            [
+              "canonical 与 hreflang 有什么分工？",
+              "每种语言的独立页面通常保留指向自身的规范网址；hreflang 声明等价语言选择。若把德语页 canonical 指向英语页，却仍把德语页写进语言组，会给搜索系统相互矛盾的信号。还需检查是否有登录墙、错误状态或自动语言跳转。"
+            ],
+            [
+              "如何做一次可重复的验收？",
+              "从站点地图取 URL，核对每页 HTTP 状态、HTML lang、自引用 canonical、全部 hreflang 目标及互返，再逐一确认目标确实存在且内容语言一致。本站构建校验会检查 112 个基线 URL 的七语互链；这个通过结果只证明结构，不证明 Google 已收录。"
+            ],
+            [
+              "什么时候不该强行扩成七份？",
+              "市场术语、服务范围或证据不同，先做当地读者需要的页面。资料不足时可暂不发布某一语言版本，而不是用空泛翻译凑齐七个 URL；等价关系只在真实对应页之间建立。"
+            ]
+          ],
+          "source_label": "Google Search Central：本地化版本指南",
+          "related": [
+            [
+              "/zh-hans/method/",
+              "SEO 实施方法"
+            ],
+            [
+              "/zh-hans/services/",
+              "服务与交付"
+            ]
+          ]
+        },
+        "en": {
+          "title": "How to Check Hreflang on a Multilingual Site: Start With Return Links",
+          "description": "A practical seven-language hreflang audit covering equivalent pages, self references, return links and canonicals.",
+          "lead": "Hreflang starts with accessible URLs that genuinely answer the same task in different languages. Each equivalent page should list itself and its counterparts, and those pages should return the relationship. Inspect the rendered content and canonical URLs as well as the tags.",
+          "sections": [
+            [
+              "Are these pages really language counterparts?",
+              "Compare their user task first: a service page should map to the same service page, and a case study to the same case. Pages sharing a keyword but answering different questions are not equivalents. The seven sections of 1688ex.com use distinct URLs; its pre-update sitemap baseline on 27 November 2026 contained 112 indexable addresses."
+            ],
+            [
+              "What does a return-link check involve?",
+              "For a set of seven equivalent pages, each page should list all seven absolute URLs, including itself, with the correct language codes. If page A points to page B, B should also point back to A. Crawl every member of the set rather than checking only the home pages."
+            ],
+            [
+              "How do canonicals fit with hreflang?",
+              "A distinct language page normally needs its own canonical URL, while hreflang describes the alternative language choice. Canonicalizing a German page to English while listing German as an alternative sends conflicting signals. Also inspect redirects, login barriers and HTTP errors."
+            ],
+            [
+              "How can the check be repeated?",
+              "Start with the sitemap. For each URL, test HTTP status, HTML language, self canonical, every alternative target and reciprocal links; then confirm that the visible content uses the declared language. The site's build check covered its 112 baseline URLs and seven-way relationships. A structural pass does not establish Google indexing."
+            ],
+            [
+              "When should you leave a language out?",
+              "A target market may need different service terms or evidence. If the team cannot substantiate or review a local page, do not publish a generic translation merely to fill a seven-way set. Add an alternative only when there is a real corresponding page."
+            ]
+          ],
+          "source_label": "Google Search Central: localized versions",
+          "related": [
+            [
+              "/en/method/",
+              "SEO method"
+            ],
+            [
+              "/en/services/",
+              "Services and deliverables"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "多語網站 hreflang 怎麼檢查？先看互返連結",
+          "description": "以七語網站說明對應頁、自我參照、互返連結與 canonical 的檢查順序。",
+          "lead": "設定 hreflang 前，先確認各語言 URL 真正回答同一個問題。每個對應頁應列出自身和其他版本，其他頁也要返回相同關係；還需要核對可見正文語言、標準網址與站內入口。",
+          "sections": [
+            [
+              "兩頁真的是語言對應頁嗎？",
+              "服務說明應對應相同服務，案例頁應對應同一案例。只共享關鍵字、實際回答不同問題的頁面，不宜硬配成替代版本。1688ex.com 使用七個獨立語言目錄；2026 年 11 月 27 日更新前的網站地圖基線為 112 個可索引網址。"
+            ],
+            [
+              "互返和自我參照怎麼驗？",
+              "一組七頁中，每頁列出包括自己在內的七個絕對網址，語言代碼要與頁面一致。若 A 頁指向 B 頁，B 頁也應指回 A 頁。應抓取整組頁面，而不只抽查首頁。"
+            ],
+            [
+              "canonical 與 hreflang 的工作不同嗎？",
+              "每種語言的獨立頁通常保留指向自己的 canonical；hreflang 表示其他語言選擇。若德文頁的 canonical 指向英文頁，卻仍把德文頁列為替代頁，訊號就互相衝突。還應檢查轉址、登入限制與錯誤狀態。"
+            ],
+            [
+              "如何重複這項檢查？",
+              "從網站地圖取得網址，逐頁核對 HTTP、HTML lang、自引用 canonical、替代目標及互返，再核對實際正文語言。本站的建置驗證曾覆蓋基線 112 頁與七語關係；結構通過不等於 Google 已收錄。"
+            ],
+            [
+              "什麼時候不要硬湊七種語言？",
+              "目標市場若需要不同服務範圍、術語或證據，應先準備當地讀者真正需要的內容。資料不足時暫不發佈該版本，等有實際對應頁再建立替代關係。"
+            ]
+          ],
+          "source_label": "Google Search Central：多語版本說明",
+          "related": [
+            [
+              "/zh-hant/method/",
+              "SEO 方法"
+            ],
+            [
+              "/zh-hant/services/",
+              "服務內容"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Hreflang prüfen: Rückverweise auf mehrsprachigen Websites",
+          "description": "Ein praktischer Ablauf für gleichwertige Sprachseiten, Selbstverweise, Rückverweise und Canonicals.",
+          "lead": "Hreflang beginnt mit zugänglichen URLs, die dieselbe Aufgabe in verschiedenen Sprachen lösen. Jede passende Seite sollte sich selbst und die anderen Varianten nennen; die Varianten müssen zurückverweisen. Prüfen Sie außerdem den sichtbaren Text und die Canonical-URL.",
+          "sections": [
+            [
+              "Sind die Seiten tatsächlich Entsprechungen?",
+              "Eine Leistungsseite muss zur gleichen Leistung gehören, eine Fallstudie zum selben Fall. Ein ähnliches Schlüsselwort allein genügt nicht. 1688ex.com verwendet sieben eigenständige Sprachverzeichnisse; vor diesem Update enthielt die Sitemap am 27. November 2026 als Ausgangswert 112 indexierbare Adressen."
+            ],
+            [
+              "Wie prüft man Rück- und Selbstverweise?",
+              "In einer Gruppe aus sieben passenden Seiten sollte jede Seite alle sieben absoluten URLs einschließlich sich selbst aufführen. Sprachcode und Ziel müssen stimmen. Zeigt A auf B, muss B auch auf A zeigen. Prüfen Sie die ganze Gruppe und nicht nur die Startseiten."
+            ],
+            [
+              "Wie verhalten sich Canonical und hreflang zueinander?",
+              "Eine eigenständige Sprachseite verweist mit Canonical normalerweise auf sich selbst; hreflang beschreibt die Sprachalternativen. Eine deutsche Seite mit Canonical auf Englisch und gleichzeitigem deutschen hreflang sendet widersprüchliche Signale. Auch Weiterleitungen und Fehlercodes sind zu prüfen."
+            ],
+            [
+              "Wie wird der Test wiederholbar?",
+              "Lesen Sie die URLs aus der Sitemap und prüfen Sie Statuscode, HTML-Sprache, Selbst-Canonical, jede Alternative und den Gegenverweis. Kontrollieren Sie danach den sichtbaren Text. Der Build-Test der Website deckte die 112 Ausgangs-URLs und sieben Sprachbeziehungen ab; er beweist keine Google-Indexierung."
+            ],
+            [
+              "Wann sollte eine Sprache fehlen dürfen?",
+              "Wenn lokale Begriffe, Leistungsumfang oder Belege fehlen, veröffentlichen Sie keine austauschbare Übersetzung nur für eine vollständige Gruppe. Fügen Sie eine Sprachalternative erst hinzu, wenn eine echte entsprechende Seite vorliegt."
+            ]
+          ],
+          "source_label": "Google Search Central: lokalisierte Versionen",
+          "related": [
+            [
+              "/de/method/",
+              "SEO-Methode"
+            ],
+            [
+              "/de/services/",
+              "Leistungen"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "多言語サイトのhreflang確認手順：相互リンクから調べる",
+          "description": "対応ページ、自己参照、相互参照、canonicalを七言語サイトの構造で確認します。",
+          "lead": "hreflangを付ける前に、各言語のURLが同じ利用者の課題に答えているか確認します。対応する各ページに自分自身と他言語版を記載し、相手側からも参照を返します。本文の言語とcanonicalも併せて調べます。",
+          "sections": [
+            [
+              "本当に同じ内容の言語版ですか？",
+              "サービス説明は同じサービスの説明へ、事例は同じ案件の事例へ対応させます。共通の検索語があるだけで、回答する課題が違うページは対応版にしません。1688ex.comには七つの独立した言語ディレクトリがあり、2026年11月27日の更新前のサイトマップ基準値は索引対象112 URLでした。"
+            ],
+            [
+              "自己参照と相互参照はどう確認しますか？",
+              "七つの対応ページのそれぞれに、自分を含む七つの絶対URLを正しい言語コードで記載します。AからBを示すならBからAにも戻る関係を確認します。トップページだけでなく、組になった全URLを取得して調べてください。"
+            ],
+            [
+              "canonicalとは役割が違いますか？",
+              "独立した言語ページのcanonicalは通常そのページ自身を指し、hreflangが別言語の選択肢を示します。ドイツ語ページのcanonicalを英語ページに向けながらドイツ語代替版と宣言すると信号が矛盾します。転送やエラーも確認します。"
+            ],
+            [
+              "再現可能な検査に必要な項目は？",
+              "サイトマップからURLを取り出し、HTTP状態、HTML lang、自己canonical、代替先と戻りリンクを検査し、表示本文の言語も確かめます。当サイトのビルド検査は更新前の112 URLの七言語関係を対象としました。構造の合格はGoogleへの登録を意味しません。"
+            ],
+            [
+              "七言語を無理にそろえない方がよい場合は？",
+              "対象市場に合う資料や用語、確認担当者がないなら、数合わせの翻訳ページを作らず、根拠のある対応版ができてから代替リンクを追加します。"
+            ]
+          ],
+          "source_label": "Google Search Central：ローカライズ版",
+          "related": [
+            [
+              "/ja/method/",
+              "SEOの進め方"
+            ],
+            [
+              "/ja/services/",
+              "提供内容"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Como verificar hreflang em um site multilíngue: links de retorno",
+          "description": "Confira páginas equivalentes, autorreferência, links recíprocos e canônicos em uma estrutura de sete idiomas.",
+          "lead": "Hreflang começa com URLs acessíveis que resolvem a mesma tarefa em idiomas diferentes. Cada página equivalente deve listar a si mesma e as outras versões; as demais também precisam apontar de volta. Verifique o texto visível e a URL canônica, além das tags.",
+          "sections": [
+            [
+              "As páginas são realmente equivalentes?",
+              "Uma página de serviços deve corresponder ao mesmo serviço; um estudo de caso, ao mesmo caso. Compartilhar uma palavra-chave não basta quando as respostas são diferentes. O 1688ex.com usa sete diretórios de idiomas; antes desta atualização, em 27 de novembro de 2026, o sitemap tinha 112 URLs indexáveis como linha de base."
+            ],
+            [
+              "Como conferir referência própria e retorno?",
+              "Em um grupo de sete páginas equivalentes, cada uma deve listar as sete URLs absolutas, inclusive a própria, com códigos de idioma corretos. Se A aponta para B, B também deve apontar para A. Faça a coleta do grupo completo, não apenas das páginas iniciais."
+            ],
+            [
+              "Qual é o papel do canônico?",
+              "Uma página independente em outro idioma normalmente indica a si mesma como canônica; hreflang apresenta as alternativas de idioma. Apontar o canônico da página alemã para a inglesa e continuar declarando a alemã como alternativa cria sinais conflitantes. Verifique redirecionamentos e erros."
+            ],
+            [
+              "Como repetir a auditoria?",
+              "Extraia URLs do sitemap e cheque status HTTP, idioma do HTML, canônico próprio, destinos alternativos e links de volta. Depois confirme o idioma do conteúdo visível. A verificação de build do site cobriu as 112 URLs iniciais e suas relações entre sete idiomas; isso não comprova indexação no Google."
+            ],
+            [
+              "Quando não publicar as sete versões?",
+              "Se o mercado exige termos, serviços ou evidências diferentes, prepare uma página local útil. Sem material confiável ou revisão, não publique uma tradução genérica só para completar o conjunto; adicione a alternativa quando existir uma página correspondente real."
+            ]
+          ],
+          "source_label": "Google Search Central: versões localizadas",
+          "related": [
+            [
+              "/pt-br/method/",
+              "Método de SEO"
+            ],
+            [
+              "/pt-br/services/",
+              "Serviços"
+            ]
+          ]
+        },
+        "th": {
+          "title": "ตรวจ hreflang เว็บไซต์หลายภาษา: เริ่มจากลิงก์อ้างอิงกลับ",
+          "description": "แนวทางตรวจหน้าที่เทียบเท่ากัน การอ้างอิงตนเอง ลิงก์กลับ และ canonical สำหรับเว็บไซต์เจ็ดภาษา",
+          "lead": "ก่อนเพิ่ม hreflang ต้องมี URL ที่เข้าถึงได้และตอบโจทย์เดียวกันในแต่ละภาษา แต่ละหน้าควรระบุตนเองและหน้าภาษาอื่น และหน้าปลายทางควรอ้างอิงกลับ ตรวจภาษาของเนื้อหาที่เห็นจริงและ canonical ควบคู่กับแท็ก",
+          "sections": [
+            [
+              "หน้าเหล่านี้เทียบเท่ากันจริงหรือไม่?",
+              "หน้าบริการควรชี้ไปยังบริการเดียวกัน ส่วนกรณีศึกษาควรเป็นกรณีเดียวกัน การใช้คำค้นคล้ายกันแต่ตอบคนละคำถามไม่ถือว่าเทียบเท่า 1688ex.com มีไดเรกทอรีภาษาแยกกันเจ็ดชุด ก่อนการปรับปรุงวันที่ 27 พฤศจิกายน 2026 sitemap มี URL ที่ตั้งใจให้จัดทำดัชนี 112 รายการเป็นค่าฐาน"
+            ],
+            [
+              "ตรวจการอ้างอิงตนเองและลิงก์กลับอย่างไร?",
+              "ถ้ามีหน้าที่เทียบเท่ากันเจ็ดหน้า แต่ละหน้าควรระบุ URL แบบเต็มทั้งเจ็ด รวมถึงตัวเอง พร้อมรหัสภาษาที่ถูกต้อง หากหน้า A ชี้ไปหน้า B หน้า B ก็ควรชี้กลับ A ตรวจทุกหน้าของชุด ไม่ใช่ดูเพียงหน้าแรกของแต่ละภาษา"
+            ],
+            [
+              "canonical ทำหน้าที่ต่างจาก hreflang อย่างไร?",
+              "หน้าภาษาแยกกันโดยทั่วไปควรมี canonical ชี้มาที่ตัวเอง ส่วน hreflang บอกทางเลือกภาษา หากหน้าเยอรมันตั้ง canonical ไปหน้าอังกฤษแต่ยังประกาศว่าเป็นทางเลือกภาษาเยอรมัน จะเกิดสัญญาณขัดกัน ควรตรวจการเปลี่ยนเส้นทางและรหัสข้อผิดพลาดด้วย"
+            ],
+            [
+              "ทำให้การตรวจซ้ำได้อย่างไร?",
+              "อ่าน URL จาก sitemap แล้วตรวจสถานะ HTTP, ภาษาใน HTML, canonical ของตนเอง, URL ทางเลือก และลิงก์กลับ จากนั้นอ่านเนื้อหาที่แสดงจริง ระบบตรวจ build ของเว็บไซต์ครอบคลุม URL ฐาน 112 รายการและความสัมพันธ์เจ็ดภาษา แต่การตรวจโครงสร้างผ่านไม่ได้แปลว่า Google จัดทำดัชนีแล้ว"
+            ],
+            [
+              "เมื่อใดไม่ควรฝืนทำครบเจ็ดภาษา?",
+              "หากยังไม่มีคำศัพท์ ขอบเขตบริการ หรือหลักฐานที่เหมาะกับตลาดนั้น ให้เตรียมข้อมูลที่ผู้อ่านท้องถิ่นใช้ได้จริงก่อน อย่าสร้างหน้าแปลทั่วไปเพื่อให้ครบจำนวน เพิ่ม hreflang เมื่อมีหน้าที่สอดคล้องกันจริง"
+            ]
+          ],
+          "source_label": "Google Search Central: หน้าเว็บเวอร์ชันภาษาต่าง ๆ",
+          "related": [
+            [
+              "/th/method/",
+              "วิธีทำ SEO"
+            ],
+            [
+              "/th/services/",
+              "บริการ"
+            ]
+          ]
+        }
+      }
+    },
+    "sitemap-vs-indexing": {
+      "source": "https://support.google.com/webmasters/answer/7440203",
+      "locales": {
+        "zh-hans": {
+          "title": "站点地图提交成功，为什么页面还没被 Google 收录？",
+          "description": "分清站点地图读取、URL 发现、抓取和编入索引，按 Search Console 证据排查新站页面。",
+          "lead": "Search Console 显示站点地图“成功”，只表示 Google 能读取这份地址清单，并不等于其中每页都已抓取或编入索引。先对重要 URL 做网址检查，再判断问题发生在发现、抓取、规范网址还是内容价值阶段。",
+          "sections": [
+            [
+              "先读哪几个报告？",
+              "在“站点地图”确认提交地址和读取状态；在“网页索引”查看已编入索引与未编入索引的原因；对一条具体 URL 使用“网址检查”看最后抓取、抓取是否允许、用户指定与 Google 选定规范网址。不同报告的统计时间与口径可能不同。"
+            ],
+            [
+              "已发现但未抓取怎样处理？",
+              "核对页面返回 200、允许抓取、站内有可见链接且站点地图列出该 URL。优先确保重要页可从首页或相关栏目到达，并清除无用重复 URL。不要因短时间未抓取就反复提交同一站点地图。"
+            ],
+            [
+              "已抓取但未编入索引呢？",
+              "先看 Google 选定的规范网址是否为另一页，再检查正文是否有独立信息、清晰主体和实际证据。多语言页面若只是机械替换词句、内容过薄，先补足当地读者真正需要的信息；改标题或刷新日期不等于解决问题。"
+            ],
+            [
+              "什么时候使用实时测试和请求编入索引？",
+              "对核心页面先做实时网址测试，确认当前版本可抓取。若修复了具体问题，再为少量重要 URL 请求编入索引并记录日期；请求只是提示 Google 重新考虑，不是收录承诺。不要把“已提交”写成“已收录”。"
+            ],
+            [
+              "本站早期记录能说明什么？",
+              "2026 年 11 月 19 日的站长平台截图显示 1688ex.com 的站点地图读取成功、发现 112 个 URL，简体中文首页已编入索引，而 `/zh-hans/about/` 当时仍未被识别。它是一次有日期的快照，不能代表今天全站索引状态；后续应以最新 URL 检查与查询数据复核。"
+            ]
+          ],
+          "source_label": "Google Search Console：网页索引报告",
+          "related": [
+            [
+              "/zh-hans/method/",
+              "实施方法"
+            ],
+            [
+              "/zh-hans/cases/psmt5/",
+              "证据边界案例"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Sitemap Submitted, Page Not Indexed: What to Check in Search Console",
+          "description": "Separate sitemap processing from URL discovery, crawling and indexing, then diagnose one important page at a time.",
+          "lead": "A successful sitemap submission means Google could process the URL list; it does not mean every listed page has been crawled or indexed. Use URL Inspection for a priority page and identify whether the issue is discovery, crawling, canonical selection or the value of the page itself.",
+          "sections": [
+            [
+              "Which reports should you read first?",
+              "Confirm the sitemap address and status in Sitemaps. Use Page indexing to see indexed and excluded URL categories. In URL Inspection, check the last crawl, crawl permission, user-declared canonical and Google-selected canonical for a specific page. Reports may update on different schedules."
+            ],
+            [
+              "What if a URL is discovered but not crawled?",
+              "Check that it returns HTTP 200, allows crawling, appears in the sitemap and has a visible internal link. Make important pages reachable from the home or a relevant hub and remove needless duplicate URLs. Repeatedly resubmitting the same sitemap is not a substitute for fixing access or discovery."
+            ],
+            [
+              "What if it was crawled but not indexed?",
+              "First see whether Google selected another canonical. Then assess whether the page offers distinct information, an identifiable author or operator and evidence useful to its reader. A thin multilingual translation may need local context; changing the title or date alone does not address the underlying issue."
+            ],
+            [
+              "When should you request indexing?",
+              "Run a live URL test on a priority page to confirm the current version is accessible. After a concrete fix, request indexing for a small number of key URLs and record when you did so. The request is not an indexing guarantee. Keep 'submitted', 'discovered' and 'indexed' as separate statuses."
+            ],
+            [
+              "What does this site's early record show?",
+              "A dated 19 November 2026 Search Console screenshot showed a successful sitemap with 112 discovered URLs. The simplified Chinese home was indexed, while `/zh-hans/about/` was then unknown to Google. This snapshot does not establish the current index status; verify it again using current URL Inspection and performance data."
+            ]
+          ],
+          "source_label": "Google Search Console: Page indexing report",
+          "related": [
+            [
+              "/en/method/",
+              "Method"
+            ],
+            [
+              "/en/cases/psmt5/",
+              "Evidence boundaries"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "網站地圖提交成功，頁面卻未編入 Google 索引？",
+          "description": "區分網站地圖讀取、URL 發現、檢索與編入索引，逐頁查 Search Console。",
+          "lead": "Search Console 顯示網站地圖「成功」，只代表 Google 可處理網址清單，不代表每一頁都已檢索或編入索引。先用網址檢查查看重要頁，再判斷問題出在發現、檢索、標準網址選擇或內容價值。",
+          "sections": [
+            [
+              "先看哪些報告？",
+              "在「網站地圖」確認提交網址與狀態，在「網頁索引」看各類未編入原因，並用「網址檢查」查單頁最後檢索時間、檢索權限、使用者指定與 Google 選定的標準網址。各報告更新時間可能不同。"
+            ],
+            [
+              "已發現但尚未檢索怎麼辦？",
+              "確認頁面回傳 200、允許檢索、列在網站地圖，且有可見站內連結。重要頁應可從首頁或相關欄目到達，減少重複或無用網址。短期未檢索不等於要反覆提交同一份地圖。"
+            ],
+            [
+              "已檢索但未編入索引呢？",
+              "先檢查 Google 是否選了另一個標準網址，再看正文是否有獨立資料、清楚的主體和對讀者有用的證據。多語頁面若只是機械翻譯或太薄，應補足當地需要的資訊；只改標題和日期無法代替內容。"
+            ],
+            [
+              "何時請求編入索引？",
+              "先對核心頁做即時測試，確認目前版本可存取；修好具體問題後，再對少量重要網址提出請求並記錄日期。請求不是收錄保證，「已提交」「已發現」「已編入」應分開記錄。"
+            ],
+            [
+              "本站早期截圖的範圍是什麼？",
+              "2026年11月19日的 Search Console 截圖顯示 1688ex.com 網站地圖成功、發現112個網址；簡中首頁當時已編入索引，而 `/zh-hans/about/` 尚未被辨識。這是有日期的快照，不代表今日全站狀態。"
+            ]
+          ],
+          "source_label": "Google Search Console：網頁索引報告",
+          "related": [
+            [
+              "/zh-hant/method/",
+              "實施方法"
+            ],
+            [
+              "/zh-hant/cases/psmt5/",
+              "案例證據"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Sitemap erfolgreich, Seite nicht indexiert: Search Console prüfen",
+          "description": "Unterscheiden Sie das Lesen der Sitemap, URL-Entdeckung, Crawling und Indexierung einer neuen Seite.",
+          "lead": "Eine erfolgreiche Sitemap-Meldung bedeutet, dass Google die URL-Liste verarbeiten konnte. Sie besagt nicht, dass alle Seiten gecrawlt oder indexiert wurden. Prüfen Sie zuerst eine wichtige URL einzeln und suchen Sie den Schritt, an dem Entdeckung, Crawling, Canonical-Wahl oder Seiteninhalt scheitert.",
+          "sections": [
+            [
+              "Welche Berichte sind zuerst sinnvoll?",
+              "Kontrollieren Sie in „Sitemaps“ Adresse und Status. Unter „Seitenindexierung“ sehen Sie Kategorien indexierter und nicht indexierter URLs. Die URL-Prüfung zeigt für eine einzelne Seite den letzten Crawl, Zugriffsregeln sowie deklariertes und von Google gewähltes Canonical. Die Berichte aktualisieren sich nicht immer zugleich."
+            ],
+            [
+              "Entdeckt, aber nicht gecrawlt: was tun?",
+              "Prüfen Sie HTTP 200, Crawl-Freigabe, Sitemap-Eintrag und einen sichtbaren internen Link. Wichtige Seiten sollten von Startseite oder passender Übersicht erreichbar sein. Wiederholtes Einsenden derselben Sitemap behebt weder fehlende Verlinkung noch technische Hindernisse."
+            ],
+            [
+              "Gecrawlt, aber nicht indexiert: was prüfen?",
+              "Sehen Sie zuerst nach, ob Google eine andere Canonical-URL gewählt hat. Danach beurteilen Sie eigenständige Informationen, erkennbare Urheberschaft und Belege. Eine dünne Sprachübersetzung braucht oft lokalen Nutzwert; Titel- oder Datumsänderungen allein reichen nicht."
+            ],
+            [
+              "Wann ist ein Indexierungsantrag sinnvoll?",
+              "Testen Sie die aktuelle wichtige URL live. Nach einer konkreten Korrektur können Sie für wenige priorisierte URLs eine Indexierung anstoßen und das Datum festhalten. Eine Anfrage ist keine Zusage. Dokumentieren Sie „eingereicht“, „entdeckt“ und „indexiert“ getrennt."
+            ],
+            [
+              "Was zeigt der frühere Befund dieser Website?",
+              "Ein Screenshot vom 19. November 2026 zeigte eine erfolgreiche 1688ex.com-Sitemap mit 112 entdeckten URLs. Die vereinfachte chinesische Startseite war indexiert; `/zh-hans/about/` war damals noch unbekannt. Der datierte Befund beschreibt nicht den heutigen Indexierungsstand."
+            ]
+          ],
+          "source_label": "Google Search Console: Bericht zur Seitenindexierung",
+          "related": [
+            [
+              "/de/method/",
+              "Methode"
+            ],
+            [
+              "/de/cases/psmt5/",
+              "Fall und Belege"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "サイトマップは成功、ページは未登録：Search Consoleで何を見る？",
+          "description": "サイトマップの処理、URLの発見、クロール、インデックス登録を別々に確認します。",
+          "lead": "サイトマップの「成功」はGoogleがURL一覧を処理できたことを示し、全ページのクロールやインデックス登録を意味しません。重要なURLを一つ選んで検査し、発見・取得・canonical選択・内容のどこに課題があるか調べます。",
+          "sections": [
+            [
+              "最初にどのレポートを見ますか？",
+              "「サイトマップ」で送信先と状態を確認し、「ページのインデックス登録」で除外理由を見ます。単一URLの「URL検査」では最終クロール、取得許可、指定したcanonical、Googleが選んだcanonicalを確認します。各レポートの更新時刻は異なる場合があります。"
+            ],
+            [
+              "発見済みで未クロールなら？",
+              "HTTP 200、クロール許可、サイトマップへの記載、見える内部リンクを確認します。重要ページはトップまたは関連一覧からたどれるようにし、不要な重複URLを減らします。同じサイトマップの繰り返し送信だけでは問題を直せません。"
+            ],
+            [
+              "クロール済みで未登録なら？",
+              "まずGoogleが別URLをcanonicalに選んだか確認します。次に、独自情報、責任主体、検証できる資料があるかを見直します。薄い多言語翻訳なら現地の読者に役立つ情報を補い、タイトルや日付だけの変更で済ませません。"
+            ],
+            [
+              "登録をリクエストする時期は？",
+              "主要URLをライブテストし、現在のページが取得可能か確認します。具体的な問題を修正してから少数の重要URLをリクエストし、日付を残します。依頼は登録保証ではありません。「送信済み」「発見済み」「登録済み」は別の状態です。"
+            ],
+            [
+              "当サイトの過去の記録は何を示しますか？",
+              "2026年11月19日のSearch Console画面では、1688ex.comのサイトマップは成功し112 URLが発見され、簡体字中国語のトップは登録済み、`/zh-hans/about/` は当時未認識でした。これは過去の記録であり、現在の全サイトの状態を表しません。"
+            ]
+          ],
+          "source_label": "Google Search Console：ページのインデックス登録",
+          "related": [
+            [
+              "/ja/method/",
+              "実施方法"
+            ],
+            [
+              "/ja/cases/psmt5/",
+              "事例と証拠"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Sitemap enviado, página não indexada: o que conferir no Search Console",
+          "description": "Separe leitura do sitemap, descoberta da URL, rastreamento e indexação antes de corrigir uma página.",
+          "lead": "O status de sitemap enviado com sucesso mostra que o Google processou a lista de URLs, não que rastreou ou indexou cada página. Inspecione uma URL prioritária e localize a etapa: descoberta, rastreamento, escolha do canônico ou valor do conteúdo.",
+          "sections": [
+            [
+              "Quais relatórios abrir primeiro?",
+              "Em Sitemaps, confirme endereço e status. Em Indexação de páginas, veja grupos de URLs indexadas e não indexadas. Na Inspeção de URL, consulte último rastreamento, permissão de coleta e canônicos declarado e escolhido pelo Google. Os relatórios podem ter horários de atualização diferentes."
+            ],
+            [
+              "URL descoberta, mas não rastreada: e agora?",
+              "Confira HTTP 200, acesso do robô, presença no sitemap e um link interno visível. Páginas importantes devem ser alcançáveis pela home ou por um hub relevante. Reenviar repetidamente o mesmo sitemap não resolve acesso, links ausentes nem duplicação desnecessária."
+            ],
+            [
+              "Rastreada, mas não indexada: o que avaliar?",
+              "Primeiro verifique se o Google escolheu outro canônico. Depois examine informação própria, autoria ou operador identificável e evidências úteis. Traduções rasas podem precisar de contexto local; alterar apenas título ou data não cria valor novo."
+            ],
+            [
+              "Quando pedir indexação?",
+              "Faça teste ao vivo de uma página importante para confirmar que a versão atual é acessível. Após corrigir um problema específico, solicite indexação de poucas URLs prioritárias e registre a data. A solicitação não garante inclusão; mantenha 'enviada', 'descoberta' e 'indexada' como estados separados."
+            ],
+            [
+              "O que mostram os registros iniciais deste site?",
+              "Em 19 de novembro de 2026, uma captura do Search Console mostrou sitemap do 1688ex.com processado e 112 URLs descobertas. A home em chinês simplificado estava indexada e `/zh-hans/about/` ainda era desconhecida. É um registro datado, não um retrato da indexação atual."
+            ]
+          ],
+          "source_label": "Google Search Console: relatório de indexação de páginas",
+          "related": [
+            [
+              "/pt-br/method/",
+              "Método"
+            ],
+            [
+              "/pt-br/cases/psmt5/",
+              "Caso e evidências"
+            ]
+          ]
+        },
+        "th": {
+          "title": "ส่ง sitemap สำเร็จแต่หน้าไม่ถูกจัดทำดัชนี: ตรวจ Search Console อย่างไร",
+          "description": "แยกการอ่าน sitemap การพบ URL การรวบรวมข้อมูล และการจัดทำดัชนีของแต่ละหน้า",
+          "lead": "สถานะ sitemap สำเร็จหมายถึง Google ประมวลผลรายการ URL ได้ ไม่ได้ยืนยันว่าทุกหน้าถูกเก็บข้อมูลหรือจัดทำดัชนี เลือก URL สำคัญมาตรวจทีละหน้า เพื่อระบุว่าปัญหาอยู่ที่การค้นพบ การเก็บข้อมูล canonical หรือคุณค่าของเนื้อหา",
+          "sections": [
+            [
+              "ควรดูรายงานใดก่อน?",
+              "ตรวจที่อยู่และสถานะในรายงาน Sitemaps แล้วดูสาเหตุของหน้าที่จัดทำดัชนีและไม่ได้จัดทำดัชนีในรายงาน Page indexing ใช้ URL Inspection เพื่อดูการเก็บข้อมูลครั้งล่าสุด สิทธิ์การเข้าถึง canonical ที่ระบุ และ canonical ที่ Google เลือก เวลาปรับปรุงของรายงานอาจต่างกัน"
+            ],
+            [
+              "พบ URL แล้วแต่ยังไม่เก็บข้อมูลควรทำอย่างไร?",
+              "ตรวจว่าหน้าตอบ HTTP 200 อนุญาตให้รวบรวมข้อมูล อยู่ใน sitemap และมีลิงก์ภายในที่มองเห็นได้ หน้าสำคัญควรเข้าถึงจากหน้าแรกหรือหมวดที่เกี่ยวข้อง ลด URL ซ้ำที่ไม่จำเป็น การส่ง sitemap เดิมซ้ำไม่แก้ปัญหาการเข้าถึง"
+            ],
+            [
+              "เก็บข้อมูลแล้วแต่ไม่จัดทำดัชนีควรตรวจอะไร?",
+              "ดูก่อนว่า Google เลือก URL อื่นเป็น canonical หรือไม่ จากนั้นประเมินว่าหน้ามีข้อมูลเฉพาะ ผู้รับผิดชอบชัดเจน และหลักฐานที่เป็นประโยชน์หรือไม่ หน้าแปลที่บางเกินไปควรเพิ่มบริบทท้องถิ่น การเปลี่ยนเพียงชื่อเรื่องหรือวันที่ไม่ช่วยแก้เนื้อหา"
+            ],
+            [
+              "เมื่อไรควรขอจัดทำดัชนี?",
+              "ทดสอบ URL สำคัญแบบสดเพื่อยืนยันว่าหน้าปัจจุบันเข้าถึงได้ หลังแก้ปัญหาเฉพาะแล้วจึงส่งคำขอสำหรับ URL สำคัญจำนวนน้อยพร้อมบันทึกวันที่ คำขอไม่ใช่การรับประกันว่าได้รับการจัดทำดัชนี แยกสถานะส่งแล้ว พบแล้ว และจัดทำดัชนีแล้ว"
+            ],
+            [
+              "บันทึกเดิมของเว็บไซต์บอกอะไรได้บ้าง?",
+              "ภาพ Search Console วันที่ 19 พฤศจิกายน 2026 แสดงว่า sitemap ของ 1688ex.com สำเร็จและพบ 112 URL หน้าแรกภาษาจีนตัวย่อถูกจัดทำดัชนี ส่วน `/zh-hans/about/` ยังไม่เป็นที่รู้จักในเวลานั้น นี่เป็นข้อมูล ณ วันนั้น ไม่ใช่สถานะล่าสุดของทั้งเว็บไซต์"
+            ]
+          ],
+          "source_label": "Google Search Console: รายงานการจัดทำดัชนีหน้าเว็บ",
+          "related": [
+            [
+              "/th/method/",
+              "วิธีดำเนินงาน"
+            ],
+            [
+              "/th/cases/psmt5/",
+              "กรณีศึกษาและหลักฐาน"
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

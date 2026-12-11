@@ -1,0 +1,603 @@
+{
+  "date": "2026-12-07",
+  "articles": {
+    "product-screenshots-google-image-seo": {
+      "source": "https://developers.google.com/search/docs/appearance/google-images",
+      "locales": {
+        "zh-hans": {
+          "title": "产品截图怎么做 Google 图片 SEO？先写清图片能证明什么",
+          "description": "结合文件名、替代文字、正文与证据边界发布产品图片。",
+          "lead": "把 EA 界面、参数页或测试截图上传到网站，不会自动让 Google 理解图片。图片所在页需要可读正文、描述性文件名和准确的 alt 文本；涉及交易结果时，还要写明截图的时间、账户性质和缺失证据。1688ex.com 研究页面可展示方法，产品事实应回到 psmt5.com 原始页面。",
+          "sections": [
+            [
+              "图片周围的正文写什么？",
+              "说明这张图对应哪个产品版本、界面或步骤，读者能从中核对哪些字段，以及哪些问题不能由截图回答。不要在说明里把终端显示值写成独立审计收益。"
+            ],
+            [
+              "alt 文本怎样写才有用？",
+              "用简短具体的文字描述图中可见内容，例如“MT5 黄金 EA 参数页，显示手数和止损输入项”。不要堆砌“黄金EA 免费试用”重复词；装饰性图片的 alt 可留空。"
+            ],
+            [
+              "文件名和加载方式要检查什么？",
+              "选与图片内容相符的文件名，在可访问的 HTML img 元素中引用，确认移动端能加载且不被 robots 阻断。只把重要信息做成 CSS 背景或图片里的小字，会降低可用性。"
+            ],
+            [
+              "转载第三方 EA 图片如何标注？",
+              "说明原产品名、图片来源和链接，区分开发者演示与本站实测；不能让读者误认为是磐石自有产品。若某张原图缺失，就明确告知，不用生成图冒充原始证据。"
+            ],
+            [
+              "发布后如何核验？",
+              "打开目标 URL，核对图片响应、尺寸、alt、正文和来源链接；再按 Search Console 的页面与图片表现观察。图片可被抓取不等于一定进入图片搜索，也不代表带来有效咨询。"
+            ]
+          ],
+          "source_label": "Google Search Central：图片 SEO 最佳实践",
+          "related": [
+            [
+              "/zh-hans/method/",
+              "实施方法"
+            ],
+            [
+              "/zh-hans/cases/psmt5/",
+              "磐石案例"
+            ],
+            [
+              "/zh-hans/articles/new-search-console-small-data/",
+              "收录基线"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "產品截圖怎麼做 Google 圖片 SEO？先交代證據範圍",
+          "description": "讓檔名、替代文字、正文與來源一致。",
+          "lead": "上傳 EA 面板或測試截圖，不表示 Google 或讀者已知道它的內容。圖片所在頁應有可讀的說明、貼切檔名和 alt 文字。若圖中有交易數字，須說明時間、帳戶資料及缺口，不把顯示值包裝成已審計績效。",
+          "sections": [
+            [
+              "圖片附近的文字寫什麼？",
+              "標明產品及版本、畫面用途、可核對欄位與不能證明的事情。讓讀者不用猜圖中是設定、回測還是歷史記錄。"
+            ],
+            [
+              "alt 應如何描述？",
+              "簡短寫可見資訊，例如「MT5 黃金 EA 設定畫面，顯示手數和停損欄位」。別重複塞入試用與排名詞；純裝飾圖片可用空 alt。"
+            ],
+            [
+              "圖片檔與載入怎麼驗？",
+              "檔名要能辨認內容，HTML 圖片連結回應正常，手機可閱讀且不被 robots 擋住。重要步驟另以正文表達，不只藏在圖片小字裡。"
+            ],
+            [
+              "第三方圖片怎麼標示？",
+              "保留原產品名稱、來源連結，區分原作者示範與本站自行測試。不要把資料庫的第三方 EA 當成磐石自有試用產品；原圖缺漏就明說。"
+            ],
+            [
+              "怎麼觀察結果？",
+              "逐頁核對來源、alt、載入與內文，之後以 Search Console 看實際頁面與圖片數據。可抓取不等於必然排名或帶來詢問。"
+            ]
+          ],
+          "source_label": "Google Search Central：圖片最佳做法",
+          "related": [
+            [
+              "/zh-hant/method/",
+              "實施方法"
+            ],
+            [
+              "/zh-hant/cases/psmt5/",
+              "磐石案例"
+            ],
+            [
+              "/zh-hant/articles/new-search-console-small-data/",
+              "收錄基線"
+            ]
+          ]
+        },
+        "en": {
+          "title": "How Should EA Product Screenshots Be Prepared for Google Images?",
+          "description": "Use accurate alt text, context and evidence labels rather than keyword-filled image files.",
+          "lead": "Uploading an EA interface, input panel or trading screenshot does not explain it to readers or Google. Give the hosting page readable context, a descriptive filename and alt text. For a performance image, state the period, account evidence and missing records. 1688ex.com can explain the method; PSMT5 should remain the source for product facts.",
+          "sections": [
+            [
+              "What belongs beside the image?",
+              "Identify the product build and screen, what fields can be inspected, and what the image cannot prove. A terminal value is not independently audited return. Place essential steps in text as well as the image."
+            ],
+            [
+              "What makes good alt text?",
+              "Describe visible content concisely, such as 'MT5 gold EA input panel showing lot and stop settings'. Avoid repeating 'best gold EA free trial' or unrelated sales terms. A purely decorative image can have empty alt text."
+            ],
+            [
+              "What technical details matter?",
+              "Use a filename that reflects the subject, serve the image through an accessible HTML img element and check mobile loading and crawl permissions. Important instructions should not depend on tiny text embedded in a background graphic."
+            ],
+            [
+              "How should third-party EA images be credited?",
+              "Show the original product name, source and link. Separate a developer's promotional image from your own test evidence and from Panshi-owned products. If the original image is missing, state that rather than substituting a synthetic 'original'."
+            ],
+            [
+              "What can be measured after launch?",
+              "Check the public URL, image response, dimensions, alt, context and attribution. Then review actual page and image performance in Search Console. Crawlability does not promise image ranking or enquiries."
+            ]
+          ],
+          "source_label": "Google Search Central: image SEO best practices",
+          "related": [
+            [
+              "/en/method/",
+              "Method"
+            ],
+            [
+              "/en/cases/psmt5/",
+              "Panshi case"
+            ],
+            [
+              "/en/articles/new-search-console-small-data/",
+              "Index baseline"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Produktbilder für Google Bilder: Wie beschriftet man EA-Screenshots korrekt?",
+          "description": "Dateinamen, Alternativtext, sichtbaren Kontext und Beleggrenzen abstimmen.",
+          "lead": "Ein hochgeladenes EA-Panel oder Handelsscreenshot erklärt sich nicht von selbst. Die Seite benötigt einen verständlichen Kontext, passenden Dateinamen und Alt-Text. Bei Ergebnisbildern gehören Zeitraum, Kontoart und fehlende Nachweise dazu. Eine Terminalanzeige ist kein geprüfter Ertragsbericht.",
+          "sections": [
+            [
+              "Was gehört neben die Abbildung?",
+              "Produktversion, Bildschirminhalt und tatsächlich überprüfbare Felder nennen. Auch Grenzen der Aussage angeben und wesentliche Schritte im Fließtext erklären, nicht nur in kleinen Pixeln. "
+            ],
+            [
+              "Wie einen Alt-Text schreiben?",
+              "Kurz und konkret, etwa „MT5-Gold-EA-Eingaben mit Lot- und Stop-Feldern“. Keine Wiederholung von Ranking- oder Testangeboten; rein dekorative Bilder können einen leeren Alternativtext haben."
+            ],
+            [
+              "Welche technischen Punkte prüfen?",
+              "Beschreibenden Dateinamen, erreichbar eingebundenes HTML-img, mobile Lesbarkeit und fehlende Crawl-Sperren prüfen. Ein wichtiges Bild nicht ausschließlich als CSS-Hintergrund einsetzen."
+            ],
+            [
+              "Was gilt für Drittanbieter-Bilder?",
+              "Originalnamen, Quelle und Link zeigen und Werbegrafik des Entwicklers von eigenem Test unterscheiden. Katalogprodukte sind keine Panshi-EAs. Fehlende Originalbilder offen kennzeichnen."
+            ],
+            [
+              "Wie den Effekt messen?",
+              "Öffentliche Bild-URL, Ladeantwort, Alt-Text und Kontext kontrollieren. Danach Seiten- und Bilddaten in Search Console beobachten; Auffindbarkeit garantiert weder Rankings noch Anfragen."
+            ]
+          ],
+          "source_label": "Google Search Central: Bild-SEO",
+          "related": [
+            [
+              "/de/method/",
+              "Methode"
+            ],
+            [
+              "/de/cases/psmt5/",
+              "Panshi-Fall"
+            ],
+            [
+              "/de/articles/new-search-console-small-data/",
+              "Index-Basis"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "EAの製品画面をGoogle画像検索向けに整えるには？",
+          "description": "代替テキスト、本文の説明、出典と証拠の限界をそろえる。",
+          "lead": "EAの画面や取引履歴をアップロードするだけでは、何の画像か伝わりません。掲載ページに読める説明、適切なファイル名とaltを用意します。収益を示す画面では期間、口座の根拠、不足する記録を明記し、監査済みの成績と混同しません。",
+          "sections": [
+            [
+              "画像の周囲に何を書く？",
+              "製品の版、画面の用途、確認できる項目と確認できないことを書きます。重要な操作手順は画像内の小さな文字だけでなく本文にも置きます。"
+            ],
+            [
+              "altはどう書く？",
+              "「MT5のゴールドEA設定画面、ロットと損切り欄」のように見える内容を簡潔に述べます。無料試用などの語を繰り返し詰め込みません。装飾画像は空欄でも構いません。"
+            ],
+            [
+              "ファイルと表示方法の確認は？",
+              "内容が分かる名前、アクセスできるHTML img、スマートフォンでの読みやすさ、クロール制限を調べます。重要画像をCSS背景だけにしません。"
+            ],
+            [
+              "第三者EAの画像はどう扱う？",
+              "元の製品名、出典とリンクを示します。開発者の宣伝画像と自社の実測を区別し、磐石の試用製品に見せかけません。原図がなければその旨を示します。"
+            ],
+            [
+              "公開後の確認方法は？",
+              "画像URL、応答、alt、本文と出典を確認し、Search Consoleでページと画像の実績を見ます。クロール可能でも表示や問い合わせは保証されません。"
+            ]
+          ],
+          "source_label": "Google Search Central：画像検索のベストプラクティス",
+          "related": [
+            [
+              "/ja/method/",
+              "方法"
+            ],
+            [
+              "/ja/cases/psmt5/",
+              "Panshi事例"
+            ],
+            [
+              "/ja/articles/new-search-console-small-data/",
+              "登録状況"
+            ]
+          ]
+        },
+        "th": {
+          "title": "ภาพหน้าจอ EA ควรจัดอย่างไรสำหรับ Google Images?",
+          "description": "ใช้ alt คำอธิบายหน้า และที่มาที่ตรงกับหลักฐานจริง",
+          "lead": "การอัปโหลดภาพหน้าจอ EA หรือประวัติซื้อขายยังไม่บอกผู้อ่านว่าภาพพิสูจน์อะไร หน้าเว็บควรมีคำอธิบายที่อ่านได้ ชื่อไฟล์ที่สื่อเรื่อง และ alt ที่ตรงภาพ หากเป็นภาพผลลัพธ์ ต้องบอกช่วงเวลา ข้อมูลบัญชีที่มี และสิ่งที่ยังตรวจไม่ได้",
+          "sections": [
+            [
+              "ข้อความข้างภาพควรมีอะไร?",
+              "บอกชื่อผลิตภัณฑ์ รุ่น หน้าจอที่แสดง และตัวเลขหรือช่องที่ตรวจสอบได้ พร้อมข้อจำกัด อย่าเรียกค่าที่แสดงในเทอร์มินัลว่าเป็นผลตอบแทนที่ตรวจสอบอิสระแล้ว"
+            ],
+            [
+              "alt ที่ดีเป็นอย่างไร?",
+              "อธิบายสิ่งที่เห็นสั้น ๆ เช่น หน้าตั้งค่า EA ทองคำ MT5 แสดงขนาดล็อตและจุดหยุดขาดทุน อย่ายัดคำว่า EA ฟรีซ้ำ ๆ ภาพตกแต่งใช้ alt ว่างได้"
+            ],
+            [
+              "ตรวจไฟล์และการโหลดอย่างไร?",
+              "ใช้ชื่อไฟล์สอดคล้องเนื้อหา อ้างรูปด้วย HTML img ที่เข้าถึงได้ ตรวจมือถือและการบล็อกของ robots อย่าซ่อนขั้นตอนสำคัญไว้ในตัวหนังสือเล็กบนภาพ"
+            ],
+            [
+              "ภาพ EA ของบุคคลที่สามต้องระบุอะไร?",
+              "แสดงชื่อเดิม ที่มาและลิงก์ แยกภาพส่งเสริมการขายของผู้พัฒนาออกจากผลทดสอบของเว็บ และอย่าเรียกเป็น EA ของ Panshi หากต้นฉบับหายให้ระบุว่าหาย"
+            ],
+            [
+              "หลังเผยแพร่วัดอะไร?",
+              "ตรวจ URL ภาพ การตอบสนอง alt ข้อความและที่มา แล้วดูข้อมูลหน้าและรูปใน Search Console การเข้าถึงได้ไม่รับประกันอันดับหรือผู้ติดต่อ"
+            ]
+          ],
+          "source_label": "Google Search Central: แนวทาง SEO สำหรับรูปภาพ",
+          "related": [
+            [
+              "/th/method/",
+              "วิธีทำงาน"
+            ],
+            [
+              "/th/cases/psmt5/",
+              "กรณี Panshi"
+            ],
+            [
+              "/th/articles/new-search-console-small-data/",
+              "ข้อมูลดัชนี"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Como preparar capturas de um EA para o Google Imagens?",
+          "description": "Una nome de arquivo, texto alternativo, contexto e limites de evidência.",
+          "lead": "Publicar uma tela de EA ou histórico de operações não explica sozinho o que a imagem mostra. A página precisa de contexto legível, arquivo com nome descritivo e alt correto. Em imagem de resultados, informe período, evidência da conta e lacunas; números do terminal não são retorno auditado.",
+          "sections": [
+            [
+              "O que escrever perto da figura?",
+              "Identifique produto, versão, tipo de tela, campos verificáveis e o que ela não comprova. Descreva etapas essenciais também no texto, não apenas em letras pequenas na imagem."
+            ],
+            [
+              "Como escrever o alt?",
+              "Descreva o que aparece, por exemplo 'painel de parâmetros do EA de ouro no MT5 com lote e stop'. Evite repetir termos comerciais sem relação; figura decorativa pode ter alt vazio."
+            ],
+            [
+              "Quais detalhes técnicos testar?",
+              "Nome de arquivo pertinente, imagem carregada por HTML img acessível, leitura no celular e ausência de bloqueio de rastreamento. Não deixe instruções importantes só em fundo CSS."
+            ],
+            [
+              "Como creditar imagens de EAs terceiros?",
+              "Mantenha nome original, fonte e link. Distinga propaganda do desenvolvedor de teste próprio e de produtos Panshi. Se faltar a imagem original, informe a ausência em vez de criar uma falsa origem."
+            ],
+            [
+              "Como observar o resultado?",
+              "Teste URL, resposta, dimensões, alt, contexto e fonte; acompanhe dados reais de página e imagens no Search Console. Rastreamento não garante posição nem contatos."
+            ]
+          ],
+          "source_label": "Google Search Central: boas práticas de SEO para imagens",
+          "related": [
+            [
+              "/pt-br/method/",
+              "Método"
+            ],
+            [
+              "/pt-br/cases/psmt5/",
+              "Caso Panshi"
+            ],
+            [
+              "/pt-br/articles/new-search-console-small-data/",
+              "Base de indexação"
+            ]
+          ]
+        }
+      }
+    },
+    "valid-schema-no-rich-result": {
+      "source": "https://developers.google.com/search/docs/appearance/structured-data/sd-policies",
+      "locales": {
+        "zh-hans": {
+          "title": "结构化数据测试通过，为什么 Google 没显示富媒体结果？",
+          "description": "把语法有效、功能资格、页面收录和实际展示分开检查。",
+          "lead": "Rich Results Test 通过只能说明检测到的结构化数据满足相应格式与部分资格要求，不能保证 Google 给该页展示富媒体结果。先确认页面可抓取、已收录且标记与读者可见内容一致，再看该类型是否受 Google 支持及是否符合专门政策。1688ex.com 不应把“测试绿色”写成排名成绩。",
+          "sections": [
+            [
+              "第一步查哪个层次？",
+              "先核对 URL 最终返回 200、canonical、robots 和页面索引状态；若 Google 还没收录，就不能从搜索结果外观反推 JSON-LD 故障。保存检测日期和测试网址。"
+            ],
+            [
+              "测试通过证明了什么？",
+              "它帮助发现语法和所选富媒体功能的必填字段问题，不代表 Google 已采用该标记，也不保证结果外观。Schema.org 类型存在，不等于 Google 为它提供相同的富媒体展示。"
+            ],
+            [
+              "标记必须和正文怎样对应？",
+              "作者、日期、产品描述或问答应与页面可见信息和真实主体一致。不能只在 JSON-LD 内写客户看不到的功能、评分或收益；金融相关声明尤其需要可核实证据。"
+            ],
+            [
+              "七语页面怎样验收？",
+              "各语言 URL 分别核对页面语言、标题、可见事实与 JSON-LD 文本，并确认 canonical 和 hreflang。不要把中文正文的作者与产品数据不经审核复制到其他市场。"
+            ],
+            [
+              "发布后看哪些信号？",
+              "先看 Search Console 网页索引与适用的富媒体报告，再抽查真实搜索展示。某次没有富媒体结果不等于页面没有价值；关注可见度和有效咨询，而非只数 schema 字段。"
+            ]
+          ],
+          "source_label": "Google Search Central：结构化数据入门",
+          "related": [
+            [
+              "/zh-hans/method/",
+              "实施方法"
+            ],
+            [
+              "/zh-hans/cases/psmt5/",
+              "磐石案例"
+            ],
+            [
+              "/zh-hans/articles/new-search-console-small-data/",
+              "收录基线"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "結構化資料測試通過，為何搜尋結果沒有特殊呈現？",
+          "description": "分清標記有效、頁面收錄與 Google 實際展示。",
+          "lead": "富媒體測試通過，不代表 Google 一定讓頁面顯示特殊結果。先查網址是否可檢索、已收錄，標記是否對應可見內容，再確認該資料類型受到 Google 支援並符合政策。1688ex.com 不應把綠色檢測畫面當成排名證據。",
+          "sections": [
+            [
+              "先檢查網址什麼？",
+              "確認 200、canonical、robots 與索引狀態。未被收錄時，不要從搜尋外觀推定 JSON-LD 有錯。保存檢測網址與日期。"
+            ],
+            [
+              "通過測試到底證明什麼？",
+              "可協助發現語法與指定功能欄位問題，不保證 Google 使用標記或提供特殊外觀。Schema.org 有類型，也不代表搜尋結果支援該樣式。"
+            ],
+            [
+              "資料要和正文怎樣對齊？",
+              "作者、日期、商品描述與問答須與頁面可見內容和真實身份相符。不要只在標記寫讀者看不到的獎項、評分或交易成果。"
+            ],
+            [
+              "七語站怎麼檢查？",
+              "逐語核對可見正文、標題、日期與 JSON-LD，再查 canonical 和 hreflang。市場不同時，實際服務範圍也須逐頁確認。"
+            ],
+            [
+              "發佈後看哪裡？",
+              "觀察 Search Console 的索引與適用的特殊結果報告，再抽樣搜尋外觀。沒有特殊呈現不代表內容沒價值；另看有效詢問。"
+            ]
+          ],
+          "source_label": "Google Search Central：結構化資料概覽",
+          "related": [
+            [
+              "/zh-hant/method/",
+              "實施方法"
+            ],
+            [
+              "/zh-hant/cases/psmt5/",
+              "磐石案例"
+            ],
+            [
+              "/zh-hant/articles/new-search-console-small-data/",
+              "收錄基線"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Rich Results Test Passed: Why Is There No Google Rich Result?",
+          "description": "Separate valid markup from indexing, eligibility and the final search appearance.",
+          "lead": "A passing Rich Results Test does not promise that Google will display a rich result. First check that the URL is crawlable and indexed, the markup matches visible content, and the particular feature is supported under its own rules. On 1688ex.com, a green test screenshot should be recorded as a technical check, not a ranking outcome.",
+          "sections": [
+            [
+              "Which URL checks come first?",
+              "Record the final 200 URL, canonical, robots directives and index status. If the page is not indexed, a missing search enhancement does not by itself diagnose broken JSON-LD. Keep the date and exact tested URL."
+            ],
+            [
+              "What does a successful test show?",
+              "It can detect syntax and required-field issues for supported features. It does not mean Google has selected the markup or will show a particular result design. A Schema.org type alone is not a Google rich-result feature."
+            ],
+            [
+              "How must markup match the page?",
+              "Author, date, product details and questions should correspond to visible content and real entities. Do not put claims about ratings, product capabilities or trading returns only in JSON-LD where readers cannot inspect them."
+            ],
+            [
+              "How should seven locales be reviewed?",
+              "Check each language URL's visible text, titles and dates against its JSON-LD, then verify canonical and hreflang. A translated template does not justify copying unsupported service or product facts across markets."
+            ],
+            [
+              "What do you monitor after launch?",
+              "Use Search Console indexing and applicable enhancement reports, then inspect actual search results as samples. A page without a rich result may still answer users; track relevant visits and qualified enquiries too."
+            ]
+          ],
+          "source_label": "Google Search Central: structured data introduction",
+          "related": [
+            [
+              "/en/method/",
+              "Method"
+            ],
+            [
+              "/en/cases/psmt5/",
+              "Panshi case"
+            ],
+            [
+              "/en/articles/new-search-console-small-data/",
+              "Index baseline"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Rich-Results-Test bestanden, aber kein Rich Result: Warum?",
+          "description": "Gültiges Markup von Indexierung, Eignung und tatsächlicher Anzeige trennen.",
+          "lead": "Ein erfolgreicher Rich-Results-Test garantiert keine besondere Darstellung bei Google. Zuerst prüfen, ob die URL crawlbar und indexiert ist, ob das Markup dem sichtbaren Text entspricht und ob Google den konkreten Ergebnistyp unterstützt. Ein grüner Test ist ein Technikbefund, kein Rankingnachweis.",
+          "sections": [
+            [
+              "Welche URL-Signale zuerst prüfen?",
+              "Endgültige 200-URL, Canonical, Robots-Vorgaben und Indexstatus dokumentieren. Ohne Indexierung erklärt die fehlende Ergebnisgestaltung nicht automatisch einen JSON-LD-Fehler. Testdatum sichern."
+            ],
+            [
+              "Was belegt der Test?",
+              "Er erkennt Syntax- und Pflichtfeldprobleme für unterstützte Funktionen. Er beweist weder die Auswahl des Markups durch Google noch eine bestimmte Optik. Schema.org-Typen sind nicht alle Rich-Result-Funktionen."
+            ],
+            [
+              "Wie muss Markup zum Text passen?",
+              "Autor, Datum, Produktdaten und Fragen sollen für Leser sichtbar und faktisch korrekt sein. Keine unbelegten Bewertungen, Funktionen oder Trading-Renditen nur in JSON-LD verstecken."
+            ],
+            [
+              "Wie sieben Sprachversionen prüfen?",
+              "Für jede URL Haupttext, Titel und Zeitangaben mit JSON-LD vergleichen und Canonical sowie hreflang testen. Ein übersetztes Menü trägt keine ungeprüften Marktaussagen."
+            ],
+            [
+              "Was nach Veröffentlichung beobachten?",
+              "Indexierung und passende Erweiterungsberichte in Search Console auswerten, Suchergebnisse stichprobenartig prüfen und qualifizierte Anfragen separat erfassen."
+            ]
+          ],
+          "source_label": "Google Search Central: Einführung in strukturierte Daten",
+          "related": [
+            [
+              "/de/method/",
+              "Methode"
+            ],
+            [
+              "/de/cases/psmt5/",
+              "Panshi-Fall"
+            ],
+            [
+              "/de/articles/new-search-console-small-data/",
+              "Index-Basis"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "リッチリザルトテスト合格でも検索結果に出ないのはなぜ？",
+          "description": "構文の合格、登録、表示資格と実際の掲載を分けて確認する。",
+          "lead": "リッチリザルトテストで問題がなくても、Googleが特別な表示を行う保証はありません。まずURLがクロール・登録可能か、構造化データと見える本文が一致するか、その機能がGoogleでサポートされるかを調べます。緑色の結果を順位の証拠にしません。",
+          "sections": [
+            [
+              "最初に調べるURL情報は？",
+              "最終URLの200応答、canonical、robots、登録状態を記録します。未登録なら検索での非表示からJSON-LDの故障を推定できません。検査日とURLを保存します。"
+            ],
+            [
+              "合格が意味する範囲は？",
+              "対象機能の構文や必須項目を調べられますが、Googleの採用や表示形式は約束しません。Schema.orgの型すべてにGoogleのリッチ表示があるわけではありません。"
+            ],
+            [
+              "本文と何を一致させる？",
+              "著者、日付、製品情報、質問は読者に見える内容と実在の主体に合わせます。未確認の評価、機能、取引利益をJSON-LDだけに書きません。"
+            ],
+            [
+              "7言語をどう検査する？",
+              "各URLの本文、タイトル、日付とJSON-LDを照合し、canonicalとhreflangも確認します。翻訳だけでサービス範囲を広げたことにしません。"
+            ],
+            [
+              "公開後の確認は？",
+              "Search Consoleの登録状況と該当する拡張レポートを見て、実際の結果を標本として調べます。問い合わせは別指標で追います。"
+            ]
+          ],
+          "source_label": "Google Search Central：構造化データの基本",
+          "related": [
+            [
+              "/ja/method/",
+              "方法"
+            ],
+            [
+              "/ja/cases/psmt5/",
+              "Panshi事例"
+            ],
+            [
+              "/ja/articles/new-search-console-small-data/",
+              "登録状況"
+            ]
+          ]
+        },
+        "th": {
+          "title": "ทดสอบ structured data ผ่านแล้ว ทำไม Google ไม่แสดง rich result?",
+          "description": "แยกความถูกต้องของโค้ด การทำดัชนี และการแสดงผลจริง",
+          "lead": "ผลผ่าน Rich Results Test ไม่รับประกันว่า Google จะแสดงผลพิเศษ ต้องตรวจ URL ว่าเข้าถึงและทำดัชนีได้ ข้อมูลที่ทำเครื่องหมายตรงกับข้อความที่ผู้อ่านเห็น และประเภทนั้นอยู่ในฟีเจอร์ที่ Google รองรับ ผลทดสอบสีเขียวไม่ใช่หลักฐานอันดับ",
+          "sections": [
+            [
+              "เริ่มจาก URL อะไร?",
+              "เก็บปลายทางที่ตอบ 200 canonical คำสั่ง robots และสถานะดัชนี หากหน้ายังไม่เข้าดัชนี การไม่มี rich result ไม่ได้พิสูจน์ว่า JSON-LD ผิด บันทึกวันที่และ URL ทดสอบ"
+            ],
+            [
+              "ผลผ่านพิสูจน์อะไร?",
+              "ช่วยหาไวยากรณ์และช่องข้อมูลที่ต้องมีของฟีเจอร์ที่รองรับ ไม่ยืนยันว่า Google เลือกใช้หรือแสดงรูปแบบใด การมีชนิดใน Schema.org ไม่เท่ากับมีฟีเจอร์ rich result"
+            ],
+            [
+              "ข้อมูลต้องตรงกับหน้าอย่างไร?",
+              "ชื่อผู้เขียน วันที่ รายละเอียดสินค้าและคำถามควรตรงกับข้อมูลที่มองเห็นและตัวตนจริง อย่าใส่คะแนนหรือผลกำไรที่ตรวจไม่ได้ไว้เฉพาะใน JSON-LD"
+            ],
+            [
+              "ตรวจเจ็ดภาษาอย่างไร?",
+              "เทียบหัวข้อ เนื้อหา วันที่ และ JSON-LD ของแต่ละ URL แล้วตรวจ canonical กับ hreflang การแปลเมนูไม่ได้ยืนยันขอบเขตบริการในไทย"
+            ],
+            [
+              "หลังเผยแพร่ดูอะไร?",
+              "ดูรายงานดัชนีและรายงานผลพิเศษที่เกี่ยวข้องใน Search Console แล้วสุ่มดูผลจริง แยกการเข้าชมและผู้ติดต่อที่มีคุณภาพ"
+            ]
+          ],
+          "source_label": "Google Search Central: structured data เบื้องต้น",
+          "related": [
+            [
+              "/th/method/",
+              "วิธีทำงาน"
+            ],
+            [
+              "/th/cases/psmt5/",
+              "กรณี Panshi"
+            ],
+            [
+              "/th/articles/new-search-console-small-data/",
+              "ข้อมูลดัชนี"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Rich Results Test passou, mas o Google não exibiu resultado avançado: por quê?",
+          "description": "Separe sintaxe válida, indexação, elegibilidade e exibição real.",
+          "lead": "Passar no Rich Results Test não garante que o Google mostre um resultado avançado. Confirme que a URL pode ser rastreada e indexada, que a marcação corresponde ao conteúdo visível e que o recurso é suportado com suas regras específicas. Uma tela verde no 1688ex.com registra uma verificação técnica, não posição alcançada.",
+          "sections": [
+            [
+              "Quais verificações vêm primeiro?",
+              "Anote URL final com 200, canonical, robots e situação no índice. Se a página não está indexada, ausência de aparência especial não prova defeito no JSON-LD. Guarde data e URL do teste."
+            ],
+            [
+              "O que o teste aprovado mostra?",
+              "Ele encontra problemas de sintaxe e campos obrigatórios para recursos aceitos. Não comprova escolha da marcação pelo Google nem formato final. Um tipo Schema.org por si só não é um recurso avançado."
+            ],
+            [
+              "Como alinhar marcação e página?",
+              "Autor, data, detalhes do produto e perguntas devem refletir informações visíveis e entidades reais. Não esconda avaliações, capacidades ou retornos financeiros não verificados apenas no JSON-LD."
+            ],
+            [
+              "Como revisar sete idiomas?",
+              "Compare texto visível, título e data com o JSON-LD de cada URL; confira canonical e hreflang. Traduzir estrutura não valida uma oferta comercial em outro mercado."
+            ],
+            [
+              "O que acompanhar depois?",
+              "Use relatórios de indexação e dos recursos aplicáveis no Search Console e amostras do resultado real. Visitas relevantes e contatos qualificados são métricas separadas."
+            ]
+          ],
+          "source_label": "Google Search Central: introdução aos dados estruturados",
+          "related": [
+            [
+              "/pt-br/method/",
+              "Método"
+            ],
+            [
+              "/pt-br/cases/psmt5/",
+              "Caso Panshi"
+            ],
+            [
+              "/pt-br/articles/new-search-console-small-data/",
+              "Base de indexação"
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

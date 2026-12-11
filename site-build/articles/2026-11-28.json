@@ -1,0 +1,547 @@
+{
+  "date": "2026-11-28",
+  "articles": {
+    "canonical-duplicate-urls": {
+      "source": "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls",
+      "locales": {
+        "zh-hans": {
+          "title": "同一内容有多个网址：canonical、跳转和内链怎么选？",
+          "description": "用真实站点路径说明重复网址的主版本选择、301 跳转、自引用 canonical、站点地图与内链一致性。",
+          "lead": "一个页面能从多个网址打开时，先定用户应访问的主地址，再让跳转、canonical、站点地图和站内链接指向同一个版本。canonical 是偏好信号，Google 仍可能选择其他网址；仅添加标签而保留冲突入口不能算修复。",
+          "sections": [
+            [
+              "怎样认出需要合并的重复网址？",
+              "把 HTTP 与 HTTPS、www 与非 www、路径尾斜杠、大小写和无关跟踪参数逐一列出，抓取状态码和正文。只有主要内容相同、服务同一访客任务的地址才考虑合并。本站的七语言页面回答同一任务但语言不同，不应粗暴地全部规范化到英语首页。"
+            ],
+            [
+              "301 跳转与 canonical 各用在何处？",
+              "当旧地址不再供用户访问时，永久跳转通常更直接；若参数页仍需访问，可在内容相同的前提下标注首选 canonical。先确认跳转目标返回 200，避免链式或循环跳转。canonical 不是命令，搜索系统仍会参考内容和其他信号。"
+            ],
+            [
+              "为何站点地图和内链也要一起改？",
+              "站点地图应列出希望进入索引的主地址，导航与正文也尽量直接链接它。若 sitemap 写 www、文章链接却大量指向非 www，搜索系统需要处理相互矛盾的线索。本站 2026 年 11 月 27 日更新前有 126 个索引候选 URL；这个数量是本地发布基线，并非 Google 已收录数量。"
+            ],
+            [
+              "多语言页面的 canonical 怎样核对？",
+              "每种语言的真实独立页面通常指向自身的规范网址，再用 hreflang 声明对应语言。把德语正文规范化到英语 URL，同时仍宣称它是德语替代页，会造成不一致。先比较页面任务和正文，再检查各页规范网址与互返关系。"
+            ],
+            [
+              "发布后怎样判断改动生效？",
+              "对主地址、旧地址和参数地址分别做 HTTP 抓取，记录跳转链、最终正文和 canonical；随后在 Search Console 检查 Google 选择的规范网址及索引状态。请求重新抓取不保证立即更改。保留变更日期和原 URL 清单，避免把一次人工搜索当作稳定排名。"
+            ]
+          ],
+          "source_label": "Google Search Central：重复网址合并指南",
+          "related": [
+            [
+              "/zh-hans/method/",
+              "实施方法"
+            ],
+            [
+              "/zh-hans/articles/hreflang-reciprocal-check/",
+              "多语言互返检查"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "同一內容有多個網址：canonical 與轉址怎麼整理？",
+          "description": "從網址版本盤點到永久轉址、canonical、網站地圖及站內連結的一致性檢查。",
+          "lead": "同一頁若能從多個網址進入，先決定應提供給讀者的主要版本，再讓轉址、canonical、網站地圖與內部連結一致。canonical 表達偏好，並非強制 Google 採用；相互衝突的設定仍要逐項排除。",
+          "sections": [
+            [
+              "先盤點哪些重複網址？",
+              "列出 HTTP/HTTPS、www/非 www、尾端斜線、大小寫及不影響正文的追蹤參數，逐一核對狀態碼和主要內容。只有真正相同的訪客任務才適合合併。繁體與簡體頁若各有完整正文，不宜全部導向英文版本。"
+            ],
+            [
+              "什麼情況用永久轉址？",
+              "舊網址已沒有獨立使用理由時，可將它永久轉到可正常開啟的主地址；使用者仍須進入參數頁時，才考慮在等同正文上標示 canonical。檢查是否形成多層或循環轉址。標籤本身不會替您修好一條錯誤的導覽連結。"
+            ],
+            [
+              "網站地圖與站內連結要怎樣配合？",
+              "網站地圖列出希望被索引的主網址；選單、卡片及正文連結也盡量直接指向它。本站 2026 年 11 月 27 日的發布版有 126 個網站地圖網址，那是公開頁面數，不等於 Google 已編入索引的頁數。可用同一清單找出不一致的 www 與路徑版本。"
+            ],
+            [
+              "語言版本是否共用 canonical？",
+              "不同語言的獨立文章通常各自保留自引用 canonical，並用 hreflang 連接真正等價的版本。若德語頁指向英文 canonical，卻仍聲稱是德語替代頁，訊號會打架。先核對正文、訪客任務，再檢查每頁的語言互返。"
+            ],
+            [
+              "如何驗收與追蹤？",
+              "對主網址、舊網址、參數網址逐一記錄 HTTP 狀態、最後抵達頁、正文及 canonical。之後在 Search Console 查看 Google 選擇的規範網址和個別頁索引狀態；提交重抓不保證即時變動。保留日期與原始清單，供下次比較。"
+            ]
+          ],
+          "source_label": "Google Search Central：重複網址整併",
+          "related": [
+            [
+              "/zh-hant/method/",
+              "實施方法"
+            ],
+            [
+              "/zh-hant/articles/hreflang-reciprocal-check/",
+              "語言互返檢查"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Duplicate URLs: Align Redirects, Canonicals, Sitemaps and Internal Links",
+          "description": "Choose a preferred URL for genuinely duplicate pages and audit the signals that point to it.",
+          "lead": "If the same substantive page is accessible at several URLs, identify the version visitors should use, then align redirects, canonical tags, sitemap entries and internal links. A canonical tag is a preference signal rather than an indexing command, so an isolated tag cannot resolve a conflicting URL architecture.",
+          "sections": [
+            [
+              "Which URLs belong in the duplicate inventory?",
+              "Enumerate HTTP and HTTPS, host variants, trailing slashes, case variants and tracking parameters. Fetch each version and compare the main content, status code and user task. Do not collapse complete translations into the English URL merely because they discuss a similar topic; those are language alternatives."
+            ],
+            [
+              "When is a permanent redirect preferable?",
+              "If an old URL no longer needs to serve users, redirect it directly to the intended live page. If a parameter URL must remain accessible and its main content is the same, a canonical may express the preferred version. Test that the target returns 200 and that no loop or unnecessary chain was introduced."
+            ],
+            [
+              "Why change the sitemap and internal links?",
+              "List preferred URLs in the sitemap and link directly to them from navigation and article copy. Sending the sitemap to www while many pages link to a non-www duplicate creates avoidable mixed signals. The 1688ex.com release on 27 November 2026 listed 126 public index candidates; that build count did not measure Google indexing."
+            ],
+            [
+              "How should translated pages declare canonicals?",
+              "A real, separately accessible language page normally has its own canonical URL; hreflang connects equivalent language choices. Canonicalizing the German page to English while also presenting it as a German alternative conflicts with the purpose of the language set. Compare the actual task and body copy before connecting pages."
+            ],
+            [
+              "How do you verify the result?",
+              "Crawl the preferred, retired and parameterized URLs; record redirect chains, final responses, body and canonical. Then inspect Google's selected canonical and index status in Search Console. A recrawl request is not a guarantee of adoption. Keep a dated inventory so a future change can be distinguished from old data."
+            ]
+          ],
+          "source_label": "Google Search Central: consolidating duplicate URLs",
+          "related": [
+            [
+              "/en/method/",
+              "SEO method"
+            ],
+            [
+              "/en/articles/hreflang-reciprocal-check/",
+              "Hreflang return links"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Doppelte URLs bereinigen: Weiterleitungen und Canonical konsistent setzen",
+          "description": "Ein Leitfaden für Haupt-URL, 301-Weiterleitung, Canonical, Sitemap und interne Links bei gleichen Inhalten.",
+          "lead": "Wenn derselbe Hauptinhalt unter mehreren Adressen erreichbar ist, bestimmen Sie zuerst die gewünschte Nutzer-URL. Danach sollten Weiterleitungen, Canonical, Sitemap und interne Links auf diese Version zeigen. Ein Canonical ist ein Präferenzsignal, keine Anweisung, die jede widersprüchliche Verlinkung überstimmt.",
+          "sections": [
+            [
+              "Welche Adressen gehören in die Bestandsaufnahme?",
+              "Prüfen Sie HTTP und HTTPS, www-Varianten, abschließende Schrägstriche, Großschreibung sowie Tracking-Parameter. Erfassen Sie Statuscode, Hauptinhalt und Aufgabe der Seite. Vollständige Übersetzungen sind keine bloßen Duplikate, die pauschal auf eine englische Startseite verwiesen werden sollten."
+            ],
+            [
+              "Wann ist eine dauerhafte Weiterleitung sinnvoll?",
+              "Wird die alte Adresse für Besucher nicht mehr gebraucht, führen Sie sie direkt zur funktionierenden Hauptseite. Muss eine Parameterseite erreichbar bleiben, kann bei gleichem Inhalt ein Canonical die bevorzugte Fassung markieren. Testen Sie Zielstatus, Weiterleitungsketten und mögliche Schleifen."
+            ],
+            [
+              "Warum müssen Sitemap und Links mitziehen?",
+              "Tragen Sie die bevorzugten URLs in die Sitemap ein und verlinken Sie sie direkt in Navigation und Text. Eine www-Sitemap mit vielen Links auf die nicht-www-Version sendet unnötig uneinheitliche Signale. Die Veröffentlichung von 1688ex.com vom 27. November 2026 umfasste 126 Sitemap-URLs; diese Zahl belegt keine Google-Indexierung."
+            ],
+            [
+              "Welche Canonicals brauchen Sprachversionen?",
+              "Eigenständige deutsche, japanische oder englische Seiten behalten gewöhnlich jeweils ihre eigene kanonische Adresse. Hreflang beschreibt die entsprechenden Sprachalternativen. Zeigt der deutsche Canonical auf Englisch, obwohl die deutsche Seite als Alternative markiert ist, sollten Inhalt und Zuordnung korrigiert werden."
+            ],
+            [
+              "Wie wird die Änderung abgenommen?",
+              "Rufen Sie Haupt-, Alt- und Parameteradresse ab und dokumentieren Sie Status, Weiterleitung, Endinhalt und Canonical. Prüfen Sie später in der Search Console die von Google gewählte kanonische URL und den Indexstatus. Ein erneuter Crawl ist keine Sofortgarantie; bewahren Sie einen datierten Vorher-Nachher-Vergleich auf."
+            ]
+          ],
+          "source_label": "Google Search Central: doppelte URLs zusammenführen",
+          "related": [
+            [
+              "/de/method/",
+              "SEO-Methode"
+            ],
+            [
+              "/de/articles/hreflang-reciprocal-check/",
+              "Hreflang-Rückverweise"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "重複URLを整理する方法：リダイレクト・canonical・内部リンク",
+          "description": "同じ本文の複数URLについて、代表URL、転送、サイトマップと内部リンクの整合を確認します。",
+          "lead": "同じ本文が複数のURLで開けるなら、まず利用者が訪れるべき代表URLを決めます。そのうえで転送、canonical、サイトマップ、内部リンクを揃えます。canonicalは希望を示すシグナルであり、矛盾する設定をすべて上書きする命令ではありません。",
+          "sections": [
+            [
+              "どのURLを重複候補として調べますか？",
+              "HTTPとHTTPS、wwwの有無、末尾スラッシュ、大文字小文字、追跡用パラメータを並べて、状態コードと主な本文を取得します。利用者の目的まで同じかを確認してください。本文がある日本語版を英語トップに一律で正規化するのは適切ではありません。"
+            ],
+            [
+              "いつ恒久的な転送を使いますか？",
+              "旧URLを利用者に提供する必要がなくなったなら、稼働中の代表ページへ直接転送します。パラメータ付きURLを残す必要があり、内容が等しい場合はcanonicalを検討します。転送先が200を返すこと、連鎖やループがないことを確認します。"
+            ],
+            [
+              "サイトマップと内部リンクも直す理由は？",
+              "サイトマップには希望する代表URLを掲載し、ナビゲーションや本文もできるだけそのURLへ直接つなぎます。www版を掲載しながら非wwwへのリンクが大量に残ると判断材料が揃いません。2026年11月27日の1688ex.com公開版には126件のサイトマップURLがありましたが、Google登録数ではありません。"
+            ],
+            [
+              "多言語ページのcanonicalはどうなりますか？",
+              "独立した各言語ページには通常それぞれ自分自身のcanonicalを置き、対応する言語をhreflangで結びます。ドイツ語ページを英語URLへ正規化しつつドイツ語の代替として列挙する構成は整合しません。本文とページの役割も確認します。"
+            ],
+            [
+              "公開後は何を記録しますか？",
+              "代表・旧・パラメータURLを取得し、転送先、最終本文、canonicalを記録します。Search ConsoleでGoogleが選んだ正規URLと登録状況を後から確認してください。再クロール依頼は即時反映の保証ではないため、変更日と対象一覧を残します。"
+            ]
+          ],
+          "source_label": "Google Search Central：重複URLの統合",
+          "related": [
+            [
+              "/ja/method/",
+              "SEOの方法"
+            ],
+            [
+              "/ja/articles/hreflang-reciprocal-check/",
+              "hreflangの相互確認"
+            ]
+          ]
+        },
+        "th": {
+          "title": "URL เนื้อหาซ้ำ: จัด redirect, canonical, sitemap และลิงก์ภายในให้ตรงกัน",
+          "description": "เลือก URL หลักสำหรับหน้าที่มีเนื้อหาเหมือนกัน และตรวจสัญญาณทุกจุดที่ชี้ไปยังหน้านั้น",
+          "lead": "เมื่อเนื้อหาหลักหน้าเดียวเปิดได้หลาย URL ให้กำหนดที่อยู่หลักที่ผู้ใช้ควรเข้าก่อน จากนั้นทำ redirect, canonical, sitemap และลิงก์ภายในให้ตรงกัน แท็ก canonical เป็นสัญญาณความต้องการ ไม่ใช่คำสั่งบังคับให้ Google เลือก URL นั้น",
+          "sections": [
+            [
+              "ควรสำรวจ URL แบบใด?",
+              "ตรวจ HTTP/HTTPS, www/ไม่มี www, เครื่องหมายทับท้ายพาธ, ตัวพิมพ์เล็กใหญ่ และพารามิเตอร์ติดตามผล เก็บสถานะ HTTP กับเนื้อหาหลักของแต่ละ URL ก่อนตัดสินว่าซ้ำกันจริง หน้าภาษาไทยที่มีเนื้อหาครบไม่ควรถูกชี้ canonical ไปยังหน้าอังกฤษเพียงเพราะหัวข้อคล้ายกัน"
+            ],
+            [
+              "เมื่อไรควรใช้การเปลี่ยนเส้นทางถาวร?",
+              "หาก URL เก่าไม่จำเป็นต่อผู้ใช้แล้ว ให้ redirect ตรงไปยังหน้าหลักที่ตอบ 200 หาก URL ที่มีพารามิเตอร์ยังต้องเปิดได้และเนื้อหาเหมือนกัน จึงพิจารณา canonical ตรวจลำดับ redirect และวงวนด้วย แท็กเดียวไม่แก้เมนูที่ยังลิงก์ผิด"
+            ],
+            [
+              "ทำไมต้องแก้ sitemap และลิงก์?",
+              "ใส่ URL หลักใน sitemap และให้เมนู การ์ด และบทความลิงก์ไปยัง URL เดียวกันโดยตรง ถ้า sitemap ใช้ www แต่ลิงก์ภายในจำนวนมากใช้ที่อยู่ไม่มี www สัญญาณจะไม่สอดคล้องกัน ฉบับเผยแพร่ของ 1688ex.com วันที่ 27 พฤศจิกายน 2026 มี 126 URL ใน sitemap ซึ่งไม่ใช่จำนวนหน้าที่ Google จัดทำดัชนี"
+            ],
+            [
+              "หน้าแต่ละภาษาควรใช้ canonical อย่างไร?",
+              "หน้าเนื้อหาภาษาไทย เยอรมัน และอังกฤษที่เป็นหน้าอิสระมักชี้ canonical กลับหาตัวเอง ส่วน hreflang ใช้บอกหน้าที่เทียบกันได้ หาก canonical ของหน้าเยอรมันชี้ไปอังกฤษแต่ยังประกาศว่าเป็นตัวเลือกภาษาเยอรมัน ต้องทบทวนทั้งเนื้อหาและแท็ก"
+            ],
+            [
+              "ตรวจผลหลังเผยแพร่อย่างไร?",
+              "เก็บสถานะ URL หลัก URL เก่า และ URL ที่มีพารามิเตอร์ พร้อมปลายทาง redirect เนื้อหาและ canonical ต่อมาดู URL หลักที่ Google เลือกใน Search Console และสถานะการจัดทำดัชนี การขอรวบรวมข้อมูลใหม่ไม่รับประกันผลทันที ควรบันทึกวันแก้ไขไว้"
+            ]
+          ],
+          "source_label": "Google Search Central: การรวม URL เนื้อหาซ้ำ",
+          "related": [
+            [
+              "/th/method/",
+              "วิธีดำเนินงาน"
+            ],
+            [
+              "/th/articles/hreflang-reciprocal-check/",
+              "ตรวจ hreflang"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "URLs duplicadas: alinhe redirecionamentos, canônicas, sitemap e links",
+          "description": "Defina a URL preferida para conteúdo realmente repetido e verifique os sinais que apontam para ela.",
+          "lead": "Quando a mesma página abre em vários endereços, escolha primeiro a versão que o visitante deve usar. Depois alinhe redirecionamentos, canônicas, sitemap e links internos. A tag canonical indica preferência, não obriga o Google a escolher aquele endereço diante de sinais conflitantes.",
+          "sections": [
+            [
+              "Quais endereços entram no inventário?",
+              "Liste HTTP e HTTPS, www e sem www, barra final, maiúsculas e minúsculas e parâmetros de rastreamento. Compare código de resposta, conteúdo principal e tarefa do usuário. Traduções completas não devem ser consolidadas indiscriminadamente na página inicial em inglês."
+            ],
+            [
+              "Quando usar redirecionamento permanente?",
+              "Se o endereço antigo não precisa mais atender visitantes, redirecione diretamente para a página preferida que responda 200. Se a URL com parâmetro deve continuar acessível e o corpo é equivalente, avalie a canônica. Teste cadeias e ciclos de redirecionamento."
+            ],
+            [
+              "Por que atualizar sitemap e links internos?",
+              "Liste URLs preferidas no sitemap e use-as diretamente na navegação e nos textos. Um sitemap com www e muitos links para a versão sem www gera sinais desnecessariamente mistos. A publicação de 1688ex.com em 27 de novembro de 2026 tinha 126 URLs no sitemap; isso não mede quantas páginas o Google indexou."
+            ],
+            [
+              "Como lidar com versões de idioma?",
+              "Páginas reais em português, alemão ou japonês normalmente mantêm canônica própria; hreflang relaciona versões equivalentes. Apontar a canônica da página alemã para inglês e ainda declará-la alternativa alemã cria conflito. Confira a tarefa e o conteúdo de cada página antes de marcar a relação."
+            ],
+            [
+              "Como validar a alteração?",
+              "Rastreie URLs principais, antigas e parametrizadas; guarde status, destino final, corpo e canônica. Depois confira na Search Console a URL canônica escolhida pelo Google e o estado de indexação. Solicitar novo rastreamento não garante adoção imediata; registre a data e o inventário."
+            ]
+          ],
+          "source_label": "Google Search Central: consolidação de URLs duplicadas",
+          "related": [
+            [
+              "/pt-br/method/",
+              "Método"
+            ],
+            [
+              "/pt-br/articles/hreflang-reciprocal-check/",
+              "Links de retorno hreflang"
+            ]
+          ]
+        }
+      }
+    },
+    "javascript-content-visibility": {
+      "source": "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics",
+      "locales": {
+        "zh-hans": {
+          "title": "网页正文靠 JavaScript 才出现，Google 能看到吗？",
+          "description": "检查初始 HTML、渲染后 DOM、链接、robots 与实际索引；用静态正文和交互样例区分页面角色。",
+          "lead": "Google 能处理许多 JavaScript 页面，但抓取与渲染不是同一步，也不保证每个资源和互动都能如用户浏览器运行。重要正文与导航先放进可访问的 HTML，交互再增强；验收应比较原始响应、渲染结果与 Search Console 的实际状态。",
+          "sections": [
+            [
+              "先看原始 HTML 里有什么？",
+              "不用登录抓取目标 URL 的 HTTP 响应，确认 H1、主要答案、产品或服务事实和普通 a 链接是否在文档里。只有一个空容器和脚本文件，搜索系统还要依赖后续渲染才能理解正文。本站的正式方法与文章页在构建时写入静态 HTML，交互样板则另放在 `/demos/`。"
+            ],
+            [
+              "渲染后的检查能补足什么？",
+              "用无痕浏览器和 URL Inspection 的实时测试分别看最终 DOM、加载错误、被阻止的脚本与图片。浏览器能打开不表示 Google 已把全部文字纳入索引；反过来，初始 HTML 有内容也要检查样式与移动端可读性。记录检查日期和具体 URL。"
+            ],
+            [
+              "客户端导航有哪些风险？",
+              "产品或文章入口如果只由点击事件和内部状态切换，抓取程序可能缺少可直接访问的 URL。给每个应收录主题独立地址，并用普通 href 连接分类和正文。按钮可保留交互，但不能是唯一发现路径；不要把一个 hash 视图当成多个独立搜索结果页。"
+            ],
+            [
+              "robots 与资源文件如何配合？",
+              "检查页面 robots、X-Robots-Tag、robots.txt、脚本与 CSS 是否可读取。若页面刻意标 noindex，别把它未收录归咎于 JavaScript。本站九个样板位于 `/demos/` 并标记 noindex，它们用于体验，不应与正式可索引文章混为一谈。"
+            ],
+            [
+              "什么时候考虑预渲染或服务端输出？",
+              "当核心内容只有脚本运行后才出现、渲染失败经常发生，或者每个路由没有稳定 HTML 时，可把关键内容改为构建时静态输出或服务端渲染。先对一个重要页面做前后对照，确认抓取、规范网址与内部链接，再推广到整站；不把技术替换本身写成排名承诺。"
+            ]
+          ],
+          "source_label": "Google Search Central：JavaScript SEO 基础",
+          "related": [
+            [
+              "/zh-hans/method/",
+              "实施方法"
+            ],
+            [
+              "/zh-hans/articles/sitemap-vs-indexing/",
+              "收录状态排查"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "網站正文靠 JavaScript 才顯示，搜尋引擎看得到嗎？",
+          "description": "比較原始 HTML、渲染後內容與索引檢查，避免把互動樣板當成正式文章。",
+          "lead": "Google 可以處理許多 JavaScript 頁面，但取得 HTML 與渲染腳本是不同階段。若重要正文和連結只在互動後才出現，就要逐頁驗收；關鍵資訊先提供穩定網址與可讀 HTML，再加上互動功能。",
+          "sections": [
+            [
+              "原始回應先看哪些內容？",
+              "在未登入狀態抓取網址，確認 H1、主要答案、服務事實及普通 a 連結是否已在 HTML。若只有空容器和腳本，內容仍依賴後續渲染。本站正式文章在建置時輸出靜態 HTML；九個互動樣板另置於 `/demos/`。"
+            ],
+            [
+              "瀏覽器畫面能代表 Google 嗎？",
+              "不能只憑自己電腦能看到文字就推斷已被搜尋系統讀取。用無痕視窗和 Search Console 即時測試查看最終 DOM、資源載入與腳本錯誤，再對照實際索引報告。記下網址、檢查時間與錯誤訊息。"
+            ],
+            [
+              "只有按鈕導覽會怎樣？",
+              "重要主題需要各自可直接開啟的網址，並由分類及正文的普通 href 連到。只有點擊事件或 hash 狀態的介面，可能讓文章難被發現；能點到內容也不表示每一個畫面都有獨立可索引頁。"
+            ],
+            [
+              "robots 與腳本資源要怎樣查？",
+              "同時檢查頁面 robots、X-Robots-Tag、robots.txt 與必要腳本是否可抓。頁面本來標示 noindex，就不能將未收錄全歸因於 JavaScript。本站的 `/demos/` 用作互動體驗並設定 noindex，不屬正式搜尋文章。"
+            ],
+            [
+              "何時改成靜態或伺服器輸出？",
+              "若主要正文只能在腳本完成後才產生，或路由沒有穩定 HTML，可考慮建置時輸出或伺服器渲染。先挑一頁比較前後的 HTTP 內容、規範網址、內鏈和索引狀態；技術方式改變本身不保證排名。"
+            ]
+          ],
+          "source_label": "Google Search Central：JavaScript SEO 基礎",
+          "related": [
+            [
+              "/zh-hant/method/",
+              "實施方法"
+            ],
+            [
+              "/zh-hant/articles/sitemap-vs-indexing/",
+              "索引檢查"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Can Google See Content That Appears Only After JavaScript Runs?",
+          "description": "Compare initial HTML, rendered DOM, links and index signals before treating a client-rendered view as a search page.",
+          "lead": "Google processes many JavaScript pages, but fetching HTML and rendering scripts are separate steps. If the main answer or route links exist only after client code runs, verify the result rather than assuming search systems see the same screen as a logged-in visitor. Stable URLs and readable HTML make the checks clearer.",
+          "sections": [
+            [
+              "What is present in the initial response?",
+              "Fetch the URL without a login and inspect the HTML for its H1, central answer, service facts and ordinary anchor links. An empty application container pushes discovery onto rendering. On 1688ex.com, production method and article copy is emitted as static HTML during the build; interactive examples live separately under `/demos/`."
+            ],
+            [
+              "What does a render test add?",
+              "Compare the raw response with the final DOM in a clean browser and the live test in URL Inspection. Note JavaScript errors, blocked resources and text that disappears on mobile. A browser screenshot alone does not prove the text is indexed; record the specific URL and test date."
+            ],
+            [
+              "Can a click-only route be a search landing page?",
+              "Give each indexable topic a directly openable URL and connect hubs to articles with actual href links. An interface that changes content only through click handlers or hash state may not expose a distinct address for each task. Keep useful interaction, but provide crawlable navigation for the underlying pages."
+            ],
+            [
+              "Which robots signals need checking?",
+              "Inspect robots.txt, page robots meta, X-Robots-Tag and access to essential scripts and styles. A deliberately noindexed page will not become indexable merely by changing its render method. The nine 1688ex.com demo views are intentionally noindex; they demonstrate interaction rather than serving as formal search articles."
+            ],
+            [
+              "When does static output or server rendering help?",
+              "If the core answer appears only after fragile client execution or routes have no stable HTML, render the important content at build time or on the server. Pilot one priority page, compare raw and rendered content, and verify canonical and internal links. The implementation change itself does not promise ranking or indexing."
+            ]
+          ],
+          "source_label": "Google Search Central: JavaScript SEO basics",
+          "related": [
+            [
+              "/en/method/",
+              "SEO method"
+            ],
+            [
+              "/en/articles/sitemap-vs-indexing/",
+              "Indexing checks"
+            ]
+          ]
+        },
+        "de": {
+          "title": "JavaScript-Inhalte und Google: Was steht im HTML, was erst nach dem Rendern?",
+          "description": "Ein Prüfablauf für ursprüngliches HTML, gerenderten DOM, Links, Robots-Signale und echte Indexdaten.",
+          "lead": "Google kann viele JavaScript-Seiten verarbeiten, lädt HTML und führt Skripte aber in getrennten Schritten aus. Wenn Haupttext oder Navigation erst im Client entstehen, prüfen Sie die tatsächlichen Ergebnisse. Stabile URLs und lesbares Ausgangs-HTML erleichtern die Zuordnung einer Suchaufgabe zu einer Seite.",
+          "sections": [
+            [
+              "Was enthält die erste Serverantwort?",
+              "Rufen Sie die URL ohne Login ab und suchen Sie im HTML nach H1, Kernaussage, Leistungsangaben und normalen a-Links. Ein leerer App-Container macht den Hauptinhalt von der späteren Ausführung abhängig. Die regulären Methoden- und Artikelseiten von 1688ex.com werden beim Build als statisches HTML ausgegeben; interaktive Beispiele liegen getrennt unter `/demos/`."
+            ],
+            [
+              "Was sollte beim Rendern verglichen werden?",
+              "Vergleichen Sie Roh-HTML und fertigen DOM in einem frischen Browser sowie beim Live-Test der URL-Prüfung. Halten Sie Skriptfehler, blockierte Ressourcen und abweichende Mobilansichten fest. Ein sichtbarer Text im eigenen Browser beweist noch keine Indexierung durch Google; notieren Sie URL und Prüfdatum."
+            ],
+            [
+              "Sind reine Klickansichten eigene Suchseiten?",
+              "Jedes indexierbare Thema braucht eine direkt aufrufbare URL und normale href-Verweise vom Hub und passenden Artikeln. Wenn eine Anwendung nur per Klickereignis oder Hash den Inhalt austauscht, fehlt möglicherweise eine eigene Adresse für die Aufgabe. Interaktion kann bleiben, die Seiten sollten jedoch regulär verlinkt sein."
+            ],
+            [
+              "Welche Robots-Angaben gehören zur Diagnose?",
+              "Prüfen Sie robots.txt, Robots-Meta, X-Robots-Tag und den Zugriff auf nötige Skripte und CSS. Ist eine Seite absichtlich noindex, liegt das Ausbleiben aus dem Index nicht allein an JavaScript. Die neun Demoansichten von 1688ex.com sind noindex und nicht als reguläre Suchartikel gedacht."
+            ],
+            [
+              "Wann hilft statische oder serverseitige Ausgabe?",
+              "Entsteht der Haupttext nur nach störanfälliger Skriptausführung oder fehlt stabiles HTML pro Route, kann Build-Ausgabe oder Server-Rendering helfen. Vergleichen Sie erst eine priorisierte Seite vor und nach der Änderung, einschließlich Canonical und interner Links. Eine technische Umstellung garantiert keine Platzierung."
+            ]
+          ],
+          "source_label": "Google Search Central: JavaScript-SEO-Grundlagen",
+          "related": [
+            [
+              "/de/method/",
+              "SEO-Methode"
+            ],
+            [
+              "/de/articles/sitemap-vs-indexing/",
+              "Indexierung prüfen"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "JavaScriptで表示する本文はGoogleに見える？HTMLと描画結果の確認",
+          "description": "初期HTML、描画後のDOM、内部リンク、robots設定と登録状況を別々に点検します。",
+          "lead": "Googleは多くのJavaScriptページを処理できますが、HTMLの取得とスクリプトの描画は別の段階です。重要な本文や導線が実行後にしか出ない場合、利用者のブラウザ画面だけで判断せず、安定したURLとHTMLを含めて検証します。",
+          "sections": [
+            [
+              "最初のHTMLに何がありますか？",
+              "ログインなしでURLを取得し、H1、中心となる回答、サービス情報、通常のaリンクを確認します。空のアプリ用コンテナしかなければ、主な情報は後の描画に依存します。1688ex.comの正式な方法・記事ページはビルド時に静的HTMLを出力し、操作例は別の`/demos/`に置いています。"
+            ],
+            [
+              "描画後は何を比較しますか？",
+              "生の応答と、まっさらなブラウザで完成したDOM、URL検査のライブテストを比べます。スクリプトエラー、ブロックされたリソース、モバイルで消える文章を記録します。自分の画面で見えることとGoogleへの登録は別なので、対象URLと確認日も残します。"
+            ],
+            [
+              "クリックだけの画面は検索入口になりますか？",
+              "登録対象の主題ごとに直接開けるURLを用意し、分類と本文から通常のhrefリンクで結びます。クリック処理やハッシュだけで内容を切り替える場合、各画面に独立した住所がないことがあります。操作性を残しつつ、基礎となるページを発見できるようにします。"
+            ],
+            [
+              "robots設定はどこを見ますか？",
+              "robots.txt、ページのrobotsメタ、X-Robots-Tag、必要なJSとCSSへのアクセスを調べます。意図的にnoindexのページは、描画方式を変えるだけでは登録対象になりません。1688ex.comの九つのデモは体験用としてnoindexに設定しています。"
+            ],
+            [
+              "静的出力やサーバー描画に変える目安は？",
+              "主要な答えが不安定なクライアント実行後にしか現れない、またはルートごとのHTMLがない場合に検討します。まず重要な一ページで前後の本文、canonical、内部リンク、URL検査を比較してください。方式を変えること自体は順位の約束ではありません。"
+            ]
+          ],
+          "source_label": "Google Search Central：JavaScript SEOの基本",
+          "related": [
+            [
+              "/ja/method/",
+              "SEOの方法"
+            ],
+            [
+              "/ja/articles/sitemap-vs-indexing/",
+              "インデックス確認"
+            ]
+          ]
+        },
+        "th": {
+          "title": "Google เห็นเนื้อหาที่แสดงหลัง JavaScript ทำงานหรือไม่?",
+          "description": "เทียบ HTML เริ่มต้นกับ DOM หลังแสดงผล ลิงก์ สัญญาณ robots และสถานะใน Search Console",
+          "lead": "Google ประมวลผลหน้า JavaScript ได้หลายแบบ แต่การดึง HTML และการแสดงผลสคริปต์เป็นคนละขั้นตอน หากคำตอบหลักหรือเมนูเกิดขึ้นหลังโค้ดทำงาน ควรทดสอบผลจริง ไม่ควรใช้ภาพจากเบราว์เซอร์ผู้ใช้เพียงอย่างเดียวตัดสินว่าเนื้อหาถูกจัดทำดัชนีแล้ว",
+          "sections": [
+            [
+              "HTML ที่เซิร์ฟเวอร์ส่งมามีอะไร?",
+              "ดึง URL โดยไม่ล็อกอินและดูว่ามี H1 คำตอบหลัก ข้อมูลบริการ และลิงก์ a แบบปกติหรือไม่ ถ้าเห็นเพียงกล่องแอปว่าง เนื้อหาต้องรอการแสดงผลภายหลัง หน้าวิธีการและบทความของ 1688ex.com สร้างเป็น HTML คงที่ตั้งแต่ขั้นตอน build ส่วนตัวอย่างโต้ตอบอยู่ใต้ `/demos/`"
+            ],
+            [
+              "การทดสอบหลังแสดงผลช่วยอะไร?",
+              "เปรียบเทียบคำตอบ HTTP ดั้งเดิมกับ DOM ที่เสร็จแล้วในเบราว์เซอร์ใหม่ และผลทดสอบสดใน URL Inspection บันทึกข้อผิดพลาด JS ทรัพยากรที่ถูกบล็อก และข้อความที่หายบนมือถือ ภาพหน้าจอที่อ่านได้ไม่ได้ยืนยันว่า Google จัดทำดัชนีแล้ว จึงต้องระบุ URL และวันที่ทดสอบ"
+            ],
+            [
+              "หน้าที่เปลี่ยนด้วยการคลิกอย่างเดียวมีปัญหาใด?",
+              "หัวข้อที่ต้องการให้ค้นพบควรมี URL เปิดตรงได้ และมีลิงก์ href จากหน้าหมวดกับบทความที่เกี่ยวข้อง หากแอปเปลี่ยนเนื้อหาผ่านเหตุการณ์คลิกหรือ hash อย่างเดียว มุมมองแต่ละอันอาจไม่มีที่อยู่แยก เก็บลูกเล่นโต้ตอบได้ แต่ต้องมีเส้นทางค้นพบเนื้อหาจริง"
+            ],
+            [
+              "ต้องตรวจ robots ตรงไหน?",
+              "ดู robots.txt, robots meta, X-Robots-Tag และการเข้าถึงไฟล์ JS/CSS ที่จำเป็น หากหน้าใส่ noindex โดยตั้งใจ การเปลี่ยนวิธี render ไม่ทำให้หน้านั้นถูกจัดทำดัชนี ตัวอย่างทั้งเก้าใน `/demos/` ของเว็บไซต์นี้เป็น noindex และใช้สาธิตการโต้ตอบ"
+            ],
+            [
+              "เมื่อไรควรทำ HTML คงที่หรือเรนเดอร์ฝั่งเซิร์ฟเวอร์?",
+              "ถ้าคำตอบหลักปรากฏเฉพาะหลังสคริปต์ทำงานอย่างไม่แน่นอน หรือแต่ละเส้นทางไม่มี HTML ที่เสถียร ให้ลองสร้างเนื้อหาสำคัญตอน build หรือบนเซิร์ฟเวอร์ เริ่มจากหน้าสำคัญหนึ่งหน้าเทียบก่อนหลัง ทั้ง canonical ลิงก์และการตรวจ URL การเปลี่ยนเทคนิคไม่รับประกันอันดับ"
+            ]
+          ],
+          "source_label": "Google Search Central: พื้นฐาน JavaScript SEO",
+          "related": [
+            [
+              "/th/method/",
+              "วิธีดำเนินงาน"
+            ],
+            [
+              "/th/articles/sitemap-vs-indexing/",
+              "ตรวจการจัดทำดัชนี"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Google consegue ler conteúdo que só aparece com JavaScript?",
+          "description": "Compare HTML inicial, DOM renderizado, links, robots e indexação antes de tratar uma tela dinâmica como página de busca.",
+          "lead": "O Google processa muitas páginas com JavaScript, mas baixar o HTML e executar scripts são etapas distintas. Se a resposta principal ou os caminhos de navegação só surgem depois do código, valide o resultado. URLs estáveis e HTML legível simplificam a verificação.",
+          "sections": [
+            [
+              "O que veio na resposta inicial?",
+              "Acesse a URL sem login e examine no HTML o H1, a resposta central, as informações do serviço e links a comuns. Um contêiner vazio depende da renderização posterior. Em 1688ex.com, páginas formais de método e artigos são geradas como HTML estático; exemplos interativos ficam em `/demos/`."
+            ],
+            [
+              "O que testar após a renderização?",
+              "Compare a resposta bruta com o DOM final em um navegador limpo e com o teste ao vivo da Inspeção de URL. Anote erros de script, recursos bloqueados e conteúdo que desaparece no celular. Ver texto no próprio navegador não comprova indexação; guarde URL e data do teste."
+            ],
+            [
+              "Uma tela acessível apenas por clique é uma página de busca?",
+              "Dê a cada tema indexável uma URL que abra diretamente e ligue categoria e artigo por href verdadeiro. Um aplicativo que muda conteúdo apenas por eventos de clique ou hash pode não oferecer um endereço próprio para cada tarefa. A interatividade pode continuar, mas a navegação básica deve ser rastreável."
+            ],
+            [
+              "Quais sinais robots entram na análise?",
+              "Verifique robots.txt, meta robots, X-Robots-Tag e acesso aos scripts e estilos necessários. Uma página marcada deliberadamente noindex não se torna indexável só por mudar o renderizador. Os nove demos de 1688ex.com usam noindex e servem como experiência, não como artigos formais."
+            ],
+            [
+              "Quando a saída estática ou no servidor ajuda?",
+              "Se a resposta principal aparece só após execução instável do cliente ou faltam documentos HTML por rota, gere o conteúdo no build ou no servidor. Pilote uma página prioritária e compare corpo inicial, canonical, links e Inspeção de URL. A troca técnica por si só não promete posição nem indexação."
+            ]
+          ],
+          "source_label": "Google Search Central: fundamentos de SEO para JavaScript",
+          "related": [
+            [
+              "/pt-br/method/",
+              "Método"
+            ],
+            [
+              "/pt-br/articles/sitemap-vs-indexing/",
+              "Verificar indexação"
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,603 @@
+{
+  "date": "2026-12-09",
+  "articles": {
+    "google-site-name-personal-brand-audit": {
+      "source": "https://developers.google.com/search/docs/appearance/site-names",
+      "locales": {
+        "zh-hans": {
+          "title": "Google 站点名称和网页标题为什么不同？1688ex 品牌标记检查",
+          "description": "核对可见品牌、首页标题与机器可读标记，不把搜索展示当承诺。",
+          "lead": "2026 年 12 月 9 日检查 1688ex.com 简体中文首页：可见品牌为“张富强”，标题写明 SEO 与 GEO，页面还提供 og:site_name。站点名称是 Google 搜索结果里可能显示的站点级名称，网页标题则描述单个页面；两者不是同一个字段。当前没有观察到可以证明 Google 最终采用何种站点名称的搜索结果数据。",
+          "sections": [
+            [
+              "先看首页是否清楚表明是谁？",
+              "读者不用查看源码就应能看到稳定的品牌称呼、身份与网站用途。本页导航、主标题和页脚都使用张富强／Zhang Fuqiang，但不同语言的品牌拼写还应统一审校。"
+            ],
+            [
+              "og:site_name 能控制 Google 吗？",
+              "它只是 Google 可参考的信号之一。Google 还参考首页内容、标题、结构化数据等，不能因为设置了一个 meta 字段就断言搜索结果会按该值显示。"
+            ],
+            [
+              "站点级名称和文章标题怎么分工？",
+              "品牌名称应保持短而稳定；文章标题应写清具体问题，例如 hreflang 或网站 404 排查。把每篇标题都改成“张富强 SEO”会让读者难以区分内容。"
+            ],
+            [
+              "本站当前还有什么可改进？",
+              "这次源码盘点看到首页已有可见名称与 og:site_name，但未见专门的 WebSite 名称标记。可以按 Google 文档审查是否补齐，并核对根首页的访问方式；这是待执行项，不是已生效的搜索展示。"
+            ],
+            [
+              "怎样验证搜索结果？",
+              "用 Search Console 查看真实查询和展示，再保存带日期、地区与设备的搜索截图作观察。Google 可能选择不同展示；不能把一次个人化结果写成所有国家的固定站点名称。"
+            ]
+          ],
+          "source_label": "Google Search Central：站点名称",
+          "related": [
+            [
+              "/zh-hans/method/",
+              "实施方法"
+            ],
+            [
+              "/zh-hans/cases/psmt5/",
+              "磐石案例"
+            ],
+            [
+              "/zh-hans/articles/new-search-console-small-data/",
+              "收录基线"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "Google 網站名稱與網頁標題為何不同？1688ex 品牌檢查",
+          "description": "把網站層級名稱與每頁主題分開核對。",
+          "lead": "2026 年 12 月 9 日檢查 1688ex.com 首頁，可見品牌是張富強，頁面標題交代 SEO 與 GEO，原始碼亦有 og:site_name。Google 搜尋結果可能顯示網站層級名稱和個別網頁標題，兩者用途不同；目前沒有足夠搜尋結果資料確認 Google 對各地區採用的名稱。",
+          "sections": [
+            [
+              "首頁是否明確說明身份？",
+              "讀者在導覽、主標題與頁尾應看到一致的姓名與網站用途。本頁使用張富強／Zhang Fuqiang；繁體版還要檢查用字與稱呼是否符合目標市場。"
+            ],
+            [
+              "og:site_name 可以指定結果嗎？",
+              "這是 Google 可能參考的訊號，並非強制設定。首頁可見文字、標題和結構化資料也會影響理解，不能因為 meta 標籤存在便宣稱結果已固定。"
+            ],
+            [
+              "文章標題應如何寫？",
+              "網站名稱維持穩定，文章標題則回答該頁具體問題。所有文章都堆相同人名與 SEO 字樣，會使讀者難以辨別內容。"
+            ],
+            [
+              "目前還有哪些待辦？",
+              "此次原始碼核對看到可見品牌和 og:site_name，但未見專門的 WebSite 名稱標記。可依 Google 文件檢查補充條件及根首頁；這仍是待辦而非已生效展示。"
+            ],
+            [
+              "怎樣實際驗證？",
+              "結合 Search Console 查詢與展示，保存含日期、地區和裝置的結果畫面。單次個人化搜尋不代表所有市場長期相同。"
+            ]
+          ],
+          "source_label": "Google Search Central：網站名稱",
+          "related": [
+            [
+              "/zh-hant/method/",
+              "實施方法"
+            ],
+            [
+              "/zh-hant/cases/psmt5/",
+              "磐石案例"
+            ],
+            [
+              "/zh-hant/articles/new-search-console-small-data/",
+              "收錄基線"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Why Can Google's Site Name Differ From a Page Title? The 1688ex Audit",
+          "description": "Separate the personal brand displayed for the site from each page's search topic.",
+          "lead": "On December 9, 2026, the 1688ex.com home page displayed Zhang Fuqiang as its visible brand, described SEO and GEO in its title, and included og:site_name. A site name in Google results and an individual page title serve different jobs. We have no observed search-result evidence establishing which site name Google currently chooses across markets.",
+          "sections": [
+            [
+              "Can a visitor identify the site from the home page?",
+              "The navigation, main heading and footer should use a recognizable, stable name and explain the site's purpose without requiring source-code inspection. This site uses Zhang Fuqiang; each language edition still merits editorial review."
+            ],
+            [
+              "Does og:site_name force a Google display?",
+              "No. Google describes several signals, including visible home-page text, page title and structured data. One meta value is a clue, not a command or guarantee of what every result will show."
+            ],
+            [
+              "How should article titles differ?",
+              "Keep the site-level brand concise while naming the particular question on each article, such as a 404 check or hreflang error. Repeating the personal name and 'SEO' in every headline makes the articles harder to tell apart."
+            ],
+            [
+              "What did this source audit leave open?",
+              "The home page has a visible name and og:site_name, but no dedicated WebSite name markup was found in this review. Assess Google's requirements and the domain home-page route before adding it. This is an implementation task, not an achieved search appearance."
+            ],
+            [
+              "How can the result be measured?",
+              "Use actual Search Console queries and impressions and dated screenshots with country and device context. A personalized result seen once cannot establish a stable display in all seven language markets."
+            ]
+          ],
+          "source_label": "Google Search Central: site names in Search",
+          "related": [
+            [
+              "/en/method/",
+              "Method"
+            ],
+            [
+              "/en/cases/psmt5/",
+              "Panshi case"
+            ],
+            [
+              "/en/articles/new-search-console-small-data/",
+              "Index baseline"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Warum weicht Googles Websitename vom Seitentitel ab? 1688ex geprüft",
+          "description": "Personenmarke und Thema einer einzelnen Seite getrennt auszeichnen.",
+          "lead": "Am 9. Dezember 2026 zeigte die Startseite von 1688ex.com Zhang Fuqiang als sichtbare Marke, nannte SEO und GEO im Titel und enthielt og:site_name. Ein Websitename im Google-Ergebnis und der Titel einer einzelnen Seite haben verschiedene Aufgaben. Welche Bezeichnung Google in jedem Markt tatsächlich wählt, ist hier nicht durch Ergebnisdaten belegt.",
+          "sections": [
+            [
+              "Ist die Identität auf der Startseite erkennbar?",
+              "Navigation, Hauptüberschrift und Fußbereich sollten einen stabilen Namen und den Zweck der Website zeigen. 1688ex nutzt Zhang Fuqiang; die sprachliche Wirkung der deutschen Fassung sollte redaktionell geprüft werden."
+            ],
+            [
+              "Erzwingt og:site_name die Anzeige?",
+              "Nein. Google kann auch sichtbaren Startseitentext, Titel und strukturierte Daten heranziehen. Ein Meta-Feld ist ein Signal, keine Zusage für die Darstellung aller Suchergebnisse."
+            ],
+            [
+              "Welche Aufgabe hat der Artikeltitel?",
+              "Der Websitename bleibt kurz und stabil; der Artikeltitel benennt die konkrete Frage. Derselbe Personenname plus SEO in jeder Überschrift erschwert das Unterscheiden der Seiten."
+            ],
+            [
+              "Was bleibt bei 1688ex offen?",
+              "Sichtbare Marke und og:site_name sind vorhanden, ein eigenes WebSite-Namens-Markup wurde in dieser Prüfung nicht gefunden. Anforderungen und Domain-Startseite sollten vor einer Ergänzung geprüft werden; das ist noch keine erreichte Anzeige."
+            ],
+            [
+              "Wie lässt sich die Darstellung prüfen?",
+              "Echte Suchanfragen und Impressionen in Search Console mit datierten Screenshots nach Land und Gerät verbinden. Ein personalisiertes Einzelergebnis belegt keine dauerhafte Darstellung in allen Märkten."
+            ]
+          ],
+          "source_label": "Google Search Central: Websitenamen",
+          "related": [
+            [
+              "/de/method/",
+              "Methode"
+            ],
+            [
+              "/de/cases/psmt5/",
+              "Panshi-Fall"
+            ],
+            [
+              "/de/articles/new-search-console-small-data/",
+              "Index-Basis"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "Googleのサイト名がページタイトルと違うのはなぜ？1688exを点検",
+          "description": "サイト全体の人物名と各記事の問いを分けて扱う。",
+          "lead": "2026年12月9日に1688ex.comのホームページを確認すると、見えるブランド名は張富強で、タイトルにはSEOとGEOがあり、og:site_nameも設定されていました。検索結果のサイト名と個別ページのタイトルは役割が違います。各国でGoogleがどの名を採用したかは、まだ検索結果の証拠で確認していません。",
+          "sections": [
+            [
+              "訪問者に運営主体は伝わる？",
+              "ナビゲーション、主見出し、フッターに安定した名前とサイトの目的を示します。1688exではZhang Fuqiangを使っていますが、日本語での呼び方は別途校正が必要です。"
+            ],
+            [
+              "og:site_nameで表示を固定できる？",
+              "できません。Googleはホームページの見える文面、タイトル、構造化データなど複数の手掛かりを参照します。meta値一つは表示の保証ではありません。"
+            ],
+            [
+              "記事タイトルはどう分ける？",
+              "サイト名は短く安定させ、記事は404エラーやhreflangなど個別の問いを明示します。全見出しに人名とSEOを重ねても記事の違いは伝わりません。"
+            ],
+            [
+              "この監査で残った作業は？",
+              "見える名前とog:site_nameはありますが、専用のWebSite名称マークアップは確認できませんでした。Googleの条件とドメインのトップ経路を調べてから追加を判断します。検索表示が改善したという主張ではありません。"
+            ],
+            [
+              "結果をどう確認する？",
+              "Search Consoleの実際の検索語と表示回数を見て、日付、国、端末を記録した画面と照合します。一度の個人向け表示を全市場の固定結果と扱いません。"
+            ]
+          ],
+          "source_label": "Google Search Central：サイト名",
+          "related": [
+            [
+              "/ja/method/",
+              "方法"
+            ],
+            [
+              "/ja/cases/psmt5/",
+              "Panshi事例"
+            ],
+            [
+              "/ja/articles/new-search-console-small-data/",
+              "登録状況"
+            ]
+          ]
+        },
+        "th": {
+          "title": "ทำไมชื่อเว็บไซต์ใน Google ต่างจากชื่อหน้า? ตรวจแบรนด์ 1688ex",
+          "description": "แยกชื่อบุคคลระดับเว็บไซต์ออกจากหัวข้อของแต่ละบทความ",
+          "lead": "เมื่อ 9 ธันวาคม 2026 หน้าแรก 1688ex.com แสดงชื่อ Zhang Fuqiang ระบุ SEO และ GEO ในชื่อหน้า และมี og:site_name ชื่อเว็บไซต์ในผล Google กับชื่อหน้าแต่ละ URL มีหน้าที่ต่างกัน ขณะนี้ยังไม่มีหลักฐานผลค้นหาที่บอกว่า Google เลือกชื่อใดในทุกตลาด",
+          "sections": [
+            [
+              "ผู้เข้าเว็บรู้ไหมว่าใครเป็นเจ้าของเนื้อหา?",
+              "เมนู หัวเรื่องหลัก และส่วนท้ายควรใช้ชื่อที่สม่ำเสมอ พร้อมบอกวัตถุประสงค์ เว็บไซต์นี้ใช้ Zhang Fuqiang แต่คำไทยที่ใช้แนะนำตัวควรตรวจโดยบรรณาธิการภาษาอีกครั้ง"
+            ],
+            [
+              "og:site_name บังคับ Google ได้ไหม?",
+              "ไม่ได้ Google อาจดูข้อความที่มองเห็นบนหน้าแรก ชื่อหน้า และข้อมูลแบบมีโครงสร้างร่วมกัน ค่า meta เดียวไม่ใช่คำสั่งหรือคำรับประกันการแสดงผล"
+            ],
+            [
+              "ชื่อบทความควรต่างอย่างไร?",
+              "รักษาชื่อแบรนด์ให้สั้นและนิ่ง ส่วนชื่อบทความบอกคำถามเฉพาะ เช่น การตรวจ 404 หรือ hreflang การใส่ชื่อบุคคลและ SEO ซ้ำทุกหน้าไม่ได้ช่วยให้คนแยกบทความได้"
+            ],
+            [
+              "การตรวจครั้งนี้ยังขาดอะไร?",
+              "หน้าแรกมีชื่อที่มองเห็นและ og:site_name แต่ไม่พบ WebSite markup สำหรับชื่อโดยเฉพาะในการตรวจนี้ ควรตรวจเงื่อนไข Google และเส้นทางหน้าแรกของโดเมนก่อนเพิ่ม ไม่ใช่อ้างว่าได้ผลค้นหาแล้ว"
+            ],
+            [
+              "วัดผลอย่างไร?",
+              "ใช้คำค้นและการแสดงผลจริงใน Search Console เทียบภาพผลค้นหาที่ระบุวันที่ ประเทศ และอุปกรณ์ ผลเฉพาะบุคคลครั้งเดียวไม่แทนทุกตลาด"
+            ]
+          ],
+          "source_label": "Google Search Central: ชื่อเว็บไซต์",
+          "related": [
+            [
+              "/th/method/",
+              "วิธีทำงาน"
+            ],
+            [
+              "/th/cases/psmt5/",
+              "กรณี Panshi"
+            ],
+            [
+              "/th/articles/new-search-console-small-data/",
+              "ข้อมูลดัชนี"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Por que o nome do site no Google difere do título da página? Auditoria 1688ex",
+          "description": "Distinguir a marca pessoal do assunto específico de cada artigo.",
+          "lead": "Em 9 de dezembro de 2026, a página inicial de 1688ex.com mostrava Zhang Fuqiang como marca visível, mencionava SEO e GEO no título e incluía og:site_name. Nome do site nos resultados e título de uma página cumprem funções diferentes. Não há nesta auditoria dados de resultados que provem qual nome o Google escolhe em cada mercado.",
+          "sections": [
+            [
+              "A pessoa responsável é identificável na página?",
+              "Navegação, cabeçalho principal e rodapé devem mostrar nome estável e propósito sem depender do código-fonte. O site usa Zhang Fuqiang; a apresentação em português ainda merece revisão editorial local."
+            ],
+            [
+              "og:site_name controla o Google?",
+              "Não. O Google pode considerar texto visível da página inicial, título e dados estruturados. Um único meta é sinal, não comando nem garantia de exibição em todas as buscas."
+            ],
+            [
+              "Qual é a função do título do artigo?",
+              "Mantenha a marca curta e estável; cada título deve identificar a pergunta, como erro 404 ou hreflang. Repetir o nome pessoal e SEO em todos os títulos dificulta distinguir conteúdos."
+            ],
+            [
+              "O que ficou pendente na auditoria?",
+              "A página inicial tem marca visível e og:site_name, mas não encontramos marcação WebSite específica para o nome. Antes de adicionar, confira os requisitos do Google e a rota inicial do domínio. Isso é tarefa, não melhoria comprovada na busca."
+            ],
+            [
+              "Como acompanhar o resultado?",
+              "Use consultas e impressões reais no Search Console e capturas datadas com país e dispositivo. Uma busca personalizada isolada não demonstra exibição estável nos sete mercados."
+            ]
+          ],
+          "source_label": "Google Search Central: nomes de sites",
+          "related": [
+            [
+              "/pt-br/method/",
+              "Método"
+            ],
+            [
+              "/pt-br/cases/psmt5/",
+              "Caso Panshi"
+            ],
+            [
+              "/pt-br/articles/new-search-console-small-data/",
+              "Base de indexação"
+            ]
+          ]
+        }
+      }
+    },
+    "multilingual-404-vs-soft-404-check": {
+      "source": "https://developers.google.com/search/docs/crawling-indexing/http-network-errors",
+      "locales": {
+        "zh-hans": {
+          "title": "多语言网站的 404 与软 404 怎么查？1688ex 实测记录",
+          "description": "用真实 HTTP 状态和页面正文区分缺页、跳转与伪装成功。",
+          "lead": "2026 年 12 月 9 日，对 1688ex.com 一个不存在的英文文章地址作 HTTP 请求，服务器返回 404；psmt5.com 的不存在文章地址也返回 404。站内有可读的 404 页面。对 Google 来说，页面文字写“找不到”却返回 200，才可能形成软 404；不能只看浏览器画面判断。",
+          "sections": [
+            [
+              "怎样复测一个不存在的地址？",
+              "挑一个确实未发布、不会与现有路径冲突的语言目录 URL，用 HTTP 客户端记录状态码、最终地址和响应正文。不要用首页跳转来掩盖不存在的文章。"
+            ],
+            [
+              "普通 404 是网站坏了吗？",
+              "不是。失效或从未存在的 URL 返回 404 是正常语义；应给用户清楚的下一步，如返回语言首页或相关文章。关键在于已发布文章仍能返回 200，并有稳定内链。"
+            ],
+            [
+              "软 404 通常如何出现？",
+              "把所有未知路径重写到一张“页面不存在”的 HTML，却仍返回 200，或自动送到不相关首页，都可能让搜索系统难以理解页面状态。Google 的判定还会结合内容，站长不应只凭工具标签下结论。"
+            ],
+            [
+              "七语言要逐个测吗？",
+              "至少抽样每个目录的未知路径，并核对语言导航不会把不存在的对应文章链接到错误页。若文章确实换址，用指向最相关新页面的永久重定向，别整批送到首页。"
+            ],
+            [
+              "还要记录哪些结果？",
+              "保存测试 URL、日期、状态、跳转链和页面截图，再看 Search Console 的抓取及软 404 报告。这里的两次实测只证明这些地址当时返回 404，不证明所有历史路径都正确。"
+            ]
+          ],
+          "source_label": "Google Search Central：HTTP 与网络错误",
+          "related": [
+            [
+              "/zh-hans/method/",
+              "实施方法"
+            ],
+            [
+              "/zh-hans/cases/psmt5/",
+              "磐石案例"
+            ],
+            [
+              "/zh-hans/articles/new-search-console-small-data/",
+              "收录基线"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "多語網站的 404 與軟 404 怎樣分？1688ex 實測",
+          "description": "同時檢查 HTTP 狀態、最後網址與頁面內容。",
+          "lead": "2026 年 12 月 9 日，我們請求 1688ex.com 一個不存在的英文文章網址，伺服器回傳 404；psmt5.com 的不存在文章也回 404。網站有可閱讀的錯誤頁。若畫面寫著找不到，HTTP 卻回 200，才可能成為軟 404，不能只靠視覺判斷。",
+          "sections": [
+            [
+              "如何測試缺少的網址？",
+              "選未發佈且不會與現有文章衝突的語言路徑，記錄 HTTP 狀態、轉址後位置與內容。別把全部未知路徑直接送到首頁。"
+            ],
+            [
+              "正常 404 代表故障嗎？",
+              "未存在或已刪除的頁面回 404 屬正常狀態；頁面應讓讀者回到相應語言首頁或相關內容。已發佈的文章仍須回 200 並有有效內鏈。"
+            ],
+            [
+              "軟 404 從何而來？",
+              "伺服器將未知網址重寫成錯誤畫面卻回 200，或導向無關首頁，可能讓搜尋系統誤解。Google 會結合內容判斷，不宜只看一個診斷名稱。"
+            ],
+            [
+              "七語需要都查嗎？",
+              "每個目錄至少抽樣未知路徑，也要避免語言選單連到不存在的對應文章。真正換址才導向最貼近的新頁，不要一律轉首頁。"
+            ],
+            [
+              "記錄什麼供後續比較？",
+              "存測試網址、日期、狀態、轉址鏈與畫面，再看 Search Console 的抓取報告。這次兩個網址的結果不能推論所有舊網址都正確。"
+            ]
+          ],
+          "source_label": "Google Search Central：HTTP 與網路錯誤",
+          "related": [
+            [
+              "/zh-hant/method/",
+              "實施方法"
+            ],
+            [
+              "/zh-hant/cases/psmt5/",
+              "磐石案例"
+            ],
+            [
+              "/zh-hant/articles/new-search-console-small-data/",
+              "收錄基線"
+            ]
+          ]
+        },
+        "en": {
+          "title": "How Can a Multilingual Site Test 404 Versus Soft 404? A 1688ex Check",
+          "description": "Inspect the HTTP response as well as the visible error page and language route.",
+          "lead": "On December 9, 2026, a request for a nonexistent English article on 1688ex.com returned HTTP 404; a nonexistent psmt5.com article did too. The site also has a readable error page. A page saying 'not found' while returning 200 may instead be treated as a soft 404. The browser appearance alone cannot establish the status.",
+          "sections": [
+            [
+              "What makes a reproducible missing-page test?",
+              "Choose a never-published URL inside a language directory, record the HTTP status, final URL and response body, and keep its timestamp. Do not silently send every unknown article to a generic home page."
+            ],
+            [
+              "Is an ordinary 404 a broken site?",
+              "No. A genuinely absent or removed URL should communicate that state and offer a route to the relevant language home or other useful pages. Published articles should still respond with 200 and have valid internal links."
+            ],
+            [
+              "How does a soft 404 arise?",
+              "A server can serve a 'not found' message with HTTP 200, or redirect missing content to an unrelated page. Google evaluates the response and content; a diagnostic label alone does not explain every case."
+            ],
+            [
+              "Should every language route be sampled?",
+              "Test an unknown path in each directory and check that a language switch does not advertise an article counterpart that does not exist. If a real article moved, redirect to its closest replacement, not indiscriminately to the home page."
+            ],
+            [
+              "What should the audit record?",
+              "Save test URL, date, status, redirect chain and visible page; compare later with Search Console crawl and soft-404 reports. These two observed URLs establish their responses at that time, not the state of all historical paths."
+            ]
+          ],
+          "source_label": "Google Search Central: HTTP and network errors",
+          "related": [
+            [
+              "/en/method/",
+              "Method"
+            ],
+            [
+              "/en/cases/psmt5/",
+              "Panshi case"
+            ],
+            [
+              "/en/articles/new-search-console-small-data/",
+              "Index baseline"
+            ]
+          ]
+        },
+        "de": {
+          "title": "404 oder Soft 404 bei mehrsprachigen Websites? 1688ex getestet",
+          "description": "HTTP-Status, Ziel-URL und sichtbare Fehlerseite gemeinsam prüfen.",
+          "lead": "Am 9. Dezember 2026 lieferte ein nicht vorhandener englischer Artikel unter 1688ex.com HTTP 404; auch ein fehlender Artikel auf psmt5.com antwortete mit 404. Eine lesbare Fehlerseite ist vorhanden. Zeigt eine Seite 'nicht gefunden', sendet aber 200, kann sie als Soft 404 gelten. Die Browseransicht allein reicht nicht.",
+          "sections": [
+            [
+              "Wie wird der Test wiederholbar?",
+              "Einen sicher nie veröffentlichten Pfad in einem Sprachverzeichnis wählen und Statuscode, endgültige URL, Antwortinhalt und Uhrzeit festhalten. Unbekannte Artikel nicht pauschal zur Startseite schicken."
+            ],
+            [
+              "Ist ein normaler 404 ein Website-Defekt?",
+              "Nein. Ein tatsächlich fehlender oder entfernter Pfad sollte 404 melden und einen sinnvollen Weg zur passenden Sprachstartseite anbieten. Veröffentlichten Seiten müssen weiterhin mit 200 antworten und intern erreichbar sein."
+            ],
+            [
+              "Wann entsteht ein Soft 404?",
+              "Der Server kann einen Fehlertext mit HTTP 200 ausliefern oder fehlende Inhalte auf eine irrelevante Seite umleiten. Google betrachtet Status und Inhalt zusammen; ein einzelnes Diagnoseetikett erklärt nicht jeden Fall."
+            ],
+            [
+              "Muss jedes Sprachverzeichnis geprüft werden?",
+              "Mindestens einen unbekannten Pfad pro Sprache testen und sicherstellen, dass der Sprachwechsler keine nicht vorhandenen Gegenstücke verspricht. Verschobene Artikel auf die nächstpassende Ersatzseite leiten, nicht beliebig auf Home."
+            ],
+            [
+              "Was gehört ins Protokoll?",
+              "Testadresse, Datum, Status, Umleitungskette und sichtbare Seite speichern und mit Search-Console-Berichten vergleichen. Zwei getestete URLs belegen nicht den Zustand aller historischen Pfade."
+            ]
+          ],
+          "source_label": "Google Search Central: HTTP- und Netzwerkfehler",
+          "related": [
+            [
+              "/de/method/",
+              "Methode"
+            ],
+            [
+              "/de/cases/psmt5/",
+              "Panshi-Fall"
+            ],
+            [
+              "/de/articles/new-search-console-small-data/",
+              "Index-Basis"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "多言語サイトの404とソフト404をどう見分ける？1688exの確認",
+          "description": "画面だけでなくHTTPの応答と最終URLを記録する。",
+          "lead": "2026年12月9日、1688ex.comの存在しない英語記事へアクセスするとHTTP 404でした。psmt5.comの存在しない記事も404で、読めるエラーページがあります。画面に『見つからない』と出ても応答が200ならソフト404になり得るため、見た目だけでは判断できません。",
+          "sections": [
+            [
+              "再現可能なテストは？",
+              "公開されたことがない言語ディレクトリ内のURLを選び、応答コード、最終URL、本文と日時を残します。未知の記事を一律にホームへ送らないでください。"
+            ],
+            [
+              "通常の404はサイト故障？",
+              "いいえ。存在しない、または削除されたページには404が自然です。読者が該当言語のトップや関連内容へ戻れる案内を置き、公開記事は200と有効な内部リンクを確認します。"
+            ],
+            [
+              "ソフト404はどう生まれる？",
+              "サーバーが『ページなし』と書いたHTMLを200で返したり、無関係なトップへ転送したりする場合です。Googleは状態と内容を合わせて判断します。"
+            ],
+            [
+              "言語ごとに確認が必要？",
+              "各ディレクトリで未知のパスを抽出し、言語切替が存在しない記事へ向かわないか確かめます。記事の移動時だけ最も近い代替ページへ転送します。"
+            ],
+            [
+              "どんな証拠を残す？",
+              "URL、日付、状態、転送経路、画面を保存し、Search Consoleのクロール結果と照合します。今回の2件で過去のすべてのパスが正しいとは言えません。"
+            ]
+          ],
+          "source_label": "Google Search Central：HTTPとネットワークのエラー",
+          "related": [
+            [
+              "/ja/method/",
+              "方法"
+            ],
+            [
+              "/ja/cases/psmt5/",
+              "Panshi事例"
+            ],
+            [
+              "/ja/articles/new-search-console-small-data/",
+              "登録状況"
+            ]
+          ]
+        },
+        "th": {
+          "title": "เว็บหลายภาษาแยก 404 กับ soft 404 อย่างไร? ผลตรวจ 1688ex",
+          "description": "ดูรหัส HTTP เส้นทางสุดท้าย และหน้าแจ้งข้อผิดพลาดพร้อมกัน",
+          "lead": "วันที่ 9 ธันวาคม 2026 เราลอง URL บทความภาษาอังกฤษที่ไม่มีจริงบน 1688ex.com ได้ HTTP 404 และ URL บทความที่ไม่มีจริงบน psmt5.com ก็ได้ 404 ทั้งสองมีหน้าแจ้งข้อผิดพลาดให้อ่าน หากหน้าเขียนว่าไม่พบแต่ตอบ 200 อาจเป็น soft 404 จึงดูภาพในเบราว์เซอร์อย่างเดียวไม่ได้",
+          "sections": [
+            [
+              "ทดสอบหน้าไม่พบให้ทำซ้ำได้อย่างไร?",
+              "เลือกเส้นทางที่ไม่เคยเผยแพร่ในโฟลเดอร์ภาษา บันทึกรหัส HTTP URL ปลายทาง เนื้อหา และเวลา อย่าส่งบทความที่ไม่รู้จักทุกอันกลับหน้าแรกโดยไม่อธิบาย"
+            ],
+            [
+              "404 ปกติแปลว่าเว็บเสียไหม?",
+              "ไม่ใช่ หน้าที่ไม่มีจริงหรือถูกลบควรแจ้งสถานะนั้นและให้ทางไปหน้าแรกของภาษาที่เกี่ยวข้อง บทความที่เผยแพร่จริงต้องยังตอบ 200 และมีลิงก์ภายในใช้งานได้"
+            ],
+            [
+              "soft 404 เกิดจากอะไร?",
+              "เซิร์ฟเวอร์อาจส่งหน้าข้อความไม่พบพร้อม HTTP 200 หรือเปลี่ยนทางไปหน้าที่ไม่เกี่ยว Google ดูทั้งรหัสและเนื้อหา ชื่อรายงานหนึ่งอย่างไม่อธิบายทุกกรณี"
+            ],
+            [
+              "ต้องตรวจทุกภาษาหรือไม่?",
+              "ควรสุ่มเส้นทางที่ไม่มีจริงในแต่ละโฟลเดอร์ และดูว่าปุ่มเปลี่ยนภาษาไม่ชี้ไปบทความคู่ที่ไม่มีอยู่ หากบทความย้ายจริง ให้ส่งต่อไปหน้าทดแทนที่ใกล้เคียงที่สุด"
+            ],
+            [
+              "เก็บหลักฐานอะไร?",
+              "บันทึก URL วันเวลา รหัส ลำดับการเปลี่ยนทาง และภาพหน้า แล้วเทียบรายงาน Search Console ผลตรวจสอง URL ครั้งนี้ไม่พิสูจน์ทุกเส้นทางในอดีต"
+            ]
+          ],
+          "source_label": "Google Search Central: ข้อผิดพลาด HTTP และเครือข่าย",
+          "related": [
+            [
+              "/th/method/",
+              "วิธีทำงาน"
+            ],
+            [
+              "/th/cases/psmt5/",
+              "กรณี Panshi"
+            ],
+            [
+              "/th/articles/new-search-console-small-data/",
+              "ข้อมูลดัชนี"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Como testar 404 e soft 404 em site multilíngue? Verificação 1688ex",
+          "description": "Conferir resposta HTTP, URL final e conteúdo visível em cada idioma.",
+          "lead": "Em 9 de dezembro de 2026, um artigo inglês inexistente na 1688ex.com retornou HTTP 404; um artigo inexistente da psmt5.com também. Há página de erro legível. Se o texto diz 'não encontrado' mas a resposta é 200, o Google pode tratar como soft 404. A aparência no navegador não informa o status sozinha.",
+          "sections": [
+            [
+              "Como repetir o teste de ausência?",
+              "Escolha um caminho nunca publicado dentro de uma pasta de idioma e registre código HTTP, URL final, corpo e horário. Não envie automaticamente todo artigo desconhecido à página inicial."
+            ],
+            [
+              "Um 404 normal significa site quebrado?",
+              "Não. Um URL ausente ou removido deve comunicar essa condição e oferecer caminho para a home no idioma adequado ou conteúdo próximo. Artigos publicados devem continuar com 200 e links internos válidos."
+            ],
+            [
+              "Como surge um soft 404?",
+              "O servidor pode mostrar 'página não encontrada' com HTTP 200 ou redirecionar para uma página irrelevante. O Google avalia resposta e conteúdo; o nome do diagnóstico não explica todos os casos."
+            ],
+            [
+              "É preciso amostrar cada idioma?",
+              "Teste um caminho desconhecido em cada pasta e confirme que o seletor de idioma não aponta a uma versão de artigo inexistente. Se um artigo mudou, redirecione ao substituto mais próximo, não a toda e qualquer home."
+            ],
+            [
+              "Que evidência guardar?",
+              "Registre URL, data, status, cadeia de redirecionamentos e página visível; depois compare com o Search Console. Dois URLs observados não demonstram o estado de todos os caminhos antigos."
+            ]
+          ],
+          "source_label": "Google Search Central: erros HTTP e de rede",
+          "related": [
+            [
+              "/pt-br/method/",
+              "Método"
+            ],
+            [
+              "/pt-br/cases/psmt5/",
+              "Caso Panshi"
+            ],
+            [
+              "/pt-br/articles/new-search-console-small-data/",
+              "Base de indexação"
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

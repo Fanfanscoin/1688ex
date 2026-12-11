@@ -1,0 +1,547 @@
+{
+  "date": "2026-11-29",
+  "articles": {
+    "robots-disallow-vs-noindex": {
+      "source": "https://developers.google.com/search/docs/crawling-indexing/block-indexing",
+      "locales": {
+        "zh-hans": {
+          "title": "robots.txt 禁止抓取与 noindex 有什么不同？",
+          "description": "区分阻止 Google 抓取、允许抓取但不进入索引，以及服务器错误；给出可复核的页面检查顺序。",
+          "lead": "robots.txt 的 Disallow 管的是抓取路径；`noindex` 要让 Google 读取到页面或响应标记，才能表达不纳入索引。若同时禁止抓取又在页面里放 noindex，爬虫可能看不到后者。先明确希望页面被访问、被抓取还是被索引，再选择控制方式。",
+          "sections": [
+            [
+              "想让页面从搜索结果消失，应先查什么？",
+              "列出具体 URL，确认它返回 200、301、404 还是其他状态，并查看 Search Console 的网址检查。若页面仍提供给用户但不希望入索引，通常让 Google 可访问并读取 noindex；若内容已删除，应返回合适的 404 或 410，而非把所有旧地址导回首页。"
+            ],
+            [
+              "为什么 Disallow 不能充当 noindex？",
+              "Disallow 阻止爬虫读取页面内容和 HTML 里的 robots 标记；Google 仍可能从外部链接发现这个 URL。没有抓取权限，就不能依赖页面内的 noindex 被看到。需要排除索引时，检查 robots.txt 没挡住抓取。"
+            ],
+            [
+              "HTML 和非 HTML 怎么设置？",
+              "普通网页可在 head 使用 robots meta noindex；PDF 等非 HTML 资源可在 HTTP 响应中使用 X-Robots-Tag。两者都应在无需登录的请求里可见。不要仅靠 CSS 隐藏文字或把标记写入脚本加载后的某个不稳定状态。"
+            ],
+            [
+              "本站为什么有 noindex 样板？",
+              "1688ex.com 的正式七语言文章保留自引用 canonical 与允许索引的设置；九个 `/demos/` 交互样板和旧 `/prototype/` 属于展示用途，设置 noindex。这个区别避免样板页面以虚构行业主体身份争取医院、法律或商品搜索流量。"
+            ],
+            [
+              "改完怎样验收？",
+              "同时抓取 robots.txt、页面响应头和原始 HTML，记录状态、X-Robots-Tag、robots meta、canonical 与内部链接。对优先 URL 再做 Search Console 实时测试及后续索引报告复查。看到 noindex 不等于 Google 已立即移除；报告有更新时间差。"
+            ]
+          ],
+          "source_label": "Google Search Central：使用 noindex 阻止编入索引",
+          "related": [
+            [
+              "/zh-hans/method/",
+              "SEO 实施方法"
+            ],
+            [
+              "/zh-hans/articles/sitemap-vs-indexing/",
+              "索引排查"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "robots.txt 的 Disallow 與 noindex 差在哪？",
+          "description": "說明阻止抓取與排除索引的分工，以及 HTML、PDF 和互動樣板的驗收方法。",
+          "lead": "robots.txt 的 Disallow 限制爬蟲能否抓取；noindex 則要讓 Google 讀到頁面或回應標記，才能表達不納入索引。兩者同時使用時，爬蟲可能因被擋住而看不到 noindex。應先決定頁面是要保留、排除索引，還是確實刪除。",
+          "sections": [
+            [
+              "要讓頁面從搜尋結果移除，先核對什麼？",
+              "列出完整網址，查 HTTP 200、301、404 或 410 與現有索引紀錄。仍須讓使用者開啟但不希望被索引的頁面，可讓 Google 抓取並讀取 noindex；真的刪除內容則應回傳適當錯誤狀態，不要一律轉到首頁。"
+            ],
+            [
+              "Disallow 為何不能代替 noindex？",
+              "Disallow 會阻止讀取頁面正文及 HTML 的 robots 標記，Google 仍可能由其他連結得知這個網址。若爬蟲無法進入，就不應指望頁內 noindex 生效。檢查 robots.txt 是否在目標路徑上阻擋抓取。"
+            ],
+            [
+              "網頁與 PDF 各用哪種標記？",
+              "HTML 可以在 head 放 robots meta noindex；PDF 等非 HTML 資源可於 HTTP 回應送出 X-Robots-Tag。驗收時用未登入的請求直接看標記。只靠畫面上的隱藏文字，或在不穩定腳本狀態才加入指令，都不容易驗證。"
+            ],
+            [
+              "本站樣板頁為何設定 noindex？",
+              "1688ex.com 正式文章提供各語言的獨立規範網址；九個 `/demos/` 互動樣板及舊 `/prototype/` 是展示用途，標示 noindex。這避免樣板以未獲授權的醫院、法律或其他服務業者身份參與搜尋。"
+            ],
+            [
+              "如何確認改動已送達？",
+              "抓取 robots.txt、頁面回應標頭及原始 HTML，記下狀態、X-Robots-Tag、robots meta、canonical 與內鏈。對重要網址再做 Search Console 即時測試並於稍後核對索引報告。標記已上線不代表搜尋結果立即更新。"
+            ]
+          ],
+          "source_label": "Google Search Central：以 noindex 排除索引",
+          "related": [
+            [
+              "/zh-hant/method/",
+              "實施方法"
+            ],
+            [
+              "/zh-hant/articles/sitemap-vs-indexing/",
+              "索引檢查"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Robots.txt Disallow vs Noindex: Which One Controls Indexing?",
+          "description": "Separate crawl blocking from index exclusion and test the response Google can actually fetch.",
+          "lead": "A robots.txt Disallow rule controls crawler access. A noindex directive has to be seen in a page or HTTP response to ask Google to omit that URL from its index. If you block the crawl and hide noindex inside the page, the crawler may never read it. Decide whether the content remains live, should be excluded, or has truly been removed.",
+          "sections": [
+            [
+              "What should you inventory before changing a rule?",
+              "List the exact URLs and fetch their HTTP status. A page that remains useful to visitors but should not appear in Search can be crawlable with noindex. Content that has actually gone away should return an appropriate 404 or 410 instead of redirecting every old URL to a generic home page. Note the present Search Console state."
+            ],
+            [
+              "Why is Disallow not an indexing directive?",
+              "It prevents fetching the page and its HTML robots meta tag. Google may still learn a blocked address from links elsewhere, so blocking alone is not a reliable removal method. If the aim is to have noindex processed, confirm that robots.txt permits the URL to be crawled."
+            ],
+            [
+              "Where should the directive live?",
+              "For HTML, place a robots meta noindex in the document head. For a PDF or other non-HTML file, an X-Robots-Tag HTTP response header can carry the directive. Verify it with a request that does not depend on a login or a particular client-side interaction."
+            ],
+            [
+              "Why are the site's demos excluded?",
+              "The seven-language production articles on 1688ex.com use independent canonical URLs and indexable responses. Nine interactive `/demos/` and the old `/prototype/` are marked noindex because they illustrate page experiences rather than represent actual hospitals, law firms or vendors. Their exclusion is an intentional content boundary."
+            ],
+            [
+              "How can the fix be verified?",
+              "Fetch robots.txt, the page headers and raw HTML; log response status, X-Robots-Tag, robots meta, canonical and internal links. Use a live URL Inspection test on priority pages, then revisit the indexing report. A published noindex is not evidence that a search result disappeared immediately."
+            ]
+          ],
+          "source_label": "Google Search Central: block indexing with noindex",
+          "related": [
+            [
+              "/en/method/",
+              "SEO method"
+            ],
+            [
+              "/en/articles/sitemap-vs-indexing/",
+              "Indexing checks"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Robots.txt Disallow oder noindex: Was verhindert die Indexierung?",
+          "description": "Crawling-Sperre und Ausschluss aus dem Index getrennt prüfen, einschließlich HTTP-Header und HTML.",
+          "lead": "Disallow in robots.txt steuert den Zugriff des Crawlers. Noindex muss in der Seite oder HTTP-Antwort gelesen werden, damit Google die URL aus dem Index ausschließen kann. Ist Crawling gesperrt, kann der Bot ein Noindex im HTML übersehen. Entscheiden Sie zuerst, ob die Seite bleiben, ausgeschlossen oder tatsächlich entfernt werden soll.",
+          "sections": [
+            [
+              "Welche URLs müssen zuerst erfasst werden?",
+              "Listen Sie die exakten Adressen und deren HTTP-Status auf. Eine für Besucher weiter nutzbare Seite kann crawlbar bleiben und noindex tragen. Wurde der Inhalt wirklich entfernt, ist ein passender 404- oder 410-Status sinnvoller als eine pauschale Umleitung zur Startseite. Prüfen Sie den aktuellen Search-Console-Befund."
+            ],
+            [
+              "Warum ist Disallow keine Noindex-Anweisung?",
+              "Disallow verhindert das Abrufen des Dokuments samt Robots-Meta. Google kann die gesperrte URL trotzdem über externe Links kennenlernen. Soll noindex verarbeitet werden, darf robots.txt den Abruf nicht zugleich blockieren. Testen Sie die Regel für genau den betroffenen Pfad."
+            ],
+            [
+              "Wo liegt die Anweisung bei HTML oder PDF?",
+              "Eine HTML-Seite kann das Robots-Meta-Tag noindex im head enthalten. Für PDFs und andere Nicht-HTML-Dateien kann der HTTP-Header X-Robots-Tag dienen. Prüfen Sie die tatsächliche Antwort ohne Login; eine Einstellung nur in der Benutzeroberfläche reicht als Nachweis nicht."
+            ],
+            [
+              "Warum haben die Demos noindex?",
+              "Die regulären Artikel von 1688ex.com besitzen eigene Sprach-URLs und Canonicals. Neun interaktive Seiten unter `/demos/` und der alte `/prototype/` demonstrieren Gestaltung, ohne echte Kliniken, Kanzleien oder Lieferanten zu vertreten. Deshalb sind sie bewusst von der Indexierung ausgeschlossen."
+            ],
+            [
+              "Wie kontrolliert man das Ergebnis?",
+              "Rufen Sie robots.txt, Antwort-Header und Roh-HTML ab und dokumentieren Sie Status, X-Robots-Tag, Robots-Meta, Canonical sowie Links. Nutzen Sie die Live-Prüfung der Search Console für wichtige URLs und verfolgen Sie anschließend den Indexbericht. Eine veröffentlichte Änderung wirkt nicht zwingend sofort."
+            ]
+          ],
+          "source_label": "Google Search Central: Indexierung mit noindex sperren",
+          "related": [
+            [
+              "/de/method/",
+              "SEO-Methode"
+            ],
+            [
+              "/de/articles/sitemap-vs-indexing/",
+              "Indexierung prüfen"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "robots.txtのDisallowとnoindexは何が違う？",
+          "description": "クロール制御とインデックス除外を分け、HTMLとPDFの指示が実際に読めるか確認します。",
+          "lead": "robots.txtのDisallowは取得を制限します。noindexはページやHTTP応答をGoogleが読めて初めてインデックス除外を伝えられます。取得を禁止したページのHTMLにnoindexを置くと、クローラがその指示を見られない可能性があります。まず残すページか、検索から外すページか、削除済みかを決めます。",
+          "sections": [
+            [
+              "最初にどのURLを調べますか？",
+              "対象URLを列挙して、200、301、404、410などの状態と現在のURL検査結果を記録します。利用者には残すが検索に出したくないページは、取得可能なままnoindexを読ませます。実際に削除した内容は適切な404か410を返し、何でもトップへ転送しません。"
+            ],
+            [
+              "Disallowだけで除外できない理由は？",
+              "取得を止めるため本文とrobotsメタも読めません。Googleが他のリンクからそのURLを知ることはあります。noindexの処理を期待するなら、該当パスをrobots.txtで遮断していないかを確認します。"
+            ],
+            [
+              "HTMLとPDFではどこに置きますか？",
+              "HTMLはheadのrobotsメタタグにnoindexを入れられます。PDFなどHTML以外のファイルにはHTTP応答のX-Robots-Tagを使えます。ログインしない取得で実際の応答を確認してください。画面内で隠した文字は代わりになりません。"
+            ],
+            [
+              "このサイトのデモを除外するのはなぜ？",
+              "1688ex.comの正式な多言語記事は言語ごとにURLとcanonicalを持ちます。一方、九つの`/demos/`と旧`/prototype/`は操作例であり、実在の病院、法律事務所や販売者ではありません。そこでnoindexを設定し、用途を区別しています。"
+            ],
+            [
+              "変更後はどう検証しますか？",
+              "robots.txt、応答ヘッダー、元のHTMLを取得し、状態、X-Robots-Tag、robotsメタ、canonicalと内部リンクを記録します。重要ページはSearch Consoleでライブテストし、後日インデックス報告を再確認します。公開直後の検索結果反映は保証されません。"
+            ]
+          ],
+          "source_label": "Google Search Central：noindexで登録を防ぐ",
+          "related": [
+            [
+              "/ja/method/",
+              "SEOの方法"
+            ],
+            [
+              "/ja/articles/sitemap-vs-indexing/",
+              "登録の確認"
+            ]
+          ]
+        },
+        "th": {
+          "title": "robots.txt Disallow ต่างจาก noindex อย่างไร?",
+          "description": "แยกการห้ามเก็บหน้าออกจากการห้ามจัดทำดัชนี และตรวจคำสั่งที่ Google อ่านได้จริง",
+          "lead": "Disallow ใน robots.txt ควบคุมการเข้าถึงของตัวรวบรวมข้อมูล ส่วน noindex ต้องให้ Google อ่านได้จากหน้าเว็บหรือคำตอบ HTTP ก่อนจึงจะใช้ตัด URL ออกจากดัชนีได้ หากห้ามเก็บหน้าและวาง noindex ไว้ในหน้าเดียวกัน ตัวรวบรวมอาจไม่เห็นคำสั่งนั้น ต้องตัดสินก่อนว่าจะเก็บหน้าไว้ ซ่อนจากค้นหา หรือเอาเนื้อหาออกจริง",
+          "sections": [
+            [
+              "ควรสำรวจ URL อะไรก่อนแก้?",
+              "จด URL ที่เกี่ยวข้องและตรวจสถานะ HTTP เช่น 200, 301, 404 หรือ 410 ถ้ายังให้ผู้ใช้ดูหน้าได้แต่ไม่ต้องการให้ติดผลค้นหา ให้เปิดทางเก็บข้อมูลและส่ง noindex หากเนื้อหาหายไปจริง ให้ใช้สถานะไม่พบที่เหมาะสม แทนการส่งทุก URL เก่าไปหน้าแรก"
+            ],
+            [
+              "ทำไม Disallow ไม่เท่ากับ noindex?",
+              "การห้ามรวบรวมทำให้ตัวรวบรวมอ่าน HTML และ robots meta ในหน้านั้นไม่ได้ แต่ Google ยังอาจทราบ URL จากลิงก์ภายนอก หากหวังให้ noindex มีผล ต้องตรวจว่า robots.txt ไม่ปิดเส้นทางของ URL ที่ต้องการ"
+            ],
+            [
+              "HTML และ PDF ใส่คำสั่งตรงไหน?",
+              "เว็บ HTML ใส่ robots meta noindex ใน head ได้ ส่วน PDF หรือไฟล์ที่ไม่ใช่ HTML ใช้ส่วนหัว HTTP X-Robots-Tag ตรวจจากคำตอบที่เข้าถึงได้โดยไม่ล็อกอิน ไม่ใช่ดูเพียงการตั้งค่าในหน้าจอผู้ดูแล"
+            ],
+            [
+              "เหตุใดตัวอย่างของเว็บไซต์นี้เป็น noindex?",
+              "บทความจริงของ 1688ex.com มี URL และ canonical แยกตามภาษา แต่เก้าหน้าโต้ตอบใน `/demos/` กับ `/prototype/` เก่าเป็นเพียงตัวอย่าง ไม่ใช่โรงพยาบาล สำนักงานกฎหมาย หรือผู้ขายจริง จึงตั้ง noindex เพื่อแยกบทบาท"
+            ],
+            [
+              "ตรวจผลอย่างไร?",
+              "ดึง robots.txt ส่วนหัว HTTP และ HTML ต้นฉบับ เก็บสถานะ X-Robots-Tag, robots meta, canonical และลิงก์ภายใน ใช้ URL Inspection แบบสดสำหรับหน้าสำคัญ แล้วกลับมาดูรายงานดัชนีภายหลัง การแก้แล้วไม่รับประกันว่าผลค้นหาจะเปลี่ยนทันที"
+            ]
+          ],
+          "source_label": "Google Search Central: ป้องกันการจัดทำดัชนีด้วย noindex",
+          "related": [
+            [
+              "/th/method/",
+              "วิธีดำเนินงาน"
+            ],
+            [
+              "/th/articles/sitemap-vs-indexing/",
+              "ตรวจการจัดทำดัชนี"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Robots.txt Disallow ou noindex: qual controla a indexação?",
+          "description": "Separe bloqueio de rastreamento e exclusão do índice, verificando HTML, cabeçalhos e resposta real.",
+          "lead": "Disallow em robots.txt controla o acesso do rastreador. Noindex precisa ser lido na página ou na resposta HTTP para pedir a exclusão do índice. Se o rastreamento é bloqueado e o noindex fica dentro do HTML, o robô pode nunca vê-lo. Defina antes se a página continua pública, deve sair da busca ou foi realmente removida.",
+          "sections": [
+            [
+              "Que endereços verificar primeiro?",
+              "Liste as URLs e confira seus códigos HTTP e o estado na Search Console. Uma página ainda útil ao visitante, mas fora da pesquisa, pode permanecer rastreável com noindex. Conteúdo realmente removido deve retornar 404 ou 410 adequadamente, sem redirecionar todo endereço antigo para a home."
+            ],
+            [
+              "Por que Disallow não substitui noindex?",
+              "A regra impede a leitura do documento e de sua meta robots. O Google ainda pode descobrir uma URL bloqueada por links externos. Para que noindex seja processado, confirme que robots.txt permite rastrear o caminho específico. Teste a regra, não apenas a presença do arquivo."
+            ],
+            [
+              "Onde colocar a instrução em HTML e PDF?",
+              "Uma página HTML pode usar meta robots noindex no head; PDF e outros recursos não HTML podem receber X-Robots-Tag no cabeçalho HTTP. Verifique a resposta sem login e sem depender de uma interação específica no navegador."
+            ],
+            [
+              "Por que os demos deste site são noindex?",
+              "Os artigos formais de 1688ex.com têm URLs e canônicas próprias por idioma. Os nove exemplos em `/demos/` e o `/prototype/` antigo demonstram interfaces, sem se passar por clínicas, escritórios ou fornecedores reais. Por isso ficam fora do índice."
+            ],
+            [
+              "Como validar a mudança?",
+              "Busque robots.txt, cabeçalhos e HTML bruto; registre status, X-Robots-Tag, meta robots, canônica e links internos. Faça teste ao vivo de URLs prioritárias na Search Console e confira o relatório depois. Publicar noindex não significa desaparecimento imediato dos resultados."
+            ]
+          ],
+          "source_label": "Google Search Central: bloquear indexação com noindex",
+          "related": [
+            [
+              "/pt-br/method/",
+              "Método SEO"
+            ],
+            [
+              "/pt-br/articles/sitemap-vs-indexing/",
+              "Verificar indexação"
+            ]
+          ]
+        }
+      }
+    },
+    "faq-schema-rich-result-deprecation": {
+      "source": "https://developers.google.com/search/updates",
+      "locales": {
+        "zh-hans": {
+          "title": "FAQPage Schema 还能让 Google 展示 FAQ 富结果吗？",
+          "description": "依据 Google 2026 年更新记录，区分可见 FAQ 内容、结构化数据、富结果与 AI 引用。",
+          "lead": "截至 2026 年 11 月，Google 已不再展示 FAQ 富结果：官方记录写明从 2026 年 5 月 7 日起停止该展示，6 月又移除相关文档。页面里的真实问答仍可帮助访客理解问题，但不能承诺添加 FAQPage JSON-LD 会提高排名、富结果或 AI 引用概率。",
+          "sections": [
+            [
+              "Google 具体改了什么？",
+              "Search Central 更新记录在 2026 年 5 月标注 FAQ 富结果停用，6 月移除该功能文档。这说的是 Google 搜索展示形式，不等于网站必须删除所有问答或 Schema。评估新页面时应按当前平台状态，而非引用 2023 年的展示规则。"
+            ],
+            [
+              "FAQ 是否还值得写？",
+              "值得写读者确实提出、正文尚未清楚回答的问题。每个答案给出适用条件、可核实来源和下一步；不要把一个段落拆成十个换词问句。本站的多语言技术文章先用正文和 H2 回答任务，再考虑简短补充问题，而不是堆砌标记。"
+            ],
+            [
+              "加上 JSON-LD 就会被 AI 引用吗？",
+              "没有这样的官方保证，也不能把某个未经核实的“概率提高一半”当成本站预测。Google 的生成式搜索沿用常规搜索质量与可访问性要求。应分别记录页面收录、自然搜索展示、AI 回答中的实际引用和有效咨询。"
+            ],
+            [
+              "已有 FAQPage 标记该怎么办？",
+              "先检查可见页面是否真有相同问答、答案是否过期，再决定维护或移除标记。去掉已经不展示的富结果目标，不应顺手删掉仍有帮助的问答。Schema 必须准确反映可见内容；不能用虚构评价、价格或资格填充。"
+            ],
+            [
+              "如何衡量这项内容的价值？",
+              "给每篇文章一个主意图，在 Search Console 按查询和页面观察展示与点击；同时记录访客是否顺利找到说明或发起真实咨询。AI 平台抽样要保留原问句、地区、日期和被引用 URL。短期内没有富结果不等于正文无价值。"
+            ]
+          ],
+          "source_label": "Google Search Central：2026 年 FAQ 富结果更新记录",
+          "related": [
+            [
+              "/zh-hans/method/",
+              "SEO 实施方法"
+            ],
+            [
+              "/zh-hans/articles/sitemap-vs-indexing/",
+              "索引排查"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "FAQPage Schema 還能帶來 Google FAQ 複合式搜尋結果嗎？",
+          "description": "對照 Google 2026 年更新，分清讀者問答、Schema、搜尋展示與 AI 引用。",
+          "lead": "截至 2026 年 11 月，Google 已停止顯示 FAQ 複合式搜尋結果。官方更新記錄指出自 2026 年 5 月 7 日起不再出現，6 月移除該功能文件。真正有用的問答仍值得保留，但加入 FAQPage 標記不保證排名或 AI 引用。",
+          "sections": [
+            [
+              "官方文件記錄了哪些變更？",
+              "Search Central 在 2026 年 5 月公告停用 FAQ 展示形式，6 月移除對應文件。這是 Google 搜尋的展示政策，不能反推所有網站問答都該刪除，也不能繼續拿早年的富結果規則做當前成效承諾。"
+            ],
+            [
+              "什麼問答應留在頁面？",
+              "保留讀者真的會問、正文未充分解釋的問題，答案寫明適用範圍、來源和可採取的下一步。不要把同一意思換十種說法湊 FAQ。多語網站還要確認每個語言版本的問題自然、對應該頁任務。"
+            ],
+            [
+              "JSON-LD 能提高 AI 引用嗎？",
+              "沒有可套用到本站的官方保證。未經核對的「引用機率增加一半」不應當成預測。搜尋收錄、自然展示、AI 回答引用及有效諮詢要分開記錄，才知道是內容帶來幫助還是只有標記增加。"
+            ],
+            [
+              "已有標記要全部移除嗎？",
+              "先看可見頁面是否確實有相同問答，答案是否仍正確。可維護有用的正文，並依當前搜尋功能決定是否保留標記。不要為了 Schema 編造評價、資格或無法證實的承諾。"
+            ],
+            [
+              "怎樣驗證問答的實際成效？",
+              "為頁面設定一個主要搜尋意圖，在 Search Console 觀察查詢、頁面、展示與點擊。抽樣 AI 回答時保存平台、地區、日期、完整問題及引用網址；再看是否產生真實諮詢。不出現 FAQ 富結果不是刪除有用正文的理由。"
+            ]
+          ],
+          "source_label": "Google Search Central：2026 年 FAQ 展示更新",
+          "related": [
+            [
+              "/zh-hant/method/",
+              "實施方法"
+            ],
+            [
+              "/zh-hant/articles/sitemap-vs-indexing/",
+              "索引檢查"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Does FAQPage Schema Still Produce Google FAQ Rich Results?",
+          "description": "A dated check of Google's 2026 FAQ rich-result retirement and what to do with useful question-and-answer content.",
+          "lead": "As of November 2026, Google no longer shows the FAQ rich result. Its Search Central changelog says the feature stopped appearing on May 7, 2026 and the documentation was removed in June. Real answers can still help readers, but adding FAQPage JSON-LD is not a credible promise of a rich result, higher ranking or AI citation.",
+          "sections": [
+            [
+              "What exactly did Google retire?",
+              "The May 2026 update deprecated the FAQ search appearance; a June entry removed the feature documentation. This concerns a Google Search presentation, not a ban on questions and answers on ordinary pages. A proposal based on the older government-and-health eligibility rule is now out of date."
+            ],
+            [
+              "When is a FAQ section useful?",
+              "Keep questions that visitors actually ask and that the main article has not answered clearly. State the conclusion, conditions, evidence and practical next action. Do not manufacture ten near-identical questions to reach a word quota. On multilingual pages, review each question for the local reader's task rather than copying phrases mechanically."
+            ],
+            [
+              "Will JSON-LD cause an AI citation?",
+              "Google gives no such guarantee, and an unsourced claim that citation odds rise by a fixed percentage cannot be applied to this site. Assess whether the page is accessible, factually useful and supported by evidence. Record organic visibility and AI answer citations separately."
+            ],
+            [
+              "Should existing markup be removed?",
+              "First compare the structured answers with the visible page and correct outdated claims. Helpful visible questions may remain even if a rich-result target disappears. Any retained markup should describe what readers can see; do not invent ratings, prices or qualifications simply to add more Schema."
+            ],
+            [
+              "How should the page be measured now?",
+              "Assign one primary search task per URL. Use Search Console queries, pages, impressions and clicks, then record real enquiries or other useful actions. For manual AI checks, save the full prompt, market, date and cited URL. A lack of FAQ rich appearance is not itself evidence that the answer has no value."
+            ]
+          ],
+          "source_label": "Google Search Central: 2026 FAQ feature changelog",
+          "related": [
+            [
+              "/en/method/",
+              "SEO method"
+            ],
+            [
+              "/en/articles/sitemap-vs-indexing/",
+              "Indexing checks"
+            ]
+          ]
+        },
+        "de": {
+          "title": "FAQPage-Schema 2026: Gibt es noch Google-FAQ-Rich-Results?",
+          "description": "Google hat die FAQ-Darstellung eingestellt; hilfreiche Fragen und Schema-Effekte sollten getrennt bewertet werden.",
+          "lead": "Seit Mai 2026 zeigt Google keine FAQ-Rich-Results mehr. Das Search-Central-Änderungsprotokoll nennt den 7. Mai als Enddatum und die Entfernung der Dokumentation im Juni. Echte Antworten können Lesern helfen; FAQPage-JSON-LD ist jedoch kein Versprechen für Sonderdarstellung, bessere Rankings oder KI-Zitate.",
+          "sections": [
+            [
+              "Was wurde eingestellt?",
+              "Der Eintrag vom Mai 2026 betrifft die FAQ-Darstellung in Google Search, der Eintrag vom Juni die zugehörige Dokumentation. Daraus folgt kein Verbot sichtbarer Fragen auf Websites. Angebote, die noch mit der früheren Einschränkung auf Behörden und Gesundheitsseiten werben, beschreiben nicht den aktuellen Funktionsstand."
+            ],
+            [
+              "Wann lohnt sich ein Fragenblock weiterhin?",
+              "Wenn Besucher eine konkrete, im Haupttext noch nicht beantwortete Frage stellen, schreiben Sie eine klare Antwort mit Bedingungen, Beleg und nächstem Schritt. Zehn umformulierte Versionen derselben Frage bringen keinen zusätzlichen Nutzen. Prüfen Sie Formulierungen jeder Sprache an ihrem jeweiligen Nutzerbedarf."
+            ],
+            [
+              "Erhöht JSON-LD die Chance auf KI-Zitate?",
+              "Dafür gibt es keine pauschale Google-Garantie. Eine unbestätigte Prozentzahl darf nicht als Prognose für 1688ex.com verwendet werden. Prüfen Sie Zugänglichkeit, Sachgehalt und Quellen und erfassen Sie organische Suchdaten getrennt von tatsächlich beobachteten KI-Verweisen."
+            ],
+            [
+              "Was tun mit bestehendem FAQ-Markup?",
+              "Vergleichen Sie strukturierte Antworten mit dem sichtbaren Inhalt und korrigieren Sie veraltete Aussagen. Hilfreiche Fragen dürfen bleiben, auch wenn die Rich-Darstellung entfällt. Verbleibende Markups müssen sichtbare Fakten beschreiben; erfundene Bewertungen und Qualifikationen sind keine Lösung."
+            ],
+            [
+              "Wie misst man den Nutzen?",
+              "Eine URL sollte eine Hauptaufgabe haben. Beobachten Sie in Search Console Suchanfragen, Seiten, Impressionen und Klicks sowie echte Anfragen. Für KI-Stichproben sichern Sie Wortlaut, Region, Datum und zitierte URL. Fehlende FAQ-Rich-Results sagen nichts allein über den Nutzwert der Antwort."
+            ]
+          ],
+          "source_label": "Google Search Central: FAQ-Änderungen 2026",
+          "related": [
+            [
+              "/de/method/",
+              "SEO-Methode"
+            ],
+            [
+              "/de/articles/sitemap-vs-indexing/",
+              "Indexierung prüfen"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "FAQPage構造化データでGoogleのFAQリッチリザルトは出ますか？",
+          "description": "2026年のGoogle公式更新に基づき、FAQ表示の終了と有用な質問文の役割を分けます。",
+          "lead": "2026年11月時点で、GoogleはFAQリッチリザルトを表示していません。Search Centralの更新履歴は5月7日から表示されなくなったこと、6月に関連文書を削除したことを記録しています。実際の疑問に答える文章は役立ちますが、FAQPageのJSON-LDだけで表示やAI引用は保証できません。",
+          "sections": [
+            [
+              "Googleは何を終了しましたか？",
+              "2026年5月の変更は検索結果でのFAQ表示、6月の変更は機能文書の削除です。ウェブページに質問と回答を書くこと自体を禁止したわけではありません。以前の「特定の公的・医療サイトだけ」という表示条件を現在の効果として案内しないようにします。"
+            ],
+            [
+              "質問欄はいつ有用ですか？",
+              "利用者が実際に尋ね、本文で十分に答えていない問いがある時です。結論、適用条件、根拠、次の行動を短く示します。同じ意味を十通りに言い換えて件数を増やさず、各言語で自然な質問になっているか見直します。"
+            ],
+            [
+              "JSON-LDでAIに引用されますか？",
+              "Googleによる一律の保証はありません。出典のない「引用率が何割増える」という数値を、このサイトの予測に使うべきではありません。取得可能性と独自の証拠を確認し、通常検索の表示とAI回答の引用を別々に記録します。"
+            ],
+            [
+              "既存のマークアップを消すべきですか？",
+              "まず構造化された回答が表示中の本文と一致するか、古い情報がないか調べます。役立つ質問の本文は残せます。マークアップを続ける場合も、画面にない評価、料金や資格を追加してはいけません。"
+            ],
+            [
+              "効果をどう測りますか？",
+              "一つのURLに主要な検索課題を一つ割り当て、Search Consoleでクエリ、ページ、表示回数とクリックを見ます。AI回答の抽出調査では質問文、地域、日付、引用URLを保存し、実際の問い合わせと分けて評価します。"
+            ]
+          ],
+          "source_label": "Google Search Central：2026年FAQ表示更新履歴",
+          "related": [
+            [
+              "/ja/method/",
+              "SEOの方法"
+            ],
+            [
+              "/ja/articles/sitemap-vs-indexing/",
+              "登録の確認"
+            ]
+          ]
+        },
+        "th": {
+          "title": "FAQPage Schema ยังทำให้ Google แสดง FAQ rich result ได้หรือไม่?",
+          "description": "อ่านบันทึกการเปลี่ยนแปลงของ Google ปี 2026 และแยกคำตอบที่เป็นประโยชน์ออกจากรูปแบบผลค้นหา",
+          "lead": "ณ พฤศจิกายน 2026 Google ไม่แสดง FAQ rich result แล้ว บันทึก Search Central ระบุว่ารูปแบบนี้หยุดแสดงตั้งแต่ 7 พฤษภาคม 2026 และถอดเอกสารประกอบในเดือนมิถุนายน คำถามกับคำตอบจริงยังช่วยผู้อ่านได้ แต่การเพิ่ม FAQPage JSON-LD ไม่รับประกันอันดับ รูปแบบพิเศษ หรือการถูก AI อ้างอิง",
+          "sections": [
+            [
+              "Google เปลี่ยนอะไรแน่?",
+              "รายการเดือนพฤษภาคม 2026 ยุติรูปแบบ FAQ ในผล Google Search และรายการเดือนมิถุนายนถอดเอกสารของฟีเจอร์ ไม่ใช่คำสั่งให้ลบคำถามทั้งหมดจากเว็บไซต์ คำแนะนำเก่าที่จำกัดรูปแบบนี้ไว้เฉพาะหน่วยงานรัฐและสุขภาพไม่ใช่สถานะปัจจุบัน"
+            ],
+            [
+              "ควรเก็บ FAQ แบบใด?",
+              "เก็บคำถามที่ผู้ใช้ถามจริงและเนื้อหาหลักยังไม่ตอบชัด ให้คำตอบพร้อมเงื่อนไข หลักฐาน และขั้นตอนต่อไป อย่าสร้างสิบคำถามที่พูดเรื่องเดียวกันเพื่อเพิ่มจำนวน สำหรับหน้าหลายภาษาให้ตรวจถ้อยคำให้เป็นธรรมชาติในแต่ละตลาด"
+            ],
+            [
+              "JSON-LD ทำให้ AI อ้างอิงมากขึ้นหรือไม่?",
+              "Google ไม่รับประกันผลเช่นนั้น และตัวเลขเพิ่มโอกาสอ้างอิงที่ไม่มีหลักฐานใช้ทำนายเว็บไซต์นี้ไม่ได้ ตรวจว่าหน้าเข้าถึงได้ มีข้อมูลเฉพาะและมีแหล่งอ้างอิง จากนั้นบันทึกการปรากฏในค้นหาปกติแยกจากการถูกอ้างอิงในคำตอบ AI"
+            ],
+            [
+              "ควรลบ markup เก่าทั้งหมดหรือ?",
+              "เทียบข้อมูลที่ทำเครื่องหมายไว้กับคำตอบที่ผู้ใช้เห็นและแก้ข้อความที่เก่า คำถามที่ช่วยผู้อ่านยังอยู่ได้แม้ไม่มีรูปแบบ rich result หากคง markup ต้องอธิบายเนื้อหาที่มองเห็นจริง ไม่สร้างรีวิว ราคา หรือคุณวุฒิขึ้นมา"
+            ],
+            [
+              "จะวัดผลอย่างไร?",
+              "ให้ URL หนึ่งมีงานค้นหาหลักหนึ่งเรื่อง ดู query, page, impression และ click ใน Search Console และดูการติดต่อจริง หากทดสอบคำตอบ AI ให้เก็บคำถามเต็ม ประเทศ วันที่ และ URL ที่ถูกอ้างอิง การไม่เห็น FAQ rich result ไม่ได้พิสูจน์ว่าเนื้อหาไม่มีคุณค่า"
+            ]
+          ],
+          "source_label": "Google Search Central: บันทึกการเปลี่ยนแปลง FAQ ปี 2026",
+          "related": [
+            [
+              "/th/method/",
+              "วิธีดำเนินงาน"
+            ],
+            [
+              "/th/articles/sitemap-vs-indexing/",
+              "ตรวจการจัดทำดัชนี"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "FAQPage Schema ainda gera resultados avançados de FAQ no Google?",
+          "description": "O registro oficial de 2026 separa o fim da exibição de FAQ da utilidade de perguntas reais para leitores.",
+          "lead": "Em novembro de 2026, o Google já não exibe resultados avançados de FAQ. O histórico do Search Central diz que a apresentação deixou de aparecer em 7 de maio de 2026 e que a documentação foi removida em junho. Respostas úteis ainda servem ao visitante, mas JSON-LD FAQPage não promete destaque, posição ou citação por IA.",
+          "sections": [
+            [
+              "O que o Google descontinuou?",
+              "A mudança de maio trata da apresentação de FAQ nos resultados de busca; a de junho removeu a documentação do recurso. Não é uma proibição de perguntas visíveis em páginas. A antiga regra de elegibilidade para órgãos públicos e sites de saúde já não descreve uma oportunidade atual de exibição."
+            ],
+            [
+              "Quando uma seção de perguntas vale a pena?",
+              "Quando há dúvidas reais que o artigo principal não respondeu. Dê uma conclusão, condições, fonte verificável e próximo passo. Não crie dez paráfrases da mesma dúvida para atingir uma meta de palavras. Revise a formulação conforme a tarefa do leitor de cada idioma."
+            ],
+            [
+              "JSON-LD garante citações por IA?",
+              "Não existe garantia geral do Google nem percentual confiável aplicável a este site. Verifique acesso, informação própria e fontes. Meça impressões e cliques da busca separadamente das citações observadas em respostas de IA e dos contatos comerciais."
+            ],
+            [
+              "O que fazer com marcação existente?",
+              "Compare as respostas estruturadas com o texto visível e corrija informações antigas. Perguntas que ajudam o visitante podem permanecer. Qualquer marcação mantida deve refletir o conteúdo real; avaliações, preços ou credenciais inventados não são solução."
+            ],
+            [
+              "Como acompanhar a utilidade?",
+              "Atribua uma tarefa principal a cada URL. Na Search Console, acompanhe consulta, página, impressões e cliques, além das consultas reais recebidas. Em amostras de IA, guarde pergunta completa, país, data e URL citada. A ausência de FAQ rich result não elimina o valor de uma resposta."
+            ]
+          ],
+          "source_label": "Google Search Central: atualizações de FAQ em 2026",
+          "related": [
+            [
+              "/pt-br/method/",
+              "Método SEO"
+            ],
+            [
+              "/pt-br/articles/sitemap-vs-indexing/",
+              "Verificar indexação"
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,603 @@
+{
+  "date": "2026-12-10",
+  "articles": {
+    "multilingual-publishing-pace-scaled-content-check": {
+      "source": "https://developers.google.com/search/docs/essentials/spam-policies",
+      "locales": {
+        "zh-hans": {
+          "title": "每天多语言发文会伤 SEO 吗？用两站 28 页发布记录检查",
+          "description": "把发布数量、独立意图、原始证据和复核结果分开看。",
+          "lead": "2026 年 12 月 9 日，psmt5.com 与 1688ex.com 各在七种语言发布两篇，共新增 28 个 URL。这个数字只说明发布工作量，不能证明内容有用、已收录或排名改善。Google 关注的是为操纵搜索排名而大规模生成、缺乏价值的内容；是否属于此类，不能仅凭每天的篇数判断。",
+          "sections": [
+            [
+              "28 个 URL 是否等于 28 个新问题？",
+              "不等于。上一批实际是两站各两个主题，再按七种语言编写。盘点时要同时记录主题家族、各市场真实问法和页面新增信息，避免把翻译数量当作选题数量。"
+            ],
+            [
+              "什么情况需要停下而非继续扩量？",
+              "如果一页只是换标题、替换语言标签、重复前一天的答案，或没有可核实的来源与用户任务，就不应为了完成配额上线。自动化可以帮检查链接，不能代替编辑判断。"
+            ],
+            [
+              "原始证据如何进入每篇文章？",
+              "psmt5 的技术文章应核对官方平台文档与交付版本；1688ex 的方法文章应写明本人实测的日期、URL、操作与结果。第三方截图只作带出处的材料，不冒充自测收益。"
+            ],
+            [
+              "多语言是不是直接翻译就够了？",
+              "相同产品事实可以有对应语言版本，但标题、术语、示例与下一步应适合当地读者。语言页若只机械替词、主内容仍是另一语言，可能满足不了该市场的搜索意图。"
+            ],
+            [
+              "下一轮看什么指标？",
+              "逐页看 Search Console 的索引、实际查询和点击，并追踪有用咨询；同时做母语审校和内容重复检查。若数据少，先保留清楚的台账，不能把已发布数量写成自然流量成果。"
+            ]
+          ],
+          "source_label": "Google Search Central：垃圾内容政策",
+          "related": [
+            [
+              "/zh-hans/method/",
+              "实施方法"
+            ],
+            [
+              "/zh-hans/cases/psmt5/",
+              "磐石案例"
+            ],
+            [
+              "/zh-hans/articles/new-search-console-small-data/",
+              "收录基线"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "每天多語發文會傷 SEO 嗎？兩站 28 頁的編輯檢查",
+          "description": "不要用網址數量代替獨立問題與可核實內容。",
+          "lead": "2026 年 12 月 9 日，psmt5.com 和 1688ex.com 各以七種語言發佈兩篇，合計 28 個網址。這只是工作量，不是收錄、排名或實際需求的證明。Google 所稱的大量內容濫用，涉及以操縱排名為主、對讀者缺少價值的內容；不能只憑每日篇數判定。",
+          "sections": [
+            [
+              "28 個網址就是 28 個題目？",
+              "不是。上一批是每站兩組主題，再做七語編輯。應另外記錄主題家族、各地實際問法與每版獨有資訊，免得把翻譯頁當成全新研究。"
+            ],
+            [
+              "什麼時候該暫停上線？",
+              "若頁面只是更換日期、標題或語言標記，與既有答案沒有實質差異，或缺少來源與讀者任務，就不應為湊篇數發佈。程式可驗鏈結，不能代替編輯審查。"
+            ],
+            [
+              "原始證據應放在哪？",
+              "磐石技術頁核對官方文件與交付版本；1688ex 方法頁交代親自測試的網址、日期、操作和結果。第三方圖片要保留出處與限制，不能改稱本站實測績效。"
+            ],
+            [
+              "翻譯完成就算在地化？",
+              "共同事實可有語言對應頁，但標題、術語、例子和下一步要適合當地讀者。主內容仍是外語或只替換少量詞，可能回答不了目標市場的問題。"
+            ],
+            [
+              "怎麼觀察下一批？",
+              "逐頁看 Search Console 索引、真實查詢、點擊及有效諮詢，同時做母語審校與相似內容檢查。沒有足夠資料時，只記錄發佈，別宣稱流量成效。"
+            ]
+          ],
+          "source_label": "Google Search Central：垃圾內容政策",
+          "related": [
+            [
+              "/zh-hant/method/",
+              "實施方法"
+            ],
+            [
+              "/zh-hant/cases/psmt5/",
+              "磐石案例"
+            ],
+            [
+              "/zh-hant/articles/new-search-console-small-data/",
+              "收錄基線"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Can Daily Multilingual Publishing Hurt SEO? Audit the 28-URL Batch",
+          "description": "Review distinct intent, source evidence and reader value before treating output as progress.",
+          "lead": "On December 9, 2026, psmt5.com and 1688ex.com each published two pieces in seven languages, adding 28 URLs. That measures output, not usefulness, indexing or ranking. Google's scaled content abuse policy concerns content produced at scale primarily to manipulate search rankings without helping users. A daily URL count alone neither proves nor rules out that problem.",
+          "sections": [
+            [
+              "Are 28 URLs the same as 28 new questions?",
+              "No. The previous batch had two topic families per site, then seven edited language editions. Track the underlying question, local phrasing and evidence added by each edition separately from the URL total."
+            ],
+            [
+              "When should an article be held?",
+              "Hold a page that only changes a date, swaps a keyword, repeats yesterday's answer or lacks a verifiable source and user task. Automation can check URLs and metadata; an editor must decide whether the article adds useful information."
+            ],
+            [
+              "What evidence belongs in each site?",
+              "PSMT5 platform guidance should be checked against original MetaTrader documentation and delivered product facts. A 1688ex method case should state what was tested, on which URL and date, and what was observed. Credit third-party screenshots without calling them audited results."
+            ],
+            [
+              "Is translation alone enough for another market?",
+              "Shared facts can have corresponding language URLs, but search phrasing, terms, examples and next actions should make sense locally. A page with mostly foreign-language main content or token substitution may miss that audience's question."
+            ],
+            [
+              "What would show real progress?",
+              "Review page indexing, actual queries, clicks and qualified enquiries in Search Console, alongside native-language and duplication review. When data is sparse, preserve the publication ledger and avoid calling URL growth an organic-search win."
+            ]
+          ],
+          "source_label": "Google Search Central: spam policies",
+          "related": [
+            [
+              "/en/method/",
+              "Method"
+            ],
+            [
+              "/en/cases/psmt5/",
+              "Panshi case"
+            ],
+            [
+              "/en/articles/new-search-console-small-data/",
+              "Index baseline"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Schadet tägliches Publizieren in vielen Sprachen der SEO? 28 URLs geprüft",
+          "description": "Menge von eigenständiger Frage, Belegen und Nutzen unterscheiden.",
+          "lead": "Am 9. Dezember 2026 veröffentlichten psmt5.com und 1688ex.com je zwei Beiträge in sieben Sprachen: 28 neue URLs. Das misst Arbeit, nicht Indexierung oder Ranking. Googles Richtlinie zu massenhaft erzeugten Inhalten betrifft vor allem Seiten, die Suchergebnisse manipulieren sollen und Nutzern wenig bieten. Die tägliche Zahl allein belegt keinen Verstoß und keinen Erfolg.",
+          "sections": [
+            [
+              "Sind 28 URLs auch 28 neue Fragen?",
+              "Nein. Die letzte Serie hatte je Website zwei Themenfamilien mit sieben sprachlich bearbeiteten Fassungen. Thema, lokale Suchformulierung und neue Belege getrennt von der URL-Zahl protokollieren."
+            ],
+            [
+              "Wann sollte ein Text nicht online gehen?",
+              "Wenn nur Datum oder Schlüsselwort ausgetauscht wird, die Antwort bereits vorliegt oder eine überprüfbare Quelle und klare Leseraufgabe fehlen. Automatische Linktests ersetzen keine redaktionelle Entscheidung."
+            ],
+            [
+              "Welche Eigenbelege braucht die Seite?",
+              "PSMT5 sollte Plattformdokumente und echte Produktversionen prüfen; 1688ex eigene Test-URL, Datum, Vorgehen und Ergebnis nennen. Fremde Ertragsbilder bleiben zugeschriebene Quellen, nicht eigene geprüfte Resultate."
+            ],
+            [
+              "Reicht eine Übersetzung?",
+              "Gemeinsame Fakten können Sprachversionen haben. Überschrift, Fachbegriffe, Beispiele und nächster Schritt müssen aber für deutsche Leser verständlich sein; ein fremdsprachiger Haupttext verfehlt den Zweck."
+            ],
+            [
+              "Woran erkennt man Fortschritt?",
+              "Tatsächliche Indexierung, Suchanfragen, Klicks und qualifizierte Kontakte prüfen, dazu Muttersprachler- und Dublettenprüfung. Bei wenigen Daten nur die Veröffentlichung, keinen Rankinggewinn, dokumentieren."
+            ]
+          ],
+          "source_label": "Google Search Central: Spamrichtlinien",
+          "related": [
+            [
+              "/de/method/",
+              "Methode"
+            ],
+            [
+              "/de/cases/psmt5/",
+              "Panshi-Fall"
+            ],
+            [
+              "/de/articles/new-search-console-small-data/",
+              "Index-Basis"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "多言語で毎日記事を増やすとSEOに悪い？28 URLの公開を点検",
+          "description": "公開量と独立した問い、根拠、読者の役立ちを分けて測る。",
+          "lead": "2026年12月9日、psmt5.comと1688ex.comは各7言語に2本ずつ公開し、計28 URLが増えました。これは作業量で、Googleへの登録や順位改善を示しません。Googleの大量生成コンテンツ規定は、主に順位操作を狙い、読者に価値が乏しい場合を対象とします。日々の本数だけでは判定できません。",
+          "sections": [
+            [
+              "28 URLは28の新しい問い？",
+              "違います。前回は各サイトに二つの主題があり、それぞれを7言語で編集しました。元の問い、各市場の言い方、言語版で増えた証拠をURL数と別に記録します。"
+            ],
+            [
+              "公開を止めるべき条件は？",
+              "日付や語句だけを変え、既存の回答を繰り返すページ、根拠や利用者の課題がないページは本数のために出さないことです。自動チェックは編集判断の代わりになりません。"
+            ],
+            [
+              "固有の証拠はどう示す？",
+              "PSMT5はMetaTraderの一次資料と納品版を確認し、1688exは実際に調べたURL、日付、手順、結果を書きます。他社の画像を自社で監査した収益と呼びません。"
+            ],
+            [
+              "翻訳だけで現地向けになる？",
+              "共通事実を言語版にすることはできますが、見出し、用語、例、次の行動は読者に合わせます。本文が別言語のままなら日本語の検索意図に応えられません。"
+            ],
+            [
+              "次回は何を測る？",
+              "Search Consoleの登録、実際の検索語、クリック、適切な問い合わせを追い、母語の校正と重複確認を行います。データが少ない間は公開数を成果と呼びません。"
+            ]
+          ],
+          "source_label": "Google Search Central：スパムに関するポリシー",
+          "related": [
+            [
+              "/ja/method/",
+              "方法"
+            ],
+            [
+              "/ja/cases/psmt5/",
+              "Panshi事例"
+            ],
+            [
+              "/ja/articles/new-search-console-small-data/",
+              "登録状況"
+            ]
+          ]
+        },
+        "th": {
+          "title": "ลงบทความหลายภาษาทุกวันทำร้าย SEO ไหม? ตรวจชุด 28 URL",
+          "description": "แยกจำนวนหน้าออกจากคำถามใหม่ หลักฐาน และประโยชน์ต่อผู้อ่าน",
+          "lead": "วันที่ 9 ธันวาคม 2026 psmt5.com และ 1688ex.com เผยแพร่แห่งละสองบทความในเจ็ดภาษา รวม 28 URL ตัวเลขนี้บอกปริมาณงาน ไม่ยืนยันว่าถูกจัดทำดัชนีหรืออันดับดีขึ้น นโยบาย Google เรื่องเนื้อหาจำนวนมากมุ่งที่เนื้อหาซึ่งทำเพื่อจัดการอันดับเป็นหลักและไม่ช่วยผู้ใช้ จำนวนต่อวันอย่างเดียวตัดสินไม่ได้",
+          "sections": [
+            [
+              "28 URL คือ 28 คำถามใหม่หรือไม่?",
+              "ไม่ใช่ ชุดก่อนมีสองกลุ่มหัวข้อต่อเว็บไซต์ แล้วเรียบเรียงเป็นเจ็ดภาษา ต้องนับคำถามต้นฉบับ วิธีถามในแต่ละตลาด และหลักฐานที่เพิ่มแยกจากจำนวน URL"
+            ],
+            [
+              "เมื่อใดควรชะลอเผยแพร่?",
+              "หากหน้าเปลี่ยนเพียงวันที่ คำค้น หรือพูดคำตอบเดิมโดยไม่มีแหล่งตรวจสอบและงานที่ผู้อ่านต้องทำ ไม่ควรลงเพื่อให้ครบโควตา ระบบอัตโนมัติตรวจลิงก์ได้ แต่ตัดสินคุณค่าบทความแทนคนไม่ได้"
+            ],
+            [
+              "หลักฐานเฉพาะเว็บไซต์ควรเป็นอะไร?",
+              "บทความ PSMT5 ควรตรวจเอกสาร MetaTrader ต้นทางและรุ่นผลิตภัณฑ์จริง ส่วน 1688ex ควรระบุ URL วันที่ ขั้นตอน และผลที่ผู้เขียนทดสอบเอง ภาพจากบุคคลที่สามต้องระบุที่มา"
+            ],
+            [
+              "แปลอย่างเดียวเพียงพอไหม?",
+              "ข้อเท็จจริงร่วมกันมีหน้าคู่ภาษาได้ แต่หัวข้อศัพท์ ตัวอย่าง และขั้นถัดไปควรเหมาะคนท้องถิ่น เนื้อหาหลักที่ยังเป็นอีกภาษาอาจไม่ตอบสิ่งที่ตลาดนั้นถาม"
+            ],
+            [
+              "รอบถัดไปวัดอย่างไร?",
+              "ดูการจัดทำดัชนี คำค้นจริง คลิก และคำปรึกษาที่เกี่ยวข้องใน Search Console พร้อมตรวจภาษาและความซ้ำ เมื่อข้อมูลยังน้อยให้รายงานว่าเผยแพร่แล้วเท่านั้น"
+            ]
+          ],
+          "source_label": "Google Search Central: นโยบายสแปม",
+          "related": [
+            [
+              "/th/method/",
+              "วิธีทำงาน"
+            ],
+            [
+              "/th/cases/psmt5/",
+              "กรณี Panshi"
+            ],
+            [
+              "/th/articles/new-search-console-small-data/",
+              "ข้อมูลดัชนี"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Publicar diariamente em sete idiomas prejudica o SEO? Auditoria de 28 URLs",
+          "description": "Separar produção, intenção distinta, evidência e utilidade antes de declarar avanço.",
+          "lead": "Em 9 de dezembro de 2026, psmt5.com e 1688ex.com publicaram dois textos cada em sete idiomas: 28 URLs. Isso mede produção, não indexação nem melhora de posição. A política do Google sobre abuso de conteúdo em escala trata de material criado sobretudo para manipular rankings sem ajudar pessoas. O número diário isolado não prova infração nem sucesso.",
+          "sections": [
+            [
+              "28 URLs equivalem a 28 perguntas inéditas?",
+              "Não. A leva anterior tinha dois temas por site, cada um editado em sete línguas. Registre pergunta central, forma local de pesquisa e evidência acrescentada por versão separadamente da contagem de URLs."
+            ],
+            [
+              "Quando segurar uma publicação?",
+              "Se a página só troca data ou palavra-chave, repete a resposta anterior ou carece de fonte verificável e tarefa clara, não a publique para cumprir meta. Automação testa links; avaliação editorial exige leitura."
+            ],
+            [
+              "Que evidências cabem em cada site?",
+              "PSMT5 deve conferir documentos originais do MetaTrader e fatos da versão entregue. 1688ex deve informar URL, data, procedimento e resultado de seus próprios testes. Imagem de terceiro não vira resultado auditado pelo autor."
+            ],
+            [
+              "Tradução basta para outro mercado?",
+              "Fatos comuns podem ter versões correspondentes, mas pergunta, termos, exemplos e próximo passo precisam fazer sentido no Brasil. Corpo em outro idioma ou simples troca de palavras pode não responder à busca local."
+            ],
+            [
+              "O que indica progresso real?",
+              "Acompanhe indexação, consultas, cliques e contatos qualificados no Search Console, além de revisão por falante nativo e checagem de duplicidade. Com poucos dados, registre publicação sem afirmar ganho orgânico."
+            ]
+          ],
+          "source_label": "Google Search Central: políticas de spam",
+          "related": [
+            [
+              "/pt-br/method/",
+              "Método"
+            ],
+            [
+              "/pt-br/cases/psmt5/",
+              "Caso Panshi"
+            ],
+            [
+              "/pt-br/articles/new-search-console-small-data/",
+              "Base de indexação"
+            ]
+          ]
+        }
+      }
+    },
+    "mobile-first-content-parity-84-layout-check": {
+      "source": "https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing",
+      "locales": {
+        "zh-hans": {
+          "title": "桌面正常不等于移动端可收录：两站 84 组页面检查",
+          "description": "说明响应式排版检查能证明什么，还要核对手机端主内容。",
+          "lead": "2026 年 12 月 9 日的发布前检查中，两站新增 28 篇文章分别在 320、390、1440 像素视口打开，共 84 组；检查了 HTTP 状态、唯一 H1、横向溢出与页面脚本报错。全部通过只说明这些测试条件下的布局正常，不能证明 Google 手机爬虫已经抓取、索引或正确理解全部内容。",
+          "sections": [
+            [
+              "为什么手机内容比桌面截图重要？",
+              "Google 主要用网站的移动版本做索引。若小屏隐藏了关键答案、证据或来源，桌面版再完整也不能替代移动版。响应式同一 URL 有利于减少版本差异，但仍需检查实际渲染。"
+            ],
+            [
+              "84 组自动化具体查了什么？",
+              "脚本以 320、390、1440 像素载入每个新 URL，确认响应 200、主内容只有一个 H1、页面没有超出视口的横向滚动，也没有捕获到运行时脚本错误。它没有给可读性或内容价值打分。"
+            ],
+            [
+              "还应人工检查什么？",
+              "在真实手机或设备模拟中看正文顺序、字体、表格滚动、图片替代文字、链接触控、语言切换和 Telegram 按钮是否遮挡内容。特别核对风险说明和来源链接没有被折叠或移除。"
+            ],
+            [
+              "手机和桌面应保持哪些信息一致？",
+              "两端应有同一篇文章的主要答案、标题、可核实来源、内部链接和适用语言。不能只在桌面端给出完整解释，手机端留下广告或简短摘要。"
+            ],
+            [
+              "如何知道 Google 实际看到什么？",
+              "对重点 URL 用 Search Console 网址检查的实时测试看渲染 HTML 与截图，再结合网页索引及查询报告。84 组布局通过是发布 QA 证据，不是搜索排名或收录证明。"
+            ]
+          ],
+          "source_label": "Google Search Central：移动优先索引最佳实践",
+          "related": [
+            [
+              "/zh-hans/method/",
+              "实施方法"
+            ],
+            [
+              "/zh-hans/cases/psmt5/",
+              "磐石案例"
+            ],
+            [
+              "/zh-hans/articles/new-search-console-small-data/",
+              "收录基线"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "桌面正常不代表手機可收錄：兩站 84 組排版檢查",
+          "description": "區分版面自動化結果與 Google 實際看到的主內容。",
+          "lead": "2026 年 12 月 9 日發佈前，兩站 28 篇新文章在 320、390、1440 像素視窗各檢查一次，共 84 組。測了狀態碼、唯一 H1、橫向溢出及腳本錯誤。通過只證明當時測試條件下的版面正常，並非手機版已被 Google 抓取或編入索引。",
+          "sections": [
+            [
+              "為何要看手機版的主要內容？",
+              "Google 主要使用網站的行動版本建立索引。若小畫面拿掉答案、資料來源或限制，桌面內容不能替代。共用響應式網址可減少差異，仍須檢查渲染。"
+            ],
+            [
+              "84 組檢查包含什麼？",
+              "腳本依三種視窗寬度載入每個新網址，要求 HTTP 200、主內容一個 H1、沒有橫向超出及運行時腳本錯誤。它並未判斷字級是否舒適或答案是否有用。"
+            ],
+            [
+              "人工還要看哪些地方？",
+              "在手機查看閱讀順序、字體、表格、圖片替代文字、觸控連結、語言切換及 Telegram 按鈕是否遮住正文。風險與引用資料不能只在桌面可見。"
+            ],
+            [
+              "兩端需要保留哪些相同資訊？",
+              "主答案、標題、可核對來源、內部連結與頁面語言應一致。不能讓手機只剩廣告和摘要，完整解答卻藏在桌面。"
+            ],
+            [
+              "Google 真正看到了什麼？",
+              "對重點網址使用 Search Console 即時測試查看渲染頁與截圖，再結合索引及查詢報告。版面通過不是排名或收錄證據。"
+            ]
+          ],
+          "source_label": "Google Search Central：行動版優先索引",
+          "related": [
+            [
+              "/zh-hant/method/",
+              "實施方法"
+            ],
+            [
+              "/zh-hant/cases/psmt5/",
+              "磐石案例"
+            ],
+            [
+              "/zh-hant/articles/new-search-console-small-data/",
+              "收錄基線"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Desktop Looks Fine, but Is Mobile Content Complete? The 84-Layout Check",
+          "description": "Separate responsive layout QA from Google's mobile indexing and content parity.",
+          "lead": "Before the December 9, 2026 release, 28 new articles across two sites were opened at viewport widths of 320, 390 and 1440 pixels: 84 cases. The checks covered HTTP response, a single main H1, horizontal overflow and runtime page errors. Passing them establishes layout behavior under those conditions, not that Google has crawled, indexed or understood the mobile content.",
+          "sections": [
+            [
+              "Why does mobile main content matter?",
+              "Google predominantly uses the mobile version for indexing. If a narrow layout hides the answer, source or limitation, a complete desktop rendering cannot compensate. A responsive shared URL reduces version drift but still needs rendered-content checks."
+            ],
+            [
+              "What did the 84 automated cases test?",
+              "For each new URL the script loaded three widths, required a 200 response and one main H1, and detected horizontal page overflow and JavaScript exceptions. It did not score readability, touch comfort or the usefulness of the answer."
+            ],
+            [
+              "What still needs a human review?",
+              "On a phone or device emulator, examine reading order, text size, table scrolling, image alt text, touchable links, language switching and whether the Telegram control covers content. Risk and source notes must remain readable."
+            ],
+            [
+              "What should match across mobile and desktop?",
+              "Keep the main answer, heading, attributable source, relevant internal links and language coherent on both. A mobile page consisting mainly of an ad and short teaser while the explanation stays desktop-only fails the user."
+            ],
+            [
+              "How can Google's view be inspected?",
+              "Use Search Console's live URL test for priority pages and compare the rendered HTML and screenshot with index and query reports. The 84 layout passes are release QA evidence, not indexing or ranking evidence."
+            ]
+          ],
+          "source_label": "Google Search Central: mobile-first indexing best practices",
+          "related": [
+            [
+              "/en/method/",
+              "Method"
+            ],
+            [
+              "/en/cases/psmt5/",
+              "Panshi case"
+            ],
+            [
+              "/en/articles/new-search-console-small-data/",
+              "Index baseline"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Desktop sieht gut aus: Ist der mobile Inhalt vollständig? 84 Layouttests",
+          "description": "Responsive QA von Googles mobilem Index und inhaltlicher Gleichwertigkeit trennen.",
+          "lead": "Vor der Veröffentlichung am 9. Dezember 2026 wurden 28 neue Artikel auf zwei Websites bei 320, 390 und 1440 Pixel Breite geöffnet: 84 Fälle. Geprüft wurden HTTP-Status, eine H1 im Hauptinhalt, horizontales Überlaufen und JavaScript-Fehler. Das belegt nur das Verhalten unter diesen Bedingungen, nicht Crawling, Indexierung oder Verständnis durch Google.",
+          "sections": [
+            [
+              "Warum ist mobiler Hauptinhalt wichtig?",
+              "Google nutzt überwiegend die mobile Version für die Indexierung. Wenn Antwort, Quelle oder Einschränkung auf kleinen Bildschirmen fehlen, hilft eine vollständige Desktop-Ansicht nicht. Ein gemeinsamer responsiver URL vermindert Abweichungen, ersetzt aber keine Inhaltsprüfung."
+            ],
+            [
+              "Was prüften die 84 Fälle?",
+              "Jede neue URL wurde bei drei Breiten geladen; verlangt wurden Antwort 200, genau eine Haupt-H1, kein horizontales Scrollen über die Seite und keine Laufzeitfehler. Lesbarkeit und Antwortqualität wurden nicht bewertet."
+            ],
+            [
+              "Was muss ein Mensch zusätzlich ansehen?",
+              "Auf Gerät oder Emulator Lesereihenfolge, Schriftgröße, Tabellen, Alt-Text, berührbare Links, Sprachwechsel und Überlagerung durch Telegram-Elemente prüfen. Risiko- und Quellenhinweise müssen sichtbar bleiben."
+            ],
+            [
+              "Welche Inhalte müssen gleichwertig sein?",
+              "Antwort, Überschrift, belegbare Quelle, sinnvolle interne Links und Sprache sollen mobil wie auf Desktop erhalten bleiben. Mobil nur Werbung und Teaser zu zeigen, hilft Lesern nicht."
+            ],
+            [
+              "Wie prüft man Googles Darstellung?",
+              "Für wichtige URLs den Live-Test in Search Console mit gerendertem HTML und Screenshot nutzen und danach Index- und Suchdaten betrachten. Layouttests sind keine Rankingnachweise."
+            ]
+          ],
+          "source_label": "Google Search Central: Mobile-First-Indexierung",
+          "related": [
+            [
+              "/de/method/",
+              "Methode"
+            ],
+            [
+              "/de/cases/psmt5/",
+              "Panshi-Fall"
+            ],
+            [
+              "/de/articles/new-search-console-small-data/",
+              "Index-Basis"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "デスクトップで正常でもモバイル本文は十分？84件の表示確認",
+          "description": "レスポンシブ検査とGoogleのモバイル索引を分けて評価する。",
+          "lead": "2026年12月9日の公開前に、両サイトの新規28記事を幅320、390、1440ピクセルで開き、計84件を検査しました。HTTP応答、本文のH1が一つか、横はみ出し、実行時エラーを確認しました。合格はその条件で表示が保たれたことだけを示し、Googleが取得・登録した証拠ではありません。",
+          "sections": [
+            [
+              "なぜスマホの本文が重要？",
+              "Googleは主にモバイル版を索引に使います。狭い画面で答えや出典、注意点を消してしまえば、デスクトップの完全版は補えません。同一URLのレスポンシブ表示でも実際の描画を確認します。"
+            ],
+            [
+              "84件で何を確認した？",
+              "新しい各URLを三つの幅で開き、応答200、本文にH1が一つ、画面全体の横スクロールなし、JavaScript例外なしを確認しました。読みやすさや内容の価値は採点していません。"
+            ],
+            [
+              "人が追加で見るところは？",
+              "端末やエミュレーターで読む順序、文字サイズ、表のスクロール、画像のalt、リンクのタップ、言語切替とTelegram表示の重なりを見ます。リスクと出典を隠さないことが重要です。"
+            ],
+            [
+              "両画面に残すべき情報は？",
+              "中心の回答、見出し、確認できる出典、関連リンクとページ言語を一致させます。スマホ側が広告と短い要約だけなら、読者の課題は解決しません。"
+            ],
+            [
+              "Googleが見た状態はどう調べる？",
+              "重要なURLをSearch Consoleのライブテストにかけ、描画HTMLと画面を索引・検索語データと照合します。84件の表示合格は公開時のQAです。"
+            ]
+          ],
+          "source_label": "Google Search Central：モバイルファーストインデックス",
+          "related": [
+            [
+              "/ja/method/",
+              "方法"
+            ],
+            [
+              "/ja/cases/psmt5/",
+              "Panshi事例"
+            ],
+            [
+              "/ja/articles/new-search-console-small-data/",
+              "登録状況"
+            ]
+          ]
+        },
+        "th": {
+          "title": "หน้าเดสก์ท็อปดูดี แต่เนื้อหามือถือครบไหม? ตรวจ 84 รูปแบบ",
+          "description": "แยกการทดสอบเลย์เอาต์ออกจากการจัดทำดัชนีบนมือถือของ Google",
+          "lead": "ก่อนเผยแพร่วันที่ 9 ธันวาคม 2026 บทความใหม่ 28 หน้าในสองเว็บไซต์ถูกเปิดที่ความกว้าง 320, 390 และ 1440 พิกเซล รวม 84 กรณี ตรวจรหัส HTTP, H1 หนึ่งรายการในเนื้อหาหลัก, การล้นแนวนอน และข้อผิดพลาดสคริปต์ การผ่านแสดงเพียงพฤติกรรมภายใต้เงื่อนไขนั้น ไม่ใช่หลักฐานว่า Google รวบรวมหรือจัดทำดัชนีแล้ว",
+          "sections": [
+            [
+              "ทำไมเนื้อหาหลักบนมือถือจึงสำคัญ?",
+              "Google ใช้เวอร์ชันมือถือเป็นหลักในการจัดทำดัชนี หากหน้าจอเล็กซ่อนคำตอบ แหล่งที่มา หรือข้อจำกัด หน้าเดสก์ท็อปที่ครบก็ชดเชยไม่ได้ URL แบบตอบสนองร่วมกันช่วยลดความต่างแต่ยังต้องดูหน้าที่เรนเดอร์จริง"
+            ],
+            [
+              "84 กรณีทดสอบอะไร?",
+              "สคริปต์เปิด URL ใหม่ทุกหน้าที่สามความกว้าง ตรวจว่าได้ 200 มี H1 หลักหนึ่งจุด ไม่มีหน้าเลื่อนล้นแนวนอน และไม่มี JavaScript error ไม่ได้ให้คะแนนความอ่านง่ายหรือความเป็นประโยชน์"
+            ],
+            [
+              "คนควรตรวจเพิ่มอะไร?",
+              "ดูบนมือถือหรือตัวจำลอง ทั้งลำดับการอ่าน ขนาดตัวอักษร ตาราง alt ของภาพ พื้นที่กดลิงก์ สลับภาษา และปุ่ม Telegram ว่าบังเนื้อหาหรือไม่ คำเตือนความเสี่ยงและแหล่งอ้างอิงต้องยังอ่านได้"
+            ],
+            [
+              "มือถือและเดสก์ท็อปควรมีอะไรตรงกัน?",
+              "คำตอบหลัก หัวเรื่อง แหล่งตรวจสอบ ลิงก์ภายใน และภาษาของหน้า ควรคงอยู่ทั้งสองแบบ อย่าให้มือถือเหลือแค่โฆษณากับบทนำ"
+            ],
+            [
+              "ดูสิ่งที่ Google เห็นอย่างไร?",
+              "ใช้การทดสอบ URL แบบสดใน Search Console กับหน้าสำคัญ เปรียบเทียบ HTML ที่เรนเดอร์และภาพกับรายงานดัชนีและคำค้น ผลผ่านด้านเลย์เอาต์ไม่ใช่ผลอันดับ"
+            ]
+          ],
+          "source_label": "Google Search Central: การจัดทำดัชนีแบบมือถือเป็นหลัก",
+          "related": [
+            [
+              "/th/method/",
+              "วิธีทำงาน"
+            ],
+            [
+              "/th/cases/psmt5/",
+              "กรณี Panshi"
+            ],
+            [
+              "/th/articles/new-search-console-small-data/",
+              "ข้อมูลดัชนี"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Desktop parece bom, mas o conteúdo móvel está completo? 84 testes",
+          "description": "Separar QA de layout da indexação mobile e da paridade de conteúdo.",
+          "lead": "Antes da publicação de 9 de dezembro de 2026, 28 artigos novos dos dois sites foram abertos em 320, 390 e 1440 pixels: 84 casos. O teste observou HTTP, um H1 principal, rolagem horizontal e erros de execução. Passar nesses critérios comprova o layout nessas condições, não que o Google rastreou, indexou ou entendeu a versão móvel.",
+          "sections": [
+            [
+              "Por que o corpo no celular importa?",
+              "O Google usa predominantemente a versão móvel para indexar. Se a tela menor esconder resposta, fonte ou limites, o desktop completo não substitui o conteúdo ausente. URL responsiva compartilhada reduz divergência, mas ainda requer inspeção renderizada."
+            ],
+            [
+              "O que os 84 casos verificaram?",
+              "Cada URL novo foi carregado nas três larguras, exigindo 200, um H1 no conteúdo principal, ausência de transbordamento horizontal e de exceções JavaScript. O script não avaliou legibilidade, conforto do toque ou valor da resposta."
+            ],
+            [
+              "O que precisa de revisão humana?",
+              "No celular ou emulador, observe ordem de leitura, tamanho de texto, tabelas, alt de imagens, links tocáveis, troca de idioma e se o botão Telegram encobre o artigo. Fontes e avisos de risco precisam continuar acessíveis."
+            ],
+            [
+              "O que deve ser equivalente nas duas telas?",
+              "Resposta principal, título, fonte verificável, links internos relevantes e idioma devem permanecer coerentes. Um celular com apenas publicidade e resumo não resolve a tarefa do leitor."
+            ],
+            [
+              "Como saber o que o Google viu?",
+              "Use o teste de URL ao vivo no Search Console para páginas prioritárias, compare HTML renderizado e captura com relatórios de índice e consultas. Os 84 testes são evidência de QA, não de ranking."
+            ]
+          ],
+          "source_label": "Google Search Central: boas práticas mobile-first",
+          "related": [
+            [
+              "/pt-br/method/",
+              "Método"
+            ],
+            [
+              "/pt-br/cases/psmt5/",
+              "Caso Panshi"
+            ],
+            [
+              "/pt-br/articles/new-search-console-small-data/",
+              "Base de indexação"
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,603 @@
+{
+  "date": "2026-12-08",
+  "articles": {
+    "thin-third-party-ea-pages-noindex": {
+      "source": "https://developers.google.com/search/docs/crawling-indexing/block-indexing",
+      "locales": {
+        "zh-hans": {
+          "title": "第三方 EA 资料页为什么暂不收录？磐石目录的 noindex 判断",
+          "description": "区分可供用户查阅的来源资料与值得进入搜索的独立页面。",
+          "lead": "磐石 EA 目录中的部分第三方产品详情页只有原名、来源与有限图片，当前设为 noindex；带有方法说明和来源对照的目录指南仍可被索引。2026 年 12 月 8 日复核时，二者的处理不同。noindex 是编辑决策，不是对第三方产品质量或收益的评价。",
+          "sections": [
+            [
+              "哪些页面暂不开放索引？",
+              "仅转载名称、少量参数或宣传图，缺乏可核验的策略说明与独立分析的第三方详情页，先供目录导航使用。来源对照指南有自己的解释与比较，因此不能把整个目录一概设为 noindex。"
+            ],
+            [
+              "noindex 与 robots.txt 有什么区别？",
+              "Google 需要抓取页面才能看到 HTML 中的 noindex 指令。若同时用 robots.txt 阻断抓取，搜索系统可能无法读取该指令；页面是否实际移出结果还要观察 Search Console。"
+            ],
+            [
+              "什么时候重新评估详情页？",
+              "补齐原始来源、图片出处、适用平台与品种、可验证的功能边界、更新日期和有用的独立说明后再逐页审核。解除 noindex 不是收录或排名保证。"
+            ],
+            [
+              "如何避免误导购买者？",
+              "保留第三方产品原名和原站链接，不把目录项目说成磐石自有 EA 或七天免费试用产品。绩效宣传图只按来源材料标注，不能转述为本站审计收益。"
+            ],
+            [
+              "发布后怎样验证？",
+              "检查页面源代码或响应头中的 robots 指令，确认页面能被抓取，再用 Search Console URL 检查观察 Google 选择。目录可浏览、页面被抓取、页面被索引是三件不同的事。"
+            ]
+          ],
+          "source_label": "Google Search Central：阻止页面索引",
+          "related": [
+            [
+              "/zh-hans/method/",
+              "实施方法"
+            ],
+            [
+              "/zh-hans/cases/psmt5/",
+              "磐石案例"
+            ],
+            [
+              "/zh-hans/articles/new-search-console-small-data/",
+              "收录基线"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "第三方 EA 資料頁為何暫不收錄？磐石目錄的 noindex 判斷",
+          "description": "把可瀏覽的來源資料與值得搜尋收錄的獨立頁面分開檢查。",
+          "lead": "磐石目錄部分第三方 EA 詳情只有名稱、來源及少量圖片，現階段設為 noindex；具獨立說明的來源對照指南則可供索引。2026 年 12 月 8 日核對時，兩類頁面的處理不同。此決定不評判第三方產品的品質或獲利能力。",
+          "sections": [
+            [
+              "哪些頁面先不開放索引？",
+              "只轉述名稱、簡短規格或宣傳圖，卻缺少可核對功能與獨立分析的產品詳頁，先作目錄導覽。完整的來源對照指南不能跟著整批封鎖。"
+            ],
+            [
+              "noindex 和 robots.txt 有何分別？",
+              "Google 必須能擷取頁面，才看得到 HTML 的 noindex。若 robots.txt 同時封鎖擷取，該指令可能無法被讀取；是否從搜尋結果移除，仍應在 Search Console 檢查。"
+            ],
+            [
+              "何時重新評估產品頁？",
+              "逐頁補充原始網址、圖片出處、平台與品種、可驗證功能、更新日及對讀者有用的獨立說明，再審查索引設定。解除 noindex 不保證排名。"
+            ],
+            [
+              "怎樣避免誤導？",
+              "保留第三方原名及原站連結，不把目錄項目寫成磐石自有 EA 或七天試用商品。來源網站的績效圖不得改稱本站審計紀錄。"
+            ],
+            [
+              "如何驗證狀態？",
+              "查原始碼或 HTTP 回應標頭的 robots 指令，確認可擷取，再到 Search Console 做網址檢查。可瀏覽、可擷取、已收錄三種狀態要分開記錄。"
+            ]
+          ],
+          "source_label": "Google Search Central：阻止網頁建立索引",
+          "related": [
+            [
+              "/zh-hant/method/",
+              "實施方法"
+            ],
+            [
+              "/zh-hant/cases/psmt5/",
+              "磐石案例"
+            ],
+            [
+              "/zh-hant/articles/new-search-console-small-data/",
+              "收錄基線"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Why Are Some Third-Party EA Detail Pages Noindexed? A Panshi Directory Case",
+          "description": "Separate useful source navigation from independent, search-ready product analysis.",
+          "lead": "Some Panshi third-party EA detail entries currently contain only a name, source link and limited images, so they carry noindex. The source-comparison guide, which adds its own explanation, remains indexable. This distinction was checked on December 8, 2026. It does not judge a third-party EA's quality or returns.",
+          "sections": [
+            [
+              "Which pages stay out of the index?",
+              "A copied name, brief specification or promotional image without verifiable function details and independent analysis is useful as a directory reference, but weak as a standalone search landing page. The substantive source guide is evaluated separately."
+            ],
+            [
+              "How does noindex differ from robots.txt?",
+              "Google must fetch a page to read its HTML noindex directive. Blocking crawling in robots.txt at the same time can prevent that instruction from being seen. Check the actual indexing state in Search Console rather than assuming immediate removal."
+            ],
+            [
+              "When should an entry be reviewed again?",
+              "Add the original source and image credit, supported platform and markets, verifiable feature boundaries, an update date and useful independent explanation. Review each page on its own merits; removing noindex does not promise ranking."
+            ],
+            [
+              "What protects readers from confusion?",
+              "Keep the original third-party product name and source link. Do not present catalogue entries as Panshi-owned seven-day trial EAs. Credit performance images as source material, not independently audited results."
+            ],
+            [
+              "How can the decision be verified?",
+              "Inspect the robots meta tag or HTTP header, confirm crawling is possible, then use Search Console URL Inspection. A browsable page, a crawled page and an indexed page are different states."
+            ]
+          ],
+          "source_label": "Google Search Central: block indexing",
+          "related": [
+            [
+              "/en/method/",
+              "Method"
+            ],
+            [
+              "/en/cases/psmt5/",
+              "Panshi case"
+            ],
+            [
+              "/en/articles/new-search-console-small-data/",
+              "Index baseline"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Warum sind manche EA-Detailseiten auf noindex gesetzt? Ein Panshi-Beispiel",
+          "description": "Quellennavigation und eigenständige Produktanalyse getrennt bewerten.",
+          "lead": "Einige Detailseiten zu fremden EAs im Panshi-Verzeichnis enthalten nur Namen, Quellenlink und wenige Bilder und sind derzeit mit noindex versehen. Der eigenständig erläuterte Quellenvergleich bleibt indexierbar. Diese Unterscheidung wurde am 8. Dezember 2026 geprüft und bewertet weder Qualität noch Rendite eines Produkts.",
+          "sections": [
+            [
+              "Welche Seiten bleiben zunächst draußen?",
+              "Ein übernommener Name, knappe Daten oder Werbebilder ohne überprüfbare Funktionen und eigene Analyse können als Verzeichnishilfe dienen. Als alleinstehende Suchergebnisse bieten sie wenig Zusatznutzen. Der ausführliche Quellenvergleich wird separat beurteilt."
+            ],
+            [
+              "Was unterscheidet noindex von robots.txt?",
+              "Google muss eine Seite abrufen können, um das noindex-Meta-Tag zu lesen. Eine gleichzeitige robots.txt-Sperre kann das verhindern. Den tatsächlichen Indexstatus sollte man in Search Console prüfen."
+            ],
+            [
+              "Wann wird ein Eintrag erneut geprüft?",
+              "Originalquelle, Bildnachweis, Plattform, Märkte, überprüfbare Funktionsgrenzen, Aktualisierungsdatum und eigene nützliche Erläuterung ergänzen. Eine Freigabe zur Indexierung garantiert keine Platzierung."
+            ],
+            [
+              "Wie bleiben Angaben eindeutig?",
+              "Drittprodukte mit Originalnamen und Quelllink kennzeichnen. Sie sind keine Panshi-eigenen EAs mit siebentägigem Test. Ein Werbebild der Quelle ist kein unabhängig geprüfter Ertragsnachweis."
+            ],
+            [
+              "Wie lässt sich der Status kontrollieren?",
+              "Robots-Meta-Tag oder HTTP-Header prüfen, Crawling ermöglichen und dann die URL-Prüfung der Search Console nutzen. Erreichbarkeit, Crawling und Indexierung getrennt erfassen."
+            ]
+          ],
+          "source_label": "Google Search Central: Indexierung blockieren",
+          "related": [
+            [
+              "/de/method/",
+              "Methode"
+            ],
+            [
+              "/de/cases/psmt5/",
+              "Panshi-Fall"
+            ],
+            [
+              "/de/articles/new-search-console-small-data/",
+              "Index-Basis"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "第三者EAの詳細ページをnoindexにする理由は？Panshiの資料集の事例",
+          "description": "閲覧用の出典記録と独立した検索向け解説を区別する。",
+          "lead": "Panshiの第三者EA資料集には、名称、出典リンク、少数の画像だけの詳細ページがあり、現在noindexにしています。一方、独自の説明がある出典比較ガイドは索引対象です。2026年12月8日時点で確認した運用であり、製品の品質や収益を評価するものではありません。",
+          "sections": [
+            [
+              "対象となるページは？",
+              "元サイトの名前や短い仕様、宣伝画像だけで、機能の検証や独自の説明がない個別ページです。資料集の参照先としては使えますが、比較ガイドまで一括してnoindexにするわけではありません。"
+            ],
+            [
+              "robots.txtとの違いは？",
+              "GoogleがHTMLのnoindexを読むにはページを取得できる必要があります。同時にrobots.txtで取得を拒否すると指示を読めない場合があります。実際の索引状態はSearch Consoleで確認します。"
+            ],
+            [
+              "再評価に必要な情報は？",
+              "元のURLと画像の出典、対応プラットフォームと市場、確認可能な機能、更新日、独自の有益な説明を追加して個別に見直します。noindexを外しても掲載順位は保証されません。"
+            ],
+            [
+              "読者の誤認を防ぐには？",
+              "第三者製品の元の名称とリンクを残し、Panshi自社製品の7日間試用と混同しないようにします。販売元の成績画像を独立監査済みの実績とは呼びません。"
+            ],
+            [
+              "設定はどう検査する？",
+              "robotsメタタグまたはHTTPヘッダー、取得可否、Search ConsoleのURL検査を順に確認します。閲覧可能、クロール済み、索引済みは別の状態です。"
+            ]
+          ],
+          "source_label": "Google Search Central：インデックス登録をブロック",
+          "related": [
+            [
+              "/ja/method/",
+              "方法"
+            ],
+            [
+              "/ja/cases/psmt5/",
+              "Panshi事例"
+            ],
+            [
+              "/ja/articles/new-search-console-small-data/",
+              "登録状況"
+            ]
+          ]
+        },
+        "th": {
+          "title": "เหตุใดหน้ารายละเอียด EA ของบุคคลที่สามบางหน้าใช้ noindex?",
+          "description": "แยกหน้ารวมแหล่งข้อมูลออกจากบทวิเคราะห์ผลิตภัณฑ์ที่มีเนื้อหาเฉพาะ",
+          "lead": "หน้ารายละเอียด EA จากบุคคลที่สามบางหน้าของ Panshi มีเพียงชื่อ ลิงก์ต้นทาง และภาพไม่กี่ภาพ จึงตั้ง noindex ไว้ก่อน ส่วนหน้าคู่มือเปรียบเทียบแหล่งข้อมูลที่มีคำอธิบายของตนเองยังเปิดให้จัดทำดัชนี ตรวจสอบความต่างนี้เมื่อ 8 ธันวาคม 2026 และไม่ใช่การตัดสินคุณภาพหรือผลตอบแทน",
+          "sections": [
+            [
+              "หน้าแบบใดถูกพักการจัดทำดัชนี?",
+              "หน้าที่คัดเพียงชื่อ ข้อมูลสั้น ๆ หรือภาพประชาสัมพันธ์ โดยไม่มีรายละเอียดหน้าที่ตรวจสอบได้และบทวิเคราะห์ของเว็บ ยังใช้เป็นทางเข้าแค็ตตาล็อกได้ แต่ควรประเมินคู่มือแหล่งข้อมูลที่มีคำอธิบายแยกต่างหาก"
+            ],
+            [
+              "noindex ต่างจาก robots.txt อย่างไร?",
+              "Google ต้องดึงหน้าได้จึงอ่านคำสั่ง noindex ใน HTML หากบล็อกการรวบรวมข้อมูลด้วย robots.txt พร้อมกัน อาจอ่านคำสั่งไม่ได้ ควรดูสถานะจริงใน Search Console"
+            ],
+            [
+              "จะทบทวนหน้าอีกครั้งเมื่อใด?",
+              "เติมลิงก์ต้นทาง ที่มาของภาพ แพลตฟอร์ม ตลาด ขอบเขตฟังก์ชันที่ตรวจได้ วันที่อัปเดต และคำอธิบายเฉพาะที่เป็นประโยชน์ แล้วตรวจแต่ละหน้า การยกเลิก noindex ไม่รับประกันอันดับ"
+            ],
+            [
+              "ป้องกันความเข้าใจผิดอย่างไร?",
+              "คงชื่อผลิตภัณฑ์เดิมและลิงก์ผู้สร้าง ระบุว่าไม่ใช่ EA ของ Panshi ที่เปิดทดลองเจ็ดวัน ภาพผลลัพธ์จากต้นทางไม่ใช่ผลที่เว็บตรวจสอบอิสระแล้ว"
+            ],
+            [
+              "ตรวจการตั้งค่าอย่างไร?",
+              "ดู robots meta หรือ HTTP header ตรวจว่าเข้าถึงหน้าได้ จากนั้นใช้ URL Inspection ใน Search Console การเปิดอ่านได้ การถูกรวบรวม และการถูกจัดทำดัชนีไม่ใช่สถานะเดียวกัน"
+            ]
+          ],
+          "source_label": "Google Search Central: การบล็อกการจัดทำดัชนี",
+          "related": [
+            [
+              "/th/method/",
+              "วิธีทำงาน"
+            ],
+            [
+              "/th/cases/psmt5/",
+              "กรณี Panshi"
+            ],
+            [
+              "/th/articles/new-search-console-small-data/",
+              "ข้อมูลดัชนี"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Por que algumas páginas de EAs de terceiros usam noindex? Caso Panshi",
+          "description": "Separar referências navegáveis de análises independentes prontas para busca.",
+          "lead": "Algumas páginas de EAs de terceiros do catálogo Panshi contêm só nome, link de origem e poucas imagens e, por enquanto, usam noindex. O guia que compara fontes e traz explicação própria continua indexável. Essa distinção foi conferida em 8 de dezembro de 2026; não avalia qualidade ou retorno dos produtos.",
+          "sections": [
+            [
+              "Quais páginas ficam fora do índice?",
+              "Um nome copiado, dados breves ou imagem promocional sem recursos verificáveis e análise própria ainda servem como referência de catálogo. O guia de fontes com explicação original deve ser avaliado separadamente."
+            ],
+            [
+              "Como noindex difere de robots.txt?",
+              "O Google precisa buscar a página para ler o noindex no HTML. Bloqueá-la simultaneamente no robots.txt pode impedir a leitura da diretiva. A situação real deve ser conferida no Search Console."
+            ],
+            [
+              "Quando revisar cada verbete?",
+              "Acrescente origem e crédito da imagem, plataforma, mercados, limites verificáveis dos recursos, data de atualização e explicação independente útil. Tirar noindex não garante posição na busca."
+            ],
+            [
+              "Como não confundir leitores?",
+              "Mantenha nome e link originais do produto de terceiros. Ele não é um EA próprio Panshi com teste de sete dias. Imagens promocionais de desempenho não são resultados auditados pelo site."
+            ],
+            [
+              "Como confirmar a decisão?",
+              "Confira robots meta ou cabeçalho HTTP, possibilidade de rastreamento e Inspeção de URL no Search Console. Página navegável, rastreada e indexada são estados diferentes."
+            ]
+          ],
+          "source_label": "Google Search Central: bloquear a indexação",
+          "related": [
+            [
+              "/pt-br/method/",
+              "Método"
+            ],
+            [
+              "/pt-br/cases/psmt5/",
+              "Caso Panshi"
+            ],
+            [
+              "/pt-br/articles/new-search-console-small-data/",
+              "Base de indexação"
+            ]
+          ]
+        }
+      }
+    },
+    "seven-language-content-audit-case": {
+      "source": "https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites",
+      "locales": {
+        "zh-hans": {
+          "title": "七语言网站如何做内容盘点？1688ex 的 238 页基线",
+          "description": "按语言核对页面、独立价值和互相对应关系，而非只数翻译页。",
+          "lead": "2026 年 12 月 7 日，1688ex.com 的站点地图有 238 个 URL，七种语言各 34 页。这是已发布 URL 的数量，不是 Google 收录量。盘点时还记录了每页正文字符数，用少于 500 字符作人工复核线索；字符阈值不是内容质量评分或搜索排名规则。",
+          "sections": [
+            [
+              "第一步按什么维度分组？",
+              "分别列出简体、繁体、英语、德语、日语、泰语和巴西葡语的 URL、页面类型、主题与最后修改日期。相同路径的翻译页是一组，再检查各语言是否真的回答本地用户的问题。"
+            ],
+            [
+              "短正文页面说明了什么？",
+              "12 月 7 日的初筛中，少于 500 字符的页面数依次为 2、12、1、1、12、9、1。这个计数只提醒编辑逐页阅读，不能证明页面薄弱，也不能把更长文本自动当作更好内容。"
+            ],
+            [
+              "多语言对应关系如何检查？",
+              "检查每页语言标记、canonical、互相指向的 hreflang 和站点地图 URL。等价内容才设对应关系；如果本地页面讨论不同市场问题，标题和正文应表达真实差异，不做机械直译。"
+            ],
+            [
+              "决定先改哪一页？",
+              "结合 Search Console 的实际查询、页面与国家数据，以及人工阅读，优先修复意思不清、来源不足或无法完成用户任务的页面。新站数据少时先建立基线，不按猜测的搜索量批量扩写。"
+            ],
+            [
+              "怎么衡量下一轮？",
+              "记录修改前后的 URL、语言、主题、编辑理由和发布日期，再观察索引状态、真实查询、点击及有用咨询。238 是本次存量基线，后续页面增加时应更新分母。"
+            ]
+          ],
+          "source_label": "Google Search Central：多区域和多语言网站",
+          "related": [
+            [
+              "/zh-hans/method/",
+              "实施方法"
+            ],
+            [
+              "/zh-hans/cases/psmt5/",
+              "磐石案例"
+            ],
+            [
+              "/zh-hans/articles/new-search-console-small-data/",
+              "收录基线"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "七語網站怎樣盤點內容？1688ex 的 238 頁基線",
+          "description": "按語言、主題及對應關係檢查，不只計算翻譯頁。",
+          "lead": "截至 2026 年 12 月 7 日，1688ex.com 站點地圖有 238 個網址，七種語言各 34 頁。這是已發布網址數，不是 Google 收錄數。正文少於 500 字的計數只用來排人工檢查順序，不代表內容品質或排名。",
+          "sections": [
+            [
+              "先按哪些欄位整理？",
+              "列出簡體、繁體、英文、德文、日文、泰文和巴葡各頁網址、頁型、主題與更新日期。相同主題的語言版本放在同組，再看是否解答當地使用者的問題。"
+            ],
+            [
+              "短正文數量能說明什麼？",
+              "12 月 7 日初篩七語少於 500 字符的頁數依序為 2、12、1、1、12、9、1。這只表示值得逐頁閱讀，不證明頁面無用，也不能認為文字越多越好。"
+            ],
+            [
+              "如何查多語對應？",
+              "檢查 HTML 語言、canonical、相互的 hreflang 與站點地圖。內容真正等價才建立對應；不同市場問題應用貼近當地的標題和正文呈現。"
+            ],
+            [
+              "優先編輯哪些頁面？",
+              "合併 Search Console 的查詢、頁面及國家資料與人工閱讀，先修正目的不清、來源不足或未完成使用者任務的內容。新站資料少時，先記錄基線。"
+            ],
+            [
+              "下一輪如何衡量？",
+              "保存每次修改的網址、語言、理由及日期，再看索引、實際查詢、點擊與有效諮詢。238 是當時的存量數，新增文章後必須更新。"
+            ]
+          ],
+          "source_label": "Google Search Central：管理多語言網站",
+          "related": [
+            [
+              "/zh-hant/method/",
+              "實施方法"
+            ],
+            [
+              "/zh-hant/cases/psmt5/",
+              "磐石案例"
+            ],
+            [
+              "/zh-hant/articles/new-search-console-small-data/",
+              "收錄基線"
+            ]
+          ]
+        },
+        "en": {
+          "title": "How Do You Audit a Seven-Language Website? The 1688ex 238-URL Baseline",
+          "description": "Review page purpose and language equivalents, not merely the number of translations.",
+          "lead": "On December 7, 2026, the 1688ex.com sitemap listed 238 URLs, 34 in each of seven languages. These are published URLs, not Google's indexed-page count. A count of body text under 500 characters was used only to flag pages for manual review; it is neither a quality score nor a ranking threshold.",
+          "sections": [
+            [
+              "What should the inventory contain?",
+              "List each URL, language, page type, question answered and update date across Simplified and Traditional Chinese, English, German, Japanese, Thai and Brazilian Portuguese. Group equivalent topics and then read each version for local usefulness."
+            ],
+            [
+              "What did the short-text screen find?",
+              "The December 7 initial counts below 500 characters were 2, 12, 1, 1, 12, 9 and 1 in that language order. This is a queue for editorial reading, not proof that the pages are poor or that longer copy will rank better."
+            ],
+            [
+              "How are language counterparts checked?",
+              "Compare HTML language, canonical URL, reciprocal hreflang and sitemap presence. Link versions that genuinely correspond. A local-market page answering a different question should say so in its title and copy rather than rely on mechanical translation."
+            ],
+            [
+              "Which page gets attention first?",
+              "Combine actual Search Console queries, pages and countries with human reading. Prioritize unclear purpose, missing sources and unanswered tasks. A new site with little search data needs a documented baseline before large-scale expansion."
+            ],
+            [
+              "How is the next round measured?",
+              "Log the URL, language, topic, editorial reason and date for each change. Then observe indexing, real queries, clicks and qualified enquiries. The 238-URL count is a dated starting point that changes as articles are added."
+            ]
+          ],
+          "source_label": "Google Search Central: managing multilingual sites",
+          "related": [
+            [
+              "/en/method/",
+              "Method"
+            ],
+            [
+              "/en/cases/psmt5/",
+              "Panshi case"
+            ],
+            [
+              "/en/articles/new-search-console-small-data/",
+              "Index baseline"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Wie prüft man eine Website in sieben Sprachen? Die 238-URL-Basis von 1688ex",
+          "description": "Zweck und Sprachvarianten prüfen, statt nur Übersetzungen zu zählen.",
+          "lead": "Am 7. Dezember 2026 enthielt die Sitemap von 1688ex.com 238 URLs, je 34 in sieben Sprachen. Das ist die Zahl veröffentlichter URLs, nicht die Zahl der von Google indexierten Seiten. Weniger als 500 Textzeichen dienten nur als Hinweis für redaktionelle Prüfung, nicht als Qualitäts- oder Rankinggrenze.",
+          "sections": [
+            [
+              "Welche Felder gehören in die Bestandsliste?",
+              "Für vereinfachtes und traditionelles Chinesisch, Englisch, Deutsch, Japanisch, Thai und brasilianisches Portugiesisch URL, Seitentyp, Thema und Änderungsdatum erfassen. Entsprechende Themen gruppieren und jede Fassung auf örtlichen Nutzen lesen."
+            ],
+            [
+              "Was zeigte die Längenprüfung?",
+              "Unter 500 Zeichen lagen am 7. Dezember in dieser Sprachfolge 2, 12, 1, 1, 12, 9 und 1 Seiten. Das priorisiert die Lektüre, beweist aber weder schlechte Qualität noch einen Vorteil längerer Texte."
+            ],
+            [
+              "Wie werden Sprachvarianten verglichen?",
+              "HTML-Sprache, kanonische URL, gegenseitige hreflang-Verweise und Sitemap-Einträge abgleichen. Nur tatsächlich entsprechende Fassungen verknüpfen; andere Marktfragen brauchen eine ehrliche lokale Überschrift."
+            ],
+            [
+              "Was wird zuerst überarbeitet?",
+              "Reale Suchanfragen, Seiten und Länder aus der Search Console mit manueller Prüfung verbinden. Unklare Aufgabe, fehlende Quellen und unbeantwortete Fragen zuerst beheben. Bei wenig Daten zunächst die Ausgangslage dokumentieren."
+            ],
+            [
+              "Wie misst man den nächsten Schritt?",
+              "URL, Sprache, Thema, Änderungsgrund und Datum protokollieren. Danach Indexstatus, Anfragen, Klicks und qualifizierte Kontakte beobachten. 238 URLs sind ein datierter Ausgangswert, kein Dauerwert."
+            ]
+          ],
+          "source_label": "Google Search Central: mehrsprachige Websites",
+          "related": [
+            [
+              "/de/method/",
+              "Methode"
+            ],
+            [
+              "/de/cases/psmt5/",
+              "Panshi-Fall"
+            ],
+            [
+              "/de/articles/new-search-console-small-data/",
+              "Index-Basis"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "7言語サイトのコンテンツをどう点検する？1688exの238 URL基準",
+          "description": "翻訳ページ数だけでなく、目的と対応する言語版を確認する。",
+          "lead": "2026年12月7日、1688ex.comのサイトマップには7言語それぞれ34、計238 URLがありました。これは公開URL数で、Googleの登録ページ数ではありません。本文500文字未満という区分は手作業の確認対象を探すためだけで、品質や順位の基準ではありません。",
+          "sections": [
+            [
+              "最初に何を一覧化する？",
+              "簡体字、繁体字、英語、ドイツ語、日本語、タイ語、ブラジルポルトガル語ごとにURL、ページ種別、主題、更新日を記録します。同じ主題の版をまとめ、現地の読者に役立つか読みます。"
+            ],
+            [
+              "文字数の初期確認は？",
+              "12月7日時点で500文字未満は上記の言語順に2、12、1、1、12、9、1ページでした。読む順序を決める手掛かりであり、短いから質が低い、長いから順位が上がるとは言えません。"
+            ],
+            [
+              "言語版の対応をどう調べる？",
+              "HTMLの言語、canonical、相互のhreflang、サイトマップを照合します。同等のページだけを対応づけ、地域で問いが違う場合は見出しと本文に違いを明示します。"
+            ],
+            [
+              "どのページから直す？",
+              "Search Consoleの実際の検索語、ページ、国と人による読解を合わせます。目的が不明、出典不足、問いに答えていないページを優先します。新しいサイトでは先に基準を残します。"
+            ],
+            [
+              "次回は何を測る？",
+              "変更したURL、言語、主題、理由と日付を記録し、登録状況、実際の検索語、クリック、有効な問い合わせを追います。238はその日の基準であり、記事追加後に更新します。"
+            ]
+          ],
+          "source_label": "Google Search Central：多言語サイトの管理",
+          "related": [
+            [
+              "/ja/method/",
+              "方法"
+            ],
+            [
+              "/ja/cases/psmt5/",
+              "Panshi事例"
+            ],
+            [
+              "/ja/articles/new-search-console-small-data/",
+              "登録状況"
+            ]
+          ]
+        },
+        "th": {
+          "title": "ตรวจเนื้อหาเว็บไซต์ 7 ภาษาอย่างไร? ฐานข้อมูล 238 URL ของ 1688ex",
+          "description": "ตรวจจุดประสงค์และหน้าคู่ภาษา ไม่ใช่นับจำนวนหน้าแปลอย่างเดียว",
+          "lead": "วันที่ 7 ธันวาคม 2026 แผนผังเว็บไซต์ 1688ex.com มี 238 URL หรือภาษา 34 หน้าในเจ็ดภาษา นี่คือจำนวน URL ที่เผยแพร่ ไม่ใช่จำนวนหน้าที่ Google จัดทำดัชนี เกณฑ์ข้อความน้อยกว่า 500 ตัวอักษรใช้เลือกหน้าให้อ่านด้วยคนเท่านั้น ไม่ใช่คะแนนคุณภาพหรือเกณฑ์อันดับ",
+          "sections": [
+            [
+              "ควรเก็บข้อมูลอะไรในรายการ?",
+              "บันทึก URL ภาษา ชนิดหน้า หัวข้อ และวันแก้ไขของจีนตัวย่อ จีนตัวเต็ม อังกฤษ เยอรมัน ญี่ปุ่น ไทย และโปรตุเกสบราซิล จัดกลุ่มหัวข้อเดียวกันแล้วอ่านแต่ละฉบับว่าตอบคนท้องถิ่นหรือไม่"
+            ],
+            [
+              "การนับข้อความสั้นพบอะไร?",
+              "ในลำดับภาษาเดียวกัน หน้าเนื้อหาต่ำกว่า 500 ตัวอักษรมี 2, 12, 1, 1, 12, 9, 1 หน้า ณ 7 ธันวาคม ตัวเลขนี้ช่วยจัดคิวอ่าน ไม่พิสูจน์ว่าหน้าไม่ดีหรือข้อความยาวช่วยให้อันดับดีขึ้น"
+            ],
+            [
+              "ตรวจหน้าคู่ภาษาอย่างไร?",
+              "เทียบภาษา HTML, canonical, hreflang ที่ชี้กลับกัน และ URL ใน sitemap ควรจับคู่เฉพาะหน้าที่มีเนื้อหาสอดคล้องกัน หากตลาดหนึ่งถามเรื่องต่างกัน ชื่อและเนื้อหาต้องแสดงความต่างจริง"
+            ],
+            [
+              "ควรแก้หน้าไหนก่อน?",
+              "ใช้คำค้น หน้า และประเทศจริงใน Search Console ร่วมกับการอ่านของคน ให้ความสำคัญกับหน้าที่วัตถุประสงค์ไม่ชัด ขาดแหล่งอ้างอิง หรือไม่ตอบงานของผู้ใช้ เว็บใหม่ที่ข้อมูลน้อยควรเก็บฐานข้อมูลก่อน"
+            ],
+            [
+              "วัดรอบถัดไปอย่างไร?",
+              "จด URL ภาษา หัวข้อ เหตุผล และวันที่แก้ แล้วติดตามดัชนี คำค้น คลิก และคำติดต่อที่เกี่ยวข้อง จำนวน 238 เป็นฐาน ณ วันนั้นและต้องปรับเมื่อเพิ่มบทความ"
+            ]
+          ],
+          "source_label": "Google Search Central: เว็บไซต์หลายภาษา",
+          "related": [
+            [
+              "/th/method/",
+              "วิธีทำงาน"
+            ],
+            [
+              "/th/cases/psmt5/",
+              "กรณี Panshi"
+            ],
+            [
+              "/th/articles/new-search-console-small-data/",
+              "ข้อมูลดัชนี"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Como auditar conteúdo em sete idiomas? A base de 238 URLs da 1688ex",
+          "description": "Revisar propósito e equivalência entre versões, não apenas contar traduções.",
+          "lead": "Em 7 de dezembro de 2026, o sitemap da 1688ex.com tinha 238 URLs, 34 em cada um de sete idiomas. São URLs publicadas, não páginas indexadas pelo Google. A contagem de textos com menos de 500 caracteres serviu apenas para selecionar páginas para leitura humana; não é nota de qualidade nem regra de ranking.",
+          "sections": [
+            [
+              "O que entra no inventário?",
+              "Registre URL, idioma, tipo de página, assunto e data de edição em chinês simplificado e tradicional, inglês, alemão, japonês, tailandês e português do Brasil. Agrupe temas equivalentes e leia cada versão pensando no público local."
+            ],
+            [
+              "O que mostrou a triagem por tamanho?",
+              "Na mesma ordem de idiomas, os totais abaixo de 500 caracteres em 7 de dezembro foram 2, 12, 1, 1, 12, 9 e 1. Isso cria uma fila de leitura, mas não prova baixa qualidade nem que texto maior ranqueie melhor."
+            ],
+            [
+              "Como conferir as versões?",
+              "Compare idioma do HTML, canonical, hreflang recíproco e presença no sitemap. Associe só páginas equivalentes. Uma pergunta específica de outro mercado merece título e corpo próprios, não tradução mecânica."
+            ],
+            [
+              "Qual página revisar primeiro?",
+              "Cruze consultas, páginas e países reais do Search Console com leitura editorial. Priorize propósito confuso, fontes ausentes e perguntas não respondidas. Para site novo com poucos dados, documente a base antes de expandir em escala."
+            ],
+            [
+              "Como medir a rodada seguinte?",
+              "Registre URL, idioma, tema, motivo e data da edição; acompanhe indexação, consultas reais, cliques e contatos qualificados. As 238 URLs são um ponto inicial datado que muda com novas publicações."
+            ]
+          ],
+          "source_label": "Google Search Central: sites multilíngues",
+          "related": [
+            [
+              "/pt-br/method/",
+              "Método"
+            ],
+            [
+              "/pt-br/cases/psmt5/",
+              "Caso Panshi"
+            ],
+            [
+              "/pt-br/articles/new-search-console-small-data/",
+              "Base de indexação"
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

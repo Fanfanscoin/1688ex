@@ -1,0 +1,603 @@
+{
+  "date": "2026-12-11",
+  "articles": {
+    "favicon-google-search-personal-brand-release": {
+      "source": "https://developers.google.com/search/docs/appearance/favicon-in-search",
+      "locales": {
+        "zh-hans": {
+          "title": "Google 搜索不显示网站图标？1688ex 的 Favicon 上线检查",
+          "description": "记录图标文件、页面引用和可抓取性，不承诺搜索结果立即变化。",
+          "lead": "2026 年 12 月 11 日，1688ex.com 为张富强个人站制作了 96×96 PNG 图标，并在各语言可索引页加入指向站点根目录 `/favicon.png` 的 icon 链接。此前首页有文字品牌，却没有这个站点图标文件。文件和 HTML 上线只是技术条件，Google 是否显示图标仍取决于重新抓取和选择。",
+          "sections": [
+            [
+              "图标应放在哪里？",
+              "根目录提供稳定、可公开访问的图片 URL；每个语言首页和文章页的 head 指向同一个图标。此站采用深色底与浅色“张”字，与页面里的个人品牌一致，不为每个语言随意换标识。"
+            ],
+            [
+              "文件规格如何核对？",
+              "Google 指南要求图标为正方形且至少 8×8 像素，建议大于 48×48，并使用受支持的格式。本站 PNG 为 96×96，发布时核对文件签名、HTTP 响应和移动端小尺寸辨识度。"
+            ],
+            [
+              "为什么页面有图标却可能不展示？",
+              "Google 需要抓取主页与图标文件，并自行决定搜索结果呈现。站点名称、标题和图标是不同展示元素；在浏览器标签看到图标，不等于所有 Google 结果已经更新。"
+            ],
+            [
+              "多语言站要做七套图标吗？",
+              "同一域名的个人品牌可以共用稳定图标。各语言页仍需自己的标题、正文、canonical 和互返 hreflang；图标不能补救翻译质量或索引问题。"
+            ],
+            [
+              "发布后如何验证？",
+              "用匿名请求打开 `/favicon.png`，核对内容类型、尺寸与七语首页的 link 引用，再在 Search Console 看主页抓取状态。保存带日期、地区、设备的搜索结果样本，避免宣布尚未观察到的展示。"
+            ]
+          ],
+          "source_label": "Google Search Central：搜索结果中的网站图标",
+          "related": [
+            [
+              "/zh-hans/method/",
+              "实施方法"
+            ],
+            [
+              "/zh-hans/cases/psmt5/",
+              "磐石案例"
+            ],
+            [
+              "/zh-hans/articles/new-search-console-small-data/",
+              "收录基线"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "Google 搜尋沒有網站圖示？1688ex 的 Favicon 上線紀錄",
+          "description": "核對根目錄圖檔和每頁引用，不把檔案上線當成搜尋結果。",
+          "lead": "2026 年 12 月 11 日，1688ex.com 製作 96×96 PNG 個人品牌圖示，在七語可收錄頁面加入指向根目錄 `/favicon.png` 的連結。先前首頁有張富強文字品牌，卻沒有此圖檔。技術部署完成仍不代表 Google 已抓取或選用圖示。",
+          "sections": [
+            [
+              "檔案與連結放哪裡？",
+              "根目錄提供穩定公開網址，每種語言首頁和文章頁的 head 指向同一圖示。深色底、淺色「張」字對應現有品牌，不因語言切換任意更名。"
+            ],
+            [
+              "尺寸和格式怎麼查？",
+              "Google 要求正方形且至少 8×8 像素，建議大於 48×48，並採支援格式。本站 96×96 PNG 須檢查檔案簽名、HTTP 回應與縮小後是否可辨識。"
+            ],
+            [
+              "瀏覽器顯示就等於 Google 顯示？",
+              "不等於。Google 須重新擷取首頁和圖檔，搜尋呈現亦由其選擇。網站名稱、標題與圖示分屬不同元素；不能由瀏覽器分頁推論搜尋結果。"
+            ],
+            [
+              "七語需要七張圖嗎？",
+              "同域名個人品牌可共用穩定標識；各語言頁仍要有自己的標題、正文、canonical 與對應 hreflang。圖示無法代替內容與索引檢查。"
+            ],
+            [
+              "上線後怎麼驗？",
+              "匿名開啟圖檔，核對類型、像素與七語首頁引用，並查看 Search Console 擷取狀態。搜尋樣本記下日期、地區與裝置，不宣稱尚未觀察到的顯示。"
+            ]
+          ],
+          "source_label": "Google Search Central：搜尋結果網站圖示",
+          "related": [
+            [
+              "/zh-hant/method/",
+              "實施方法"
+            ],
+            [
+              "/zh-hant/cases/psmt5/",
+              "磐石案例"
+            ],
+            [
+              "/zh-hant/articles/new-search-console-small-data/",
+              "收錄基線"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Google Search Missing a Favicon? The 1688ex Personal-Brand Release",
+          "description": "Verify the image, root URL and page references without assuming instant Search display.",
+          "lead": "On December 11, 2026, 1688ex.com added a 96×96 PNG mark for Zhang Fuqiang and linked `/favicon.png` from indexable pages in its seven languages. The home page previously showed the written personal brand but lacked this icon file. Publishing the file and links satisfies technical steps; it does not establish that Google has recrawled or chosen the favicon for results.",
+          "sections": [
+            [
+              "Where should the icon live?",
+              "Provide a stable public file at the domain root and reference it from the head of each language home and article. The dark background and light 张 character match the visible brand across language editions instead of presenting unrelated marks."
+            ],
+            [
+              "Which file properties should be checked?",
+              "Google requires a square icon of at least 8×8 pixels and recommends more than 48×48 in a supported format. This release uses 96×96 PNG; verify its signature, HTTP response and legibility when reduced."
+            ],
+            [
+              "Why might Search still show no icon?",
+              "Google needs to crawl the home page and image and then decide how to present the result. The browser tab icon, site name and page title are separate signals. A local browser display is not evidence of Google's current result."
+            ],
+            [
+              "Does every language need a different icon?",
+              "One domain-level personal brand can use one stable mark. Titles, main content, canonicals and reciprocal hreflang still require language-specific work; an icon cannot repair content or indexing problems."
+            ],
+            [
+              "What should post-release QA record?",
+              "Fetch `/favicon.png` anonymously, check type, dimensions and head references on all seven homes, then watch Search Console home-page crawl status. Date any search-result sample and record country and device before claiming an appearance."
+            ]
+          ],
+          "source_label": "Google Search Central: favicons in Search",
+          "related": [
+            [
+              "/en/method/",
+              "Method"
+            ],
+            [
+              "/en/cases/psmt5/",
+              "Panshi case"
+            ],
+            [
+              "/en/articles/new-search-console-small-data/",
+              "Index baseline"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Favicon fehlt in Google? Die 1688ex-Marke technisch veröffentlicht",
+          "description": "Datei, Root-URL und Seitenverweise prüfen, ohne sofortige Anzeige zu behaupten.",
+          "lead": "Am 11. Dezember 2026 erhielt 1688ex.com ein 96×96-PNG-Zeichen für Zhang Fuqiang. Indexierbare Seiten in sieben Sprachen verweisen nun auf `/favicon.png`. Zuvor war der Personenname sichtbar, aber diese Bilddatei fehlte. Die technische Veröffentlichung beweist noch nicht, dass Google die Startseite neu gecrawlt oder das Symbol übernommen hat.",
+          "sections": [
+            [
+              "Wo liegt das Bild?",
+              "Eine stabile, öffentlich erreichbare Datei im Domainstamm bereitstellen und in den Köpfen der Sprach-Startseiten und Artikel verlinken. Dunkler Grund und helles Zeichen 张 passen zur sichtbaren Marke."
+            ],
+            [
+              "Welche Dateieigenschaften zählen?",
+              "Google verlangt ein quadratisches Bild ab 8×8 Pixeln und empfiehlt mehr als 48×48 in einem unterstützten Format. Bei 96×96 PNG Dateisignatur, HTTP-Antwort und Erkennbarkeit in kleiner Anzeige prüfen."
+            ],
+            [
+              "Warum erscheint in Google vielleicht weiter nichts?",
+              "Google muss Startseite und Datei abrufen und trifft die Darstellungsentscheidung selbst. Browser-Tab-Symbol, Websitename und Seitentitel sind verschiedene Elemente; lokale Anzeige ist kein Suchbeleg."
+            ],
+            [
+              "Braucht jede Sprache ein eigenes Symbol?",
+              "Die Personenmarke einer Domain kann ein Zeichen teilen. Seitentitel, Hauptinhalt, Canonical und wechselseitiges hreflang bleiben sprachspezifisch; ein Icon heilt keine Inhalts- oder Indexprobleme."
+            ],
+            [
+              "Wie wird nach der Freigabe geprüft?",
+              "Die Bild-URL anonym laden, Typ, Abmessungen und Verweise der sieben Startseiten prüfen. Danach Crawlstatus in Search Console und datierte Ergebnisse nach Land und Gerät beobachten."
+            ]
+          ],
+          "source_label": "Google Search Central: Favicons in der Suche",
+          "related": [
+            [
+              "/de/method/",
+              "Methode"
+            ],
+            [
+              "/de/cases/psmt5/",
+              "Panshi-Fall"
+            ],
+            [
+              "/de/articles/new-search-console-small-data/",
+              "Index-Basis"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "Google検索にサイトアイコンが出ない？1688exのFavicon公開記録",
+          "description": "画像ファイルと参照を確認し、検索結果への即時反映は約束しない。",
+          "lead": "2026年12月11日、1688ex.comは張富強のために96×96のPNGアイコンを用意し、7言語の索引対象ページから`/favicon.png`を参照するようにしました。以前はホームに文字のブランドはありましたが、この画像はありませんでした。公開しただけでGoogleが採用したとは言えません。",
+          "sections": [
+            [
+              "アイコンはどこに置く？",
+              "ドメイン直下の安定した公開URLに置き、各言語のホームと記事のheadから参照します。暗い地に明るい「張」の図柄を全言語で統一します。"
+            ],
+            [
+              "形式とサイズは？",
+              "Googleの条件は正方形で8×8ピクセル以上、推奨は48×48より大きい対応形式です。今回の96×96 PNGは署名、HTTP応答と縮小時の見分けやすさを確認します。"
+            ],
+            [
+              "ブラウザに出れば検索にも出る？",
+              "いいえ。Googleがホームと画像を再取得して表示を選びます。タブのアイコン、サイト名、ページタイトルは別の表示要素です。"
+            ],
+            [
+              "7言語に別々の絵が必要？",
+              "同じドメインの人物ブランドなら共通図柄にできます。一方、見出し、本文、canonical、相互のhreflangは言語ごとに整える必要があります。"
+            ],
+            [
+              "公開後の確認は？",
+              "匿名で画像を取得し、形式、寸法、7言語の参照を調べます。Search Consoleのクロール状態と日付・国・端末付きの検索例を保存し、未確認の表示を断定しません。"
+            ]
+          ],
+          "source_label": "Google Search Central：検索結果のファビコン",
+          "related": [
+            [
+              "/ja/method/",
+              "方法"
+            ],
+            [
+              "/ja/cases/psmt5/",
+              "Panshi事例"
+            ],
+            [
+              "/ja/articles/new-search-console-small-data/",
+              "登録状況"
+            ]
+          ]
+        },
+        "th": {
+          "title": "Google ไม่แสดงไอคอนเว็บไซต์? บันทึก Favicon ของ 1688ex",
+          "description": "ตรวจไฟล์ URL ราก และการอ้างอิงทุกภาษาโดยไม่รับประกันผลค้นหาทันที",
+          "lead": "วันที่ 11 ธันวาคม 2026 1688ex.com เพิ่มไอคอน PNG ขนาด 96×96 สำหรับแบรนด์ Zhang Fuqiang และให้หน้าเผยแพร่ที่จัดทำดัชนีได้ทั้งเจ็ดภาษาอ้าง `/favicon.png` เดิมหน้าแรกมีชื่อบุคคลเป็นข้อความแต่ไม่มีไฟล์ไอคอนนี้ การอัปโหลดไม่ใช่หลักฐานว่า Google รวบรวมหรือเลือกแสดงแล้ว",
+          "sections": [
+            [
+              "ไฟล์ควรอยู่ที่ไหน?",
+              "วางไฟล์สาธารณะที่ URL คงที่ตรงรากโดเมน และให้ head ของหน้าแรกและบทความทุกภาษาชี้ไฟล์เดียวกัน พื้นเข้มกับอักษร 张 สีอ่อนตรงกับแบรนด์ที่มองเห็น"
+            ],
+            [
+              "ตรวจรูปแบบอย่างไร?",
+              "Google กำหนดรูปสี่เหลี่ยมจัตุรัสอย่างน้อย 8×8 พิกเซล และแนะนำให้ใหญ่กว่า 48×48 ในรูปแบบที่รองรับ ไฟล์ 96×96 PNG นี้ต้องตรวจลายเซ็นไฟล์ การตอบ HTTP และความชัดเมื่อย่อ"
+            ],
+            [
+              "เห็นในแท็บแล้ว Google ต้องเห็นไหม?",
+              "ไม่จำเป็น Google ต้องกลับมารวบรวมหน้าแรกและรูป แล้วเลือกการแสดงผลเอง ไอคอนแท็บ ชื่อเว็บไซต์ และชื่อหน้าเป็นคนละองค์ประกอบ"
+            ],
+            [
+              "แต่ละภาษาต้องคนละรูปหรือไม่?",
+              "แบรนด์บุคคลในโดเมนเดียวใช้สัญลักษณ์ร่วมกันได้ แต่ชื่อหน้า เนื้อหาหลัก canonical และ hreflang ที่ชี้กลับต้องตรวจแยกภาษา ไอคอนแก้คุณภาพเนื้อหาไม่ได้"
+            ],
+            [
+              "ติดตามหลังเผยแพร่อย่างไร?",
+              "เปิดไฟล์แบบไม่ล็อกอิน ตรวจชนิด ขนาด และลิงก์บนหน้าแรกเจ็ดภาษา แล้วดูสถานะรวบรวมใน Search Console เก็บตัวอย่างผลค้นหาพร้อมวัน ประเทศ และอุปกรณ์"
+            ]
+          ],
+          "source_label": "Google Search Central: ไอคอนในผลค้นหา",
+          "related": [
+            [
+              "/th/method/",
+              "วิธีทำงาน"
+            ],
+            [
+              "/th/cases/psmt5/",
+              "กรณี Panshi"
+            ],
+            [
+              "/th/articles/new-search-console-small-data/",
+              "ข้อมูลดัชนี"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Favicon ausente no Google? A publicação da marca pessoal da 1688ex",
+          "description": "Verificar imagem e referências sem prometer exibição imediata na busca.",
+          "lead": "Em 11 de dezembro de 2026, 1688ex.com criou um PNG de 96×96 para Zhang Fuqiang e passou a referenciar `/favicon.png` nas páginas indexáveis em sete idiomas. A home já mostrava a marca em texto, mas não tinha esse ícone. Publicar arquivo e links cumpre etapas técnicas; não comprova que o Google rastreou novamente nem escolheu mostrá-lo.",
+          "sections": [
+            [
+              "Onde hospedar o ícone?",
+              "Disponibilize arquivo público e estável na raiz do domínio e use a mesma referência no head das homes e artigos. O fundo escuro e o caractere 张 claro mantêm uma marca coerente nos idiomas."
+            ],
+            [
+              "Quais propriedades conferir?",
+              "O Google exige figura quadrada de pelo menos 8×8 pixels e recomenda mais de 48×48 em formato aceito. Neste PNG de 96×96, verifique assinatura, resposta HTTP e leitura em tamanho reduzido."
+            ],
+            [
+              "Por que talvez não apareça na busca?",
+              "O Google precisa rastrear home e imagem e decidir a apresentação. Ícone da aba, nome do site e título da página são elementos diferentes; ver um no navegador não prova presença no resultado."
+            ],
+            [
+              "Cada idioma exige ícone distinto?",
+              "Uma marca pessoal no mesmo domínio pode usar um sinal estável. Títulos, corpo, canonical e hreflang recíproco continuam específicos de cada idioma; o ícone não corrige problemas de conteúdo ou índice."
+            ],
+            [
+              "Como testar após publicar?",
+              "Busque `/favicon.png` sem autenticação, confira tipo, dimensão e links nas sete homes; depois acompanhe o rastreio no Search Console. Registre data, país e dispositivo ao observar resultados."
+            ]
+          ],
+          "source_label": "Google Search Central: favicons na pesquisa",
+          "related": [
+            [
+              "/pt-br/method/",
+              "Método"
+            ],
+            [
+              "/pt-br/cases/psmt5/",
+              "Caso Panshi"
+            ],
+            [
+              "/pt-br/articles/new-search-console-small-data/",
+              "Base de indexação"
+            ]
+          ]
+        }
+      }
+    },
+    "ai-citation-monitoring-tool-evaluation": {
+      "source": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+      "locales": {
+        "zh-hans": {
+          "title": "GEO 引用监测工具值得接入吗？先做五项验证",
+          "description": "评估重复性、真实来源、覆盖范围、数据权限与业务价值。",
+          "lead": "AI 引用监测工具可以帮团队定期记录某些提问下品牌和网址是否出现，却不能直接提高 Google 自然排名。对于 psmt5.com，先固定黄金 EA、MT5 安装、回测风险等真实买家问题，再比较工具记录与人工可复查的答案。任何工具宣称的“引用率”都需交代平台、地区、语言、时间和样本量。",
+          "sections": [
+            [
+              "第一项：结果能重复吗？",
+              "准备中英等各语言固定问题集，连续多天在同一平台条件下运行，保存完整提问、回答、引用链接和时间。若工具只给分数不给原始答案，就难以复核。"
+            ],
+            [
+              "第二项：链接真的是本站吗？",
+              "逐条点开引用，核对域名、最终 URL、页面版本和引用是否支持答案。品牌名称被提到、官网被链接、第三方 EA 目录被引用是不同结果，不能合并为一次成功。"
+            ],
+            [
+              "第三项：覆盖哪些系统？",
+              "问清是否监测 Google AI Overviews、AI Mode、ChatGPT 或其他产品；各平台接口、地区与登录状态不同。Search Console 数据只用于 Google 搜索表现，不能自动推断其他平台引用。"
+            ],
+            [
+              "第四项：权限与成本如何审查？",
+              "安装前核对代码来源、许可证、最近维护记录、外部 API、提示词与结果保存位置。没有必要时不要交付 Search Console 管理权限、客户账号或交易资料；先用公开页面和小样本测试。"
+            ],
+            [
+              "第五项：什么结果才值得付费？",
+              "比较人工抽样成本、可导出原始数据、漏报误报与有效咨询变化。工具只证明监测效率，不能把引用增加归因为它，也不能把一次 AI 展示当成 Google 排名改善。"
+            ]
+          ],
+          "source_label": "Google Search Central：AI 搜索优化与衡量",
+          "related": [
+            [
+              "/zh-hans/method/",
+              "实施方法"
+            ],
+            [
+              "/zh-hans/cases/psmt5/",
+              "磐石案例"
+            ],
+            [
+              "/zh-hans/articles/new-search-console-small-data/",
+              "收录基线"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "GEO 引用監測工具值得接入？先做五項檢查",
+          "description": "分開看可重複性、引用來源、平台範圍、資料權限與效益。",
+          "lead": "AI 引用監測工具可定期記錄特定問題中是否出現品牌或網址，但不會因此直接提升 Google 自然排名。對 psmt5.com，先固定黃金 EA、MT5 安裝與回測風險等真實問題，再核對工具結果和可人工重查的回答。引用率必須附平台、語言、地區、日期與樣本數。",
+          "sections": [
+            [
+              "結果能重現嗎？",
+              "以各語言固定問句連續測幾天，保存問題全文、答案、引用鏈結和時間。只提供總分而無原始資料的工具，較難辨認誤報。"
+            ],
+            [
+              "連結真的指向本站？",
+              "逐項開啟引用，查網域、最後網址、頁面版本與答案依據。提到品牌、附上官網連結、引用第三方 EA 資料頁應分開計數。"
+            ],
+            [
+              "覆蓋哪些平台？",
+              "確認 Google AI Overviews、AI Mode、ChatGPT 等是否真的在範圍，以及地區與登入條件。Search Console 只能說明 Google 搜尋資料，不代表其他平台。"
+            ],
+            [
+              "資料權限與費用怎麼看？",
+              "先查程式來源、授權條款、維護日期、外部 API 和資料存放處。小樣本用公開頁即可，不先交出站長管理權、客戶帳號或交易紀錄。"
+            ],
+            [
+              "怎樣判斷值得花錢？",
+              "比較人工成本、原始資料匯出、漏報與有效詢問。工具改善監測效率不等於它造成引用成長，更不能把一次 AI 顯示寫成自然排名成果。"
+            ]
+          ],
+          "source_label": "Google Search Central：AI 搜尋指南",
+          "related": [
+            [
+              "/zh-hant/method/",
+              "實施方法"
+            ],
+            [
+              "/zh-hant/cases/psmt5/",
+              "磐石案例"
+            ],
+            [
+              "/zh-hant/articles/new-search-console-small-data/",
+              "收錄基線"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Is an AI Citation Tracker Worth Adding? Five Checks Before You Connect It",
+          "description": "Test repeatability, true source URLs, platform coverage, permissions and business value.",
+          "lead": "An AI citation monitor can record whether a brand or URL appears for selected prompts, but installing one does not itself improve Google organic ranking. For psmt5.com, begin with genuine gold EA, MT5 setup and backtest-risk questions, then compare the tool's records with answers a person can inspect. Any 'citation rate' needs a named platform, location, language, date and sample size.",
+          "sections": [
+            [
+              "Can its results be repeated?",
+              "Fix a small query set per language and run it across multiple days under stated platform conditions. Keep the full prompt, response, cited URL and timestamp. A score without raw answers is difficult to audit."
+            ],
+            [
+              "Are the cited URLs really your sources?",
+              "Open each citation and check domain, final URL, page version and whether the passage supports the answer. A brand mention, a link to the official site and a link to a third-party EA catalogue entry are distinct outcomes."
+            ],
+            [
+              "Which systems does it actually cover?",
+              "Verify whether it observes Google AI Overviews, AI Mode, ChatGPT or other products, plus geography and login conditions. Search Console describes Google Search performance; it cannot be read as a cross-platform citation log."
+            ],
+            [
+              "What access and cost are required?",
+              "Inspect code provenance, license, maintenance history, external APIs and where prompts and results are stored. Start with public pages and a small sample rather than granting Search Console admin access or sharing customer and trading data."
+            ],
+            [
+              "What would justify paying for it?",
+              "Compare the saved analyst time, raw-data export, false positives and qualified enquiries. A tracker may improve measurement; it does not establish that the tool caused a citation or ranking change."
+            ]
+          ],
+          "source_label": "Google Search Central: AI search guidance",
+          "related": [
+            [
+              "/en/method/",
+              "Method"
+            ],
+            [
+              "/en/cases/psmt5/",
+              "Panshi case"
+            ],
+            [
+              "/en/articles/new-search-console-small-data/",
+              "Index baseline"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Lohnt sich ein KI-Zitationsmonitor? Fünf Prüfungen vor dem Anschluss",
+          "description": "Wiederholbarkeit, echte Quellen, Plattformen, Berechtigungen und Nutzen prüfen.",
+          "lead": "Ein Zitationsmonitor kann erfassen, ob Marke oder URL bei ausgewählten KI-Fragen erscheinen. Seine Installation verbessert aber nicht von selbst organische Google-Platzierungen. Für psmt5.com zuerst echte Fragen zu Gold-EA, MT5-Einrichtung und Backtest-Risiken festlegen und Toolergebnisse mit überprüfbaren Antworten vergleichen. Jede Zitationsrate braucht Plattform, Ort, Sprache, Datum und Stichprobe.",
+          "sections": [
+            [
+              "Sind Ergebnisse wiederholbar?",
+              "Einen kleinen festen Fragenkatalog je Sprache über mehrere Tage unter dokumentierten Plattformbedingungen testen. Vollständige Frage, Antwort, Link und Zeitpunkt speichern. Ein Wert ohne Rohantworten lässt sich schwer prüfen."
+            ],
+            [
+              "Führen Links wirklich zu eigenen Quellen?",
+              "Domain, Ziel-URL, Seitenversion und Stützung der Antwort einzeln kontrollieren. Erwähnung der Marke, Link zur offiziellen Seite und Link zum fremden EA-Verzeichnis sind verschiedene Ergebnisse."
+            ],
+            [
+              "Welche Systeme sind erfasst?",
+              "Für Google AI Overviews, AI Mode, ChatGPT und andere Produkte genaue Reichweite, Region und Loginbedingungen erfragen. Search Console berichtet über Google Suche, nicht automatisch über alle KI-Systeme."
+            ],
+            [
+              "Welche Rechte und Kosten verlangt es?",
+              "Codeherkunft, Lizenz, Wartung, fremde APIs und Speicherung von Fragen und Ergebnissen prüfen. Mit öffentlichen Seiten klein starten statt Adminzugang oder Handelsdaten zu übergeben."
+            ],
+            [
+              "Wann lohnt die Zahlung?",
+              "Gesparte Analystenzeit, Rohdatenexport, Fehlmeldungen und qualifizierte Kontakte vergleichen. Ein Monitor verbessert eventuell Messung, verursacht aber nicht nachweislich Zitationen oder Rankings."
+            ]
+          ],
+          "source_label": "Google Search Central: KI-Suche",
+          "related": [
+            [
+              "/de/method/",
+              "Methode"
+            ],
+            [
+              "/de/cases/psmt5/",
+              "Panshi-Fall"
+            ],
+            [
+              "/de/articles/new-search-console-small-data/",
+              "Index-Basis"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "AI引用監視ツールは導入すべき？接続前の五つの確認",
+          "description": "再現性、出典URL、対象サービス、権限、費用対効果を見る。",
+          "lead": "AI引用ツールは決めた質問でブランドやURLが出るか記録できますが、導入そのものがGoogleの自然検索順位を上げるわけではありません。psmt5.comならゴールドEA、MT5設定、バックテストのリスクについて実際の質問を固定し、ツールの記録と人が確認できる回答を比べます。引用率にはプラットフォーム、国、言語、日付、標本数が必要です。",
+          "sections": [
+            [
+              "結果を再現できる？",
+              "言語ごとに少数の固定質問を作り、条件を記して数日間繰り返します。質問全文、回答、参照URL、時刻を保存します。総合点だけで元回答がないと誤検出を検査できません。"
+            ],
+            [
+              "引用先は本当に自社の資料？",
+              "ドメイン、最終URL、ページ版、回答を支える箇所を開いて見ます。ブランド名の言及、公式サイトへのリンク、第三者EA資料へのリンクは別々に数えます。"
+            ],
+            [
+              "どのサービスを測る？",
+              "Google AI Overviews、AI Mode、ChatGPTなどの対象、国やログイン条件を確認します。Search ConsoleはGoogle検索の実績で、他社AIの引用一覧ではありません。"
+            ],
+            [
+              "権限と費用は？",
+              "コードの出所、ライセンス、更新履歴、外部API、質問と結果の保存先を調べます。公開ページの小規模試験から始め、管理者権限や顧客の取引情報を渡さないようにします。"
+            ],
+            [
+              "支払いを判断するには？",
+              "人手の節約、元データ出力、見逃し、誤報と有効な問い合わせを比べます。測定ツールが引用や順位上昇を生んだと決めつけません。"
+            ]
+          ],
+          "source_label": "Google Search Central：AI検索の指針",
+          "related": [
+            [
+              "/ja/method/",
+              "方法"
+            ],
+            [
+              "/ja/cases/psmt5/",
+              "Panshi事例"
+            ],
+            [
+              "/ja/articles/new-search-console-small-data/",
+              "登録状況"
+            ]
+          ]
+        },
+        "th": {
+          "title": "ควรใช้เครื่องมือติดตามการอ้างอิง AI ไหม? ตรวจห้าข้อก่อนเชื่อมต่อ",
+          "description": "ทดสอบความทำซ้ำได้ URL ต้นทาง ระบบที่ครอบคลุม สิทธิ์ และความคุ้มค่า",
+          "lead": "เครื่องมือติดตามการอ้างอิง AI ช่วยบันทึกว่าชื่อแบรนด์หรือ URL ปรากฏในคำถามที่เลือกหรือไม่ แต่การติดตั้งไม่ได้เพิ่มอันดับ Google โดยตรง สำหรับ psmt5.com ควรกำหนดคำถามจริงเรื่อง EA ทองคำ การตั้ง MT5 และความเสี่ยง backtest แล้วเทียบผลเครื่องมือกับคำตอบที่คนตรวจซ้ำได้ อัตราอ้างอิงต้องระบุระบบ ประเทศ ภาษา วันที่ และจำนวนตัวอย่าง",
+          "sections": [
+            [
+              "ผลทำซ้ำได้ไหม?",
+              "กำหนดชุดคำถามขนาดเล็กต่อภาษา ทดสอบหลายวันภายใต้เงื่อนไขระบบที่บันทึกไว้ เก็บคำถามเต็ม คำตอบ URL ที่อ้างและเวลา คะแนนอย่างเดียวไม่มีคำตอบดิบยากต่อการตรวจ"
+            ],
+            [
+              "ลิงก์เป็นแหล่งของเราจริงหรือไม่?",
+              "เปิดแต่ละลิงก์ดูโดเมน URL สุดท้าย รุ่นหน้า และข้อความที่รองรับคำตอบ การกล่าวถึงแบรนด์ ลิงก์ทางการ และลิงก์แค็ตตาล็อก EA บุคคลที่สามเป็นคนละผล"
+            ],
+            [
+              "เครื่องมือครอบคลุมระบบใด?",
+              "ถามให้ชัดว่าเก็บ Google AI Overviews, AI Mode, ChatGPT หรือระบบอื่น พร้อมประเทศและเงื่อนไขล็อกอิน Search Console รายงาน Google Search ไม่ใช่บันทึกอ้างอิงข้ามระบบ"
+            ],
+            [
+              "ต้องให้สิทธิ์และค่าใช้จ่ายเท่าไร?",
+              "ตรวจที่มาของโค้ด ใบอนุญาต ประวัติอัปเดต API ภายนอก และที่เก็บคำถามกับคำตอบ เริ่มจากหน้าเปิดสาธารณะและตัวอย่างน้อยก่อน ไม่ส่งสิทธิ์ผู้ดูแลหรือข้อมูลบัญชีซื้อขาย"
+            ],
+            [
+              "เมื่อไรจึงคุ้ม?",
+              "เทียบเวลาคนที่ประหยัดได้ ข้อมูลดิบที่ส่งออกได้ การแจ้งผิดและคำติดต่อที่เกี่ยวข้อง เครื่องมือช่วยวัดผล แต่ไม่พิสูจน์ว่าทำให้อ้างอิงหรืออันดับเปลี่ยน"
+            ]
+          ],
+          "source_label": "Google Search Central: แนวทางค้นหา AI",
+          "related": [
+            [
+              "/th/method/",
+              "วิธีทำงาน"
+            ],
+            [
+              "/th/cases/psmt5/",
+              "กรณี Panshi"
+            ],
+            [
+              "/th/articles/new-search-console-small-data/",
+              "ข้อมูลดัชนี"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Vale instalar um monitor de citações por IA? Cinco verificações",
+          "description": "Teste repetição, URLs reais, plataformas, permissões e valor para o negócio.",
+          "lead": "Um monitor de citações pode registrar se marca ou URL aparece para perguntas escolhidas, mas instalá-lo não melhora por si a posição orgânica no Google. Para psmt5.com, comece com dúvidas reais sobre EA de ouro, configuração MT5 e risco de backtest; compare os registros com respostas verificáveis por uma pessoa. Qualquer 'taxa de citação' precisa de plataforma, país, idioma, data e amostra.",
+          "sections": [
+            [
+              "O resultado pode ser repetido?",
+              "Fixe poucas perguntas por idioma, repita durante vários dias com condições declaradas e guarde pergunta completa, resposta, link citado e horário. Uma nota sem respostas brutas é difícil de auditar."
+            ],
+            [
+              "O link é de fato uma fonte sua?",
+              "Abra cada citação e confira domínio, URL final, versão da página e se o trecho sustenta a resposta. Menção à marca, link ao site oficial e link a catálogo de EA de terceiros são resultados diferentes."
+            ],
+            [
+              "Quais sistemas são cobertos?",
+              "Confirme se observa Google AI Overviews, AI Mode, ChatGPT ou outros, além de país e login. Search Console informa desempenho no Google Search, não serve como lista de citações de todas as plataformas."
+            ],
+            [
+              "Que acesso e custo são necessários?",
+              "Revise origem do código, licença, manutenção, APIs externas e armazenamento das perguntas e respostas. Comece com páginas públicas e amostra pequena sem ceder acesso de administrador ou dados de clientes e operações."
+            ],
+            [
+              "O que justificaria pagar?",
+              "Compare tempo analítico poupado, exportação de dados brutos, falsos positivos e contatos qualificados. O monitor ajuda a medir; não prova que causou citações nem mudança de ranking."
+            ]
+          ],
+          "source_label": "Google Search Central: orientação para busca com IA",
+          "related": [
+            [
+              "/pt-br/method/",
+              "Método"
+            ],
+            [
+              "/pt-br/cases/psmt5/",
+              "Caso Panshi"
+            ],
+            [
+              "/pt-br/articles/new-search-console-small-data/",
+              "Base de indexação"
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

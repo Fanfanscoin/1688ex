@@ -1,0 +1,603 @@
+{
+  "date": "2026-12-06",
+  "articles": {
+    "llms-txt-google-ai-search": {
+      "source": "https://developers.google.com/search/docs/appearance/ai-features",
+      "locales": {
+        "zh-hans": {
+          "title": "llms.txt 能提高 Google AI 搜索排名吗？先看官方说明",
+          "description": "区分辅助索引文件与 Google 搜索实际使用的页面信号。",
+          "lead": "Google 的生成式 AI 搜索指南明确说明，Google 搜索不使用 llms.txt 这类专用 AI 文本文件来决定搜索可见度；创建或维护它不会提高或损害 Google 搜索排名。psmt5.com 有 llms.txt，可作其他系统的导航资料，但不能把它当成 Google 收录或 AI 引用的捷径。",
+          "sections": [
+            [
+              "Google 对 llms.txt 的原话意味着什么？",
+              "官方指南说无需创建新的机器可读文件、AI 文本文件或 Markdown 才能出现在 Google 搜索及其生成式 AI 功能中。它没有承诺其他平台都不使用这些文件，所以应把平台结论分开。"
+            ],
+            [
+              "已有文件要删除吗？",
+              "不必仅为 Google 排名删除或重做。若它为另一个明确会读取的系统提供目录，可保留并检查链接是否有效、产品描述是否真实；不能把该文件的存在当作搜索优化成果。"
+            ],
+            [
+              "真正的基础工作是什么？",
+              "优先让重要 HTML 页面可抓取、可索引，有完整可见正文、清楚标题、事实来源和站内链接。Google 说明 AI 搜索依托现有搜索系统，页面符合要求也不保证索引或展示。"
+            ],
+            [
+              "怎样验证变化？",
+              "记录修改日期及 Search Console 的查询、页面、国家、设备数据，并区分 Google AI 报告与人工回答抽样。不能在加文件后看到一次品牌词截图，就推断文件产生因果效果。"
+            ],
+            [
+              "1688ex.com 应怎样安排资源？",
+              "先完善张富强可核实的服务、案例与七语正文，检查实际收录和有效咨询。只有确认某个目标系统需要 llms.txt，才给它单独维护成本；不要为文件批量复制简短宣传语。"
+            ]
+          ],
+          "source_label": "Google Search Central：生成式 AI 搜索指南",
+          "related": [
+            [
+              "/zh-hans/method/",
+              "实施方法"
+            ],
+            [
+              "/zh-hans/cases/psmt5/",
+              "磐石案例"
+            ],
+            [
+              "/zh-hans/articles/new-search-console-small-data/",
+              "收录基线"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "llms.txt 會提高 Google AI 搜尋排名嗎？",
+          "description": "按 Google 官方說明判斷 AI 文件的作用與投入順序。",
+          "lead": "Google 的生成式 AI 搜尋指南指出，Google 搜尋不使用 llms.txt 等專用 AI 文字檔來決定可見度；保留或建立此檔不會改善或傷害 Google 搜尋排名。psmt5.com 有這個檔案，但不能據此宣稱獲得 AI 引用。",
+          "sections": [
+            [
+              "官方結論適用哪些平台？",
+              "結論針對 Google 搜尋及其 AI 功能，不應延伸成所有 AI 服務的規則。Google 也說不必為它新增機器可讀文件或 Markdown，才能出現在相關結果中。"
+            ],
+            [
+              "既有檔案是否要移除？",
+              "不用為排名而刪除。若有其他已確認使用的系統，可保留為導覽並定期查失效連結與過期產品敘述；不要將存在本身寫成 SEO 成效。"
+            ],
+            [
+              "真正優先的頁面工作？",
+              "檢查 HTML 主要內容是否完整、可抓取和可索引，並提供事實來源、清楚標題及內部連結。符合技術條件仍不保證 Google 一定收錄或展示。"
+            ],
+            [
+              "如何避免錯誤歸因？",
+              "按日期記錄 Search Console 的頁面、查詢、國家與裝置趨勢，另存人工回答抽樣。一張新出現的品牌截圖不能證明是檔案帶來的變化。"
+            ],
+            [
+              "七語網站怎麼投入？",
+              "先補齊張富強可驗證的案例與各市場真正可讀的正文。只有某個目標系統明確需要此檔案時，再維護它的多語連結。"
+            ]
+          ],
+          "source_label": "Google Search Central：生成式 AI 搜尋指南",
+          "related": [
+            [
+              "/zh-hant/method/",
+              "實施方法"
+            ],
+            [
+              "/zh-hant/cases/psmt5/",
+              "磐石案例"
+            ],
+            [
+              "/zh-hant/articles/new-search-console-small-data/",
+              "收錄基線"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Does llms.txt Improve Google AI Search Rankings? Google's Answer",
+          "description": "Prioritize indexable pages over an AI text file for Google visibility.",
+          "lead": "Google's current guidance says Google Search does not use llms.txt or similar special AI text files for visibility in Search, including generative AI features. Creating or maintaining one neither helps nor hurts Google Search rankings. PSMT5 has such a file, but its presence is not evidence of a citation or ranking gain.",
+          "sections": [
+            [
+              "What exactly is the scope of Google's statement?",
+              "It covers Google Search and its generative AI experiences. Google says a new machine-readable file or Markdown is not required to appear there. Do not extrapolate that conclusion to every other AI product without testing its published behavior."
+            ],
+            [
+              "Should an existing file be removed?",
+              "There is no Google ranking reason to remove or rebuild it. If another identified system actually uses the file, keep links and product descriptions accurate. Treat that as maintenance for that system, not a Google SEO result."
+            ],
+            [
+              "What work comes first?",
+              "Ensure important HTML pages are crawlable and indexable, with complete visible answers, sources, useful titles and internal links. Google says its AI features use core Search systems; meeting requirements still does not guarantee indexing or serving."
+            ],
+            [
+              "How can impact be evaluated?",
+              "Keep dates and review Search Console by query, page, country and device, with manual answer samples stored separately. A single branded screenshot after adding a file cannot establish causation."
+            ],
+            [
+              "What should 1688ex.com do now?",
+              "Improve verifiable Zhang Fuqiang service and case pages and fully written language versions. Allocate file-maintenance effort only when a named target system needs it; avoid copying thin promotional summaries into seven folders."
+            ]
+          ],
+          "source_label": "Google Search Central: guidance for generative AI features",
+          "related": [
+            [
+              "/en/method/",
+              "Method"
+            ],
+            [
+              "/en/cases/psmt5/",
+              "Panshi case"
+            ],
+            [
+              "/en/articles/new-search-console-small-data/",
+              "Index baseline"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Verbessert llms.txt das Ranking in Googles KI-Suche?",
+          "description": "Google-Aussagen zu AI-Dateien von echten Seitenverbesserungen trennen.",
+          "lead": "Laut Googles aktuellem Leitfaden nutzt Google Search llms.txt und ähnliche spezielle KI-Textdateien nicht für die Sichtbarkeit, auch nicht in generativen KI-Funktionen. Eine solche Datei verbessert oder verschlechtert das Google-Ranking nicht. Die vorhandene Datei bei PSMT5 ist kein Beleg für Zitate.",
+          "sections": [
+            [
+              "Wofür gilt diese Aussage?",
+              "Sie betrifft Google Search und dessen KI-Funktionen. Dort sind neue maschinenlesbare Dateien oder Markdown keine Voraussetzung. Aussagen über andere Dienste benötigen eigene Quellen oder Tests."
+            ],
+            [
+              "Vorhandene Datei löschen?",
+              "Für das Google-Ranking ist das nicht nötig. Wenn ein nachweislich nutzendes System existiert, Links und Produktangaben aktuell halten; die Datei nicht als SEO-Erfolg melden."
+            ],
+            [
+              "Was sollte zuerst verbessert werden?",
+              "Wichtige HTML-Seiten müssen erreichbar und indexierbar sein und vollständige Antworten, Quellen, Titel und interne Links bieten. Selbst erfüllte Voraussetzungen garantieren keine Anzeige."
+            ],
+            [
+              "Wie Wirkung prüfen?",
+              "Änderungsdatum und Search-Console-Daten nach Anfrage, Seite, Land und Gerät dokumentieren. Einzelne KI-Antworten separat sammeln. Ein Screenshot nach dem Upload beweist keine Ursache."
+            ],
+            [
+              "Welche Priorität für 1688ex.com?",
+              "Zuerst überprüfbare Fälle und vollständig deutsche Haupttexte ausbauen. Dateipflege lohnt sich erst für ein konkretes System, das sie tatsächlich verwendet; keine dünnen Sprachkopien erzeugen."
+            ]
+          ],
+          "source_label": "Google Search Central: Leitfaden zur generativen KI-Suche",
+          "related": [
+            [
+              "/de/method/",
+              "Methode"
+            ],
+            [
+              "/de/cases/psmt5/",
+              "Panshi-Fall"
+            ],
+            [
+              "/de/articles/new-search-console-small-data/",
+              "Index-Basis"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "llms.txtでGoogleのAI検索順位は上がる？公式説明を確認",
+          "description": "AI向けファイルより、検索対象となる本文の品質を優先する。",
+          "lead": "Googleの現行ガイドは、Google検索がllms.txtなどの特別なAI用テキストファイルを検索での表示判断に使わないと説明しています。作成や維持だけでGoogleの順位は上がらず、下がりもしません。PSMT5にファイルがあっても引用の証拠ではありません。",
+          "sections": [
+            [
+              "Googleの説明はどこまで適用される？",
+              "Google検索とその生成AI機能についての説明です。新たな機械可読ファイルやMarkdownは表示の条件ではありません。他のAIサービスまで同じだと断定しません。"
+            ],
+            [
+              "既存のファイルは消すべき？",
+              "Google順位のために削除する必要はありません。実際に利用する別の仕組みがあれば、リンクや製品説明を更新しますが、SEO成果とは分けて扱います。"
+            ],
+            [
+              "先に改善することは？",
+              "重要なHTMLページのクロール、登録可能性、読みやすい本文、出典、見出し、内部リンクを確認します。条件を満たしてもGoogleへの登録や表示は保証されません。"
+            ],
+            [
+              "効果をどう見分ける？",
+              "変更日とSearch Consoleの検索語、ページ、国、端末を記録し、回答例は別に保存します。ファイル追加直後の一枚の画像から因果関係は言えません。"
+            ],
+            [
+              "1688ex.comの優先順位は？",
+              "張富強の検証可能な実例と日本語本文を先に整えます。ファイルを必要とする具体的なシステムが分かった場合にだけ、維持作業を増やします。"
+            ]
+          ],
+          "source_label": "Google Search Central：生成AI検索の案内",
+          "related": [
+            [
+              "/ja/method/",
+              "方法"
+            ],
+            [
+              "/ja/cases/psmt5/",
+              "Panshi事例"
+            ],
+            [
+              "/ja/articles/new-search-console-small-data/",
+              "登録状況"
+            ]
+          ]
+        },
+        "th": {
+          "title": "llms.txt ช่วยให้อันดับ Google AI Search ดีขึ้นหรือไม่?",
+          "description": "แยกไฟล์สำหรับ AI ออกจากงานปรับหน้า HTML ที่ Google ใช้จริง",
+          "lead": "คำแนะนำล่าสุดของ Google ระบุว่า Google Search ไม่ใช้ llms.txt หรือไฟล์ข้อความพิเศษสำหรับ AI เพื่อกำหนดการมองเห็น รวมถึงฟีเจอร์ค้นหาแบบ AI การสร้างหรือดูแลไฟล์นี้ไม่เพิ่มและไม่ลดอันดับ Google ไฟล์ที่มีใน PSMT5 ไม่ใช่หลักฐานว่า AI อ้างอิงเว็บ",
+          "sections": [
+            [
+              "ข้อสรุปนี้ครอบคลุมที่ไหน?",
+              "ใช้กับ Google Search และฟีเจอร์ AI ของ Google โดยไม่ต้องสร้างไฟล์สำหรับเครื่องหรือ Markdown เพื่อให้ปรากฏผล อย่าเหมารวมถึงบริการ AI อื่นโดยไม่มีหลักฐาน"
+            ],
+            [
+              "ต้องลบไฟล์เดิมหรือไม่?",
+              "ไม่จำเป็นเพื่ออันดับ Google หากระบบอื่นที่ระบุชัดใช้ไฟล์นี้ ก็ตรวจลิงก์และคำอธิบายสินค้าให้ถูกต้อง แต่แยกจากผล SEO ของ Google"
+            ],
+            [
+              "งานใดควรมาก่อน?",
+              "ทำให้หน้า HTML สำคัญเข้าถึงและจัดทำดัชนีได้ มีคำตอบเต็ม แหล่งอ้างอิง ชื่อเรื่อง และลิงก์ภายใน แม้ผ่านเกณฑ์ก็ไม่รับประกันว่าจะปรากฏในผลค้นหา"
+            ],
+            [
+              "จะวัดผลอย่างไร?",
+              "บันทึกวันเปลี่ยนและข้อมูล Search Console ตามคำค้น หน้า ประเทศ และอุปกรณ์ เก็บตัวอย่างคำตอบ AI ต่างหาก ภาพหนึ่งภาพหลังเพิ่มไฟล์ไม่พิสูจน์สาเหตุ"
+            ],
+            [
+              "1688ex.com ควรทำอะไร?",
+              "เพิ่มกรณีศึกษาของ Zhang Fuqiang ที่ตรวจสอบได้ และเขียนเนื้อหาภาษาไทยจริงก่อน จัดทำไฟล์เพิ่มเติมเฉพาะเมื่อรู้ว่าระบบเป้าหมายต้องใช้"
+            ]
+          ],
+          "source_label": "Google Search Central: คำแนะนำการค้นหาด้วย AI",
+          "related": [
+            [
+              "/th/method/",
+              "วิธีทำงาน"
+            ],
+            [
+              "/th/cases/psmt5/",
+              "กรณี Panshi"
+            ],
+            [
+              "/th/articles/new-search-console-small-data/",
+              "ข้อมูลดัชนี"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "llms.txt melhora o ranking no Google AI Search? Veja a orientação oficial",
+          "description": "Priorize páginas HTML completas antes de um arquivo de texto para IA.",
+          "lead": "O guia atual do Google afirma que a Busca não usa llms.txt nem arquivos especiais de texto para IA na visibilidade, inclusive nos recursos generativos. Criar ou manter esse arquivo não melhora nem prejudica o ranking no Google. O arquivo existente na PSMT5 não comprova citação em respostas.",
+          "sections": [
+            [
+              "A quais plataformas essa conclusão se aplica?",
+              "À Busca do Google e aos seus recursos de IA. Não é preciso criar novos arquivos legíveis por máquina ou Markdown para aparecer ali. Outros serviços precisam de verificação própria."
+            ],
+            [
+              "É preciso excluir o arquivo atual?",
+              "Não por motivo de ranking no Google. Se um sistema identificado realmente usar o arquivo, mantenha links e informações de produto corretos, mas não apresente isso como resultado de SEO."
+            ],
+            [
+              "O que deve vir primeiro?",
+              "Garanta páginas HTML importantes rastreáveis e indexáveis, com respostas visíveis completas, fontes, títulos claros e links internos. Cumprir os requisitos ainda não garante indexação ou exibição."
+            ],
+            [
+              "Como avaliar mudanças?",
+              "Registre data e dados do Search Console por consulta, página, país e dispositivo. Guarde amostras de respostas em outra série; uma captura após o upload não estabelece causa."
+            ],
+            [
+              "Qual prioridade para 1688ex.com?",
+              "Fortaleça os casos verificáveis de Zhang Fuqiang e o conteúdo principal em português. Invista no arquivo apenas para um sistema concreto que o utilize, sem criar cópias superficiais."
+            ]
+          ],
+          "source_label": "Google Search Central: busca generativa e arquivos especiais",
+          "related": [
+            [
+              "/pt-br/method/",
+              "Método"
+            ],
+            [
+              "/pt-br/cases/psmt5/",
+              "Caso Panshi"
+            ],
+            [
+              "/pt-br/articles/new-search-console-small-data/",
+              "Base de indexação"
+            ]
+          ]
+        }
+      }
+    },
+    "multilingual-internal-links-orphan-pages": {
+      "source": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
+      "locales": {
+        "zh-hans": {
+          "title": "多语言网站文章进了 sitemap，为什么仍要做内链？",
+          "description": "用可抓取链接把新文章接入对应语言的真实阅读路径。",
+          "lead": "sitemap 列出地址，不等于站内有人能走到它。Google 建议重要页面至少有来自站内另一页面的链接，并使用可解析的 `<a href>` 和清楚的锚文本。1688ex.com 每日增加七语文章时，应让各语言方法页或主题页链接到相关内容，而不是只生成孤立 URL。",
+          "sections": [
+            [
+              "什么链接便于 Google 发现？",
+              "标准 HTML `<a href='目标地址'>` 能被 Google 解析。仅靠点击事件、没有 href 的控件或脚本内字符串，不能作为可靠的发现入口；移动端和无脚本场景也要测试。"
+            ],
+            [
+              "锚文本应该写什么？",
+              "写出目标页要解决的问题，例如“多语言页面正文检查”，不要每篇都用“点击这里”。上下文相关的内链帮助读者判断下一步，也帮助搜索系统理解页面关系。"
+            ],
+            [
+              "七语站点怎么规划路径？",
+              "先把每篇文章接到同语言的方法页或主题 Hub，再从文章指向相关案例或下一步。语言切换链接服务于版本选择，不应代替每种语言内的主题链接。"
+            ],
+            [
+              "如何发现孤儿页？",
+              "从首页与主要栏目出发爬取内部链接，与 sitemap URL 集合对比。对差集检查页面是否刻意不公开、是否 noindex，或只是漏了入口；不要直接给所有页塞全站页脚链接。"
+            ],
+            [
+              "怎样验证改动有用？",
+              "发布前检查链接返回 200、目标语言和锚文本，发布后看 Search Console 的发现、索引和目标页展示。内链改善导航和发现条件，不保证收录或排名。"
+            ]
+          ],
+          "source_label": "Google Search Central：让链接可抓取",
+          "related": [
+            [
+              "/zh-hans/method/",
+              "实施方法"
+            ],
+            [
+              "/zh-hans/cases/psmt5/",
+              "磐石案例"
+            ],
+            [
+              "/zh-hans/articles/new-search-console-small-data/",
+              "收录基线"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "文章已在 sitemap，多語網站為何仍要安排內部連結？",
+          "description": "讓每個語言版本有真正可點擊的主題路徑。",
+          "lead": "sitemap 提供網址清單，但讀者未必能在站內找到頁面。Google 建議重要頁至少有一個站內來源頁連到它，並使用可解析的 `<a href>` 與清楚的連結文字。七語文章應接入各自語言的欄目，而不是成為孤頁。",
+          "sections": [
+            [
+              "哪些連結容易被解析？",
+              "一般 HTML 的 `<a href='網址'>` 是可靠形式。沒有 href 的按鈕、僅靠 JavaScript 點擊事件的假連結不宜當成唯一入口；也要核對手機版。"
+            ],
+            [
+              "錨文字如何寫？",
+              "描述目標頁的任務，例如「繁中產品詢價資料」而非重複「看更多」。讓讀者知道點入後得到什麼，並避免每頁堆相同商業詞。"
+            ],
+            [
+              "七種語言怎樣接線？",
+              "每篇文章先連到同語方法頁或主題頁，再在正文提供相近案例與下一步。語言切換連到等價版本，不能取代同語種的主題導覽。"
+            ],
+            [
+              "怎麼找孤頁？",
+              "從首頁和主要欄目爬取內鏈，對照 sitemap。差集先確認是否刻意 noindex 或暫不公開，再補最相關的入口，別把所有網址塞進頁尾。"
+            ],
+            [
+              "上線後觀察什麼？",
+              "驗證目標回應 200、語言正確、連結可見；再看 Search Console 的發現、收錄和頁面曝光。內鏈是可用性與發現基礎，沒有保證排名。"
+            ]
+          ],
+          "source_label": "Google Search Central：可檢索連結指南",
+          "related": [
+            [
+              "/zh-hant/method/",
+              "實施方法"
+            ],
+            [
+              "/zh-hant/cases/psmt5/",
+              "磐石案例"
+            ],
+            [
+              "/zh-hant/articles/new-search-console-small-data/",
+              "收錄基線"
+            ]
+          ]
+        },
+        "en": {
+          "title": "If an Article Is in the Sitemap, Why Does a Multilingual Site Need Internal Links?",
+          "description": "Connect each new page to a crawlable, relevant path in its own language.",
+          "lead": "A sitemap lists URLs, but it does not create a reading path from the site. Google recommends that every important page have a link from another page on the same site, with a crawlable `<a href>` and useful anchor text. Each of 1688ex.com's language articles should be reachable from a relevant hub, not left as an orphan URL.",
+          "sections": [
+            [
+              "What makes a link crawlable?",
+              "A regular HTML anchor with an href is Google's reliable format. A click handler, button without a URL or string hidden in script should not be the only route. Test navigation on mobile and without relying on a hover menu."
+            ],
+            [
+              "What should anchor text say?",
+              "Describe the target's task, such as 'check translated main content', rather than repeating 'click here'. Contextual wording helps readers choose a next step and helps Search understand connected pages."
+            ],
+            [
+              "How should seven language folders be connected?",
+              "Link each article from its same-language method or topic hub, then point onward to a relevant case or deeper guide. A language switch helps select an equivalent version; it is not a substitute for topical navigation."
+            ],
+            [
+              "How can orphan pages be detected?",
+              "Crawl from home and section hubs, then compare discovered URLs with the sitemap. For gaps, check whether a page is intentionally noindex or simply missing an entry point. Avoid dumping every URL into a sitewide footer."
+            ],
+            [
+              "How is the change verified?",
+              "Check a 200 target, visible language, meaningful anchor and mobile behavior before release. Later review discovery, indexing and page impressions in Search Console. Internal links do not guarantee ranking."
+            ]
+          ],
+          "source_label": "Google Search Central: make your links crawlable",
+          "related": [
+            [
+              "/en/method/",
+              "Method"
+            ],
+            [
+              "/en/cases/psmt5/",
+              "Panshi case"
+            ],
+            [
+              "/en/articles/new-search-console-small-data/",
+              "Index baseline"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Artikel in der Sitemap, aber ohne interne Links: Wo liegt das Problem?",
+          "description": "Mehrsprachige Artikel über nachvollziehbare Sprach- und Themenpfade erschließen.",
+          "lead": "Eine Sitemap listet URLs, schafft aber noch keinen Navigationsweg. Google empfiehlt, dass jede wichtige Seite von mindestens einer weiteren Seite der Website verlinkt wird. Ein normales `<a href>` mit treffendem Ankertext ist zuverlässig crawlbar. Neue deutsche Artikel sollten vom passenden Themen-Hub erreichbar sein.",
+          "sections": [
+            [
+              "Welche Links kann Google lesen?",
+              "HTML-Anker mit href sind die verlässliche Form. Ein reiner Klick-Handler oder eine Schaltfläche ohne URL sollte nicht der einzige Zugang sein. Mobilansicht und Menüs ohne Hover testen."
+            ],
+            [
+              "Wie den Ankertext formulieren?",
+              "Die Aufgabe der Zielseite nennen, etwa „deutschen Hauptinhalt prüfen“, statt überall „hier klicken“ einzusetzen. Thematischer Kontext hilft Leserinnen und Lesern bei der Auswahl."
+            ],
+            [
+              "Wie sieben Sprachbereiche verbinden?",
+              "Jeden Beitrag aus dem passenden gleichsprachigen Methodik- oder Themenbereich verlinken und von dort zu einem relevanten Fall weiterführen. Der Sprachumschalter ersetzt keinen Themenpfad."
+            ],
+            [
+              "Wie verwaiste Seiten finden?",
+              "Von Startseite und Rubriken aus interne URLs crawlen und mit der Sitemap vergleichen. Bei Abweichungen noindex-Absicht oder fehlende Einstiegslinks prüfen; nicht alle URLs pauschal in die Fußzeile setzen."
+            ],
+            [
+              "Wie den Erfolg kontrollieren?",
+              "Status 200, sichtbare Sprache, Anker und mobile Bedienbarkeit testen. Danach Entdeckung, Indexierung und Impressionen in Search Console beobachten; Rankings sind nicht garantiert."
+            ]
+          ],
+          "source_label": "Google Search Central: crawlbare Links",
+          "related": [
+            [
+              "/de/method/",
+              "Methode"
+            ],
+            [
+              "/de/cases/psmt5/",
+              "Panshi-Fall"
+            ],
+            [
+              "/de/articles/new-search-console-small-data/",
+              "Index-Basis"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "サイトマップに記事があっても、内部リンクが必要なのはなぜ？",
+          "description": "各言語の記事を読者がたどれる主題別の経路につなぐ。",
+          "lead": "サイトマップはURL一覧であり、サイト内の閲覧経路ではありません。Googleは重要なページに少なくとも一つのサイト内リンクを設け、`<a href>`と分かりやすいアンカーテキストを使うよう勧めています。日本語記事を孤立したURLにしないことが大切です。",
+          "sections": [
+            [
+              "クロールしやすいリンクは？",
+              "通常のHTMLアンカーにhrefで行き先を指定します。クリックイベントだけの要素やURLのないボタンを唯一の入口にしません。スマートフォンの操作も確認します。"
+            ],
+            [
+              "リンク文字はどう書く？",
+              "例えば「日本語の在庫照合手順」のように移動先の内容を表します。どのページも「こちら」だけにせず、読者が次の行動を選べる文脈に置きます。"
+            ],
+            [
+              "7言語ではどうつなぐ？",
+              "各記事を同じ言語の方法ページか主題別ページからリンクし、関連事例へ進めるようにします。言語切替だけでは日本語記事同士の主題関係は示せません。"
+            ],
+            [
+              "孤立ページをどう探す？",
+              "トップと主要カテゴリからリンクをたどり、見つかったURLをサイトマップと比較します。差分は公開意図やnoindexを確認し、適切な入口を加えます。"
+            ],
+            [
+              "公開後は何を見る？",
+              "リンク先の200応答、日本語本文、アンカーとモバイル表示を検査します。その後Search Consoleで発見・登録・表示を追います。順位の保証ではありません。"
+            ]
+          ],
+          "source_label": "Google Search Central：クロール可能なリンク",
+          "related": [
+            [
+              "/ja/method/",
+              "方法"
+            ],
+            [
+              "/ja/cases/psmt5/",
+              "Panshi事例"
+            ],
+            [
+              "/ja/articles/new-search-console-small-data/",
+              "登録状況"
+            ]
+          ]
+        },
+        "th": {
+          "title": "มีบทความใน sitemap แล้ว ทำไมเว็บหลายภาษายังต้องมีลิงก์ภายใน?",
+          "description": "ทำให้แต่ละหน้ามีเส้นทางเข้าถึงได้ในภาษาของตนเอง",
+          "lead": "sitemap เป็นรายการ URL แต่ไม่ได้สร้างทางเดินให้ผู้อ่าน Google แนะนำให้หน้าสำคัญมีลิงก์จากหน้าอื่นในเว็บอย่างน้อยหนึ่งแห่ง และใช้ `<a href>` พร้อมข้อความลิงก์ที่อธิบายปลายทาง บทความภาษาไทยของ 1688ex.com จึงควรเชื่อมกับหน้าหัวข้อ ไม่ใช่ URL ที่โดดเดี่ยว",
+          "sections": [
+            [
+              "ลิงก์แบบใดที่รวบรวมข้อมูลได้?",
+              "ใช้แท็ก HTML a ที่มี href ระบุปลายทาง อย่าให้ปุ่มที่ไม่มี URL หรือเหตุการณ์ JavaScript เป็นทางเข้าเดียว ตรวจการใช้งานบนมือถือด้วย"
+            ],
+            [
+              "ข้อความลิงก์ควรเขียนอย่างไร?",
+              "บอกเนื้อหาปลายทาง เช่น ขั้นตอนตรวจเนื้อหาภาษาไทย แทนคำว่า คลิกที่นี่ ทุกแห่ง ผู้อ่านจะรู้ว่าควรเปิดหน้าใดต่อ"
+            ],
+            [
+              "เจ็ดภาษาควรเชื่อมกันอย่างไร?",
+              "เชื่อมบทความจากหน้าวิธีทำงานหรือหัวข้อในภาษาเดียวกัน แล้วพาไปกรณีศึกษาที่เกี่ยวข้อง ตัวสลับภาษาไม่แทนลิงก์ตามหัวข้อในภาษาไทย"
+            ],
+            [
+              "หาหน้าโดดเดี่ยวได้อย่างไร?",
+              "เก็บลิงก์เริ่มจากหน้าแรกและหมวดหลัก เทียบ URL กับ sitemap ตรวจว่าหน้าในส่วนต่างเป็น noindex โดยตั้งใจหรือขาดทางเข้า อย่าเททุกลิงก์ลงส่วนท้าย"
+            ],
+            [
+              "หลังเผยแพร่ตรวจอะไร?",
+              "ตรวจปลายทาง 200 ภาษา ข้อความลิงก์ และมือถือ แล้วดูการค้นพบ การทำดัชนี และการแสดงผลใน Search Console ลิงก์ภายในไม่รับประกันอันดับ"
+            ]
+          ],
+          "source_label": "Google Search Central: ทำลิงก์ให้รวบรวมข้อมูลได้",
+          "related": [
+            [
+              "/th/method/",
+              "วิธีทำงาน"
+            ],
+            [
+              "/th/cases/psmt5/",
+              "กรณี Panshi"
+            ],
+            [
+              "/th/articles/new-search-console-small-data/",
+              "ข้อมูลดัชนี"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Se o artigo está no sitemap, por que um site multilíngue precisa de links internos?",
+          "description": "Crie um caminho rastreável e útil dentro do idioma de cada página.",
+          "lead": "O sitemap lista URLs, mas não cria uma rota de leitura no site. O Google recomenda que cada página importante receba um link de outra página do próprio site, usando `<a href>` e texto âncora claro. Cada artigo em português do 1688ex.com deve ter um caminho desde um hub relevante, não ser um URL isolado.",
+          "sections": [
+            [
+              "Qual formato de link é rastreável?",
+              "Use uma âncora HTML normal com href. Um evento de clique, botão sem destino ou URL escondida em script não deve ser a única entrada. Confira também a navegação no celular."
+            ],
+            [
+              "Como escrever o texto âncora?",
+              "Descreva a tarefa de destino, como 'conferir transferências entre lojas', em vez de repetir 'clique aqui'. O contexto ajuda leitores e sistemas de busca a entender a relação."
+            ],
+            [
+              "Como conectar sete idiomas?",
+              "Aponte do hub de método ou tema no mesmo idioma para cada artigo e do artigo para um caso relacionado. O seletor de idioma serve a versões equivalentes; não substitui a navegação por assunto."
+            ],
+            [
+              "Como encontrar páginas órfãs?",
+              "Rastreie links a partir da home e seções e compare URLs descobertos com o sitemap. Verifique se diferenças são páginas noindex intencionais ou falhas de entrada; evite despejar tudo no rodapé."
+            ],
+            [
+              "Como verificar após publicar?",
+              "Teste resposta 200, idioma visível, âncora e uso móvel. Depois observe descoberta, indexação e impressões no Search Console. Links internos não garantem posicionamento."
+            ]
+          ],
+          "source_label": "Google Search Central: links rastreáveis",
+          "related": [
+            [
+              "/pt-br/method/",
+              "Método"
+            ],
+            [
+              "/pt-br/cases/psmt5/",
+              "Caso Panshi"
+            ],
+            [
+              "/pt-br/articles/new-search-console-small-data/",
+              "Base de indexação"
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

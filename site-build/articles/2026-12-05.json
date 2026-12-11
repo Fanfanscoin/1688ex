@@ -1,0 +1,603 @@
+{
+  "date": "2026-12-05",
+  "articles": {
+    "google-ai-search-visibility-evidence": {
+      "source": "https://developers.google.com/search/docs/appearance/ai-features",
+      "locales": {
+        "zh-hans": {
+          "title": "Google AI 搜索曝光怎么衡量？别把截图当长期排名",
+          "description": "区分 Search Console 数据、AI 答案抽样和实际咨询。",
+          "lead": "衡量 AI Overviews 或 AI Mode 可见度，应先看 Search Console 的生成式 AI 效果报告，再保存具体查询和页面样本。一次截图只能证明当时、当设备和查询下的显示，不能推断长期排名，也不能代表 ChatGPT 或 Gemini 都引用了同一页面。",
+          "sections": [
+            [
+              "先建立什么基线？",
+              "记录网站资源、报告日期、查询、页面、国家与设备，保存展示、点击和点击率。1688ex.com 的七个语言目录应分开看；目前 Search Console 数据积累时间短，不填不存在的搜索量或排名。"
+            ],
+            [
+              "AI 功能展示能证明品牌被引用吗？",
+              "报告可帮助观察 Google AI 搜索中的页面表现，但展示和点击不是每一次答案的逐条引用清单。需要核对具体回答时，记录问题原文、地区、语言、时间、可见链接和页面版本。"
+            ],
+            [
+              "如何做人工抽样？",
+              "从真实用户问题中固定一小组查询，按月重复查看 Google 的相关 AI 功能，并另记其他平台。保留无引用和竞品被引用的样本，避免只挑成功截图；不要把不同平台的样本混成一个指标。"
+            ],
+            [
+              "流量和业务结果怎样连接？",
+              "以落地页为单位看搜索点击、访问后行为和有效咨询，并标明归因限制。AI 答案可能满足问题而不产生点击；咨询增加也未必由某一次 AI 展示造成。"
+            ],
+            [
+              "网站现在应该优先改什么？",
+              "先维护能被抓取的原创案例、清楚的事实来源、页面结构和完整语言正文，再等数据积累后比较趋势。Google 的指南明确指出高数量相近页面不能代替用户价值。"
+            ]
+          ],
+          "source_label": "Google Search Central：生成式 AI 搜索优化与衡量",
+          "related": [
+            [
+              "/zh-hans/method/",
+              "实施方法"
+            ],
+            [
+              "/zh-hans/cases/psmt5/",
+              "磐石案例"
+            ],
+            [
+              "/zh-hans/articles/new-search-console-small-data/",
+              "收录基线"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "Google AI 搜尋曝光怎麼衡量？別用單張截圖推論排名",
+          "description": "分開記錄 Search Console、回答抽樣和有效詢問。",
+          "lead": "評估 AI Overviews 與 AI Mode 時，先看 Search Console 的生成式 AI 成效報告，再保存個別查詢樣本。單張截圖只反映當時的語言、地區與裝置，不能證明長期排名，也不能代替其他 AI 平台的資料。",
+          "sections": [
+            [
+              "基線要記哪些欄位？",
+              "逐項記錄查詢、頁面、國家、裝置、日期、曝光、點擊與點閱率。1688ex.com 七個語言目錄分開觀察；資料尚少時不要補造搜尋量。"
+            ],
+            [
+              "報告等於逐筆引用紀錄嗎？",
+              "它有助觀察 Google AI 搜尋中的表現，卻不能直接還原每則答案引用了哪一句。核對個案時需保存問題原文、顯示連結、地區、語言與時間。"
+            ],
+            [
+              "人工抽樣怎麼做？",
+              "以真實買家問題固定題庫，每月重查並記下未出現與競品出現的情形。ChatGPT、Gemini 和 Google AI 搜尋分別建表，不把不同產品的樣本合併。"
+            ],
+            [
+              "何時能談商業成效？",
+              "把落地頁點擊、站內行為與有效詢問接起來，說明可能的歸因偏差。使用者可能在答案中得到資訊而不點擊，詢問增加也不必然源於 AI 曝光。"
+            ],
+            [
+              "現在先優化什麼？",
+              "維持可抓取的完整繁中正文、可驗證案例、來源與清楚的段落結構。累積資料後比較趨勢；不要只為衍生問句批量建立近似頁面。"
+            ]
+          ],
+          "source_label": "Google Search Central：生成式 AI 搜尋指南",
+          "related": [
+            [
+              "/zh-hant/method/",
+              "實施方法"
+            ],
+            [
+              "/zh-hant/cases/psmt5/",
+              "磐石案例"
+            ],
+            [
+              "/zh-hant/articles/new-search-console-small-data/",
+              "收錄基線"
+            ]
+          ]
+        },
+        "en": {
+          "title": "How Do You Measure Google AI Search Visibility Without Overclaiming?",
+          "description": "Combine Search Console trends, answer samples and qualified enquiries.",
+          "lead": "Start with Search Console's Generative AI performance report for Google AI search visibility, then preserve individual query samples. A screenshot documents one response at one time, locale and device. It does not establish a durable ranking, a citation in every answer or visibility in ChatGPT and Gemini.",
+          "sections": [
+            [
+              "What belongs in the baseline?",
+              "Record property, date range, query, landing page, country and device, with impressions, clicks and CTR where available. Split 1688ex.com's seven language folders. With a young property, leave unavailable volumes and positions blank."
+            ],
+            [
+              "Is a report row a citation transcript?",
+              "The report helps evaluate Google's AI search performance, but it is not a complete line-by-line record of every answer. For an observed mention, save the question, location, language, timestamp, visible link and target page version."
+            ],
+            [
+              "How should manual sampling work?",
+              "Build a small set of real customer questions and repeat it monthly. Keep absent mentions and competitor appearances, not only successful screenshots. Track Google, ChatGPT and Gemini separately rather than combining unlike measures."
+            ],
+            [
+              "Where do business outcomes fit?",
+              "Connect landing-page clicks to on-site behavior and qualified enquiries with a stated attribution limit. A user may get the answer without clicking, while a later enquiry can have several causes."
+            ],
+            [
+              "What should the site improve now?",
+              "Publish crawlable, original cases with checkable sources and complete localized content. Compare trends after data accumulates. Google's guidance warns against creating many near-duplicate pages just to target query variations."
+            ]
+          ],
+          "source_label": "Google Search Central: AI search optimization and measurement",
+          "related": [
+            [
+              "/en/method/",
+              "Method"
+            ],
+            [
+              "/en/cases/psmt5/",
+              "Panshi case"
+            ],
+            [
+              "/en/articles/new-search-console-small-data/",
+              "Index baseline"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Sichtbarkeit in Googles KI-Suche messen: Was belegt ein Screenshot?",
+          "description": "Search-Console-Trends, Antwortstichproben und Anfragen getrennt auswerten.",
+          "lead": "Für AI Overviews und AI Mode zuerst den Bericht zu generativer KI in der Search Console prüfen und einzelne Suchanfragen dokumentieren. Ein Screenshot zeigt eine Antwort zu einem Zeitpunkt, in einer Region und auf einem Gerät. Er beweist weder dauerhafte Rankings noch Erwähnungen in ChatGPT oder Gemini.",
+          "sections": [
+            [
+              "Welche Basisdaten erfassen?",
+              "Property, Zeitraum, Suchanfrage, Zielseite, Land, Gerät, Impressionen, Klicks und CTR notieren. Die sieben Sprachbereiche von 1688ex.com getrennt betrachten. Fehlende Werte einer jungen Property nicht schätzen."
+            ],
+            [
+              "Ist eine Impression ein Zitierprotokoll?",
+              "Der Bericht zeigt Leistung in Googles KI-Suche, jedoch nicht jede Antwort Satz für Satz. Für eine konkrete Nennung Frage, Region, Sprache, Zeitpunkt, sichtbaren Link und Seitenfassung sichern."
+            ],
+            [
+              "Wie Antworten stichprobenartig prüfen?",
+              "Eine kleine Liste echter Kundenfragen monatlich erneut testen. Auch fehlende Nennungen und Wettbewerber erfassen. Google, ChatGPT und Gemini sind getrennte Untersuchungsreihen."
+            ],
+            [
+              "Wie Anfragen zuordnen?",
+              "Zielseiten-Klicks, Verhalten und qualifizierte Kontakte verbinden und Grenzen der Attribution nennen. Antworten können ohne Klick helfen; eine Kontaktanfrage kann mehrere Auslöser haben."
+            ],
+            [
+              "Was zuerst verbessern?",
+              "Prüfbare eigene Fälle, Quellen, klare Abschnitte und vollständig deutschsprachigen Hauptinhalt veröffentlichen. Trends erst mit ausreichend Daten bewerten und keine fast gleichen Seiten für jede Fragevariante erzeugen."
+            ]
+          ],
+          "source_label": "Google Search Central: KI-Suche und Messung",
+          "related": [
+            [
+              "/de/method/",
+              "Methode"
+            ],
+            [
+              "/de/cases/psmt5/",
+              "Panshi-Fall"
+            ],
+            [
+              "/de/articles/new-search-console-small-data/",
+              "Index-Basis"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "GoogleのAI検索での露出はどう測る？一枚の画面で順位を語らない",
+          "description": "Search Console、回答の標本、問い合わせを分けて記録する。",
+          "lead": "AI OverviewsやAI Modeを評価するには、Search Consoleの生成AIに関するパフォーマンス報告を基点にします。スクリーンショットは特定の日時・地域・端末での表示例であり、持続的な順位やChatGPT・Geminiでの引用を証明しません。",
+          "sections": [
+            [
+              "最初に記録する項目は？",
+              "プロパティ、期間、検索語、ページ、国、端末、表示回数、クリック、CTRを記録します。1688ex.comの7言語は別々に集計し、データが少ない項目を推測値で埋めません。"
+            ],
+            [
+              "報告値は引用の全記録？",
+              "GoogleのAI検索での傾向を把握できますが、すべての回答の引用文を再現する台帳ではありません。個別確認では質問文、地域、言語、時刻、表示リンクを保存します。"
+            ],
+            [
+              "回答の標本はどう集める？",
+              "実際の顧客質問を少数固定し、月ごとに同条件で見直します。表示されなかった例や競合の表示も残し、Googleと他のAIサービスを混同しません。"
+            ],
+            [
+              "問い合わせとの関係は？",
+              "流入ページ、クリック、サイト内行動、有効な相談をつなぎ、因果関係の限界を示します。回答だけで満足してクリックしない人もいます。"
+            ],
+            [
+              "サイトが先に改善する点は？",
+              "確認可能な事例、出典、読みやすい見出し、日本語の本文を整えます。質問の言い換えごとに似たページを量産しても価値は増えません。"
+            ]
+          ],
+          "source_label": "Google Search Central：生成AI検索のガイド",
+          "related": [
+            [
+              "/ja/method/",
+              "方法"
+            ],
+            [
+              "/ja/cases/psmt5/",
+              "Panshi事例"
+            ],
+            [
+              "/ja/articles/new-search-console-small-data/",
+              "登録状況"
+            ]
+          ]
+        },
+        "th": {
+          "title": "วัดการมองเห็นใน Google AI Search อย่างไรโดยไม่สรุปเกินหลักฐาน?",
+          "description": "แยกข้อมูล Search Console ตัวอย่างคำตอบ และการติดต่อจริง",
+          "lead": "เริ่มจากรายงานประสิทธิภาพ Generative AI ใน Search Console แล้วเก็บตัวอย่างคำถามที่ตรวจซ้ำได้ ภาพหน้าจอหนึ่งภาพแสดงเพียงผลในเวลา ประเทศ ภาษา และอุปกรณ์นั้น ไม่ยืนยันอันดับระยะยาวหรือการอ้างอิงใน ChatGPT และ Gemini",
+          "sections": [
+            [
+              "ต้องทำข้อมูลตั้งต้นอะไร?",
+              "บันทึกพร็อพเพอร์ตี ช่วงเวลา คำค้น หน้า ประเทศ อุปกรณ์ การแสดงผล คลิก และ CTR แยกเจ็ดโฟลเดอร์ภาษาของ 1688ex.com ข้อมูลที่ยังไม่เกิดขึ้นไม่ควรประมาณขึ้นเอง"
+            ],
+            [
+              "รายงานแสดงทุกข้อความที่ AI อ้างหรือไม่?",
+              "รายงานช่วยดูแนวโน้มใน Google AI Search แต่ไม่ใช่บันทึกคำตอบทุกบรรทัด หากตรวจการกล่าวถึงครั้งหนึ่ง ให้เก็บคำถาม ประเทศ ภาษา เวลา ลิงก์ที่เห็น และฉบับของหน้า"
+            ],
+            [
+              "สุ่มตรวจคำตอบอย่างไร?",
+              "ใช้คำถามลูกค้าจริงชุดเล็ก ตรวจซ้ำทุกเดือน เก็บทั้งกรณีไม่ปรากฏและคู่แข่งปรากฏ แยก Google ออกจาก ChatGPT และ Gemini เพราะข้อมูลคนละระบบ"
+            ],
+            [
+              "เชื่อมกับผลธุรกิจอย่างไร?",
+              "ดูคลิกไปยังหน้า พฤติกรรมหลังเข้าชม และการติดต่อที่มีคุณภาพ พร้อมระบุข้อจำกัดของการระบุสาเหตุ ผู้ใช้บางคนอ่านคำตอบแล้วไม่คลิก"
+            ],
+            [
+              "เว็บควรแก้อะไรก่อน?",
+              "ทำกรณีศึกษาที่ตรวจสอบได้ แสดงแหล่งข้อมูล จัดหัวข้อชัด และมีเนื้อหาภาษาไทยจริง รอข้อมูลพอจึงเทียบแนวโน้ม ไม่สร้างหน้าคล้ายกันจำนวนมากเพื่อจับคำถามย่อย"
+            ]
+          ],
+          "source_label": "Google Search Central: แนวทาง AI Search",
+          "related": [
+            [
+              "/th/method/",
+              "วิธีทำงาน"
+            ],
+            [
+              "/th/cases/psmt5/",
+              "กรณี Panshi"
+            ],
+            [
+              "/th/articles/new-search-console-small-data/",
+              "ข้อมูลดัชนี"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Como medir a visibilidade na busca com IA do Google sem exagerar?",
+          "description": "Separe tendências no Search Console, amostras de respostas e contatos válidos.",
+          "lead": "Comece pelo relatório de desempenho de IA generativa do Search Console para AI Overviews e AI Mode e guarde amostras de consultas. Uma captura mostra uma resposta em determinado momento, região e dispositivo. Ela não comprova ranking duradouro nem citação no ChatGPT ou Gemini.",
+          "sections": [
+            [
+              "O que registrar como linha de base?",
+              "Anote propriedade, período, consulta, página, país, dispositivo, impressões, cliques e CTR. Separe os sete idiomas do 1688ex.com. Quando ainda não há dados, deixe métricas em branco em vez de estimá-las."
+            ],
+            [
+              "O relatório lista todas as citações?",
+              "Ele ajuda a avaliar o desempenho no Google AI Search, mas não reconstrói cada resposta e frase citada. Para uma aparição, salve pergunta, região, idioma, horário, link visível e versão da página."
+            ],
+            [
+              "Como coletar amostras manuais?",
+              "Fixe um conjunto pequeno de perguntas reais de clientes e repita mensalmente. Registre ausências e concorrentes, não só capturas favoráveis. Mantenha Google, ChatGPT e Gemini em séries separadas."
+            ],
+            [
+              "Como relacionar contatos ao tráfego?",
+              "Associe cliques e páginas de entrada ao comportamento e aos contatos qualificados, declarando limites de atribuição. Uma resposta pode satisfazer sem clique; um contato pode ter várias causas."
+            ],
+            [
+              "O que melhorar primeiro?",
+              "Publique casos próprios verificáveis, fontes claras, seções úteis e conteúdo completo em português. Só compare tendências quando houver dados suficientes; não multiplique páginas quase iguais para cada variante de busca."
+            ]
+          ],
+          "source_label": "Google Search Central: otimização e medição da busca com IA",
+          "related": [
+            [
+              "/pt-br/method/",
+              "Método"
+            ],
+            [
+              "/pt-br/cases/psmt5/",
+              "Caso Panshi"
+            ],
+            [
+              "/pt-br/articles/new-search-console-small-data/",
+              "Base de indexação"
+            ]
+          ]
+        }
+      }
+    },
+    "translated-navigation-not-localized-content": {
+      "source": "https://developers.google.com/search/docs/specialty/international/localized-versions",
+      "locales": {
+        "zh-hans": {
+          "title": "多语言网站只翻译导航、不翻译正文，会影响收录吗？",
+          "description": "检查主内容语言、独立 URL 与 hreflang 的真实对应关系。",
+          "lead": "把导航和页脚翻成七种语言，却让正文仍是同一种语言，不能算七篇完整的本地化内容。Google 明确把这种“模板已翻译、主内容未翻译”的情况列为需要处理的语言版本情形。先检查用户实际读到的答案，再配置 hreflang。",
+          "sections": [
+            [
+              "怎样发现伪本地化页面？",
+              "逐语言抽取 H1、首段、关键小标题和正文，记录实际语言与目标 URL。1688ex.com 的行业研究页如只换导航、正文仍是中文或英文，应回到资料与市场需求，而非继续批量开页。"
+            ],
+            [
+              "hreflang 能修复正文语言吗？",
+              "不能。hreflang 用于提示对应的语言或地区版本，并不翻译正文，也不保证收录。只有页面确实服务相同任务、语言版本存在且可访问时，才建立相互指向的替代关系。"
+            ],
+            [
+              "本地化除了翻译还有什么？",
+              "用目标市场真实问法写标题和答案，核对术语、单位、政策和产品可用性。德国工程机械、泰国按图询价、巴西多门店库存是不同决策场景，不应仅替换国家名。"
+            ],
+            [
+              "上线前怎么验收？",
+              "检查 200、可见正文、规范网址、语言切换与互返 hreflang；再由懂该市场的人审读措辞。页面若资料不足，保留研究性质并补来源，不把它装成当地服务商。"
+            ],
+            [
+              "上线后看什么？",
+              "按语言与国家观察索引、查询、页面展示和有效咨询。某语种没有数据不等于技术故障；也要看内容价值与真实需求。不要用统一日期改动制造新鲜度。"
+            ]
+          ],
+          "source_label": "Google Search Central：网页的本地化版本",
+          "related": [
+            [
+              "/zh-hans/method/",
+              "实施方法"
+            ],
+            [
+              "/zh-hans/cases/psmt5/",
+              "磐石案例"
+            ],
+            [
+              "/zh-hans/articles/new-search-console-small-data/",
+              "收录基线"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "多語網站只翻譯選單、正文沒翻譯，能算在地化頁面嗎？",
+          "description": "從主要內容、替代連結和市場用語逐項檢查。",
+          "lead": "只把選單和頁尾換成繁中，正文仍用其他語言，無法提供完整繁中答案。Google 對「模板翻譯但主要內容未翻譯」的情況有明確說明。應先讓頁面回答本地讀者的問題，再設定語言版本關係。",
+          "sections": [
+            [
+              "怎樣找出這類頁面？",
+              "抽查 H1、首段、重要小標及完整正文，記錄每個 URL 的可見語言。若台灣用語的標題下仍是簡中或英文正文，先改主內容，不應只修頁首標籤。"
+            ],
+            [
+              "hreflang 可以補救嗎？",
+              "它提示 Google 哪些網址是對應版本，不會翻譯正文，也不保證收錄。只有真正服務同一需求、可正常開啟的版本才互相連結。"
+            ],
+            [
+              "台灣與香港需要完全相同文案嗎？",
+              "未必。先核對採購用語、度量單位、可提供的服務與證據；有實質差異時可以分開編輯，不能只替換地名。"
+            ],
+            [
+              "發佈前如何驗收？",
+              "檢查回應狀態、正文、canonical、語言切換及互返 hreflang，再安排熟悉市場的人審讀。資料不足的行業頁應說明是研究，不冒充服務提供者。"
+            ],
+            [
+              "發佈後用什麼數據調整？",
+              "按國家、語言、查詢與頁面看收錄、曝光、點擊及詢問。資料少時先收集原始問題，不用換日期或大量近似頁面充數。"
+            ]
+          ],
+          "source_label": "Google Search Central：本地化網頁版本",
+          "related": [
+            [
+              "/zh-hant/method/",
+              "實施方法"
+            ],
+            [
+              "/zh-hant/cases/psmt5/",
+              "磐石案例"
+            ],
+            [
+              "/zh-hant/articles/new-search-console-small-data/",
+              "收錄基線"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Translated Navigation, Untranslated Article: Is That a Localized Page?",
+          "description": "Audit the main content before relying on hreflang for seven language folders.",
+          "lead": "Changing the menu and footer while leaving an article in another language does not give readers a complete localized answer. Google's localized-version guidance explicitly discusses pages whose template is translated but main content is not. Inspect the visible page and its market purpose before adding alternate-language signals.",
+          "sections": [
+            [
+              "How can you detect template-only translation?",
+              "Sample the H1, opening answer, key sections and full body for each URL. Record the actual language, not just the HTML lang attribute. On 1688ex.com, a research page with an English menu and Chinese body needs editorial work."
+            ],
+            [
+              "Can hreflang solve the content gap?",
+              "No. Hreflang indicates corresponding language or regional URLs; it does not translate the article or guarantee indexing. Point only to accessible pages that genuinely serve the same task."
+            ],
+            [
+              "What should localization change?",
+              "Use the target market's real question, terminology, units, constraints and next step. A German machinery comparison, Thai fastener RFQ and Brazilian inventory workflow require their own evidence, not a country-name substitution."
+            ],
+            [
+              "What is the release check?",
+              "Verify 200 responses, readable body, canonical, visible language switch and reciprocal alternates. Then request a reviewer familiar with the market. Keep unsupported industry pages explicitly labeled as research."
+            ],
+            [
+              "What should be measured afterward?",
+              "Review indexing, queries, pages and qualified enquiries by country and language. An empty segment may reflect low demand or limited content as well as discovery issues. Do not refresh dates without substantive edits."
+            ]
+          ],
+          "source_label": "Google Search Central: localized page versions",
+          "related": [
+            [
+              "/en/method/",
+              "Method"
+            ],
+            [
+              "/en/cases/psmt5/",
+              "Panshi case"
+            ],
+            [
+              "/en/articles/new-search-console-small-data/",
+              "Index baseline"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Menü übersetzt, Artikel nicht: Ist das eine deutsche Sprachversion?",
+          "description": "Hauptinhalt und Marktbezug vor hreflang kontrollieren.",
+          "lead": "Ein deutsches Menü mit einem fremdsprachigen Artikel liefert noch keine vollständige deutsche Antwort. Google beschreibt ausdrücklich Seiten, bei denen nur die Vorlage, nicht aber der Hauptinhalt übersetzt wurde. Vor Sprachsignalen den sichtbaren Text und seine Aufgabe für die Zielgruppe prüfen.",
+          "sections": [
+            [
+              "Wie erkennt man reine Vorlagenübersetzung?",
+              "H1, Einstieg, Hauptabschnitte und Fließtext je URL erfassen. Die tatsächliche Sprache zählt, nicht nur das lang-Attribut. Bei 1688ex.com muss ein deutsch betitelter Forschungsartikel auch deutsch lesbar sein."
+            ],
+            [
+              "Kann hreflang den Textmangel beheben?",
+              "Nein. Es kennzeichnet entsprechende Sprach-URLs, übersetzt den Inhalt nicht und garantiert keine Indexierung. Nur erreichbare, inhaltlich passende Gegenstücke miteinander verknüpfen."
+            ],
+            [
+              "Was gehört zur deutschen Lokalisierung?",
+              "Suchfrage, Fachbegriffe, Einheiten und Belege an den Markt anpassen. Bei Minibagger-Seiten sind Durchfahrtsbreite und Grabtiefe aus konkreten Datenblättern nützlicher als ein ausgetauschter Ländername."
+            ],
+            [
+              "Wie vor Veröffentlichung prüfen?",
+              "Status 200, lesbaren Haupttext, Canonical, Sprachwechsel und wechselseitige Alternates testen. Fachkundige Prüfung der Begriffe einplanen. Forschungsseiten nicht als Anbieterangebote ausgeben."
+            ],
+            [
+              "Welche Daten danach beobachten?",
+              "Indexierung, Suchanfragen, Seiten und Kontakte nach Land und Sprache auswerten. Ohne Nachfrage- oder Qualitätsbeleg nicht allein eine technische Ursache unterstellen; Datumswechsel sind keine inhaltliche Aktualisierung."
+            ]
+          ],
+          "source_label": "Google Search Central: lokalisierte Seitenversionen",
+          "related": [
+            [
+              "/de/method/",
+              "Methode"
+            ],
+            [
+              "/de/cases/psmt5/",
+              "Panshi-Fall"
+            ],
+            [
+              "/de/articles/new-search-console-small-data/",
+              "Index-Basis"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "メニューだけ日本語で本文が未翻訳なら、日本語ページといえる？",
+          "description": "主要コンテンツと市場の質問をhreflangより先に確認する。",
+          "lead": "ナビゲーションとフッターだけを日本語化し、本文を別言語のままにしても、日本語の読者への完全な回答にはなりません。Googleはテンプレートだけ翻訳され、主要本文が未翻訳のページについて明示しています。",
+          "sections": [
+            [
+              "見せかけの翻訳はどう見つける？",
+              "H1、最初の回答、重要な見出し、本文をURLごとに抽出して実際の言語を記録します。HTMLのlang指定だけで判断しません。"
+            ],
+            [
+              "hreflangで本文の不足は直る？",
+              "直りません。対応する言語URLを示すための手段で、本文を翻訳せず、登録も保証しません。実在し、同じ目的を満たすページ間だけで設定します。"
+            ],
+            [
+              "日本向け編集では何が必要？",
+              "実際の問い合わせ表現、単位、製品範囲、根拠を見直します。複数店舗の在庫差異なら現場の照合手順を示し、国名を置き換えただけの記事にしません。"
+            ],
+            [
+              "公開前の検査は？",
+              "200応答、読める本文、canonical、言語切替、相互のhreflangを確認し、日本市場の用語を読める人が校正します。研究記事を実在サービスと偽りません。"
+            ],
+            [
+              "公開後の判断材料は？",
+              "国・言語・ページ別の登録、検索語、表示と問い合わせを追います。データ不足なら原因を決めつけず、実際の読者質問を集めます。"
+            ]
+          ],
+          "source_label": "Google Search Central：ローカライズ版のページ",
+          "related": [
+            [
+              "/ja/method/",
+              "方法"
+            ],
+            [
+              "/ja/cases/psmt5/",
+              "Panshi事例"
+            ],
+            [
+              "/ja/articles/new-search-console-small-data/",
+              "登録状況"
+            ]
+          ]
+        },
+        "th": {
+          "title": "แปลเฉพาะเมนูแต่ไม่แปลบทความ ถือเป็นหน้าเว็บภาษาไทยหรือไม่?",
+          "description": "ตรวจเนื้อหาหลักก่อนตั้ง hreflang ให้เว็บไซต์หลายภาษา",
+          "lead": "เมนูและส่วนท้ายเป็นภาษาไทย แต่บทความยังเป็นภาษาอื่น ไม่ได้ตอบผู้อ่านไทยอย่างครบถ้วน Google กล่าวถึงกรณีที่แปลเทมเพลตแต่ไม่แปลเนื้อหาหลักไว้ชัดเจน จึงควรตรวจสิ่งที่ผู้ใช้เห็นจริงก่อนเพิ่มสัญญาณภาษา",
+          "sections": [
+            [
+              "จะพบหน้าแปลแค่เทมเพลตได้อย่างไร?",
+              "ดึง H1 คำตอบแรก หัวข้อสำคัญ และเนื้อหาทั้งหน้าแยกตาม URL บันทึกภาษาที่อ่านได้จริง ไม่ตัดสินจากค่า lang ใน HTML อย่างเดียว"
+            ],
+            [
+              "hreflang ช่วยแก้เนื้อหาได้หรือไม่?",
+              "ไม่ได้ มันบอกความสัมพันธ์ของ URL หลายภาษา ไม่แปลบทความและไม่รับประกันการทำดัชนี เชื่อมเฉพาะหน้าที่เข้าถึงได้และตอบจุดประสงค์เดียวกัน"
+            ],
+            [
+              "การเขียนสำหรับไทยต้องปรับอะไร?",
+              "ใช้คำถามผู้ซื้อจริง คำเรียกสินค้า หน่วย และขั้นตอนขอใบเสนอราคา เช่น งานผลิตน็อตตามแบบ ต้องมีข้อมูลแบบ วัสดุ จำนวน และเอกสารที่ตรวจสอบได้ ไม่ใช่เปลี่ยนชื่อประเทศ"
+            ],
+            [
+              "ก่อนเผยแพร่ต้องตรวจอะไร?",
+              "ตรวจสถานะ 200 ข้อความหลัก canonical ตัวสลับภาษา และ hreflang ที่ชี้กลับ แล้วให้ผู้รู้ภาษาและตลาดตรวจถ้อยคำ หน้าเพื่อการวิจัยต้องไม่อ้างว่าเป็นผู้ขายจริง"
+            ],
+            [
+              "หลังเผยแพร่ดูผลจากไหน?",
+              "แยกข้อมูลการทำดัชนี คำค้น หน้า ประเทศ และผู้ติดต่อที่มีคุณภาพ เมื่อข้อมูลน้อยให้เก็บคำถามจริงก่อนสรุปสาเหตุ"
+            ]
+          ],
+          "source_label": "Google Search Central: หน้าหลายภาษา",
+          "related": [
+            [
+              "/th/method/",
+              "วิธีทำงาน"
+            ],
+            [
+              "/th/cases/psmt5/",
+              "กรณี Panshi"
+            ],
+            [
+              "/th/articles/new-search-console-small-data/",
+              "ข้อมูลดัชนี"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Menu traduzido, artigo não: isso é uma página localizada?",
+          "description": "Revise conteúdo principal e intenção brasileira antes de configurar hreflang.",
+          "lead": "Um menu em português com artigo em outra língua não oferece uma resposta completa ao leitor brasileiro. O Google aborda explicitamente páginas cuja estrutura foi traduzida, mas o conteúdo principal permanece sem tradução. Examine a página visível antes de depender de sinais de idioma.",
+          "sections": [
+            [
+              "Como identificar tradução apenas da estrutura?",
+              "Amostre H1, resposta inicial, subtítulos e corpo de cada URL e registre o idioma real. A tag lang sozinha não prova que o artigo do 1688ex.com está em português."
+            ],
+            [
+              "Hreflang corrige falta de conteúdo?",
+              "Não. Ele indica URLs correspondentes, não traduz texto nem garante indexação. Relacione apenas páginas acessíveis que atendem à mesma intenção."
+            ],
+            [
+              "O que adaptar para o Brasil?",
+              "Use perguntas, termos, unidades e provas locais. Em controle de estoque de várias lojas, detalhe conferência de transferências e registros; trocar o nome do país não cria um novo guia."
+            ],
+            [
+              "Qual checklist de publicação?",
+              "Verifique resposta 200, corpo legível, canonical, seletor de idioma e alternâncias recíprocas. Peça revisão de quem conhece o mercado e identifique páginas de pesquisa como pesquisa, sem simular um fornecedor."
+            ],
+            [
+              "O que medir depois?",
+              "Acompanhe indexação, consultas, páginas e contatos por país e idioma. Sem dados suficientes, investigue demanda e qualidade antes de culpar apenas a técnica. Mudar a data não substitui uma revisão substantiva."
+            ]
+          ],
+          "source_label": "Google Search Central: versões localizadas de páginas",
+          "related": [
+            [
+              "/pt-br/method/",
+              "Método"
+            ],
+            [
+              "/pt-br/cases/psmt5/",
+              "Caso Panshi"
+            ],
+            [
+              "/pt-br/articles/new-search-console-small-data/",
+              "Base de indexação"
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

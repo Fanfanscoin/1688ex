@@ -1,0 +1,603 @@
+{
+  "date": "2026-12-02",
+  "articles": {
+    "google-title-link-not-page-title": {
+      "source": "https://developers.google.com/search/docs/appearance/title-link",
+      "locales": {
+        "zh-hans": {
+          "title": "Google 搜索标题和网页 title 不同，企业站该怎么查？",
+          "description": "用张富强网站的页面标题检查流程，区分网页声明与 Google 实际展示。",
+          "lead": "网页的 title 是给 Google 的重要线索，但搜索结果中的标题链接由 Google 自动生成，可能参考正文主标题、页面文字和指向该页的链接。1688ex.com 的服务页和个人资料页各有独立 title；是否按原样显示，要以带日期和查询词的实际结果核对。",
+          "sections": [
+            [
+              "先记录哪些事实？",
+              "保存查询词、国家、语言、设备、日期、搜索结果截图和实际展示的标题，再记录该 URL 的 HTML title、主要可见标题、自引用 canonical。不要只看一张截图就说 Google 永远重写了全站标题；同一页在不同查询下可能有不同呈现。"
+            ],
+            [
+              "为什么会选别的标题文字？",
+              "Google 的官方文档列出多种来源，包括 title 元素、页面醒目文字、标题元素、其他文本以及指向页面的锚文本。若 title 模糊、重复、过长，或与页面可见内容不一致，系统更可能选择另一段能描述页面的文字。不能保证指定某个片段。"
+            ],
+            [
+              "本站应先查哪几页？",
+              "先从简体中文首页、张富强个人资料、服务、方法与磐石案例页抽样。这几页的搜索任务不同，title 应分别表明身份、服务、方法或案例。检查导航和站内链接的锚文本是否也准确，避免所有页面只用“张富强 SEO”当标题。"
+            ],
+            [
+              "改标题后如何判断是否有效？",
+              "只针对不准确或重复的页面修改，确保可见 H1 与正文支持新的表述。记录修改日期并等待重新抓取，再比较同一国家、设备和查询的展示。Search Console 可看页面与查询的展示、点击；但它不提供每次展示的标题文本，需另存搜索结果样本。"
+            ],
+            [
+              "标题能保证排名或点击吗？",
+              "不能。标题帮助用户和搜索系统理解页面，但不会单独保证排名、收录或点击率。张富强网站仍需一手项目证据、清晰的服务边界和可读取的正文。本文也不把一次品牌词截图推断为所有市场的长期排名。"
+            ]
+          ],
+          "source_label": "Google Search Central：搜索结果标题链接",
+          "related": [
+            [
+              "/zh-hans/method/",
+              "实施方法"
+            ],
+            [
+              "/zh-hans/articles/new-search-console-small-data/",
+              "收录基线"
+            ],
+            [
+              "/zh-hans/articles/multilingual-release-qa-evidence/",
+              "多语言核验"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "Google 搜尋標題與網頁 title 不同，應如何排查？",
+          "description": "分開記錄網頁聲明、查詢條件與搜尋結果實際標題。",
+          "lead": "網頁 title 是重要線索，但 Google 的標題連結由系統自動建立，可能參照頁面主標題、顯著文字與外部錨文字。1688ex.com 的個人資料與服務頁有不同 title；是否原樣展示，仍須用特定地區、裝置及查詢的實際結果檢查。",
+          "sections": [
+            [
+              "第一份紀錄要有哪些項目？",
+              "保存查詢詞、地區、語言、裝置、日期、結果畫面與顯示標題，再記下該 URL 的 HTML title、可見主標題及 canonical。台灣與香港的繁中結果應分別觀察，不能拿單一畫面推算所有使用者看到的標題。"
+            ],
+            [
+              "Google 為何採用別的文字？",
+              "官方文件列出 title 元素、醒目文字、標題元素、頁面其他文字及連入連結的錨文字等來源。若 title 含糊、重複、過長，或與內容主題不合，系統可能改用較能描述頁面的片段。站長無法強制指定結果標題。"
+            ],
+            [
+              "本站先檢查哪些頁面？",
+              "抽查繁中首頁、張富強個人資料、服務、方法和案例頁，逐頁核對搜尋意圖。身份頁與服務頁不可全部堆同一組人名加 SEO 字詞；內部連結的文字也應準確說明目的頁，而非只寫「更多」。"
+            ],
+            [
+              "調整後怎樣觀察？",
+              "只修改有明確問題的頁面，使 HTML title、H1 和正文意思一致，保存變更日期，待重新檢索後在相同查詢與地區比較。Search Console 可看曝光和點擊，卻不逐次提供顯示的標題，結果畫面仍需另存。"
+            ],
+            [
+              "改 title 就能提高排名？",
+              "不能保證。標題影響理解與呈現，不能替代原始案例、清楚的服務範圍和可讀正文。單次品牌詞搜尋亦不足以宣稱長期排名；要把索引、展示、點擊和詢問分開觀察。"
+            ]
+          ],
+          "source_label": "Google Search Central：標題連結",
+          "related": [
+            [
+              "/zh-hant/method/",
+              "實施方法"
+            ],
+            [
+              "/zh-hant/articles/new-search-console-small-data/",
+              "索引基線"
+            ],
+            [
+              "/zh-hant/articles/multilingual-release-qa-evidence/",
+              "多語核驗"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Why Does Google Show a Different Title Than Your Page Title?",
+          "description": "Audit the query, HTML title and visible heading before changing a multilingual service page.",
+          "lead": "The HTML title is an important input, but Google generates title links automatically and may use the main visible heading, prominent text or links pointing to a page. On 1688ex.com, the profile and service pages have distinct titles. A captured result for one query is needed to know what Google displayed in that market; the HTML alone cannot establish it.",
+          "sections": [
+            [
+              "What should an audit capture?",
+              "Save the exact query, country, language, device, date, screenshot, displayed title and URL. Compare those with the page's HTML title, main heading and canonical. Do not infer a sitewide rule from one branded query; title links can vary when the query and result context change."
+            ],
+            [
+              "What sources can Google use instead?",
+              "Google's documentation lists the title element, prominent on-page text, heading elements, other page text and anchor text in links to the page. Vague, repeated, very long or inaccurate titles may be replaced by text that better describes the result. No site owner can force a particular phrase into every result."
+            ],
+            [
+              "Which 1688ex pages deserve separate titles?",
+              "Sample the English home, Zhang Fuqiang profile, services, method and Panshi case. Each answers a different visitor task: identity, possible work, process or evidence. Check whether internal link text describes each destination rather than repeating the person's name and SEO on every anchor."
+            ],
+            [
+              "How should a correction be evaluated?",
+              "Edit pages with a concrete mismatch, align the title with visible H1 and body, and retain the change date. After Google recrawls, compare the same query, country and device. Search Console reports page and query performance, but it does not provide the exact title shown for each impression; keep result captures separately."
+            ],
+            [
+              "Can a better title guarantee traffic?",
+              "No. A title can clarify a page but cannot guarantee indexing, ranking or clicks. This site still needs verifiable project evidence, readable answers and a defined service scope. A single brand-search screenshot is not evidence of durable rankings across English-speaking markets."
+            ]
+          ],
+          "source_label": "Google Search Central: title links",
+          "related": [
+            [
+              "/en/method/",
+              "Method"
+            ],
+            [
+              "/en/articles/new-search-console-small-data/",
+              "Index baseline"
+            ],
+            [
+              "/en/articles/multilingual-release-qa-evidence/",
+              "Language QA"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Google zeigt einen anderen Titel als den Seitentitel: Was prüfen?",
+          "description": "Suchanfrage, HTML-Titel und sichtbare Überschrift vor einer Änderung getrennt erfassen.",
+          "lead": "Der HTML-Titel ist ein wichtiges Signal, aber Google erzeugt den Titel-Link automatisch. Dabei können die sichtbare Hauptüberschrift, auffälliger Seitentext und Linktexte einfließen. Die Profil- und Leistungsseiten von 1688ex.com besitzen verschiedene Titel; wie sie in Deutschland erscheinen, lässt sich nur an einer konkreten Suche beobachten.",
+          "sections": [
+            [
+              "Welche Daten gehören ins Prüfprotokoll?",
+              "Speichern Sie Suchanfrage, Land, Sprache, Gerät, Datum, Screenshot, gezeigten Titel und Ziel-URL. Vergleichen Sie HTML-Titel, Hauptüberschrift und Canonical dieser Seite. Ein einzelner Marken-Screenshot beweist keine dauerhafte oder websiteweite Umformulierung; je nach Suchkontext kann die Darstellung variieren."
+            ],
+            [
+              "Aus welchen Quellen bildet Google den Titel?",
+              "Laut offizieller Dokumentation kommen das title-Element, auffälliger Text, Überschriften, weiterer Seitentext und Ankertexte eingehender Links infrage. Ungenaue, wiederholte, sehr lange oder zum Inhalt unpassende Titel können ersetzt werden. Eine bestimmte Formulierung lässt sich nicht erzwingen."
+            ],
+            [
+              "Welche Seiten getrennt prüfen?",
+              "Beginnen Sie mit deutscher Startseite, Profil von Zhang Fuqiang, Leistungen, Methode und Panshi-Fall. Die Seiten bedienen Identität, Zusammenarbeit, Vorgehen und Nachweise. Alle mit derselben Kombination aus Namen und SEO zu betiteln würde diese Unterschiede verdecken; auch interne Links brauchen treffende Ankertexte."
+            ],
+            [
+              "Wie messen Sie eine Korrektur?",
+              "Ändern Sie nur Seiten mit belegtem Problem, stimmen Sie Titel, H1 und sichtbaren Inhalt ab und notieren Sie das Datum. Vergleichen Sie nach erneutem Crawling dieselbe Anfrage in demselben Land und auf demselben Gerät. Die Search Console zeigt Impressionen und Klicks, nicht den Titel jeder einzelnen Einblendung."
+            ],
+            [
+              "Ist ein besserer Titel ein Rankingversprechen?",
+              "Nein. Er kann Verständlichkeit verbessern, garantiert aber weder Indexierung noch Position oder Besuch. Die Website braucht weiterhin überprüfbare Projektbelege und eine klare Leistungsbeschreibung. Ein Markenresultat aus einem Moment belegt keine langfristige Marktposition."
+            ]
+          ],
+          "source_label": "Google Search Central: Titel-Links",
+          "related": [
+            [
+              "/de/method/",
+              "Methode"
+            ],
+            [
+              "/de/articles/new-search-console-small-data/",
+              "Index-Basis"
+            ],
+            [
+              "/de/articles/multilingual-release-qa-evidence/",
+              "Sprachprüfung"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "Googleの検索結果タイトルがHTMLのtitleと違うときは？",
+          "description": "検索条件と表示結果を残し、titleと画面上の見出しを照合します。",
+          "lead": "HTMLのtitleは重要な手掛かりですが、Googleのタイトルリンクは自動生成され、見える主見出しや目立つ文章、リンクの文言も参照されます。1688ex.comのプロフィールとサービスは別のtitleを持ちます。日本で実際にどう表示されるかは、検索語と端末を指定して確認します。",
+          "sections": [
+            [
+              "最初に何を記録する？",
+              "検索語、国、言語、端末、日時、結果画面、表示されたタイトルとURLを保存します。対象ページのHTML title、H1、canonicalとも照合してください。一回の指名検索だけで、すべての検索結果で書き換えられたと判断することはできません。"
+            ],
+            [
+              "Googleはほかに何を使う？",
+              "公式文書ではtitle要素のほか、目立つページ内の文言、見出し、本文、ページに向かうリンクのアンカーテキストが挙げられています。曖昧、重複、長すぎる、内容と合わないtitleは別の表現になることがあります。表示文言は固定できません。"
+            ],
+            [
+              "サイト内で優先するページは？",
+              "日本語のトップ、張富強のプロフィール、サービス、方法、磐石の事例を別々に点検します。人物紹介とサービス説明では訪問者の目的が異なります。すべてに同じ「名前＋SEO」を入れるより、各ページの役割とリンク先を表す言葉を使います。"
+            ],
+            [
+              "修正後はどう評価する？",
+              "明確な不一致があるページだけ、title、見えるH1、本文の内容を合わせ、変更日を残します。再クロール後に同じ国、端末、検索語で結果を比べます。Search Consoleでは表示回数やクリックを見られますが、毎回の表示タイトルは別途記録が必要です。"
+            ],
+            [
+              "titleの変更で順位は保証される？",
+              "保証されません。表現を明確にしても、検索への登録、順位、流入は別の結果です。本人の作業を示す資料、読める本文、実際のサービス範囲を整え、一枚の指名検索画面を長期成績として扱わないでください。"
+            ]
+          ],
+          "source_label": "Google Search Central：タイトルリンク",
+          "related": [
+            [
+              "/ja/method/",
+              "方法"
+            ],
+            [
+              "/ja/articles/new-search-console-small-data/",
+              "登録の基準"
+            ],
+            [
+              "/ja/articles/multilingual-release-qa-evidence/",
+              "多言語検証"
+            ]
+          ]
+        },
+        "th": {
+          "title": "Google แสดงชื่อผลค้นหาต่างจาก title ของหน้า ควรตรวจอะไร?",
+          "description": "บันทึกคำค้น ประเทศ อุปกรณ์ และหัวข้อที่เห็นจริงก่อนแก้หน้าเว็บไซต์หลายภาษา",
+          "lead": "title ใน HTML เป็นข้อมูลสำคัญ แต่ Google สร้างชื่อผลค้นหาอัตโนมัติและอาจใช้หัวข้อหลัก ข้อความเด่น หรือคำในลิงก์ที่ชี้มาหน้าเว็บ หน้าแนะนำตัวกับหน้าบริการของ 1688ex.com มีชื่อแยกกันอยู่แล้ว การแสดงผลจริงในไทยต้องตรวจจากคำค้นและอุปกรณ์ที่ระบุชัดเจน",
+          "sections": [
+            [
+              "ควรเก็บหลักฐานอะไรเป็นอันดับแรก?",
+              "จดคำค้น ประเทศ ภาษา อุปกรณ์ วันที่ ภาพผลค้น ชื่อที่แสดง และ URL แล้วเทียบกับ HTML title หัวข้อ H1 และ canonical ของหน้าปลายทาง ภาพจากคำค้นชื่อบุคคลเพียงครั้งเดียวไม่อธิบายผลทุกคำค้นหรือทุกช่วงเวลา"
+            ],
+            [
+              "Google อาจนำข้อความใดมาใช้?",
+              "เอกสารทางการระบุ title element ข้อความที่เด่นบนหน้า heading ข้อความอื่นในหน้า และ anchor text ของลิงก์ที่ชี้มาหน้า หากชื่อกำกวม ซ้ำ ยาวเกินไป หรือไม่ตรงเนื้อหา ระบบอาจเลือกข้อความอื่น เจ้าของเว็บไม่สามารถบังคับคำที่แสดงทุกครั้งได้"
+            ],
+            [
+              "ควรตรวจหน้าใดของเว็บไซต์นี้?",
+              "เริ่มที่หน้าแรกภาษาไทย หน้าโปรไฟล์ Zhang Fuqiang หน้าบริการ วิธีทำงาน และกรณี Panshi แต่ละหน้าตอบโจทย์ต่างกัน ได้แก่ ตัวตน งานที่ทำ ขั้นตอน และหลักฐาน ตรวจข้อความลิงก์ภายในให้บอกปลายทาง แทนการใช้ชื่อกับ SEO ซ้ำทุกจุด"
+            ],
+            [
+              "หลังแก้ title จะวัดผลอย่างไร?",
+              "แก้เฉพาะหน้าที่พบปัญหาจริง ให้ title ตรงกับ H1 และเนื้อหาที่คนอ่านเห็น พร้อมบันทึกวันแก้ หลัง Google เก็บข้อมูลใหม่จึงเทียบคำค้น ประเทศ และอุปกรณ์เดิม Search Console มีข้อมูลการแสดงผลและคลิก แต่ไม่บอกชื่อที่แสดงในทุก impression"
+            ],
+            [
+              "ชื่อที่ดีรับประกันอันดับหรือไม่?",
+              "ไม่รับประกัน ชื่อช่วยให้เข้าใจหน้า แต่ไม่ยืนยันการจัดทำดัชนี อันดับ หรือคลิก เว็บไซต์ยังต้องมีหลักฐานงานจริง เนื้อหาอ่านได้ และขอบเขตบริการที่ชัดเจน ภาพผลค้นแบรนด์ครั้งเดียวไม่ใช่สถิติระยะยาว"
+            ]
+          ],
+          "source_label": "Google Search Central: title links",
+          "related": [
+            [
+              "/th/method/",
+              "วิธีทำงาน"
+            ],
+            [
+              "/th/articles/new-search-console-small-data/",
+              "ข้อมูลตั้งต้น"
+            ],
+            [
+              "/th/articles/multilingual-release-qa-evidence/",
+              "ตรวจหลายภาษา"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Google mostra um título diferente do title da página: como investigar?",
+          "description": "Registre consulta, país e dispositivo antes de alterar títulos de um site multilíngue.",
+          "lead": "O title do HTML é uma pista importante, mas o Google gera o link de título automaticamente e pode usar o H1 visível, trechos destacados ou textos de links para a página. No 1688ex.com, perfil e serviços têm títulos distintos. O que aparece no Brasil só pode ser confirmado por uma busca concreta com data, consulta e dispositivo.",
+          "sections": [
+            [
+              "O que registrar primeiro?",
+              "Guarde consulta exata, país, idioma, dispositivo, data, captura do resultado, título mostrado e URL. Compare com title, H1 visível e canonical da página. Uma captura de busca pela marca não demonstra que todos os resultados ou todos os mercados receberam o mesmo título."
+            ],
+            [
+              "De onde o Google obtém outro texto?",
+              "A documentação oficial cita title element, texto em destaque, headings, outros trechos e âncoras de links que apontam para a página. Um título vago, repetido, longo demais ou desalinhado ao conteúdo pode dar lugar a outra descrição. Não existe comando para impor uma frase em todo resultado."
+            ],
+            [
+              "Quais páginas do site revisar?",
+              "Amostre a home em português, perfil de Zhang Fuqiang, serviços, método e caso Panshi. Identidade, escopo do trabalho, processo e evidência são tarefas diferentes. Os títulos e links internos devem explicar cada destino, em vez de repetir nome e SEO em todas as páginas."
+            ],
+            [
+              "Como avaliar uma correção?",
+              "Mude apenas páginas com problema verificável, alinhe title, H1 e corpo, e registre a data. Depois de novo rastreamento, compare consulta, país e dispositivo equivalentes. O Search Console informa impressões e cliques por página ou consulta, mas não o texto exibido em cada impressão; preserve amostras do resultado."
+            ],
+            [
+              "Um título melhor garante visitas?",
+              "Não. Ele facilita compreensão, mas não garante indexação, posição ou cliques. O site precisa de evidência de trabalho, respostas legíveis e serviço delimitado. Uma busca pontual pelo nome não demonstra ranking duradouro no mercado brasileiro."
+            ]
+          ],
+          "source_label": "Google Search Central: links de título",
+          "related": [
+            [
+              "/pt-br/method/",
+              "Método"
+            ],
+            [
+              "/pt-br/articles/new-search-console-small-data/",
+              "Base de indexação"
+            ],
+            [
+              "/pt-br/articles/multilingual-release-qa-evidence/",
+              "Verificação multilíngue"
+            ]
+          ]
+        }
+      }
+    },
+    "sitemap-lastmod-meaningful-update": {
+      "source": "https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap",
+      "locales": {
+        "zh-hans": {
+          "title": "Sitemap 的 lastmod 该每天更新吗？看实际页面改动",
+          "description": "说明 lastmod 何时可信，以及 1688ex.com 为什么没有给所有 URL 统一盖当天日期。",
+          "lead": "站点地图的 lastmod 应表示该页面最后一次有实质变化的时间，不能为了显得新鲜而每天把所有 URL 改成今天。Google 说明，只在日期持续准确、能反映真正内容变化时才使用这个值。1688ex.com 当前站点地图列出可索引 URL，但没有为每页生成 lastmod。",
+          "sections": [
+            [
+              "什么算实质页面更新？",
+              "正文关键事实、产品范围、主要链接或结构化数据等会影响读者理解的更改，可以记录真实修改时间。仅重建静态文件、切换服务器目录、改页脚年份或更新无关样式，不该把全站每个 URL 的内容日期重置。应能从版本差异或编辑记录说明为什么改了日期。"
+            ],
+            [
+              "为什么本站先不写 lastmod？",
+              "1688ex.com 的当前构建程序生成 loc 列表，不维护旧页面逐页可信的修改时间。12 月 1 日发布的 14 个多语言页面有自己的发布日期，但这不意味着其余 154 个 URL 同日发生内容变化。先保持不填，比把构建日期复制到所有条目更准确。"
+            ],
+            [
+              "将来如何逐页加入？",
+              "给文章和核心页面维护可审计的最后实质编辑日期，构建时只把对应日期写到该 URL 的 lastmod。检查时间格式、规范网址和站点地图是否一致；重新发布前对比上版，保证未改内容的页面日期不动。实际页面也应如实显示必要的更新信息。"
+            ],
+            [
+              "lastmod 能促使 Google 当天收录吗？",
+              "不能。站点地图是发现线索，Google 仍要决定抓取和索引。其文档称准确的 lastmod 可用于安排抓取，但不能保证抓取时间、收录或排名。应通过 Search Console 的网页索引和效果数据观察结果，而不是看服务器完成发布就宣称成功。"
+            ],
+            [
+              "多语言页面如何处理日期？",
+              "七个语言 URL 各自是页面：某语言正文单独修订，就记录该语言页的真实修改日。若内容事实同步变更，逐页核对后分别更新。hreflang 负责关联对应语言，不要求所有译本的 lastmod 一样；尚未审校的外语文本不应靠新日期伪装为新内容。"
+            ]
+          ],
+          "source_label": "Google Search Central：建立与提交站点地图",
+          "related": [
+            [
+              "/zh-hans/method/",
+              "实施方法"
+            ],
+            [
+              "/zh-hans/articles/new-search-console-small-data/",
+              "收录基线"
+            ],
+            [
+              "/zh-hans/articles/multilingual-release-qa-evidence/",
+              "多语言核验"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "Sitemap 的 lastmod 要每天改嗎？以實際內容修訂為準",
+          "description": "解釋日期可信度，以及為何本站不替每個 URL 蓋上建置日期。",
+          "lead": "站點地圖的 lastmod 應記錄該頁最後一次實質修改，不能每天把全部 URL 改為今日。Google 表示只有日期持續準確、反映真正內容變更，這個欄位才有用。1688ex.com 目前列出可索引網址，但尚未替每頁自動填寫 lastmod。",
+          "sections": [
+            [
+              "哪些變更值得改日期？",
+              "正文的重要事實、服務範圍、主要連結或結構化資料變動，可依真實修訂日更新。純粹重新建置、換伺服器目錄、頁尾年份或無關樣式改動，不應讓整站頁面日期歸零。編輯紀錄須能指出該頁實際改了什麼。"
+            ],
+            [
+              "為何本站暫時留空？",
+              "目前的建置程式只有 loc 清單，沒有每篇舊內容可稽核的最後修訂日。12 月 1 日新增 14 個語言頁有當天發布日期，並不表示其餘 154 個 URL 都在當天實質更新。缺少可靠資料時，留空比複製建置日更誠實。"
+            ],
+            [
+              "未來如何加入 lastmod？",
+              "文章與核心頁先保存逐頁的最後實質修訂紀錄，再由建置程式寫入對應 URL。發布前比對前一版：內容未動的頁面日期也不動，網址與 canonical 保持一致。可見的頁面更新說明亦應反映真正修改，不只改標籤。"
+            ],
+            [
+              "能靠 lastmod 當天收錄嗎？",
+              "不能。網站地圖只提供發現線索，Google 仍決定是否抓取、選擇規範網址和建立索引。準確日期有助排程線索，卻不保證時間、排名或曝光。結果要看 Search Console 的索引和成效報告。"
+            ],
+            [
+              "不同語言何時各自更新？",
+              "七個語言網址各自有內容。若繁中頁單獨修正用詞，就只記錄該頁的真實修訂日；多語同步改事實時逐頁核對。hreflang 表示對應版本，不要求各頁 lastmod 相同，也不能用新日期掩蓋未審校譯文。"
+            ]
+          ],
+          "source_label": "Google Search Central：建立網站地圖",
+          "related": [
+            [
+              "/zh-hant/method/",
+              "實施方法"
+            ],
+            [
+              "/zh-hant/articles/new-search-console-small-data/",
+              "索引基線"
+            ],
+            [
+              "/zh-hant/articles/multilingual-release-qa-evidence/",
+              "多語核驗"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Should a Sitemap lastmod Change Every Day? Use the Real Edit Date",
+          "description": "A page-level rule drawn from 1688ex.com's current sitemap and multilingual release records.",
+          "lead": "A sitemap lastmod should reflect the last substantial change to that URL, not the date a build ran. Google says it uses the value when it is consistently accurate and verifiable. The current 1688ex.com sitemap lists indexable URLs without per-page lastmod values because the build does not yet track trustworthy edit dates for every older page.",
+          "sections": [
+            [
+              "What is a substantial change?",
+              "A correction to the main answer, service scope, important links or structured facts can justify a new date. Regenerating static files, changing the active server directory, updating a footer year or adjusting unrelated styling should not reset every page. Keep an editorial or version record showing what changed on the URL."
+            ],
+            [
+              "Why does this site omit lastmod today?",
+              "Its sitemap generator writes loc entries, not a per-page edit history. Fourteen language URLs published on December 1, 2026 have their own publication date; that does not mean the other 154 existing URLs changed meaningfully that day. An omitted value is more reliable than copying the build timestamp to every page."
+            ],
+            [
+              "How could a site add it safely?",
+              "Maintain an auditable last substantial edit date for each article and important page. Have the build write that date only for its URL, and compare with the previous release to catch dates changed without content edits. Confirm sitemap location, canonical and visible update statements remain aligned; a tag should not substitute for a genuine revision."
+            ],
+            [
+              "Will lastmod force immediate indexing?",
+              "No. A sitemap helps discovery while Google still chooses whether and when to crawl and index. Accurate lastmod can inform crawling, but it does not guarantee same-day crawling, ranking or impressions. Check the Search Console indexing and performance reports for observed outcomes rather than equating publication with search visibility."
+            ],
+            [
+              "How do language versions get dates?",
+              "Each of the seven language URLs has its own content history. If only the English page is edited, update only its verified edit date. If a shared fact changes, review each affected variant and date it when revised. Hreflang connects equivalents; it does not require identical lastmod values or excuse unreviewed translations."
+            ]
+          ],
+          "source_label": "Google Search Central: build and submit a sitemap",
+          "related": [
+            [
+              "/en/method/",
+              "Method"
+            ],
+            [
+              "/en/articles/new-search-console-small-data/",
+              "Index baseline"
+            ],
+            [
+              "/en/articles/multilingual-release-qa-evidence/",
+              "Language QA"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Sitemap-lastmod täglich ändern? Nur nach echter Seitenänderung",
+          "description": "Warum 1688ex.com nicht jedem URL automatisch das Build-Datum zuweist.",
+          "lead": "Das lastmod einer Sitemap soll die letzte wesentliche Änderung der einzelnen Seite beschreiben, nicht den Zeitpunkt eines neuen Builds. Google nutzt den Wert nur, wenn er dauerhaft genau und überprüfbar ist. Die aktuelle Sitemap von 1688ex.com listet indexierbare URLs ohne lastmod je Seite, weil für ältere Inhalte noch kein verlässliches Änderungsprotokoll existiert.",
+          "sections": [
+            [
+              "Was ist eine wesentliche Änderung?",
+              "Korrigierte Kernaussagen, Leistungsumfang, wichtige Links oder strukturierte Fakten können ein neues Datum rechtfertigen. Ein neuer statischer Build, ein Verzeichniswechsel, das Jahr im Footer oder unwichtiges CSS dürfen nicht alle Seiten zugleich als frisch markieren. Halten Sie für jede Änderung einen nachvollziehbaren Grund fest."
+            ],
+            [
+              "Warum lässt diese Website lastmod weg?",
+              "Der Generator schreibt loc-Einträge, verwaltet aber keine belastbaren Änderungsdaten für jede ältere Seite. Am 1. Dezember 2026 erschienen 14 neue Sprach-URLs; daraus folgt nicht, dass die übrigen 154 URLs am selben Tag inhaltlich geändert wurden. Ein fehlender Wert ist genauer als ein falsches Build-Datum."
+            ],
+            [
+              "Wie lässt sich lastmod später ergänzen?",
+              "Führen Sie für Artikel und Kernseiten das Datum der letzten wesentlichen Bearbeitung und schreiben Sie es nur in den betreffenden Sitemap-Eintrag. Vergleichen Sie neue und alte Versionen: ohne Inhaltsänderung darf das Datum nicht springen. Canonical, URL und sichtbare Update-Angabe sollten dazu passen."
+            ],
+            [
+              "Erzwingt lastmod eine Indexierung?",
+              "Nein. Die Sitemap ist ein Hinweis auf URLs; Google entscheidet selbst über Crawling und Indexierung. Ein genauer Zeitstempel kann bei der Crawl-Planung helfen, garantiert aber weder einen Besuch am selben Tag noch Positionen. Ergebnisse gehören in die Search-Console-Berichte zu Seiten und Leistung."
+            ],
+            [
+              "Brauchen Übersetzungen das gleiche Datum?",
+              "Jede der sieben Sprach-URLs hat ihre eigene Bearbeitungsgeschichte. Wird nur die deutsche Fassung korrigiert, erhält nur sie ein neues belegbares Datum. Bei einer gemeinsamen Sachänderung prüfen Sie jede betroffene Seite. Hreflang verbindet Varianten, verlangt aber keine identischen lastmod-Werte."
+            ]
+          ],
+          "source_label": "Google Search Central: Sitemap erstellen und einreichen",
+          "related": [
+            [
+              "/de/method/",
+              "Methode"
+            ],
+            [
+              "/de/articles/new-search-console-small-data/",
+              "Index-Basis"
+            ],
+            [
+              "/de/articles/multilingual-release-qa-evidence/",
+              "Sprachprüfung"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "サイトマップのlastmodを毎日更新すべき？実際の修正日に合わせる",
+          "description": "1688ex.comのURL一覧と公開記録から、信頼できる更新日の条件を整理します。",
+          "lead": "サイトマップのlastmodは、そのURLの内容を最後に実質的に変更した日を示すべきです。ビルドした日を毎日全ページに付けるものではありません。Googleは継続して正確な値を利用すると説明しています。1688ex.comは旧ページごとの確実な編集日を管理していないため、現状の一覧では省略しています。",
+          "sections": [
+            [
+              "実質的な更新とは何か？",
+              "本文の重要な事実、サービス範囲、主要リンク、構造化された情報の訂正などが該当します。静的ファイルの再生成、配信先ディレクトリの変更、フッターの年表示、無関係な見た目の変更だけで全URLを今日の日付にしません。どの内容を改めたか記録を残します。"
+            ],
+            [
+              "このサイトが今省略する理由は？",
+              "構築プログラムはlocの一覧を作りますが、古い各ページの最終編集履歴は持っていません。2026年12月1日に14の言語ページを追加した事実は、既存の154 URLがその日に実質変更された証拠にはなりません。根拠のないビルド日より省略の方が正確です。"
+            ],
+            [
+              "将来追加するには？",
+              "記事と重要ページに監査できる最終実質編集日を保存し、構築時に対応URLだけに出力します。前版との差分も調べ、本文を変えていないページの日付が動いていないことを確認します。canonicalと更新の説明も実際の内容に合わせます。"
+            ],
+            [
+              "lastmodで即日登録される？",
+              "保証されません。サイトマップは発見の手掛かりで、クロールとインデックスはGoogleが判断します。正確な日時はクロールの判断材料になり得ますが、即日処理や順位を約束しません。実際の状況はSearch Consoleのページと検索結果のレポートで確認します。"
+            ],
+            [
+              "言語ごとの日付はどうする？",
+              "七つの言語URLには別々の編集履歴があります。日本語だけ直したなら、そのページの確認できる修正日だけを更新します。共通の事実を変えたときは各版を点検します。hreflangは対応関係を示すもので、同じlastmodを強制しません。"
+            ]
+          ],
+          "source_label": "Google Search Central：サイトマップの作成",
+          "related": [
+            [
+              "/ja/method/",
+              "方法"
+            ],
+            [
+              "/ja/articles/new-search-console-small-data/",
+              "登録の基準"
+            ],
+            [
+              "/ja/articles/multilingual-release-qa-evidence/",
+              "多言語検証"
+            ]
+          ]
+        },
+        "th": {
+          "title": "ควรเปลี่ยน lastmod ใน sitemap ทุกวันหรือไม่?",
+          "description": "ใช้วันที่เนื้อหาเปลี่ยนจริง ไม่ใช่วันที่สร้างไฟล์ของเว็บไซต์ 1688ex.com",
+          "lead": "lastmod ใน sitemap ควรหมายถึงวันที่ URL นั้นมีการเปลี่ยนเนื้อหาสำคัญครั้งล่าสุด ไม่ใช่วันที่ระบบ build ใหม่ทุกวัน Google ระบุว่าจะใช้ค่านี้เมื่อข้อมูลถูกต้องและตรวจสอบได้ต่อเนื่อง sitemap ปัจจุบันของ 1688ex.com แสดง URL ที่เปิดให้ทำดัชนี แต่ยังไม่ใส่ lastmod รายหน้า เพราะไม่มีประวัติแก้ไขเก่าที่เชื่อถือได้ครบทุกหน้า",
+          "sections": [
+            [
+              "อะไรคือการแก้ไขที่สำคัญ?",
+              "การเปลี่ยนข้อเท็จจริงหลัก ขอบเขตบริการ ลิงก์สำคัญ หรือข้อมูลแบบมีโครงสร้างอาจทำให้ต้องปรับวันที่ แต่การสร้างไฟล์ static ซ้ำ เปลี่ยนโฟลเดอร์บนเซิร์ฟเวอร์ ปรับปีใน footer หรือแก้สีที่ไม่เกี่ยวกับคำตอบ ไม่ควรทำให้ทุก URL กลายเป็นหน้าใหม่ ควรมีบันทึกว่าแก้อะไร"
+            ],
+            [
+              "ทำไมเว็บไซต์นี้ยังเว้น lastmod?",
+              "ตัวสร้าง sitemap เขียนรายการ loc แต่ไม่ได้เก็บวันที่แก้เนื้อหาจริงของหน้าเก่าแต่ละหน้า วันที่ 1 ธันวาคม 2026 มีหน้าใหม่ 14 URL ตามภาษา ไม่ได้แปลว่าอีก 154 URL เปลี่ยนสาระในวันเดียวกัน การเว้นค่าจึงแม่นยำกว่าการคัดลอกวัน build ไปทุกหน้า"
+            ],
+            [
+              "จะเพิ่มในอนาคตได้อย่างไร?",
+              "เก็บวันแก้สาระสำคัญที่ตรวจสอบย้อนกลับได้สำหรับบทความและหน้าหลัก แล้วเขียนลงเฉพาะ URL ที่เกี่ยวข้อง เทียบกับรุ่นก่อนว่าเนื้อหาไม่เปลี่ยนแล้ววันต้องไม่เปลี่ยน ตรวจให้ URL canonical และคำอธิบายวันอัปเดตบนหน้าไปในทางเดียวกัน"
+            ],
+            [
+              "lastmod ทำให้ Google เก็บดัชนีทันทีไหม?",
+              "ไม่ sitemap ช่วยให้พบ URL แต่ Google ตัดสินใจเองว่าจะรวบรวมข้อมูลและจัดทำดัชนีเมื่อไร วันที่ที่แม่นยำอาจช่วยจัดลำดับการ crawl แต่ไม่รับประกันวันเดียว อันดับ หรือจำนวนคลิก ต้องดูรายงาน Page indexing และ Performance ใน Search Console"
+            ],
+            [
+              "หลายภาษาต้องใช้วันเดียวกันหรือไม่?",
+              "URL ทั้งเจ็ดภาษามีประวัติแก้ไขของตนเอง ถ้าแก้เฉพาะภาษาไทยก็เปลี่ยนเฉพาะวันที่ของหน้าไทย หากข้อเท็จจริงร่วมเปลี่ยนต้องตรวจทีละภาษา hreflang เชื่อมหน้าที่สอดคล้องกัน แต่ไม่ได้กำหนดให้ lastmod เท่ากันหรือใช้วันใหม่ปิดบังคำแปลที่ยังไม่ตรวจ"
+            ]
+          ],
+          "source_label": "Google Search Central: สร้าง sitemap",
+          "related": [
+            [
+              "/th/method/",
+              "วิธีทำงาน"
+            ],
+            [
+              "/th/articles/new-search-console-small-data/",
+              "ข้อมูลตั้งต้น"
+            ],
+            [
+              "/th/articles/multilingual-release-qa-evidence/",
+              "ตรวจหลายภาษา"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Devo atualizar o lastmod do sitemap todos os dias?",
+          "description": "Use a data de alteração real da página; o build de 1688ex.com não preenche todas as URLs com hoje.",
+          "lead": "O lastmod do sitemap deve indicar a última mudança substancial daquela URL, não o dia em que o site foi recompilado. O Google diz que usa esse dado quando ele é consistentemente preciso e verificável. O sitemap atual de 1688ex.com lista as URLs indexáveis sem lastmod por página, porque o histórico confiável das páginas antigas ainda não está estruturado.",
+          "sections": [
+            [
+              "Que alteração justifica uma nova data?",
+              "Corrigir a resposta central, escopo de serviço, links importantes ou fatos estruturados pode justificar a atualização. Recompilar arquivos, trocar o diretório ativo, mudar o ano do rodapé ou ajustar estilo sem afetar a resposta não deve atualizar todas as URLs. Registre o que mudou em cada página."
+            ],
+            [
+              "Por que o site omite lastmod agora?",
+              "O gerador escreve loc, mas não mantém a última edição substancial de cada página anterior. Catorze URLs de idiomas entraram em 1º de dezembro de 2026; isso não prova que as outras 154 URLs mudaram nessa data. Omitir o campo é mais correto do que repetir o horário do build em toda a lista."
+            ],
+            [
+              "Como acrescentar datas no futuro?",
+              "Mantenha uma data auditável da última edição relevante por artigo e página central. O build deve inserir essa data apenas no item correspondente. Compare com a versão anterior para impedir atualização de data sem alteração de conteúdo. URL, canonical e texto visível de atualização precisam ser coerentes."
+            ],
+            [
+              "lastmod força indexação no mesmo dia?",
+              "Não. O sitemap é uma pista para descoberta; o Google decide rastrear e indexar. Uma data confiável pode informar a programação de rastreamento, mas não garante rapidez, posição ou visitas. Consulte os relatórios de indexação e desempenho no Search Console para saber o que ocorreu."
+            ],
+            [
+              "Como datar versões em sete idiomas?",
+              "Cada URL tem seu próprio histórico. Se só o português for revisado, atualize apenas a data comprovada dessa página. Quando um fato comum mudar, confira cada idioma afetado. Hreflang liga versões equivalentes, mas não exige lastmod idêntico nem substitui revisão linguística."
+            ]
+          ],
+          "source_label": "Google Search Central: criar e enviar sitemap",
+          "related": [
+            [
+              "/pt-br/method/",
+              "Método"
+            ],
+            [
+              "/pt-br/articles/new-search-console-small-data/",
+              "Base de indexação"
+            ],
+            [
+              "/pt-br/articles/multilingual-release-qa-evidence/",
+              "Verificação multilíngue"
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

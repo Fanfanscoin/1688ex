@@ -1,0 +1,603 @@
+{
+  "date": "2026-12-01",
+  "articles": {
+    "new-search-console-small-data": {
+      "source": "https://support.google.com/webmasters/answer/7576553",
+      "locales": {
+        "zh-hans": {
+          "title": "新站接入 Search Console 后数据很少，先看什么？",
+          "description": "用本站首轮站点地图和网址检查记录，区分发现、收录、展示与点击。",
+          "lead": "Search Console 刚接入几天时，少量查询不能代表长期需求。先确认站点地图被读取、重要页面能抓取并进入索引，再用固定的页面、国家、设备维度积累展示与点击。1688ex.com 在 11 月 19 日的截图显示 112 个 URL 被发现，但这并不等于 112 页都已收录。",
+          "sections": [
+            [
+              "第一份基线应记录哪些指标？",
+              "按日期保存资源类型、站点地图状态、发现 URL 数，以及首页、关于、服务、方法和案例页的网址检查结果。性能报告再记录查询、页面、国家、设备的展示、点击和平均位置；数据过少的组合留空，不填猜测搜索量。"
+            ],
+            [
+              "为什么发现页面不能当作收录？",
+              "站点地图告诉 Google 有哪些地址，后续还涉及抓取、规范网址选择与索引判断。本网站当时的站点地图显示 112 个发现地址，简体中文首页的网址检查确认已收录，但关于页当时仍显示未知。这三个信号必须分开记录。"
+            ],
+            [
+              "几天没有查询数据应该改什么？",
+              "先检查最重要的服务和案例页面能否从首页到达、返回 200、带自引用 canonical，且正文无需登录即可看到。不要仅因短期展示少就一天发布几十个近似问答页。先把现有页面的任务和可信证据写清楚。"
+            ],
+            [
+              "何时用国家数据决定语言投入？",
+              "等页面有足够展示后，按目标国家和落地页对照原文查询，检查语言是否匹配搜索者所在市场。早期国家样本可能很小，不能据此宣布某语种无需求；还应补当地结果页观察和客户咨询原话。"
+            ],
+            [
+              "这篇文章能证明本站排名吗？",
+              "不能。它公开的是一套记录方法和 2026 年 11 月 19 日的有限站点观察，不是当前全站收录率或稳定排名。以后需要留存导出日期、筛选条件和页面 URL，才能比较同口径变化。"
+            ]
+          ],
+          "source_label": "Google Search Console：效果报告说明",
+          "related": [
+            [
+              "/zh-hans/method/",
+              "实施方法"
+            ],
+            [
+              "/zh-hans/articles/sitemap-vs-indexing/",
+              "站点地图与收录"
+            ],
+            [
+              "/zh-hans/articles/hreflang-reciprocal-check/",
+              "多语言互返检查"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "新站的 Search Console 資料很少，應先看哪些訊號？",
+          "description": "從 1688ex.com 的早期紀錄區分網址被發現、索引、曝光與點擊。",
+          "lead": "Search Console 接入不久，少量查詢不足以代表長期需求。先核對網站地圖、重要頁面的抓取與索引，再按頁面、國家和裝置累積曝光。1688ex.com 在 2026 年 11 月 19 日的截圖顯示 112 個網址被發現，但發現不等於全部收錄。",
+          "sections": [
+            [
+              "第一份基線要保存甚麼？",
+              "記下資料日期、網站地圖狀態和發現網址數，對首頁、關於、服務、方法及案例逐一保留網址檢查結果。成效報告另記查詢、頁面、國家、裝置的曝光與點擊；資料不足時保持空白，不捏造搜尋量。"
+            ],
+            [
+              "被發現為何不是被索引？",
+              "網站地圖提供網址線索，之後還有抓取、規範網址選擇及索引判斷。本站當時有 112 個發現網址，簡體首頁確認已索引，關於頁卻仍顯示未知。這些是不同階段，不能合併成一個『已收錄』數字。"
+            ],
+            [
+              "短期沒有查詢資料先查甚麼？",
+              "確認重要服務與案例頁由首頁可到達、回傳 200、使用自引用 canonical，並讓未登入訪客看得到主要內容。不要因幾天曝光少便大量生產同義問答；先改善現有頁的用途及可驗證證據。"
+            ],
+            [
+              "何時按國家決定語言投放？",
+              "累積較足夠的曝光後，把目標國家的原文查詢與實際登陸頁對照。早期樣本小，不能斷言某語言沒有需求；還要參考當地搜尋結果和真實諮詢用語，台灣與香港也應分開看。"
+            ],
+            [
+              "這能證明本站已有排名嗎？",
+              "不能。本文是早期觀察與紀錄方法，不代表目前全站收錄率或穩定名次。後續比較須保留匯出日期、篩選條件和網址，才能用同一口徑評估。"
+            ]
+          ],
+          "source_label": "Google Search Console：成效報告",
+          "related": [
+            [
+              "/zh-hant/method/",
+              "實施方法"
+            ],
+            [
+              "/zh-hant/articles/sitemap-vs-indexing/",
+              "網站地圖與索引"
+            ],
+            [
+              "/zh-hant/articles/hreflang-reciprocal-check/",
+              "多語互返檢查"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Search Console Has Little Data on a New Site: What Should You Check First?",
+          "description": "A practical baseline that separates sitemap discovery, index status, impressions and clicks.",
+          "lead": "A few days of Search Console queries are too thin to define long-term demand. Start with sitemap processing and URL Inspection for priority pages, then collect page, country and device performance on consistent dates. A November 19, 2026 snapshot for 1688ex.com showed 112 discovered URLs; it did not show that all 112 were indexed.",
+          "sections": [
+            [
+              "What belongs in the first baseline?",
+              "Save the property and date, sitemap state and discovered URL count. Inspect home, about, services, method and case pages separately. In the Performance report record query, page, country, device, impressions, clicks and average position. Leave sparse combinations blank rather than inventing search volume."
+            ],
+            [
+              "Why is discovery different from indexing?",
+              "A sitemap offers candidate URLs; Google still has to crawl, choose a canonical and decide whether to index. In the site's early snapshot, the simplified Chinese home was confirmed indexed while the about URL was still unknown, despite the sitemap's 112 discovered addresses. These observations answer different questions."
+            ],
+            [
+              "What if queries remain scarce for several days?",
+              "Check that key service and case pages are linked from the home, return 200, declare an appropriate canonical and expose useful HTML without a login. Improve the evidence and decision path on those pages. Publishing dozens of near-synonymous answers to fill a calendar does not solve a missing index or weak page purpose."
+            ],
+            [
+              "When can country data guide language effort?",
+              "Once impressions accumulate, compare original queries with the destination page and target market. Early country segments are noisy; no traffic in a tiny sample does not prove a language has no demand. Use local search results and actual enquiry wording alongside Search Console."
+            ],
+            [
+              "Does this case establish current rankings?",
+              "No. It documents a limited November 19 observation and a measurement workflow, not a present sitewide indexing rate or stable position. Future comparisons need the export date, filters and exact URLs so the periods are comparable."
+            ]
+          ],
+          "source_label": "Google Search Console: Performance report",
+          "related": [
+            [
+              "/en/method/",
+              "Method"
+            ],
+            [
+              "/en/articles/sitemap-vs-indexing/",
+              "Sitemap and indexing"
+            ],
+            [
+              "/en/articles/hreflang-reciprocal-check/",
+              "Hreflang checks"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Kaum Search-Console-Daten für eine neue Website: Was zuerst prüfen?",
+          "description": "Eine Anfangsmessung trennt Sitemap-Fund, Indexstatus, Impressionen und Klicks.",
+          "lead": "Wenige Tage Search-Console-Abfragen reichen nicht aus, um dauerhafte Nachfrage abzuleiten. Prüfen Sie zuerst Sitemap und wichtige URLs, danach erfassen Sie Seiten-, Länder- und Gerätedaten nach gleicher Methode. Eine Aufnahme von 1688ex.com vom 19. November 2026 zeigte 112 entdeckte URLs, nicht 112 nachweislich indexierte Seiten.",
+          "sections": [
+            [
+              "Was gehört zur ersten Messung?",
+              "Speichern Sie Property, Datum, Sitemap-Status und Zahl der entdeckten Adressen. Prüfen Sie Startseite, Profil, Leistungen, Methode und Fallbeispiel einzeln. Im Leistungsbericht notieren Sie Suchanfrage, Seite, Land, Gerät, Impressionen, Klicks und durchschnittliche Position. Leere Segmente bleiben leer."
+            ],
+            [
+              "Warum bedeutet entdeckt nicht indexiert?",
+              "Eine Sitemap liefert Adresshinweise. Google muss die Seite noch abrufen, eine kanonische Version wählen und über die Indexierung entscheiden. Damals war die vereinfachte chinesische Startseite als indexiert bestätigt, die Profilseite aber noch unbekannt. Diese Signale dürfen nicht addiert werden."
+            ],
+            [
+              "Was tun, wenn kaum Suchanfragen auftauchen?",
+              "Prüfen Sie, ob wichtige Leistungs- und Fallseiten von der Startseite erreichbar sind, 200 zurückgeben, eine passende Canonical-Angabe tragen und ohne Anmeldung lesbaren HTML-Inhalt zeigen. Stärken Sie Zweck und Belege der bestehenden Seiten, bevor Sie viele ähnliche Fragen veröffentlichen."
+            ],
+            [
+              "Wann hilft die Länderansicht bei Sprachen?",
+              "Mit genügend Impressionen können Originalabfragen, Zielland und Zielseite verglichen werden. Kleine frühe Ländersegmente sind kein Nachweis fehlender Nachfrage. Für Deutschland gehören lokale Ergebnisse und tatsächliche Anfragen ergänzend dazu; sie ersetzen keine Messwerte."
+            ],
+            [
+              "Belegt dieser Fall heutige Rankings?",
+              "Nein. Er dokumentiert einen begrenzten Stand vom 19. November und eine Messmethode. Für spätere Vergleiche müssen Exportdatum, Filter und genaue URLs erhalten bleiben; eine dauerhafte Position wird hier nicht behauptet."
+            ]
+          ],
+          "source_label": "Google Search Console: Leistungsbericht",
+          "related": [
+            [
+              "/de/method/",
+              "Methode"
+            ],
+            [
+              "/de/articles/sitemap-vs-indexing/",
+              "Sitemap und Index"
+            ],
+            [
+              "/de/articles/hreflang-reciprocal-check/",
+              "Hreflang prüfen"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "新しいサイトのSearch Consoleにデータが少ないとき、何から確認する？",
+          "description": "1688ex.comの初期記録を使い、発見・登録・表示・クリックを分けて測ります。",
+          "lead": "Search Consoleを導入して数日間の検索語だけでは、長期需要は判断できません。まずサイトマップと重要URLの検査を確認し、次にページ、国、端末ごとの表示を同じ条件で蓄積します。2026年11月19日の1688ex.com記録は112 URLの発見を示すだけで、全件登録の証拠ではありません。",
+          "sections": [
+            [
+              "最初の基準表には何を残しますか？",
+              "プロパティと日付、サイトマップの状態、発見URL数を保存し、トップ、プロフィール、サービス、方法、事例を個別に検査します。検索パフォーマンスでは検索語、ページ、国、端末、表示、クリック、平均掲載順位を記録します。少ない区分は推測値で埋めません。"
+            ],
+            [
+              "発見と登録はなぜ違いますか？",
+              "サイトマップは候補URLを知らせます。その後に取得、正規URLの選択、登録判断があります。当時は簡体字のトップが登録済みと確認され、プロフィールはまだ不明でした。112件という発見数を登録済み数に読み替えられません。"
+            ],
+            [
+              "検索語が少ない間に直す点は？",
+              "主要なサービスと事例がトップからたどれるか、200を返すか、適切なcanonicalがあるか、ログインせずに本文を読めるかを確認します。既存ページの実例や判断材料を増やす前に、似た質問ページを大量公開しないことが大切です。"
+            ],
+            [
+              "国別データを言語選択に使う時期は？",
+              "表示が蓄積してから、元の検索語、対象国、着地ページを照らし合わせます。初期の小さな日本区分で需要なしと判断せず、日本語の検索結果と実際の相談文も確認します。"
+            ],
+            [
+              "この記事は現在の順位を示しますか？",
+              "いいえ。11月19日の限られた観察と測定方法です。今の全ページ登録率や安定順位は示しません。比較には抽出日、フィルタと正確なURLを残します。"
+            ]
+          ],
+          "source_label": "Google Search Console：検索パフォーマンス",
+          "related": [
+            [
+              "/ja/method/",
+              "方法"
+            ],
+            [
+              "/ja/articles/sitemap-vs-indexing/",
+              "サイトマップと登録"
+            ],
+            [
+              "/ja/articles/hreflang-reciprocal-check/",
+              "Hreflang検査"
+            ]
+          ]
+        },
+        "th": {
+          "title": "เว็บไซต์ใหม่มีข้อมูล Search Console น้อย ควรตรวจอะไรก่อน?",
+          "description": "แยก URL ที่ค้นพบ การจัดทำดัชนี การแสดงผล และคลิกจากบันทึกช่วงแรกของ 1688ex.com",
+          "lead": "ข้อมูลคำค้นเพียงไม่กี่วันหลังเชื่อม Search Console ยังไม่พอจะสรุปความต้องการระยะยาว ควรตรวจแผนผังไซต์และ URL สำคัญก่อน แล้วเก็บข้อมูลตามหน้า ประเทศ และอุปกรณ์ด้วยเงื่อนไขเดียวกัน ภาพบันทึกวันที่ 19 พฤศจิกายน 2026 แสดงว่า 1688ex.com พบ 112 URL ไม่ได้ยืนยันว่าทั้งหมดอยู่ในดัชนี",
+          "sections": [
+            [
+              "ตารางฐานแรกควรมีข้อมูลใด?",
+              "บันทึกพร็อพเพอร์ตี วันที่ สถานะแผนผังไซต์ และจำนวน URL ที่พบ ตรวจหน้าแรก เกี่ยวกับ บริการ วิธีทำงาน และกรณีศึกษาแยกกัน ในรายงานประสิทธิภาพให้เก็บคำค้น หน้า ประเทศ อุปกรณ์ การแสดงผล คลิก และอันดับเฉลี่ย ช่องที่ข้อมูลน้อยให้เว้นไว้"
+            ],
+            [
+              "เหตุใดค้นพบจึงไม่เท่ากับจัดทำดัชนี?",
+              "แผนผังไซต์เป็นเพียงรายชื่อ URL ที่เสนอให้ Google ยังต้องดึงหน้า เลือก URL หลัก และตัดสินใจจัดทำดัชนี ช่วงนั้นหน้าแรกภาษาจีนตัวย่อได้รับการยืนยันว่าอยู่ในดัชนี แต่หน้าเกี่ยวกับยังไม่เป็นที่รู้จัก ตัวเลข 112 จึงไม่ใช่ยอดหน้าที่จัดทำดัชนี"
+            ],
+            [
+              "เมื่อยังไม่มีคำค้นมาก ควรแก้ตรงไหน?",
+              "ตรวจว่าหน้าบริการและกรณีศึกษาเข้าถึงจากหน้าแรกได้ ตอบ 200 มี canonical ที่เหมาะสม และอ่านเนื้อหา HTML ได้โดยไม่ล็อกอิน เพิ่มหลักฐานและขั้นตอนตัดสินใจในหน้าที่มีอยู่ก่อน ไม่ใช้หน้า Q&A คล้ายกันจำนวนมากแทนการตรวจปัญหา"
+            ],
+            [
+              "ควรใช้ข้อมูลประเทศตัดสินใจเรื่องภาษาเมื่อไร?",
+              "เมื่อมีการแสดงผลพอสมควร จึงเทียบคำค้นเดิมกับประเทศและหน้าปลายทาง ตัวอย่างช่วงแรกของไทยอาจเล็กเกินกว่าจะบอกว่าไม่มีความต้องการ ควรดูผลค้นหาไทยและข้อความสอบถามจริงประกอบ"
+            ],
+            [
+              "บทความนี้พิสูจน์อันดับปัจจุบันหรือไม่?",
+              "ไม่ใช่ เป็นเพียงวิธีวัดและข้อสังเกตจำกัดจากวันที่ 19 พฤศจิกายน ต้องเก็บวันที่ส่งออก ตัวกรอง และ URL ให้ครบก่อนเปรียบเทียบรอบต่อไป ไม่ได้อ้างอันดับคงที่ของเว็บไซต์"
+            ]
+          ],
+          "source_label": "Google Search Console: รายงานประสิทธิภาพ",
+          "related": [
+            [
+              "/th/method/",
+              "วิธีทำงาน"
+            ],
+            [
+              "/th/articles/sitemap-vs-indexing/",
+              "แผนผังไซต์และดัชนี"
+            ],
+            [
+              "/th/articles/hreflang-reciprocal-check/",
+              "ตรวจ hreflang"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Search Console com poucos dados em site novo: por onde começar?",
+          "description": "Separe URLs descobertas, indexação, impressões e cliques numa linha de base verificável.",
+          "lead": "Poucos dias de consultas no Search Console não definem demanda duradoura. Primeiro confira sitemap e inspeção de URLs prioritárias; depois acumule dados consistentes por página, país e dispositivo. Um registro de 19 de novembro de 2026 para 1688ex.com mostrava 112 URLs descobertas, não 112 páginas comprovadamente indexadas.",
+          "sections": [
+            [
+              "O que guardar na primeira linha de base?",
+              "Anote propriedade, data, estado do sitemap e número de endereços descobertos. Inspecione separadamente home, perfil, serviços, método e caso. No relatório de desempenho, registre consulta, página, país, dispositivo, impressões, cliques e posição média. Não preencha segmentos escassos com volume inventado."
+            ],
+            [
+              "Por que descoberta não é indexação?",
+              "O sitemap oferece URLs candidatas. O Google ainda precisa rastrear, escolher a versão canônica e decidir sobre o índice. Naquele registro, a home em chinês simplificado estava confirmada, enquanto a página de perfil seguia desconhecida. São etapas diferentes, não um único total de páginas indexadas."
+            ],
+            [
+              "E se quase não surgirem consultas?",
+              "Cheque se serviços e casos são alcançáveis pela home, retornam 200, indicam canônica apropriada e exibem HTML útil sem login. Melhore evidências e próximos passos dessas páginas. Publicar dezenas de perguntas parecidas só para cumprir calendário não resolve descoberta ou propósito fraco."
+            ],
+            [
+              "Quando os dados por país orientam idiomas?",
+              "Depois de acumular impressões, compare consulta original, país-alvo e página de destino. Uma amostra inicial pequena do Brasil não comprova ausência de demanda. Examine também resultados locais e perguntas recebidas de clientes."
+            ],
+            [
+              "O caso prova rankings atuais?",
+              "Não. Registra uma observação limitada de 19 de novembro e um método de medição, sem afirmar taxa atual de indexação ou posição estável. Comparações futuras exigem data de exportação, filtros e URLs exatas."
+            ]
+          ],
+          "source_label": "Google Search Console: relatório de desempenho",
+          "related": [
+            [
+              "/pt-br/method/",
+              "Método"
+            ],
+            [
+              "/pt-br/articles/sitemap-vs-indexing/",
+              "Sitemap e índice"
+            ],
+            [
+              "/pt-br/articles/hreflang-reciprocal-check/",
+              "Verificação hreflang"
+            ]
+          ]
+        }
+      }
+    },
+    "multilingual-release-qa-evidence": {
+      "source": "https://developers.google.com/search/docs/specialty/international/localized-versions",
+      "locales": {
+        "zh-hans": {
+          "title": "七语言网站上线前如何做发布验收？",
+          "description": "以本站 11 月 29 日版本为例，核对页面、内链、规范网址和语言版本关系。",
+          "lead": "多语言发布不能只看首页是否能打开。以 1688ex.com 的 2026 年 11 月 29 日版本为例，七个语言目录各有 22 个站点地图 URL，合计 154 个；发布验收逐页检查返回状态、正文、canonical、语言链接、站点地图和入口内链。这个计数是技术交付证据，不是 Google 收录或排名。",
+          "sections": [
+            [
+              "先固定哪一个发布版本？",
+              "记录服务器当前目录、构建日期、文件清单与上一版回滚目录。两个域名即使共享服务器，也应分别核对各自发布根目录。构建前后对比旧页面，确认只变更本次计划的新文章、导航入口和站点地图。"
+            ],
+            [
+              "每个语言 URL 如何逐项检查？",
+              "从正式语言目录抽取完整页面，检查 HTTP 200、唯一 H1、页面语言、实际正文、移动端宽度及链接目标。确认 canonical 指向自身，不能把德语或日语页统一规范到简体中文；只有真正等价的语言版本才互相标注。"
+            ],
+            [
+              "为什么要核对互返与站内入口？",
+              "语言版本关系要在对应页面双向指向，且所有目标 URL 都能访问。站点地图列出的地址也应由所属语言的相关 Hub 页可到达。本站的方法页把新文章接入同语种内部链接，避免只有 XML 知道新页面。"
+            ],
+            [
+              "如何证明线上就是验收的文件？",
+              "对本机构建和线上响应计算文件哈希，核对页面标题、canonical、语言链接、站点地图及内部入口。本站 11 月 29 日的 14 个新增语言页经过此类逐页核验；这证明发布内容一致，不证明爬虫已抓取或产生咨询。"
+            ],
+            [
+              "发现问题时怎样回滚？",
+              "保留前一版完整目录，在切换当前发布指针前确认两站旧版路径。若上线后出现大面积 404 或错误规范网址，先切回已核对的旧版，再定位构建错误；不要在未知状态下一边改文件一边继续扩页。"
+            ]
+          ],
+          "source_label": "Google Search Central：本地化版本与 hreflang",
+          "related": [
+            [
+              "/zh-hans/method/",
+              "实施方法"
+            ],
+            [
+              "/zh-hans/articles/sitemap-vs-indexing/",
+              "站点地图与收录"
+            ],
+            [
+              "/zh-hans/articles/hreflang-reciprocal-check/",
+              "多语言互返检查"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "七語網站上線前，發布驗收要查哪些證據？",
+          "description": "以 1688ex.com 的實際版本為例，核對網址、內鏈、canonical 與語言關係。",
+          "lead": "多語網站不能只確認首頁可開。1688ex.com 在 2026 年 11 月 29 日的七個語言目錄各有 22 個網站地圖網址，共 154 個；當時逐頁檢查回應、正文、規範網址、語言連結和內部入口。這是交付紀錄，不代表 Google 全部索引。",
+          "sections": [
+            [
+              "先鎖定哪個版本？",
+              "記錄伺服器目前目錄、建置日期、檔案清單與上一版回退位置。共用伺服器的兩個網站仍須各查自己的發布目錄。比較新舊版本，確認改動只涉及本次頁面、入口與網站地圖。"
+            ],
+            [
+              "各語言頁要逐一看甚麼？",
+              "檢查 HTTP 200、單一 H1、頁面語言、實際內容、手機寬度及鏈接。canonical 應符合該頁自身網址；不能把繁中或日文頁一律指回簡中。只有真正對應的版本才建立語言互返。"
+            ],
+            [
+              "為何網站地圖之外還要內鏈？",
+              "語言連結必須指向可開啟的對應頁，並互相標註。新頁也應由該語言的相關方法頁或總覽頁可到達。本站把新文章連回同語種方法頁，不讓新網址只存在於 XML。"
+            ],
+            [
+              "如何比對線上與驗收檔案？",
+              "計算本機檔案與線上回應的雜湊，再核對標題、canonical、語言連結、網站地圖及入口。11 月 29 日的 14 個新增語言頁已做這種逐頁比對；它只證明發布一致，不能證明流量。"
+            ],
+            [
+              "上線出錯如何回退？",
+              "保留完整舊版目錄。若出現大量 404 或錯誤規範網址，先把目前指向切回已核對版本，再追查建置原因。兩個網站的回退位置要分開記錄，避免把其中一站的目錄套到另一站。"
+            ]
+          ],
+          "source_label": "Google Search Central：本地化版本",
+          "related": [
+            [
+              "/zh-hant/method/",
+              "實施方法"
+            ],
+            [
+              "/zh-hant/articles/sitemap-vs-indexing/",
+              "網站地圖與索引"
+            ],
+            [
+              "/zh-hant/articles/hreflang-reciprocal-check/",
+              "多語互返檢查"
+            ]
+          ]
+        },
+        "en": {
+          "title": "What Evidence Should a Seven-Language Site Pass Before Release?",
+          "description": "A release checklist grounded in the November 29 1688ex.com build, with clear limits on what it proves.",
+          "lead": "A multilingual release is not verified when only the home page opens. In the November 29, 2026 1688ex.com build, seven locale directories each had 22 sitemap URLs, or 154 in total. QA checked responses, content, canonicals, alternate-language links, sitemap entries and discovery links. These are deployment facts, not proof of Google indexing or ranking.",
+          "sections": [
+            [
+              "Which release state should be frozen first?",
+              "Record the active server directory, build date, file manifest and previous rollback directory. The two websites share a host but have separate document roots. Diff the proposed build against the previous one so unexpected edits to old pages are caught before switching the live release."
+            ],
+            [
+              "What should each localized URL pass?",
+              "Fetch the page for HTTP 200, one H1, the intended language, visible main text, mobile width and working links. Confirm a self canonical. A German or Japanese URL should not be canonicalized wholesale to Chinese; alternate links belong only between genuinely corresponding pages."
+            ],
+            [
+              "Why check both reciprocal links and site navigation?",
+              "Corresponding language pages should link back to each other and point to valid destinations. Every new sitemap URL also needs a relevant same-language path from a hub page. The site's method pages provide those article links so the XML file is not the only discovery route."
+            ],
+            [
+              "How do you show the live file matches the reviewed build?",
+              "Compare hashes of the built file and live response, then check title, canonical, alternates, sitemap and hub link. The November 29 batch of 14 localized additions passed this type of URL-by-URL check. The match proves deployment consistency, not crawler activity or customer enquiries."
+            ],
+            [
+              "What is the rollback rule?",
+              "Keep the complete previous directory. If a release causes widespread 404s or incorrect canonicals, restore the known previous pointer first and investigate the build. Record separate rollback targets for each website even though both sit on one server."
+            ]
+          ],
+          "source_label": "Google Search Central: localized versions",
+          "related": [
+            [
+              "/en/method/",
+              "Method"
+            ],
+            [
+              "/en/articles/sitemap-vs-indexing/",
+              "Sitemap and indexing"
+            ],
+            [
+              "/en/articles/hreflang-reciprocal-check/",
+              "Hreflang checks"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Welche Nachweise braucht ein siebensprachiger Website-Release?",
+          "description": "Eine Freigabeprüfung anhand des 1688ex.com-Builds vom 29. November, ohne Indexierung zu behaupten.",
+          "lead": "Ein mehrsprachiger Release ist nicht geprüft, nur weil die Startseite lädt. Bei 1688ex.com enthielten am 29. November 2026 sieben Sprachverzeichnisse jeweils 22 Sitemap-URLs, zusammen 154. Geprüft wurden Antwort, Inhalt, Canonical, Sprachverweise, Sitemap und interne Einstiege. Das belegt die Bereitstellung, nicht Google-Rankings.",
+          "sections": [
+            [
+              "Welchen Stand sollte man zuerst festhalten?",
+              "Notieren Sie aktives Serververzeichnis, Build-Datum, Dateiliste und Rückfallversion. Die zwei Websites teilen einen Server, besitzen aber eigene Web-Roots. Ein Vergleich mit dem Vorgänger zeigt unerwartete Änderungen an alten Seiten, bevor der aktuelle Zeiger umgestellt wird."
+            ],
+            [
+              "Was muss jede Sprach-URL erfüllen?",
+              "Prüfen Sie HTTP 200, genau eine H1, richtige Sprache, sichtbaren Haupttext, mobile Breite und funktionierende Links. Die Canonical-URL sollte auf die eigene Seite weisen. Eine deutsche Seite pauschal auf Chinesisch zu kanonisieren würde die Sprachseite entwerten."
+            ],
+            [
+              "Warum sind Rückverweise und Navigation wichtig?",
+              "Tatsächlich entsprechende Sprachfassungen sollten sich gegenseitig nennen und erreichbare Ziele haben. Eine neue URL im Sitemap-XML braucht außerdem einen passenden Einstieg von einer Seite derselben Sprache. Die Methodenseiten dieser Website verlinken die neuen Artikel."
+            ],
+            [
+              "Wie vergleicht man Online- und Prüffassung?",
+              "Vergleichen Sie Hashes der lokalen Datei und der HTTP-Antwort sowie Titel, Canonical, Sprachverweise, Sitemap und Hub-Link. Die 14 Sprachseiten vom 29. November wurden einzeln so kontrolliert. Das belegt identische Dateien, keine Indexierung oder Kundenanfragen."
+            ],
+            [
+              "Wie läuft ein Rückfall ab?",
+              "Bewahren Sie das vorige vollständige Verzeichnis auf. Bei vielen 404-Fehlern oder falschen Canonicals wird zuerst auf den geprüften Vorgänger zurückgeschaltet, danach die Ursache untersucht. Jede Website benötigt ihren eigenen Rückfallpfad."
+            ]
+          ],
+          "source_label": "Google Search Central: lokalisierte Versionen",
+          "related": [
+            [
+              "/de/method/",
+              "Methode"
+            ],
+            [
+              "/de/articles/sitemap-vs-indexing/",
+              "Sitemap und Index"
+            ],
+            [
+              "/de/articles/hreflang-reciprocal-check/",
+              "Hreflang prüfen"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "七言語サイトの公開前に、何を証拠として検査する？",
+          "description": "1688ex.comの11月29日版を例に、応答、正規URL、言語対応と内部リンクを確認します。",
+          "lead": "多言語サイトはトップが開くだけでは公開検査を終えられません。2026年11月29日の1688ex.comでは七つの言語ディレクトリに各22件、計154件のサイトマップURLがありました。応答、本文、canonical、言語リンクとサイト内入口を調べた記録は公開の証拠ですが、Google登録の証明ではありません。",
+          "sections": [
+            [
+              "最初に固定する版はどれですか？",
+              "サーバーの現在のディレクトリ、ビルド日、ファイル一覧、直前の復旧先を記録します。二つのサイトは同じサーバーでも公開ルートが別です。旧版との差分で、予定外に古いページが変わっていないかを確かめます。"
+            ],
+            [
+              "各言語URLでは何を見ますか？",
+              "HTTP 200、H1が一つであること、ページ言語、表示される本文、スマートフォンの幅とリンク先を確認します。canonicalはそのページ自身に向けます。日本語ページをまとめて中国語の正規URLへ向けるべきではありません。"
+            ],
+            [
+              "相互リンクとサイト内入口が必要な理由は？",
+              "対応する各言語ページの参照先は実在し、互いに戻れる必要があります。新URLはサイトマップに載せるだけでなく、同じ言語の方法ページなどからたどれるようにします。当サイトも方法ページに記事を追加しました。"
+            ],
+            [
+              "公開ファイルをどう照合しますか？",
+              "ローカルのファイルとオンライン応答のハッシュを比べ、見出し、canonical、言語リンク、サイトマップと入口を確認します。11月29日の14言語ページはこの方法で個別に照合しました。これは配信内容の一致だけを示します。"
+            ],
+            [
+              "問題が出たらどう戻しますか？",
+              "直前の完全な版を残しておきます。大量の404や誤ったcanonicalが出たら、まず検査済みの旧版に戻してから原因を調べます。同一サーバーでもサイトごとに復旧先を分けて記録します。"
+            ]
+          ],
+          "source_label": "Google Search Central：ローカライズ版",
+          "related": [
+            [
+              "/ja/method/",
+              "方法"
+            ],
+            [
+              "/ja/articles/sitemap-vs-indexing/",
+              "サイトマップと登録"
+            ],
+            [
+              "/ja/articles/hreflang-reciprocal-check/",
+              "Hreflang検査"
+            ]
+          ]
+        },
+        "th": {
+          "title": "เว็บไซต์เจ็ดภาษาควรตรวจหลักฐานอะไร ก่อนเผยแพร่?",
+          "description": "ใช้รุ่นของ 1688ex.com วันที่ 29 พฤศจิกายนเป็นตัวอย่างตรวจหน้า canonical ภาษา และลิงก์ภายใน",
+          "lead": "การเปิดหน้าแรกได้ยังไม่พอสำหรับการตรวจเว็บไซต์หลายภาษา รุ่นวันที่ 29 พฤศจิกายน 2026 ของ 1688ex.com มี URL ในแผนผังไซต์ภาษา ละ 22 รายการ รวม 154 รายการ มีการตรวจคำตอบ หน้าเนื้อหา canonical ลิงก์ภาษา และทางเข้าจากเว็บไซต์ หลักฐานนี้ยืนยันการเผยแพร่ ไม่ได้ยืนยันว่าติดอันดับ Google",
+          "sections": [
+            [
+              "ต้องบันทึกรุ่นใดก่อน?",
+              "จดไดเรกทอรีปัจจุบันบนเซิร์ฟเวอร์ วันที่สร้าง รายการไฟล์ และที่อยู่รุ่นก่อนสำหรับย้อนกลับ สองเว็บไซต์ใช้เซิร์ฟเวอร์ร่วมกันแต่มีรากเผยแพร่ต่างกัน เปรียบเทียบไฟล์กับรุ่นก่อนเพื่อพบการเปลี่ยนหน้าเก่าที่ไม่ได้วางแผน"
+            ],
+            [
+              "URL แต่ละภาษาต้องผ่านอะไร?",
+              "ตรวจ HTTP 200, H1 เพียงหนึ่งรายการ, ภาษาที่ตั้งไว้, เนื้อหาหลักที่เห็นจริง, ความกว้างบนมือถือ และลิงก์ canonical ควรชี้ไป URL ของหน้านั้นเอง ไม่ควรชี้ทุกหน้าภาษาไทยกลับไปภาษาจีน"
+            ],
+            [
+              "เหตุใดต้องตรวจลิงก์กลับและทางเข้าภายใน?",
+              "หน้าต่างภาษาที่มีเนื้อหาตรงกันควรชี้ถึงกันและเปิดได้จริง URL ใหม่ในแผนผังไซต์ยังควรเข้าถึงได้จากหน้าศูนย์กลางภาษาเดียวกัน เว็บไซต์นี้เพิ่มลิงก์บทความจากหน้าวิธีทำงานของแต่ละภาษา"
+            ],
+            [
+              "จะพิสูจน์ว่าไฟล์ออนไลน์ตรงกับที่ตรวจอย่างไร?",
+              "เทียบค่าแฮชของไฟล์ที่สร้างกับคำตอบออนไลน์ แล้วตรวจหัวเรื่อง canonical ลิงก์ภาษา แผนผังไซต์ และลิงก์หน้าศูนย์กลาง หน้าใหม่ 14 ภาษาในวันที่ 29 พฤศจิกายนผ่านการตรวจทีละ URL วิธีนี้ยืนยันไฟล์ตรงกัน ไม่ได้ยืนยันการเก็บเข้าดัชนี"
+            ],
+            [
+              "ถ้าเผยแพร่ผิดควรย้อนกลับอย่างไร?",
+              "เก็บรุ่นก่อนแบบครบไว้ หากเกิด 404 จำนวนมากหรือ canonical ผิด ให้สลับกลับรุ่นที่ตรวจแล้วก่อน จากนั้นค้นหาสาเหตุ ต้องบันทึกเส้นทางย้อนกลับแยกกันสำหรับสองเว็บไซต์"
+            ]
+          ],
+          "source_label": "Google Search Central: หน้าเว็บหลายภาษา",
+          "related": [
+            [
+              "/th/method/",
+              "วิธีทำงาน"
+            ],
+            [
+              "/th/articles/sitemap-vs-indexing/",
+              "แผนผังไซต์และดัชนี"
+            ],
+            [
+              "/th/articles/hreflang-reciprocal-check/",
+              "ตรวจ hreflang"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Que evidências conferir antes de publicar um site em sete idiomas?",
+          "description": "Um checklist baseado na versão de 29 de novembro de 1688ex.com, sem confundir publicação com indexação.",
+          "lead": "Uma publicação multilíngue não foi validada só porque a home abriu. Na versão de 29 de novembro de 2026 de 1688ex.com, sete diretórios tinham 22 URLs cada no sitemap, 154 no total. A verificação incluiu resposta, texto, canônica, alternâncias de idioma, sitemap e links internos. Isso comprova entrega técnica, não posicionamento no Google.",
+          "sections": [
+            [
+              "Qual versão deve ser registrada primeiro?",
+              "Anote diretório ativo do servidor, data do build, lista de arquivos e pasta anterior para reversão. Os dois sites compartilham servidor, mas têm raízes separadas. Compare a versão proposta com a anterior para identificar alterações inesperadas em páginas antigas antes da troca."
+            ],
+            [
+              "O que verificar em cada URL de idioma?",
+              "Busque HTTP 200, um H1, idioma pretendido, texto principal visível, largura no celular e links válidos. A canônica deve apontar para a própria página. Não padronize todas as páginas em português para uma URL chinesa; alternâncias pertencem a páginas realmente equivalentes."
+            ],
+            [
+              "Por que conferir retorno e links internos?",
+              "Versões correspondentes precisam apontar umas às outras com destinos acessíveis. Toda nova URL do sitemap também precisa de um caminho relevante a partir de um hub no mesmo idioma. As páginas de método do site incluem essas ligações de artigos."
+            ],
+            [
+              "Como provar que o arquivo online é o aprovado?",
+              "Compare hashes do build local e da resposta pública, depois título, canônica, alternâncias, sitemap e entrada interna. As 14 páginas localizadas adicionadas em 29 de novembro passaram por esse tipo de inspeção individual. A coincidência demonstra publicação consistente, não tráfego ou consultas."
+            ],
+            [
+              "Qual o procedimento para reverter?",
+              "Mantenha a versão anterior completa. Se surgirem muitos 404 ou canônicas erradas, recoloque primeiro o ponteiro na versão verificada e só então investigue. Cada site precisa do próprio caminho de retorno, mesmo no mesmo servidor."
+            ]
+          ],
+          "source_label": "Google Search Central: versões localizadas",
+          "related": [
+            [
+              "/pt-br/method/",
+              "Método"
+            ],
+            [
+              "/pt-br/articles/sitemap-vs-indexing/",
+              "Sitemap e índice"
+            ],
+            [
+              "/pt-br/articles/hreflang-reciprocal-check/",
+              "Verificação hreflang"
+            ]
+          ]
+        }
+      }
+    }
+  }
+}
