@@ -1,0 +1,575 @@
+{
+  "date": "2026-12-12",
+  "articles": {
+    "search-console-links-report-backlink-audit": {
+      "source": "https://support.google.com/webmasters/answer/9049606?hl=en",
+      "locales": {
+        "zh-hans": {
+          "title": "Search Console 外链报告怎么读？给新站做可复核的外链盘点",
+          "description": "区分链接报告、真实引荐流量与搜索排名，建立按月复核的基线。",
+          "lead": "网站刚上线时，不必先追求外链总数。Search Console 的“链接”报告可用于发现哪些外部页面指向本站、哪些目标页被链接，以及部分常见锚文本。先固定导出日期、站点属性和页面范围，才能比较以后是否真的获得了相关引用。报告不是互联网上全部链接的清单。",
+          "sections": [
+            [
+              "先看哪三个维度？",
+              "分别记录外部链接来源网站、本站被链接最多的页面、常见链接文字。把首页、产品页、案例页与研究文章分开，不把同一来源的许多重复链接直接当作许多独立推荐。"
+            ],
+            [
+              "为什么报告数量会变化？",
+              "Google 的发现、处理和展示有延迟，报告并非完整索引。页面迁移、规范化、站点属性选择也会改变你看到的范围。每次比较都保留导出日期、筛选条件与原始文件。"
+            ],
+            [
+              "哪些链接更值得人工检查？",
+              "优先打开与业务主题相关、有可读上下文、自然解释引用原因的来源页。检查是否能匿名访问、是否真的指向目标页、目标页是否提供来源所说的证据。不要仅按域名数量下结论。"
+            ],
+            [
+              "如何判断外链有没有带来业务？",
+              "把来源页与网站分析中的引荐访问、Search Console 的查询与着陆页、实际咨询分开记录。时间上的先后相关不能单独证明某条链接造成排名变化，尤其是新站数据样本很少时。"
+            ],
+            [
+              "每月复核可以怎么做？",
+              "建立来源 URL、目标 URL、主题、首次发现时间、访问状态和备注表。核实真实可访问的合作或编辑引用，修复被引用却失效的站内页；对无关的批量链接不做虚假的增长汇报。"
+            ]
+          ],
+          "source_label": "Google Search Console 帮助：链接报告",
+          "related": [
+            [
+              "/zh-hans/method/",
+              "实施方法"
+            ],
+            [
+              "/zh-hans/articles/new-search-console-small-data/",
+              "收录基线"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "Search Console 外部連結報告怎樣讀？新站引用盤點",
+          "description": "以來源、目標頁和錨文字建立可重查的月度基線。",
+          "lead": "新網站毋須先追求連結總數。Search Console 的「連結」報告可幫助找出哪些外部頁面指向本站、哪些目標頁獲得連結，以及部分常見錨文字。先固定匯出日期、站點資源和頁面範圍，日後才有可比基線；這份報告並非網上所有連結的完整名單。",
+          "sections": [
+            [
+              "先看哪三項？",
+              "分別記錄外部來源網站、本站被連結最多的頁面和常見連結文字。首頁、產品、案例與研究頁分開看；同一來源的重複連結不等於多個獨立推薦。"
+            ],
+            [
+              "數量為何會改變？",
+              "Google 發現、處理與展示連結需要時間，報告並非完整索引。頁面搬遷、正規網址選擇與站點資源範圍亦會影響數字。每次保留日期、篩選及原始匯出。"
+            ],
+            [
+              "哪些來源值得人工核實？",
+              "優先檢查主題相關、上下文可讀且說明引用理由的頁面。匿名開啟來源，確認連到正確目標，也確認目標頁真的支持來源提到的事實。"
+            ],
+            [
+              "如何連結到業務成效？",
+              "分開記錄引薦造訪、Search Console 查詢與到達頁，以及實際詢問。時間接近不等於某條連結造成排名變化；新站樣本更應避免下因果結論。"
+            ],
+            [
+              "月度表格要放什麼？",
+              "保存來源網址、目標網址、主題、首次發現日期、可訪問狀態與備註。修復被引用卻失效的內頁，對不相關批量連結不要宣稱有效增長。"
+            ]
+          ],
+          "source_label": "Google Search Console 說明：連結報告",
+          "related": [
+            [
+              "/zh-hant/method/",
+              "實施方法"
+            ],
+            [
+              "/zh-hant/articles/new-search-console-small-data/",
+              "收錄基線"
+            ]
+          ]
+        },
+        "en": {
+          "title": "How to Read Search Console's Links Report for a New Site",
+          "description": "Audit referring pages, targets and anchor text without treating counts as ranking proof.",
+          "lead": "A new site does not need a larger backlink count as its first objective. Search Console's Links report helps identify external pages pointing to the site, frequently linked targets and some common link text. Keep the export date, property and scope fixed before comparing months. The report is not a complete census of every link on the web.",
+          "sections": [
+            [
+              "Which three views should be saved first?",
+              "Record external linking sites, most-linked pages on your site and common link text separately. Distinguish home, product, case and research pages. Many repeated links from one source do not represent many independent endorsements."
+            ],
+            [
+              "Why can the reported number change?",
+              "Discovery, processing and reporting take time; the report is not a complete link index. URL migrations, canonical selection and property scope can also change what is visible. Preserve the raw export, date and filters for each comparison."
+            ],
+            [
+              "Which links deserve manual review?",
+              "Open sources that are topically relevant and explain the reference in readable context. Confirm anonymous access, the actual target URL and whether the target supports the source's assertion. A domain count alone does not measure usefulness."
+            ],
+            [
+              "How can business impact be assessed?",
+              "Track referral visits, Search Console queries and landing pages, and actual enquiries as separate measures. A later ranking movement does not prove that one particular link caused it, especially with a small new-site sample."
+            ],
+            [
+              "What belongs in a monthly audit sheet?",
+              "Keep source URL, target URL, topic, first-seen date, access status and notes. Repair broken pages that earned real editorial references. Do not report irrelevant bulk links as meaningful growth."
+            ]
+          ],
+          "source_label": "Google Search Console Help: Links report",
+          "related": [
+            [
+              "/en/method/",
+              "Method"
+            ],
+            [
+              "/en/articles/new-search-console-small-data/",
+              "Index baseline"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Wie liest man den Links-Bericht in Search Console für eine neue Website?",
+          "description": "Verweisende Seiten, Ziele und Linktexte prüfen, ohne Linkzahlen als Rankingbeweis zu verwenden.",
+          "lead": "Für eine neue Website ist eine hohe Backlinkzahl kein Selbstzweck. Der Links-Bericht der Search Console zeigt externe Verweise, häufig verlinkte Zielseiten und einen Teil der Linktexte. Exportdatum, Property und Umfang festhalten, bevor Monate verglichen werden. Der Bericht ist kein vollständiges Verzeichnis aller Links im Web.",
+          "sections": [
+            [
+              "Welche drei Ansichten zuerst sichern?",
+              "Verweisende Websites, häufig verlinkte eigene Seiten und Linktexte getrennt erfassen. Startseite, Produkt, Fallstudie und Recherche unterscheiden. Viele Wiederholungen einer Quelle sind keine unabhängigen Empfehlungen."
+            ],
+            [
+              "Warum ändern sich die Zahlen?",
+              "Entdeckung und Verarbeitung benötigen Zeit; der Bericht ist kein vollständiger Linkindex. URL-Umzüge, Canonical-Auswahl und Property-Umfang beeinflussen die Anzeige. Rohdatei, Datum und Filter aufbewahren."
+            ],
+            [
+              "Welche Quellen manuell prüfen?",
+              "Thematisch passende Seiten mit lesbarem Verweiskontext öffnen. Anonymen Zugriff, tatsächliche Ziel-URL und die Aussage auf der Zielseite prüfen. Eine bloße Anzahl Domains beschreibt den Nutzen nicht."
+            ],
+            [
+              "Wie misst man geschäftliche Wirkung?",
+              "Verweiszugriffe, Suchanfragen und Zielseiten der Search Console sowie echte Anfragen getrennt verfolgen. Eine spätere Rankingänderung beweist nicht, dass genau ein Link sie verursachte, besonders bei kleinen Stichproben."
+            ],
+            [
+              "Was gehört in die Monatsübersicht?",
+              "Quell-URL, Ziel-URL, Thema, erstes Funddatum, Erreichbarkeit und Notiz dokumentieren. Verlinkte defekte Seiten reparieren und irrelevante Massenlinks nicht als wirksamen Fortschritt ausgeben."
+            ]
+          ],
+          "source_label": "Google Search Console-Hilfe: Links-Bericht",
+          "related": [
+            [
+              "/de/method/",
+              "Methode"
+            ],
+            [
+              "/de/articles/new-search-console-small-data/",
+              "Index-Basis"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "Search Consoleのリンクレポートはどう読む？新サイトの被リンク点検",
+          "description": "参照元、リンク先、アンカーテキストを月次で比較できる形に残す。",
+          "lead": "新しいサイトでは被リンク総数を最初の目標にする必要はありません。Search Consoleのリンクレポートから、外部の参照元、よくリンクされる自サイトのページ、主なリンク文字列を確認できます。比較には書き出し日、プロパティと範囲を固定します。このレポートはウェブ上の全リンク一覧ではありません。",
+          "sections": [
+            [
+              "最初に残す三つの項目は？",
+              "外部の参照サイト、リンクが多い自サイトのページ、主な文字列を分けて保存します。トップ、製品、事例、研究を区別し、一つの元からの反復リンクを独立した推薦の数として数えません。"
+            ],
+            [
+              "件数が変わるのはなぜ？",
+              "発見と処理には時間がかかり、一覧は完全なリンク索引ではありません。URL移転、正規URL、プロパティ範囲も影響します。元の書き出し、日付、フィルターを保管します。"
+            ],
+            [
+              "どのリンクを人が確認する？",
+              "話題が近く、引用理由を読めるページを優先します。ログインせずに開けるか、正しいページへ進むか、リンク先が書かれた事実を支えるかを調べます。"
+            ],
+            [
+              "事業への効果をどう見る？",
+              "参照流入、検索クエリと着地ページ、実際の問い合わせを別に記録します。順位の変化だけで特定のリンクが原因とはいえず、新サイトの少数データでは特に慎重に扱います。"
+            ],
+            [
+              "毎月の表に何を入れる？",
+              "参照URL、着地URL、話題、初回確認日、閲覧可否、備考を残します。編集上の引用先が壊れたら直し、無関係な大量リンクを成果として数えません。"
+            ]
+          ],
+          "source_label": "Google Search Consoleヘルプ：リンクレポート",
+          "related": [
+            [
+              "/ja/method/",
+              "方法"
+            ],
+            [
+              "/ja/articles/new-search-console-small-data/",
+              "登録状況"
+            ]
+          ]
+        },
+        "th": {
+          "title": "อ่านรายงานลิงก์ใน Search Console อย่างไรสำหรับเว็บไซต์ใหม่",
+          "description": "ตรวจแหล่งอ้างอิง หน้าปลายทาง และข้อความลิงก์โดยไม่สรุปว่าจำนวนลิงก์คืออันดับ",
+          "lead": "เว็บไซต์ใหม่ควรเริ่มจากการตรวจคุณภาพของการอ้างอิง ไม่ใช่ไล่เพิ่มจำนวนลิงก์อย่างเดียว รายงาน Links ใน Search Console แสดงเว็บไซต์ภายนอกที่ลิงก์มา หน้าของเราที่ถูกลิงก์บ่อย และข้อความลิงก์บางส่วน บันทึกวันที่ส่งออก พร็อพเพอร์ตี้ และขอบเขตให้ตรงกันก่อนเปรียบเทียบรายเดือน เพราะรายงานนี้ไม่ใช่รายการลิงก์ทั้งหมดบนอินเทอร์เน็ต",
+          "sections": [
+            [
+              "ควรบันทึกข้อมูลใดก่อน?",
+              "แยกเว็บไซต์ต้นทาง หน้าปลายทางที่ได้รับลิงก์มาก และข้อความลิงก์ แยกหน้าแรก หน้าสินค้า กรณีศึกษา และบทความวิจัย ลิงก์ซ้ำจำนวนมากจากแหล่งเดียวไม่ใช่คำแนะนำจากหลายแหล่งอิสระ"
+            ],
+            [
+              "เหตุใดตัวเลขจึงเปลี่ยน?",
+              "การค้นพบและประมวลผลใช้เวลา รายงานไม่ครอบคลุมลิงก์ทุกเส้น การย้าย URL การเลือก canonical และขอบเขตพร็อพเพอร์ตี้มีผล เก็บไฟล์ดิบ วันที่ และตัวกรองทุกครั้ง"
+            ],
+            [
+              "ลิงก์ใดควรเปิดตรวจด้วยคน?",
+              "เลือกหน้าที่เกี่ยวข้องกับหัวข้อและมีบริบทอธิบายเหตุผลที่อ้างอิง ตรวจว่าเปิดโดยไม่ต้องเข้าสู่ระบบได้จริง ลิงก์ไปยังหน้าที่ถูกต้อง และหน้าปลายทางรองรับข้อกล่าวอ้างนั้น"
+            ],
+            [
+              "วัดผลต่อธุรกิจอย่างไร?",
+              "ติดตามผู้เข้าชมจากแหล่งอ้างอิง คำค้นและหน้าเข้าใน Search Console และการติดต่อจริงเป็นคนละตัวชี้วัด อันดับที่เปลี่ยนภายหลังไม่ได้พิสูจน์ว่าลิงก์ใดลิงก์หนึ่งเป็นสาเหตุ โดยเฉพาะเมื่อข้อมูลยังน้อย"
+            ],
+            [
+              "ตารางรายเดือนควรมีอะไร?",
+              "บันทึก URL ต้นทาง URL ปลายทาง หัวข้อ วันที่พบครั้งแรก สถานะการเข้าถึง และหมายเหตุ ซ่อมหน้าที่ถูกอ้างอิงแต่เสีย และอย่านับลิงก์จำนวนมากที่ไม่เกี่ยวข้องเป็นความสำเร็จ"
+            ]
+          ],
+          "source_label": "Google Search Console ความช่วยเหลือ: รายงานลิงก์",
+          "related": [
+            [
+              "/th/method/",
+              "วิธีทำงาน"
+            ],
+            [
+              "/th/articles/new-search-console-small-data/",
+              "ข้อมูลดัชนี"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Como ler o relatório de links do Search Console em um site novo",
+          "description": "Audite origem, página de destino e texto âncora sem tomar contagem como prova de ranking.",
+          "lead": "Um site novo não precisa perseguir primeiro um número maior de backlinks. O relatório Links do Search Console ajuda a ver páginas externas que apontam para o site, destinos mais citados e parte dos textos âncora. Fixe data de exportação, propriedade e escopo antes de comparar meses. O relatório não é um censo de todos os links da web.",
+          "sections": [
+            [
+              "Quais três visões salvar?",
+              "Registre sites de origem, páginas próprias mais citadas e textos de link separadamente. Diferencie início, produto, caso e pesquisa. Muitas repetições de uma fonte não equivalem a várias recomendações independentes."
+            ],
+            [
+              "Por que o número varia?",
+              "Descoberta e processamento levam tempo; o relatório não é um índice completo. Migrações de URL, escolha de canonical e escopo da propriedade alteram o que aparece. Guarde arquivo bruto, data e filtros."
+            ],
+            [
+              "Quais links merecem inspeção manual?",
+              "Abra fontes tematicamente pertinentes que explicam a citação no contexto. Confira acesso anônimo, destino real e se a página sustenta a afirmação. Contagem de domínios sozinha não mostra utilidade."
+            ],
+            [
+              "Como avaliar impacto comercial?",
+              "Acompanhe visitas de referência, consultas e páginas de entrada no Search Console e contatos reais como métricas separadas. Mudança posterior de posição não prova que um link específico foi a causa, sobretudo com amostra pequena."
+            ],
+            [
+              "O que registrar todo mês?",
+              "Mantenha URL de origem, destino, tema, primeira detecção, acesso e notas. Corrija páginas quebradas citadas editorialmente; não reporte lotes de links irrelevantes como crescimento útil."
+            ]
+          ],
+          "source_label": "Ajuda do Google Search Console: relatório Links",
+          "related": [
+            [
+              "/pt-br/method/",
+              "Método"
+            ],
+            [
+              "/pt-br/articles/new-search-console-small-data/",
+              "Base de indexação"
+            ]
+          ]
+        }
+      }
+    },
+    "github-repository-readme-official-site-reference": {
+      "source": "https://developers.google.com/search/docs/essentials/spam-policies#link-spam",
+      "locales": {
+        "zh-hans": {
+          "title": "GitHub 仓库能给官网带来外链吗？1688EX 与 PSMT5 的公开资料实践",
+          "description": "两座公开仓库已关联官网；说明真实资料、引用路径和外链限制。",
+          "lead": "2026 年 12 月，1688EX 与 PSMT5 分别建立独立公开仓库，README 指向各自官网。这样做的直接用途是让访客核对项目身份、代码或站点资料的来源和最新提交。公开仓库中的官网链接可以成为可发现的引用入口，但建立仓库并不等于获得 Google 排名加分。",
+          "sections": [
+            [
+              "README 应先回答什么？",
+              "写清项目名称、官网域名、仓库保存的内容、更新日期及使用范围。PSMT5 保存站点快照，1688EX 保存可构建的站点源码；两者不应混写成同一个项目，也不要把未公开的交易策略放进仓库。"
+            ],
+            [
+              "站点和仓库怎样互相验证？",
+              "官网可提供可访问的仓库入口，README 返回同一官方域名。核对组织、仓库名、远端地址与发布版本，避免一个链接指到旧域名、另一个指到无关镜像。"
+            ],
+            [
+              "GitHub 链接一定提升排名吗？",
+              "不能这样承诺。Google 的链接垃圾政策针对以操纵排名为主要目的的链接；仓库资料的核心价值是实际可用、可核查的项目说明。不要批量创建空仓库、复制说明或堆砌关键词制造链接。"
+            ],
+            [
+              "多语言 README 需要七份吗？",
+              "先让主 README 准确完整，再按真实受众提供语言导航或翻译。官网七语文章仍须分别解决相应读者的问题；重复同一段营销文案并不能提供新的证据。"
+            ],
+            [
+              "如何核验这次实践？",
+              "分别打开两个公开仓库，检查 README 所写域名、提交记录和官网响应，再在 Search Console 观察是否出现相关来源。记录日期与原始结果，不把仓库上线直接写成搜索流量或排名成果。"
+            ]
+          ],
+          "source_label": "Google Search Central：链接垃圾政策",
+          "related": [
+            [
+              "https://github.com/Fanfanscoin/psmt5",
+              "PSMT5 公开仓库"
+            ],
+            [
+              "https://github.com/Fanfanscoin/1688ex",
+              "1688EX 公开仓库"
+            ],
+            [
+              "/zh-hans/cases/psmt5/",
+              "磐石案例"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "GitHub 倉庫能替官網增加外部連結嗎？兩站公開資料實例",
+          "description": "核對官方身分和版本，分清公開引用與排名保證。",
+          "lead": "2026 年 12 月，1688EX 與 PSMT5 各自建立獨立公開倉庫，README 指回相應官網。它首先讓訪客核對專案身分、內容來源和提交紀錄。官網連結可成為可發現的引用入口，但建立倉庫本身不等於 Google 排名提高。",
+          "sections": [
+            [
+              "README 先說明什麼？",
+              "寫清專案名稱、官方網域、保存的內容、更新日與使用範圍。PSMT5 保存站點快照，1688EX 保存可建置的站點源碼；不要把兩個專案混同或上傳未公開策略。"
+            ],
+            [
+              "官網與倉庫如何互證？",
+              "官網可提供公開倉庫入口，README 指回同一官方網域。核對組織、倉庫名稱、遠端地址和發行版本，避免舊網域或無關鏡像。"
+            ],
+            [
+              "GitHub 連結保證提高排名？",
+              "不能。Google 的連結垃圾政策針對主要為操縱排名而建立的連結。倉庫應提供真正可用、可核對的專案資料，不要大量開空倉庫、複製文字或堆疊關鍵字。"
+            ],
+            [
+              "七語站要七份 README 嗎？",
+              "主 README 先準確完整，再按實際讀者提供語言導覽或翻譯。官網每種語言的文章仍要回答讀者問題，重複行銷文字不會增加原始證據。"
+            ],
+            [
+              "這項實踐如何驗證？",
+              "開啟兩個公開倉庫，檢查 README 網域、提交紀錄與官網回應，再觀察 Search Console 是否出現來源。記錄日期，別把倉庫上線寫成已取得排名。"
+            ]
+          ],
+          "source_label": "Google Search Central：連結垃圾政策",
+          "related": [
+            [
+              "https://github.com/Fanfanscoin/psmt5",
+              "PSMT5 公開倉庫"
+            ],
+            [
+              "https://github.com/Fanfanscoin/1688ex",
+              "1688EX 公開倉庫"
+            ],
+            [
+              "/zh-hant/cases/psmt5/",
+              "磐石案例"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Can a GitHub README Link to Your Site? A Two-Repository Case",
+          "description": "Use public project records for verification without promising a ranking lift.",
+          "lead": "In December 2026, 1688EX and PSMT5 established separate public repositories, each with a README pointing to its official site. Their immediate value is a way to check project identity, the type of published material and commit history. A public site link can be a discoverable reference, but creating a repository is not evidence of a Google ranking gain.",
+          "sections": [
+            [
+              "What should a README establish first?",
+              "State the project name, official domain, repository contents, update date and scope. PSMT5 holds a static site snapshot; 1688EX holds buildable site sources. These are different projects, and unpublished trading strategy sources do not belong in a public site repository."
+            ],
+            [
+              "How can site and repository verify each other?",
+              "The site can expose a public repository reference and the README should return to the same official domain. Check organization, repository name, remote URL and release version rather than letting an old domain or unrelated mirror stand in."
+            ],
+            [
+              "Does the GitHub link guarantee better rankings?",
+              "No. Google's link spam policy covers links created primarily to manipulate rankings. The useful purpose of a repository is accurate, inspectable project information. Mass-producing empty repositories, duplicated descriptions or keyword-stuffed READMEs does not create a credible citation."
+            ],
+            [
+              "Does a seven-language site need seven READMEs?",
+              "Make the main README accurate first, then add language navigation or translations for real readers. Each localized site article still needs to answer its audience's question; repeating a sales paragraph adds no new evidence."
+            ],
+            [
+              "How should this case be checked?",
+              "Open both public repositories, confirm the README domains and commit history, then confirm the corresponding sites respond. Watch Search Console for any related source and date the observation. Do not label the repository launch as a measured traffic or ranking result."
+            ]
+          ],
+          "source_label": "Google Search Central: link spam policy",
+          "related": [
+            [
+              "https://github.com/Fanfanscoin/psmt5",
+              "PSMT5 repository"
+            ],
+            [
+              "https://github.com/Fanfanscoin/1688ex",
+              "1688EX repository"
+            ],
+            [
+              "/en/cases/psmt5/",
+              "Panshi case"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Kann ein GitHub-README die Website verlinken? Praxis mit zwei Repositories",
+          "description": "Öffentliche Projektangaben als überprüfbare Quelle nutzen, ohne Rankinggewinn zu versprechen.",
+          "lead": "Im Dezember 2026 erhielten 1688EX und PSMT5 getrennte öffentliche Repositories; jedes README verweist auf die eigene offizielle Website. Das dient unmittelbar der Prüfung von Projektidentität, veröffentlichtem Material und Commit-Verlauf. Ein öffentlicher Link kann auffindbar sein, doch das Anlegen des Repositories belegt keinen Google-Rankinggewinn.",
+          "sections": [
+            [
+              "Was muss ein README zuerst klären?",
+              "Projektname, offizielle Domain, Inhalt, Aktualisierungsdatum und Umfang nennen. PSMT5 enthält einen statischen Website-Snapshot, 1688EX baubare Website-Quellen. Beide Projekte getrennt beschreiben und unveröffentlichte Handelsstrategien nicht mit hochladen."
+            ],
+            [
+              "Wie prüfen sich Website und Repository gegenseitig?",
+              "Die Website kann zum öffentlichen Repository führen; dessen README sollte dieselbe offizielle Domain nennen. Organisation, Repository-Name, Remote-URL und Release prüfen statt alte Domains oder fremde Spiegel zu übernehmen."
+            ],
+            [
+              "Verbessert der Link sicher das Ranking?",
+              "Nein. Googles Richtlinie zu Linkspam betrifft Links, die vor allem Rankings manipulieren sollen. Der Wert liegt in korrekten, prüfbaren Projektangaben. Leere Massen-Repositories, kopierte Beschreibungen und Keywordhäufungen schaffen keine glaubwürdige Quelle."
+            ],
+            [
+              "Braucht eine siebensprachige Site sieben READMEs?",
+              "Zuerst das Haupt-README korrekt halten, dann bei Bedarf Sprachnavigation oder Übersetzungen anbieten. Lokalisierte Website-Artikel müssen eigene Leserfragen beantworten; ein wiederholter Werbetext ist kein zusätzlicher Beleg."
+            ],
+            [
+              "Wie wird der Fall überprüft?",
+              "Beide öffentlichen Repositories öffnen, Domains und Commits prüfen und die Websites aufrufen. Eventuelle Quellen in Search Console mit Datum beobachten. Die Einrichtung nicht als gemessenen Traffic- oder Rankingeffekt ausgeben."
+            ]
+          ],
+          "source_label": "Google Search Central: Richtlinie zu Linkspam",
+          "related": [
+            [
+              "https://github.com/Fanfanscoin/psmt5",
+              "PSMT5-Repository"
+            ],
+            [
+              "https://github.com/Fanfanscoin/1688ex",
+              "1688EX-Repository"
+            ],
+            [
+              "/de/cases/psmt5/",
+              "Panshi-Fall"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "GitHubのREADMEから公式サイトへリンクする意味は？二つの公開リポジトリ",
+          "description": "公開資料で本人確認をし、順位上昇を約束しない。",
+          "lead": "2026年12月、1688EXとPSMT5は別々の公開リポジトリを作り、それぞれのREADMEから公式サイトを示しました。直接の目的は、プロジェクトの識別、公開資料の種類、コミット履歴を訪問者が確認できることです。公開リンクは見つけられる参照先になり得ますが、作成だけでGoogle順位が上がった証拠にはなりません。",
+          "sections": [
+            [
+              "READMEで最初に示す情報は？",
+              "プロジェクト名、公式ドメイン、保存内容、更新日、公開範囲を記載します。PSMT5は静的サイトのスナップショット、1688EXはビルド可能なサイトのソースです。未公開の取引戦略を公開サイト用リポジトリに入れません。"
+            ],
+            [
+              "サイトとリポジトリをどう照合する？",
+              "サイトから公開リポジトリを示し、READMEは同じ公式ドメインへ戻します。組織名、リポジトリ名、リモートURL、版を確認し、古いドメインや無関係な複製を避けます。"
+            ],
+            [
+              "リンクだけで順位は上がる？",
+              "保証できません。Googleのリンクスパム方針は順位操作を主目的とするリンクを扱います。役立つのは正確で検証可能な説明です。空のリポジトリを量産し、同じ説明やキーワードを詰め込んでも根拠になりません。"
+            ],
+            [
+              "七言語ならREADMEも七つ必要？",
+              "まず主READMEを正確にし、実際の読者に応じて言語案内や翻訳を加えます。各言語の記事はその読者の問いに答え、同じ宣伝文を繰り返すだけにしません。"
+            ],
+            [
+              "この実例をどう検証する？",
+              "二つの公開リポジトリでREADMEのドメインと履歴を確認し、公式サイトも開きます。Search Consoleの参照元は日付を付けて観察し、作成直後を集客成果とは呼びません。"
+            ]
+          ],
+          "source_label": "Google Search Central：リンクスパムに関する方針",
+          "related": [
+            [
+              "https://github.com/Fanfanscoin/psmt5",
+              "PSMT5リポジトリ"
+            ],
+            [
+              "https://github.com/Fanfanscoin/1688ex",
+              "1688EXリポジトリ"
+            ],
+            [
+              "/ja/cases/psmt5/",
+              "Panshi事例"
+            ]
+          ]
+        },
+        "th": {
+          "title": "ลิงก์จาก README บน GitHub ช่วยเว็บไซต์อย่างไร? กรณีสองโครงการ",
+          "description": "ใช้ข้อมูลโครงการสาธารณะเพื่อยืนยันตัวตน โดยไม่รับประกันอันดับค้นหา",
+          "lead": "ในเดือนธันวาคม 2026 เว็บไซต์ 1688EX และ PSMT5 มีคลังโค้ดสาธารณะแยกกัน โดย README ของแต่ละแห่งชี้กลับไปยังเว็บไซต์ทางการ ประโยชน์โดยตรงคือผู้เข้าชมตรวจชื่อโครงการ ชนิดข้อมูลที่เผยแพร่ และประวัติการเปลี่ยนแปลงได้ ลิงก์สาธารณะอาจเป็นจุดอ้างอิงที่ค้นพบได้ แต่การสร้างคลังไม่ได้พิสูจน์ว่าอันดับ Google เพิ่มขึ้น",
+          "sections": [
+            [
+              "README ควรบอกอะไรเป็นอันดับแรก?",
+              "ระบุชื่อโครงการ โดเมนทางการ เนื้อหาที่เก็บ วันที่อัปเดต และขอบเขต PSMT5 เก็บภาพรวมไฟล์เว็บไซต์แบบคงที่ ส่วน 1688EX เก็บซอร์สที่สร้างเว็บไซต์ได้ ต้องอธิบายแยกกันและไม่เผยแพร่กลยุทธ์ซื้อขายที่ไม่ตั้งใจเปิดเผย"
+            ],
+            [
+              "ตรวจเว็บไซต์กับคลังอย่างไร?",
+              "เว็บไซต์อาจชี้ไปคลังสาธารณะ และ README ควรกลับไปยังโดเมนทางการเดียวกัน ตรวจชื่อองค์กร ชื่อคลัง URL ระยะไกล และรุ่นที่เผยแพร่ ไม่ใช้โดเมนเก่าหรือสำเนาที่ไม่เกี่ยวข้อง"
+            ],
+            [
+              "ลิงก์ GitHub รับประกันอันดับหรือไม่?",
+              "ไม่รับประกัน นโยบายลิงก์สแปมของ Google ครอบคลุมลิงก์ที่สร้างเพื่อบิดเบือนอันดับเป็นหลัก คุณค่าของคลังคือข้อมูลจริงที่ตรวจสอบได้ ไม่ใช่การสร้างคลังเปล่าจำนวนมาก คัดลอกคำบรรยาย หรือยัดคำค้น"
+            ],
+            [
+              "เว็บไซต์เจ็ดภาษาต้องมี README เจ็ดชุดไหม?",
+              "เริ่มจาก README หลักที่ถูกต้อง แล้วเพิ่มทางเลือกภาษาเมื่อมีผู้อ่านจริง บทความแต่ละภาษาบนเว็บไซต์ยังต้องตอบคำถามของผู้ใช้ ไม่ใช่คัดข้อความขายเดิมซ้ำ"
+            ],
+            [
+              "ตรวจผลของกรณีนี้อย่างไร?",
+              "เปิดคลังสาธารณะทั้งสอง ตรวจโดเมนใน README ประวัติ commit และการตอบสนองของเว็บไซต์ จากนั้นสังเกตแหล่งอ้างอิงใน Search Console พร้อมวันที่ อย่าเรียกการเปิดคลังว่าเป็นผลอันดับหรือยอดเข้าชมที่วัดแล้ว"
+            ]
+          ],
+          "source_label": "Google Search Central: นโยบายลิงก์สแปม",
+          "related": [
+            [
+              "https://github.com/Fanfanscoin/psmt5",
+              "คลัง PSMT5"
+            ],
+            [
+              "https://github.com/Fanfanscoin/1688ex",
+              "คลัง 1688EX"
+            ],
+            [
+              "/th/cases/psmt5/",
+              "กรณี Panshi"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Um README no GitHub pode apontar para o site? Caso de dois repositórios",
+          "description": "Use registros públicos para verificar projetos sem prometer ganho de posições.",
+          "lead": "Em dezembro de 2026, 1688EX e PSMT5 criaram repositórios públicos separados, cada README apontando para seu site oficial. O valor imediato é permitir conferir identidade, tipo de material publicado e histórico de commits. Um link público pode servir como referência encontrável, mas abrir o repositório não demonstra melhora no Google.",
+          "sections": [
+            [
+              "O que o README deve esclarecer?",
+              "Informe nome, domínio oficial, conteúdo, data de atualização e escopo. PSMT5 guarda um retrato estático do site; 1688EX guarda fontes que permitem a construção do site. Não misture projetos nem publique estratégias de negociação reservadas."
+            ],
+            [
+              "Como conferir site e repositório?",
+              "O site pode mostrar o repositório público, e o README deve apontar de volta para o mesmo domínio oficial. Confira organização, nome, URL remota e versão em vez de aceitar domínio antigo ou espelho sem relação."
+            ],
+            [
+              "O link garante melhor posição?",
+              "Não. A política de spam de links do Google trata de links criados principalmente para manipular posições. O valor do repositório está em dados corretos e verificáveis. Muitos repositórios vazios, textos copiados ou excesso de palavras-chave não criam citação confiável."
+            ],
+            [
+              "Sete idiomas exigem sete READMEs?",
+              "Primeiro mantenha o README principal correto; depois inclua navegação ou tradução para leitores reais. Cada artigo localizado deve responder ao seu público, sem repetir apenas uma chamada comercial."
+            ],
+            [
+              "Como verificar o caso?",
+              "Abra os dois repositórios públicos, confira domínios, histórico de commits e resposta dos sites. Observe possível origem no Search Console com data. Não apresente a abertura dos repositórios como resultado medido de tráfego ou ranking."
+            ]
+          ],
+          "source_label": "Google Search Central: política de spam de links",
+          "related": [
+            [
+              "https://github.com/Fanfanscoin/psmt5",
+              "Repositório PSMT5"
+            ],
+            [
+              "https://github.com/Fanfanscoin/1688ex",
+              "Repositório 1688EX"
+            ],
+            [
+              "/pt-br/cases/psmt5/",
+              "Caso Panshi"
+            ]
+          ]
+        }
+      }
+    }
+  }
+}
