@@ -1,0 +1,491 @@
+{
+  "date": "2026-12-13",
+  "articles": {
+    "google-snippet-meta-description-audit": {
+      "source": "https://developers.google.com/search/docs/appearance/snippet",
+      "locales": {
+        "zh-hans": {
+          "title": "Google 搜索摘要没用我写的描述，先改哪一句？",
+          "description": "张富强用 1688EX 的 28 个中文文章页演示如何核对摘要、正文与查询。",
+          "lead": "Google 主要从页面可见内容生成摘要，也可能选用更贴合问题的 meta description。看到摘要与后台不同，先记下用户搜了什么，再对照正文里真正回答问题的那句话。单看字符数，很难决定该改哪里。",
+          "source_label": "Google：搜索摘要",
+          "sections": [
+            [
+              "本站这次查了哪些页？",
+              "我用 2026 年 12 月 12 日的发布版，读取简体中文 articles 目录的 28 个文章页。28 条描述各不相同，按 Unicode 码点计为 24 至 52 个字符。这是源码盘点，不能据此推断用户看到了哪句话。"
+            ],
+            [
+              "用外链文章做个对照",
+              "样本文章的描述概括了外链、引荐流量和排名。如果读者问“外链报告列出了所有链接吗”，首段末尾对覆盖范围的回答比这句概括更直接。这个问题是测试用例，并非已取得的搜索词数据。"
+            ],
+            [
+              "短描述要统一补到 160 字吗？",
+              "不需要。Google 会按设备可用宽度等条件截取展示内容。编辑时可先删掉每页都一样的品牌口号，再检查剩下的一句能否让人分清外链盘点和购买外链服务。"
+            ],
+            [
+              "如何决定改正文还是描述？",
+              "把实际查询、搜索结果摘要、源代码描述和对应正文各抄一列。若描述准确但正文没有答案，补正文；若多个页面共用含糊简介，分别改写。记下设备、地区和日期，复查时保留同一查询。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hans/articles/search-console-links-report-backlink-audit/",
+              "样本文章"
+            ],
+            [
+              "/zh-hans/articles/google-title-link-not-page-title/",
+              "搜索标题"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "搜尋摘要被改寫了？先比對讀者問法與頁面說明",
+          "description": "用 1688EX 繁中外部連結文章檢查搜尋摘要選句的依據。",
+          "lead": "搜尋結果出現內文而非預設說明，未必是網站設定失效。Google 主要從網頁內容選取摘要，遇到更適切的網頁說明也可能採用。先把同一頁在不同問法下的畫面分開記錄。",
+          "source_label": "Google：搜尋摘要",
+          "sections": [
+            [
+              "這批繁中說明有多長？",
+              "檢視本站 2026 年 12 月 12 日版本，繁中文章目錄有 28 頁，說明文字逐字比對皆不同。最短 17、最長 45 個 Unicode 碼點，含標點。這是本站樣本，沒有用它訂定字數門檻。"
+            ],
+            [
+              "用哪兩種問法檢查？",
+              "拿「外部連結報告怎樣讀」及「被連結次數等於推薦次數嗎」做演練。前者對應整頁說明，後者需要內文解釋同一來源重複連結的情形。這是編輯測試，未宣稱兩筆查詢已有曝光。"
+            ],
+            [
+              "手機畫面截短怎麼辦？",
+              "把能辨識主題的資訊移到前面，例如先說「來源網站與目標頁」，再說月度盤點。搜尋摘要會因可用寬度而截短，光靠電腦版預覽無法驗收手機實際結果。"
+            ],
+            [
+              "要保留什麼證據？",
+              "同一網址分別記錄查詢、地區、裝置、日期與顯示文字。若摘要摘到過時說明，先更新該段並存下舊版。沒有實際結果截圖時，結論只寫「已核對頁面」。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hant/articles/search-console-links-report-backlink-audit/",
+              "樣本文章"
+            ],
+            [
+              "/zh-hant/articles/google-title-link-not-page-title/",
+              "搜尋標題"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Google rewrote my snippet. Should I edit the description or the page?",
+          "description": "A 28-page audit shows how to separate a missing answer from an unhelpful summary.",
+          "lead": "Start by matching the searcher's question to a passage on the page. Google usually builds snippets from page content and can use the meta description when it gives a better summary. A different sentence in a result is a clue about relevance, not a diagnosis of a broken tag.",
+          "source_label": "Google: snippets",
+          "sections": [
+            [
+              "What did we actually measure?",
+              "In the December 12, 2026 build of 1688EX, the English articles directory held 28 pages. We extracted 28 distinct descriptions ranging from 70 to 116 Unicode code points including spaces. We measured HTML, not search impressions or displayed snippets."
+            ],
+            [
+              "Which sentence would help a reader?",
+              "Take our Links report guide. The description promises an audit of sources, targets and anchors. A reader asking whether Google lists every backlink needs the narrower statement about incomplete coverage in the introduction. Both sentences have a job."
+            ],
+            [
+              "Would a 160-character template help?",
+              "Google can truncate a snippet to fit the device. Padding every short summary with the same pitch can make two different pages harder to tell apart. Hide the titles and see whether an editor can still match each description to its article."
+            ],
+            [
+              "What should change first?",
+              "If an accurate answer is missing, add it to the visible page. If the answer exists but the description could fit several pages, rewrite the description. Save a dated result for one query, device and location before comparing a later version."
+            ]
+          ],
+          "related": [
+            [
+              "/en/articles/search-console-links-report-backlink-audit/",
+              "Sample page"
+            ],
+            [
+              "/en/articles/google-title-link-not-page-title/",
+              "Title links"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Google zeigt einen anderen Text: Ist die Meta-Description zu kurz?",
+          "description": "Eine Prüfung von 28 deutschen Artikeln trennt Zeichenlänge, Suchfrage und sichtbare Antwort.",
+          "lead": "Eine abweichende Beschreibung im Suchergebnis lässt sich nicht allein mit der Textlänge erklären. Google bildet Snippets vor allem aus Seiteninhalten und kann die Meta-Description verwenden, wenn sie besser passt. Entscheidend für die Prüfung ist die konkrete Suchfrage.",
+          "source_label": "Google: Snippets",
+          "sections": [
+            [
+              "Welche Daten liegen vor?",
+              "Im Stand vom 12. Dezember 2026 enthielt das deutsche Artikelverzeichnis von 1688EX 28 unterschiedliche Beschreibungen auf 28 Seiten. Die Spanne lag bei 54 bis 114 Unicode-Codepunkten einschließlich Leerzeichen. Das sind Werte aus dem HTML."
+            ],
+            [
+              "Was verrät der Vergleich zweier Fragen?",
+              "Für „Links-Bericht auswerten“ passt die Übersicht unseres Beispielartikels. Bei „Warum schwankt die Zahl der Backlinks?“ hilft der Absatz über Verarbeitung und geänderte URLs. Die Fragen sind Prüffälle, keine gemessenen Suchanfragen."
+            ],
+            [
+              "Sollte man kurze Texte verlängern?",
+              "Für die Darstellung zählt unter anderem die verfügbare Gerätebreite. Statt einen Satz mit der Firmenbezeichnung aufzufüllen, stellen wir die untersuchte Größe an den Anfang, etwa verweisende Websites oder Zielseiten."
+            ],
+            [
+              "Wie lässt sich die Änderung beurteilen?",
+              "Suchanfrage, Land, Gerät, Datum und angezeigte Passage festhalten. Bei einer veralteten Zahl die sichtbare Quelle korrigieren. Bei austauschbaren Kurztexten die Seitenbeschreibung präzisieren und später unter gleichen Bedingungen vergleichen."
+            ]
+          ],
+          "related": [
+            [
+              "/de/articles/search-console-links-report-backlink-audit/",
+              "Beispielseite"
+            ],
+            [
+              "/de/articles/google-title-link-not-page-title/",
+              "Titellinks"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "検索結果がメタディスクリプションと違うとき、本文のどこを直す？",
+          "description": "日本語記事28件を対象に、検索意図と抜粋候補を照らし合わせた手順です。",
+          "lead": "Googleは主に本文からスニペットを作り、ページの説明に適していればmeta descriptionも使います。設定した文章が出ないときは、まず検索語に直接答える文が本文のどこにあるかを探します。",
+          "source_label": "Google：スニペット",
+          "sections": [
+            [
+              "何を数えたのか？",
+              "2026年12月12日版の1688EXで日本語の記事28件を調べました。説明文はすべて異なり、句読点を含めて23～48コードポイントでした。検索結果に表示された文字数ではありません。"
+            ],
+            [
+              "被リンクの記事ならどこを読む？",
+              "「被リンクを点検する方法」には全体の手順が役立ちます。一方「同じサイトからのリンクは別々の推薦か」という問いには、参照元の重複を扱う節が具体的です。実際の検索実績ではなく校正用の例です。"
+            ],
+            [
+              "短い説明文を長くする必要は？",
+              "端末の表示幅によって抜粋は途中で切れます。屋号を毎回先頭に置くより、参照元、リンク先、集計期間のうち何を調べる記事なのかを先に書くと見分けやすくなります。"
+            ],
+            [
+              "修正の前後で何を残す？",
+              "検索語、地域、端末、日付、該当URLと表示文を一組にします。抜粋元が古ければ本文を、説明が別記事にも当てはまれば説明文を直し、同じ条件で確認します。"
+            ]
+          ],
+          "related": [
+            [
+              "/ja/articles/search-console-links-report-backlink-audit/",
+              "確認した記事"
+            ],
+            [
+              "/ja/articles/google-title-link-not-page-title/",
+              "タイトルリンク"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "O Google trocou a descrição da página: quando mexer no texto?",
+          "description": "Um teste com 28 artigos em português para identificar o trecho que responde à busca.",
+          "lead": "Compare a pergunta digitada com o parágrafo que apareceu no resultado. O Google usa principalmente o conteúdo da página para montar o snippet e pode escolher a meta description quando ela resume melhor o assunto. A troca sozinha não prova erro de configuração.",
+          "source_label": "Google: snippets",
+          "sections": [
+            [
+              "O que foi medido no 1688EX?",
+              "Na versão de 12 de dezembro de 2026, as 28 páginas do diretório de artigos em português tinham 28 descrições diferentes. Contamos de 64 a 120 pontos de código Unicode com espaços. Não medimos a exibição no Google."
+            ],
+            [
+              "Onde está a resposta mais útil?",
+              "No artigo sobre links, a descrição menciona origem, destino e texto âncora. Para a pergunta “um backlink gerou uma venda?”, a seção que separa visitas de referência e contatos é mais precisa. É uma pergunta de teste, sem volume de busca atribuído."
+            ],
+            [
+              "Existe um tamanho que evita cortes?",
+              "O espaço disponível muda conforme o dispositivo. Em vez de completar uma meta de caracteres, coloque primeiro a informação que diferencia o artigo. Experimente esconder o título: a descrição ainda identifica o assunto?"
+            ],
+            [
+              "Que alteração registrar?",
+              "Se a afirmação visível estiver errada, corrija o parágrafo. Se o resumo servir para vários artigos, especifique a tarefa. Salve a busca, país, dispositivo, data e trecho exibido para uma comparação posterior."
+            ]
+          ],
+          "related": [
+            [
+              "/pt-br/articles/search-console-links-report-backlink-audit/",
+              "Página analisada"
+            ],
+            [
+              "/pt-br/articles/google-title-link-not-page-title/",
+              "Links de título"
+            ]
+          ]
+        },
+        "th": {
+          "title": "ทำไม Google แสดงข้อความไม่ตรงกับคำอธิบายเมตาที่เขียนไว้",
+          "description": "ตรวจบทความภาษาไทย 28 หน้าเพื่อแยกข้อความในโค้ดออกจากข้อความที่ผู้ค้นหาเห็น",
+          "lead": "เริ่มจากดูว่าผู้ค้นหาถามอะไร แล้วหาประโยคในหน้าที่ตอบได้ตรงที่สุด Google สร้างตัวอย่างข้อมูลจากเนื้อหาของหน้าเป็นหลัก และอาจเลือกคำอธิบายเมตาเมื่อสรุปเนื้อหาได้ดีกว่า การเห็นข้อความต่างกันจึงยังบอกไม่ได้ว่าแท็กมีปัญหา",
+          "source_label": "Google: ตัวอย่างข้อมูล",
+          "sections": [
+            [
+              "เราตรวจอะไรในเว็บนี้บ้าง",
+              "รุ่นวันที่ 12 ธันวาคม 2026 มีบทความภาษาไทย 28 หน้า คำอธิบายทั้ง 28 รายการไม่ซ้ำกัน มีความยาว 47 ถึง 92 จุดรหัสยูนิโคด สระและวรรณยุกต์บางตัวถูกนับแยกกัน ตัวเลขนี้จึงไม่ใช่ความกว้างที่แสดงบนมือถือ"
+            ],
+            [
+              "ลองใช้คำถามแบบไหน",
+              "บทความรายงานลิงก์สรุปเรื่องต้นทางและหน้าปลายทางไว้ในคำอธิบาย แต่ถ้าถามว่า “ลิงก์ซ้ำจากเว็บเดียวกันนับอย่างไร” ย่อหน้าที่อธิบายการนับแหล่งอ้างอิงให้รายละเอียดตรงกว่า นี่เป็นตัวอย่างสำหรับตรวจงานเขียน"
+            ],
+            [
+              "ควรเพิ่มความยาวหรือไม่",
+              "พื้นที่แสดงผลขึ้นอยู่กับอุปกรณ์ ลองวางประเด็นสำคัญก่อนชื่อแบรนด์ แล้วอ่านโดยปิดชื่อบทความไว้ หากยังแยกหน้านี้ออกจากบทความอื่นได้ก็ไม่จำเป็นต้องเติมคำให้ครบจำนวน"
+            ],
+            [
+              "จะรู้ได้อย่างไรว่าควรแก้อะไร",
+              "เก็บคำค้น ประเทศ อุปกรณ์ วันที่ และข้อความที่เห็น หากเนื้อหาล้าสมัยให้แก้ย่อหน้าต้นทาง หากคำอธิบายกว้างจนใช้ได้ทุกหน้าให้ระบุงานที่ผู้อ่านทำได้ แล้วตรวจซ้ำด้วยคำค้นเดิม"
+            ]
+          ],
+          "related": [
+            [
+              "/th/articles/search-console-links-report-backlink-audit/",
+              "หน้าตัวอย่าง"
+            ],
+            [
+              "/th/articles/google-title-link-not-page-title/",
+              "ชื่อลิงก์"
+            ]
+          ]
+        }
+      }
+    },
+    "breadcrumb-schema-language-path-audit": {
+      "source": "https://developers.google.com/search/docs/appearance/structured-data/breadcrumb",
+      "locales": {
+        "zh-hans": {
+          "title": "网址里是 articles，面包屑可以写“实施方法”吗？",
+          "description": "用 1688EX 的栏目入口、正文标题和 BreadcrumbList 核对三层导航。",
+          "lead": "可以。本站读者从首页进入“实施方法”，再打开文章，网址中的 articles 只是存放文章的目录。Google 建议面包屑反映用户通常经过的路径。先确认读者能按这条路径走通，再检查结构化数据。",
+          "source_label": "Google：面包屑导航",
+          "sections": [
+            [
+              "这次用哪一篇做样本？",
+              "打开下方外链报告文章，页头是“首页 / 实施方法”，下方是文章标题。点击第二项应到 /zh-hans/method/，在那里找到原标题并能回到原文。无需为了匹配网址拼出一个没有内容的栏目。"
+            ],
+            [
+              "页面只见两条链接，为什么数据有三项？",
+              "本站把两个上级链接和当前文章都写入 BreadcrumbList，位置为 1、2、3。第三项名称对应 H1，网址对应本页 canonical。当前页已经由标题说明，无需再加一个指向自己的导航按钮。"
+            ],
+            [
+              "怎样找出跨语言误链？",
+              "从 2026 年 12 月 12 日版本中读取 7 种语言各 28 个文章页。逐页比对两个可见链接与前两项网址，再核对第三项标题、网址及编号，196 页都符合本站规则。此检查不包含产品或演示页面。"
+            ],
+            [
+              "链接返回 200 就能通过吗？",
+              "例如中文页面误连到 /en/method/ 也可能返回 200。应把当前语言前缀写入预期路径，另查切换语言的菜单。最后抽查移动端返回路径，并用富媒体搜索结果测试检查标记。通过测试也不能保证搜索结果展示。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hans/articles/search-console-links-report-backlink-audit/",
+              "样本文章"
+            ],
+            [
+              "/zh-hans/articles/multilingual-internal-links-orphan-pages/",
+              "内链检查"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "多語網站的麵包屑連到別種語言，為何連結檢查仍通過？",
+          "description": "從繁中「執行方法」回到原文，逐步核對導覽連結和結構化資料。",
+          "lead": "一條連結能正常開啟，仍可能把繁中讀者送到簡中目錄。驗收麵包屑時，我會先記下文章語系、預期上層及頁面標題，然後實際走一趟。導覽路徑可以依讀者的使用方式設計，不必逐段複製網址。",
+          "source_label": "Google：導覽標記",
+          "sections": [
+            [
+              "哪一個連結最容易看錯？",
+              "範例文章第二層顯示「執行方法」。正確目的地是 /zh-hant/method/。如果套版時留下 /zh-hans/method/，兩頁都能讀取，讀者卻會看到不同的欄目用語與文章列表。"
+            ],
+            [
+              "結構化資料怎麼對照？",
+              "本站依次列出首頁、執行方法、文章本身。先比對前兩筆 item 與畫面的連結，再用文章 H1 及標準網址檢查第三筆。三個 position 依序為 1、2、3，這是本站採用的寫法。"
+            ],
+            [
+              "檢查範圍有多大？",
+              "2026 年 12 月 12 日版的七語文章目錄共有 196 頁，當中繁中 28 頁。各頁兩個上層網址均留在本身語系，當前頁名稱與標準網址也吻合。這份結果只涵蓋當時輸出的文章檔。"
+            ],
+            [
+              "修正後要走哪一圈？",
+              "先從繁中文章返回執行方法，點同一篇標題回到文章，再主動切換語言重做一次。只有使用切換功能時才應換語系。另用 Google 工具檢查標記，搜尋畫面是否採用仍要另外觀察。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hant/articles/search-console-links-report-backlink-audit/",
+              "樣本文章"
+            ],
+            [
+              "/zh-hant/articles/multilingual-internal-links-orphan-pages/",
+              "站內連結"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Should breadcrumb markup mirror the URL folders? A multilingual audit",
+          "description": "Check a real navigation path against BreadcrumbList, the H1 and the canonical URL.",
+          "lead": "A breadcrumb can follow the route readers take even when the URL contains a different directory name. On 1688EX, readers reach articles through Method. Building a trail by splitting the URL would invent a parent called articles without checking whether readers can use it.",
+          "source_label": "Google: breadcrumbs",
+          "sections": [
+            [
+              "Which path can a visitor reproduce?",
+              "Open the sample Links report guide below. Follow Method to /en/method/ and find the same article in the list. This round trip tests something a parser cannot tell you: whether the proposed parent actually helps readers return to the article."
+            ],
+            [
+              "Why two links but three list items?",
+              "Our template shows Home and Method above the heading. The structured list adds the current page at position three. We compare its name with the H1 and its URL with the canonical. This is our template convention, not a universal requirement to include the current page."
+            ],
+            [
+              "What did the audit cover?",
+              "On the December 12, 2026 snapshot we checked 28 articles in each of seven languages. In all 196 files, positions ran from one to three, both parent URLs matched the visible navigation and locale, and the final item matched the heading and canonical."
+            ],
+            [
+              "Which fault can survive a status check?",
+              "A link from an English article to /de/method/ can return 200. Check the intended locale as well as the response. For a new template, try a phone-sized view and the Rich Results Test, then record actual search appearance separately."
+            ]
+          ],
+          "related": [
+            [
+              "/en/articles/search-console-links-report-backlink-audit/",
+              "Sample page"
+            ],
+            [
+              "/en/articles/multilingual-internal-links-orphan-pages/",
+              "Internal links"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Breadcrumbs prüfen: Warum führt „Vorgehen“ nicht zum Ordner articles?",
+          "description": "So lässt sich der deutsche Navigationspfad einer mehrsprachigen Seite nachvollziehen.",
+          "lead": "Für einen sinnvollen Pfad zählt, über welchen Bereich Besucher einen Beitrag finden. Bei 1688EX ist das die Seite „Vorgehen“. Die technische Ablage unter articles zwingt uns nicht, ein gleichnamiges Verzeichnis als Menüpunkt anzubieten.",
+          "source_label": "Google: Pfadangaben",
+          "sections": [
+            [
+              "Wie lässt sich die Zuordnung prüfen?",
+              "Im verlinkten Beitrag zum Links-Bericht führt „Vorgehen“ auf /de/method/. Dort steht der Beitrag mit seiner Überschrift. Wer ihn wieder öffnet, sollte auf genau derselben deutschen URL landen."
+            ],
+            [
+              "Was steht im Quelltext?",
+              "Die sichtbaren Links führen zur Startseite und zu Vorgehen. Im BreadcrumbList folgt an Position drei der Beitrag. Für unsere Vorlage vergleichen wir den Namen mit der Hauptüberschrift und die Adresse mit dem Canonical der Seite."
+            ],
+            [
+              "Welche Stichprobe wurde verwendet?",
+              "Am Stand vom 12. Dezember 2026 prüften wir je 28 Artikel in sieben Sprachen. Bei allen 196 Dateien stimmten die beiden übergeordneten URLs mit Navigation und Sprachverzeichnis überein. Die Nummerierung und der letzte Eintrag entsprachen der Vorlage."
+            ],
+            [
+              "Welche Fehler übersieht ein Linkprüfer?",
+              "Auch /en/method/ liefert eine erreichbare Seite. Ein reiner Statustest würde einen versehentlichen Sprachwechsel übersehen. Nach einer Änderung deshalb den Rückweg testen und das Markup separat prüfen. Eine bestimmte Darstellung bei Google ist dadurch nicht zugesichert."
+            ]
+          ],
+          "related": [
+            [
+              "/de/articles/search-console-links-report-backlink-audit/",
+              "Beispielseite"
+            ],
+            [
+              "/de/articles/multilingual-internal-links-orphan-pages/",
+              "Interne Links"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "パンくずリストにURLのディレクトリ名を入れる必要はある？",
+          "description": "「進め方」から記事に戻れるか、日本語版の例でマークアップを照合します。",
+          "lead": "読者が普段たどる経路を示すなら、URLを区切ってそのまま並べる必要はありません。本站の日本語記事はarticles配下にありますが、一覧の役割を果たすのは「進め方」です。",
+          "source_label": "Google：パンくずリスト",
+          "sections": [
+            [
+              "戻り先はどこで確かめる？",
+              "下のリンクレポート解説を開き、見出しの上にある「進め方」を選びます。/ja/method/ の一覧で元の見出しを探し、同じ日本語記事に戻れることを確認します。"
+            ],
+            [
+              "リンクが二つでデータが三つなのは？",
+              "画面にはホームと進め方があり、現在地は記事の見出しで示します。このサイトのBreadcrumbListは現在地も3番目に含め、名前をH1、リンク先を正規URLと照合します。"
+            ],
+            [
+              "どの範囲で確認した？",
+              "2026年12月12日版の日本語記事28件を含む7言語196件を確認しました。全件で先頭二つのURLが画面のリンクと同じ言語の経路に一致し、順番と最後の項目も想定どおりでした。"
+            ],
+            [
+              "見落としやすい点は？",
+              "「進め方」の表示が日本語でも、リンク先が英語なら読者は別の一覧に移ります。HTTPの成功だけで済ませず、実機で戻り先を確認し、構造化データのテスト結果と検索画面の観察を分けて残します。"
+            ]
+          ],
+          "related": [
+            [
+              "/ja/articles/search-console-links-report-backlink-audit/",
+              "確認した記事"
+            ],
+            [
+              "/ja/articles/multilingual-internal-links-orphan-pages/",
+              "内部リンク"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "O caminho de navegação precisa repetir a URL do artigo?",
+          "description": "Confira a trilha Início, Método e artigo em uma página real do 1688EX.",
+          "lead": "A navegação estrutural pode representar o caminho habitual do leitor. No 1688EX, a lista em português fica em Método, embora o endereço dos artigos contenha articles. Copiar os diretórios sem abrir a página criaria uma etapa sem utilidade comprovada.",
+          "source_label": "Google: navegação estrutural",
+          "sections": [
+            [
+              "Como conferir o caminho de volta?",
+              "Abra o exemplo do relatório de links. Selecione Método, confirme /pt-br/method/ e procure o título original na lista. Ao voltar, compare o endereço completo, inclusive a pasta pt-br."
+            ],
+            [
+              "Por que há três itens e dois links?",
+              "Início e Método são os dois links visíveis. Nossa lista estruturada inclui a página atual como terceiro item. Conferimos o nome com o título H1 e o destino com a URL canônica. É uma escolha desta implementação."
+            ],
+            [
+              "Qual foi o resultado da revisão?",
+              "Na versão de 12 de dezembro de 2026, avaliamos 28 artigos por idioma, 196 no total. Os dois endereços superiores coincidiram com a navegação de cada idioma. A sequência de 1 a 3 e os dados da página atual também conferiram."
+            ],
+            [
+              "Qual erro passaria pelo teste de status?",
+              "O endereço /en/method/ pode funcionar mesmo quando o leitor espera português. Verifique o idioma de destino no celular e teste a marcação no Google. Registre a aparência real da busca separadamente, pois a validação não garante exibição."
+            ]
+          ],
+          "related": [
+            [
+              "/pt-br/articles/search-console-links-report-backlink-audit/",
+              "Página analisada"
+            ],
+            [
+              "/pt-br/articles/multilingual-internal-links-orphan-pages/",
+              "Links internos"
+            ]
+          ]
+        },
+        "th": {
+          "title": "เส้นทางเบรดครัมบ์ต้องเหมือนโฟลเดอร์ใน URL หรือไม่",
+          "description": "ตรวจเส้นทางจากหน้าแรกผ่านวิธีทำงานไปยังบทความภาษาไทยของ 1688EX",
+          "lead": "เส้นทางนำทางควรสะท้อนวิธีที่ผู้อ่านใช้หาเนื้อหา บทความของเราอยู่ในโฟลเดอร์ articles แต่รายการบทความอยู่ที่หน้า “วิธีทำงาน” จึงใช้ชื่อนี้เป็นทางกลับแทนการนำชื่อโฟลเดอร์มาแสดงโดยอัตโนมัติ",
+          "source_label": "Google: เบรดครัมบ์",
+          "sections": [
+            [
+              "จะลองเดินตามเส้นทางได้อย่างไร",
+              "เปิดบทความตัวอย่างเรื่องรายงานลิงก์ด้านล่าง กด “วิธีทำงาน” แล้วดูว่าไปยัง /th/method/ จากนั้นหาชื่อบทความเดิมในรายการและเปิดอีกครั้ง ตรวจว่า URL ที่กลับมาเป็นบทความภาษาไทยหน้าเดิม"
+            ],
+            [
+              "ทำไมเห็นสองลิงก์แต่มีข้อมูลสามรายการ",
+              "หน้าแรกและวิธีทำงานเป็นลิงก์ที่ผู้อ่านกดได้ ส่วนชื่อบทความแสดงในหัวเรื่อง เราใส่บทความเป็นลำดับสามใน BreadcrumbList แล้วตรวจชื่อกับ H1 และที่อยู่กับ canonical ของหน้านั้น"
+            ],
+            [
+              "ผลตรวจครอบคลุมกี่หน้า",
+              "ใช้รุ่นวันที่ 12 ธันวาคม 2026 ตรวจบทความเจ็ดภาษา ภาษาละ 28 หน้า รวม 196 หน้า ทุกหน้ามีลำดับหนึ่งถึงสาม ที่อยู่สองรายการแรกตรงกับลิงก์ในภาษานั้น และรายการสุดท้ายตรงกับชื่อและ URL หลักของบทความ"
+            ],
+            [
+              "สถานะ 200 ยังพลาดอะไรได้บ้าง",
+              "ถ้าหน้าภาษาไทยชี้ไป /en/method/ ก็อาจเปิดได้ตามปกติแต่ผู้อ่านกลับไปเจอรายการภาษาอังกฤษ จึงควรตรวจภาษาบนมือถือและทดสอบข้อมูลที่มีโครงสร้างแยกกัน การผ่านการทดสอบไม่รับประกันรูปแบบที่ Google จะแสดง"
+            ]
+          ],
+          "related": [
+            [
+              "/th/articles/search-console-links-report-backlink-audit/",
+              "หน้าตัวอย่าง"
+            ],
+            [
+              "/th/articles/multilingual-internal-links-orphan-pages/",
+              "ลิงก์ภายใน"
+            ]
+          ]
+        }
+      }
+    }
+  }
+}
