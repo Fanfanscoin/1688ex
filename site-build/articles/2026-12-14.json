@@ -1,0 +1,491 @@
+{
+  "date": "2026-12-14",
+  "articles": {
+    "multilingual-article-author-url": {
+      "source": "https://developers.google.com/search/docs/appearance/structured-data/article",
+      "locales": {
+        "zh-hans": {
+          "title": "多语言网站的作者链接该指向哪一页？张富强的七语署名检查",
+          "description": "从 1688EX 的 210 篇文章复核署名、author.url 和个人资料页的对应关系。",
+          "lead": "同一位作者有多种语言的个人资料时，我会让读者点署名后留在当前语言，并让文章里的 author.url 指向同一份资料。Google 允许用能明确识别作者的介绍页；每种语言各用一个地址，是本站为方便阅读作出的选择。",
+          "source_label": "Google：文章署名",
+          "sections": [
+            [
+              "读者怎样核对实际案例？",
+              "打开下方的面包屑文章，点文末“张富强”，应进入 /zh-hans/about/。若点到首页、咨询表或无关团队名单，读者还得重新找作者。先看链接落点，再看资料是否能认出这个人。"
+            ],
+            [
+              "源码要对哪三个字段？",
+              "在 Article 里查看 author 的类型、姓名和 URL。本例用 Person，姓名为张富强，网址采用完整的 HTTPS 地址。再打开资料页，核对 ProfilePage 的 mainEntity 是否指向同一个人。姓名栏只放姓名，服务项目放正文。"
+            ],
+            [
+              "这次实际检查了多少页？",
+              "以 2026 年 12 月 13 日发布版为准，七个语言的 articles 目录各有 30 篇。210 篇的署名链接和 author.url 都指向同语种资料页，作者对象的姓名也与资料页一致。范围不含行业演示和案例栏目。"
+            ],
+            [
+              "有了链接，还缺什么证据？",
+              "链接能证明站内把文章归给谁，不能证明其资历或文章带来的业务结果。给作者页补充经历前，先准备可公开复核的资料。每次改版抽查一个真实署名，再批量比对其余页面。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hans/about/",
+              "作者资料"
+            ],
+            [
+              "/zh-hans/articles/breadcrumb-schema-language-path-audit/",
+              "核查样本"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "「張富強」與「张富强」是不同作者嗎？多語網站署名怎麼核對",
+          "description": "以繁中作者頁為例，檢查可見姓名、作者網址和資料頁主體。",
+          "lead": "只靠繁簡字形，很難判定兩個署名是否指同一人。本站繁中文章顯示「張富強」，結構化資料使用「张富强」。核對時先追到作者頁，再確認介紹與文章的歸屬，避免僅因字形不同就建立兩份互不相關的身分。",
+          "source_label": "Google：文章作者",
+          "sections": [
+            [
+              "從哪個網址開始查？",
+              "開啟下方的範例文章，點文末姓名。預期落點為 /zh-hant/about/。若進到簡中頁，先查連結是否沿用了其他語系的範本，即使網站沒有報錯也值得修正。"
+            ],
+            [
+              "程式中的姓名要怎樣讀？",
+              "查看 Article 的 author.url 與作者頁的 mainEntity.url。本站兩者都使用繁中資料頁的完整網址，姓名欄一致，資料頁另列 Zhang Fuqiang。若是同名人士，還要靠本人介紹及可核對作品區分。"
+            ],
+            [
+              "盤點包含哪些資料？",
+              "我們檢視 2026 年 12 月 13 日版的文章目錄，包含繁中 30 篇在內，共七語 210 篇。逐頁比對署名連結、作者網址及資料頁姓名，均符合本站設定。沒有據此推論搜尋引擎已把姓名合併。"
+            ],
+            [
+              "改版後怎樣驗收？",
+              "先在手機從正文點回作者介紹，確認語系與人名，再讀原始碼。若資料頁變更網址，同時更新頁面署名和結構化資料。最後整理讀者能開啟的作品佐證，不替作者補寫無法查證的經歷。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hant/about/",
+              "作者資料"
+            ],
+            [
+              "/zh-hant/articles/breadcrumb-schema-language-path-audit/",
+              "檢查範例"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Should a translated article link to a local author bio or one global profile?",
+          "description": "Follow the byline from an English article to its Person record and compare seven editions.",
+          "lead": "For 1688EX we chose a local biography for each language. A visitor reading in English can check the author without switching languages. Google describes author.url as a page that identifies the writer; our seven separate routes are an editorial choice, not a required count.",
+          "source_label": "Google: Article",
+          "sections": [
+            [
+              "What can a reader test without tools?",
+              "Open the sample article below and follow Zhang Fuqiang beneath the text. The destination is /en/about/. Ask whether the biography identifies the writer and lets a reader check relevant work. A contact form by itself would leave both questions open."
+            ],
+            [
+              "How do the names line up?",
+              "The English byline uses Zhang Fuqiang. The article’s Person record uses 张富强, and the profile supplies the Latin spelling as alternateName. We compare the resolved byline link, author.url and the profile subject before treating a spelling difference as an error."
+            ],
+            [
+              "What did the audit establish?",
+              "In the December 13, 2026 release, all 210 articles across seven directories linked to their local profile. Each structured author name matched the corresponding profile record. That sample comprised 30 articles per language and excluded industry demos."
+            ],
+            [
+              "What would make this check fail?",
+              "A template can send every byline to the English bio while leaving a localized URL in the markup. Compare both destinations after a language switch. Then inspect the biography itself: matching links do not substantiate credentials or prove search visibility."
+            ]
+          ],
+          "related": [
+            [
+              "/en/about/",
+              "Author profile"
+            ],
+            [
+              "/en/articles/breadcrumb-schema-language-path-audit/",
+              "Sample article"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Wohin sollte der Autorenlink einer mehrsprachigen Website führen?",
+          "description": "Ein Prüffall mit deutschem Autorenprofil, sichtbarer Signatur und author.url.",
+          "lead": "Bei 1688EX führt die deutsche Autorenzeile zur deutschen Profilseite. So können Leser den Verfasser in derselben Sprache prüfen. Entscheidend ist eine Seite, die ihn eindeutig identifiziert. Eine eigene Profiladresse pro Sprache ist unsere Lösung für die Navigation.",
+          "source_label": "Google: Artikel",
+          "sections": [
+            [
+              "Reicht ein Link ins Impressum?",
+              "Öffnen Sie den Beispielbeitrag unten und klicken Sie auf Zhang Fuqiang. Unter /de/about/ steht die Person im Mittelpunkt. Eine allgemeine Seite mit Firmenanschrift würde nur dann dieselbe Aufgabe erfüllen, wenn sie den Verfasser eindeutig vorstellt."
+            ],
+            [
+              "Welche Werte sind zu vergleichen?",
+              "Im Article-Objekt stehen Person, Name und author.url. Vergleichen Sie die vollständige Adresse mit dem Ziel der sichtbaren Signatur und dem Gegenstand der Profilseite. Die lateinische Schreibweise steht hier zusätzlich als alternateName neben dem chinesischen Namen."
+            ],
+            [
+              "Was hat die Prüfung ergeben?",
+              "Im Stand vom 13. Dezember 2026 stimmten bei allen 30 deutschen und 180 weiteren Artikeln die jeweiligen Profilziele überein. Der strukturierte Name entsprach dem Namen im Profilobjekt. Geprüft wurden die Artikelverzeichnisse, keine Branchendemos."
+            ],
+            [
+              "Was bleibt redaktionell zu tun?",
+              "Nach einer Migration zuerst den Link im Beitrag öffnen, dann die Daten im Quelltext prüfen. Eine richtige Adresse belegt noch keine Berufserfahrung. Verknüpfen Sie konkrete Arbeiten mit überprüfbaren Nachweisen und lassen Sie ungesicherte Angaben weg."
+            ]
+          ],
+          "related": [
+            [
+              "/de/about/",
+              "Autorprofil"
+            ],
+            [
+              "/de/articles/breadcrumb-schema-language-path-audit/",
+              "Beispielartikel"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "多言語サイトの著者名が漢字とローマ字で違うときの確認方法",
+          "description": "日本語記事の署名から著者ページへ進み、構造化データと照合します。",
+          "lead": "同じ著者の名前でも、日本語版と英語版では表記が変わります。1688EXでは署名のリンク先と記事のauthor.urlを同じ言語のプロフィールにそろえ、読者が人物を確認できるようにしています。",
+          "source_label": "Google：記事",
+          "sections": [
+            [
+              "日本語の記事でどこを押す？",
+              "下の確認例を開き、本文末の「張富強」を選びます。移動先は /ja/about/ です。移動先で日本語の紹介を読めるか、問い合わせ画面に直接飛んでいないかを確かめます。"
+            ],
+            [
+              "名前の一致をどう判定する？",
+              "記事のPersonとプロフィールのmainEntityでは「张富强」を使い、プロフィールにはZhang Fuqiangも別名として記載しています。画面上の一文字の違いだけで別人と決めず、紹介内容とURLを一緒に見ます。"
+            ],
+            [
+              "調査の対象は？",
+              "2026年12月13日版で日本語30件を含む7言語210件の記事を確認しました。全件で署名先と構造化データのURLが該当言語のプロフィールを指し、データ上の氏名も一致しました。デモページは対象外です。"
+            ],
+            [
+              "更新時の注意点は？",
+              "Googleの説明では著者を特定できるページを示します。言語別に分けるのは当サイトの設計です。紹介ページの移転後は記事から開き直し、経歴の裏付けは別途確認します。"
+            ]
+          ],
+          "related": [
+            [
+              "/ja/about/",
+              "著者情報"
+            ],
+            [
+              "/ja/articles/breadcrumb-schema-language-path-audit/",
+              "確認例"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Como conferir o autor de um artigo traduzido sem sair do português?",
+          "description": "Compare a assinatura de Zhang Fuqiang com o endereço do perfil e o campo author.url.",
+          "lead": "No 1688EX, a assinatura em português aponta para a apresentação em português. A escolha evita que o leitor mude de idioma para identificar o autor. O Google descreve um endereço que identifique a pessoa; criar uma página por idioma é uma decisão editorial nossa.",
+          "source_label": "Google: artigo",
+          "sections": [
+            [
+              "Qual link abrir primeiro?",
+              "No artigo de exemplo, clique em Zhang Fuqiang ao final do texto. O destino esperado é /pt-br/about/. Uma página de orçamento pode aceitar contatos sem esclarecer quem escreveu a análise."
+            ],
+            [
+              "Por que há dois nomes na conferência?",
+              "A assinatura usa o alfabeto latino. O registro Person do artigo traz 张富强 e o perfil inclui Zhang Fuqiang como alternateName. Confira também se o endereço completo em author.url coincide com o destino do link visível."
+            ],
+            [
+              "Que resultado encontramos?",
+              "Na versão de 13 de dezembro de 2026, os 30 artigos em português e os outros 180 apontavam para os perfis dos respectivos idiomas. Os nomes nos dados dos artigos e nos perfis coincidiam. A revisão abrangeu somente as pastas de artigos."
+            ],
+            [
+              "Como repetir após uma migração?",
+              "Teste o clique no celular e confira a URL no HTML gerado. Se só o link visível mudou, corrija também o modelo dos dados estruturados. Depois procure exemplos de trabalho verificáveis: a ligação técnica sozinha não comprova experiência."
+            ]
+          ],
+          "related": [
+            [
+              "/pt-br/about/",
+              "Perfil do autor"
+            ],
+            [
+              "/pt-br/articles/breadcrumb-schema-language-path-audit/",
+              "Exemplo"
+            ]
+          ]
+        },
+        "th": {
+          "title": "บทความหลายภาษาควรลิงก์ชื่อผู้เขียนไปที่หน้าไหน",
+          "description": "ตรวจชื่อ Zhang Fuqiang ใต้บทความไทย เทียบกับ author.url และหน้าประวัติผู้เขียน",
+          "lead": "เว็บไซต์ 1688EX เลือกให้ผู้อ่านภาษาไทยกดชื่อผู้เขียนแล้วอ่านประวัติภาษาไทยต่อได้ทันที Google แนะนำให้ระบุหน้าที่ช่วยแยกแยะตัวผู้เขียนได้ชัดเจน ส่วนการสร้างหน้าประวัติแยกตามภาษาเป็นทางเลือกของเว็บไซต์นี้",
+          "source_label": "Google: บทความ",
+          "sections": [
+            [
+              "เริ่มตรวจจากตรงไหน",
+              "เปิดบทความตัวอย่างด้านล่างแล้วกดชื่อ Zhang Fuqiang ที่ท้ายเรื่อง หน้าที่เปิดควรเป็น /th/about/ ลองดูว่าเนื้อหาบอกได้หรือไม่ว่าใครเขียนบทความ หากมีเพียงแบบฟอร์มติดต่อ ผู้อ่านก็ยังต้องไปหาข้อมูลจากที่อื่น"
+            ],
+            [
+              "ชื่อภาษาอังกฤษกับภาษาจีนต่างกันอย่างไร",
+              "ชื่อที่เห็นใช้อักษรละติน ส่วนข้อมูล Person ของบทความใช้ 张富强 ในหน้าประวัติมี Zhang Fuqiang เป็น alternateName จึงต้องเทียบทั้งชื่อและปลายทางของลิงก์กับ author.url ไม่ควรจับคู่จากชื่อเพียงอย่างเดียว"
+            ],
+            [
+              "ผลตรวจครอบคลุมแค่ไหน",
+              "ตรวจรุ่นวันที่ 13 ธันวาคม 2026 รวม 210 บทความจากเจ็ดภาษา ภาษาละ 30 หน้า ทุกหน้าลิงก์ไปยังประวัติในภาษาเดียวกัน ที่อยู่ในข้อมูลบทความตรงกับลิงก์ที่กดได้ และชื่อในข้อมูลตรงกับหน้าประวัติ ขอบเขตนี้ไม่รวมเว็บสาธิต"
+            ],
+            [
+              "หลังย้ายหน้าควรทำอะไร",
+              "ลองกดชื่อจากมือถือแล้วตรวจข้อมูลใน HTML ที่เผยแพร่จริง หากเปลี่ยนเฉพาะลิงก์ที่มองเห็น ให้ปรับข้อมูลผู้เขียนในแม่แบบด้วย การเชื่อมโยงถูกต้องยังไม่ยืนยันประสบการณ์ จึงควรแสดงผลงานที่ตรวจสอบได้แยกต่างหาก"
+            ]
+          ],
+          "related": [
+            [
+              "/th/about/",
+              "ข้อมูลผู้เขียน"
+            ],
+            [
+              "/th/articles/breadcrumb-schema-language-path-audit/",
+              "บทความตัวอย่าง"
+            ]
+          ]
+        }
+      }
+    },
+    "search-console-ctr-weighted-average": {
+      "source": "https://support.google.com/webmasters/answer/7576553?hl=en",
+      "locales": {
+        "zh-hans": {
+          "title": "Search Console 点击率下降，为什么两个栏目反而都提高了？",
+          "description": "用两个时期的虚拟数据，拆解展示占比变化和真实的页面表现。",
+          "lead": "当新增展示主要来自点击率较低的栏目时，即使各栏目点击率都上升，全站汇总值仍可能下降。先用相同口径的总点击次数除以总展示次数，再看两组展示各占多少，才能判断要不要改标题。",
+          "source_label": "Google：效果报告",
+          "sections": [
+            [
+              "上期的基线是多少？",
+              "假设两组互不重叠的数据恰好构成全部样本。上期甲组 100 次展示、10 次点击，乙组 100 次展示、2 次点击。合计 12 ÷ 200 = 6%。这里的数字仅用于演算，并非本站 Search Console 数据。"
+            ],
+            [
+              "两组都提高了，整体怎么还会跌？",
+              "本期甲组 100 次展示、11 次点击，乙组 900 次展示、27 次点击。甲从 10% 升到 11%，乙从 2% 升到 3%。合计 38 ÷ 1,000 = 3.8%。乙组展示占比从一半升到九成，点击总数却从 12 增至 38。"
+            ],
+            [
+              "怎样把占比影响单独算出来？",
+              "假设本期仍按上期各占一半的展示比例，则 11% 和 3% 加权得到 7%。这个假设值用来解释构成变化，不应填入真实报表。若某组没有展示，保留为空，避免把缺少分母当成零点击率。"
+            ],
+            [
+              "什么时候值得改标题？",
+              "先固定资源、搜索类型、地区、设备和比较时段，再看同一页面在相近查询下的表现。若只是新增栏目扩大了展示，先检查新增查询是否相关。若同一组持续走弱，再保存实际搜索结果，核对标题、摘要与正文。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hans/articles/new-search-console-small-data/",
+              "新站数据"
+            ],
+            [
+              "/zh-hans/articles/google-snippet-meta-description-audit/",
+              "摘要检查"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "手機和電腦的點閱率能直接平均嗎？用 Search Console 算一次",
+          "description": "用裝置曝光量還原整體點閱率，避免把小樣本放大。",
+          "lead": "兩種裝置的曝光次數不同，直接平均兩個百分比會讓小樣本占太多比重。若要回答整批曝光帶來多少點擊，先加總點擊與曝光，再相除。平均裝置表現則是另一個問題。",
+          "source_label": "Google：成效報表",
+          "sections": [
+            [
+              "一個常見的試算表錯誤",
+              "假設手機 800 次曝光、24 次點擊，電腦 200 次曝光、16 次點擊。各自為 3% 與 8%，直接平均是 5.5%。這是教學資料，沒有引用本站的真實搜尋成效。"
+            ],
+            [
+              "怎樣驗算報表？",
+              "若本例只有這兩組，整體為 40 ÷ 1,000 = 4%。另一種算法是把手機 3% 乘以八成，電腦 8% 乘以兩成再相加。若報表另有平板電腦，計算全體時也得納入。"
+            ],
+            [
+              "介面數字為何差一點？",
+              "用匯出的點擊和曝光整數重算，避免把顯示時已捨入的百分比再拿來加權。核對日期、搜尋類型及裝置篩選，確認沒有把同一筆資料從兩張表各加一次。"
+            ],
+            [
+              "手機較低就要改版嗎？",
+              "先鎖定同一個到達頁、地區與相近查詢，再看兩邊的搜尋結果。若手機多為首次接觸品牌的人，差距不能直接歸因於版面。留存實際畫面後，再決定要測試哪一句標題或摘要。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hant/articles/new-search-console-small-data/",
+              "新站數據"
+            ],
+            [
+              "/zh-hant/articles/google-snippet-meta-description-audit/",
+              "摘要檢查"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Why averaging daily CTR gives the wrong weekly Search Console result",
+          "description": "Rebuild a weekly click-through rate from raw counts and spot a low-volume outlier.",
+          "lead": "To measure clicks per impression across a week, sum clicks and impressions before dividing. An unweighted average answers a different question: what was the average of the daily rates when each day had an equal vote?",
+          "source_label": "Google: Performance report",
+          "sections": [
+            [
+              "How far apart can the results be?",
+              "Imagine six days with 100 impressions and two clicks each. On Sunday there are only ten impressions and two clicks. These are teaching figures, not 1688EX performance data. The seven daily percentages average about 4.57%."
+            ],
+            [
+              "What did the week actually deliver?",
+              "The six ordinary days contribute 12 clicks on 600 impressions. Add Sunday and the total becomes 14 on 610, or about 2.30%. A day with only ten impressions has as much weight as any other day in the first calculation."
+            ],
+            [
+              "How should a spreadsheet handle missing days?",
+              "Keep the raw counts. If impressions are zero, leave that daily rate undefined. A missing export row also needs investigation: verify the date range and filters before treating missing observations as zeros. Use the same property and search type throughout."
+            ],
+            [
+              "What is worth investigating next?",
+              "Compare complete periods of the same length, then isolate pages and devices. Save the query and result when checking a title change. A spike on a tiny denominator is a reason to inspect the data before rewriting a page."
+            ]
+          ],
+          "related": [
+            [
+              "/en/articles/new-search-console-small-data/",
+              "Small samples"
+            ],
+            [
+              "/en/articles/google-snippet-meta-description-audit/",
+              "Snippet review"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Search Console: Wie berechnet man die gemeinsame CTR für zwei Länder?",
+          "description": "Ein Rechenbeispiel für Länderberichte mit unterschiedlich vielen Impressionen.",
+          "lead": "Für eine gemeinsame Klickrate zählen die Klicks und Impressionen beider Länder. Wer die Prozentwerte einfach mittelt, behandelt einen kleinen Testmarkt wie den Hauptmarkt. Das kann die Bewertung einer deutschsprachigen Seite deutlich verschieben.",
+          "source_label": "Google: Leistungsbericht",
+          "sections": [
+            [
+              "Wie groß ist der Unterschied?",
+              "Nehmen wir fiktiv 900 Impressionen mit 36 Klicks in Deutschland und 100 mit acht Klicks in Österreich an. Das sind vier und acht Prozent. Der einfache Mittelwert beträgt sechs Prozent. Die Werte stammen nicht aus unseren Konten."
+            ],
+            [
+              "Wie lautet der Wert für beide Märkte?",
+              "44 Klicks geteilt durch 1.000 Impressionen ergeben 4,4 Prozent. Deutschland trägt neun Zehntel der Impressionen bei. Andere Länder sind in diesem Beispiel ausgeschlossen. Der Wert gilt deshalb nur für diese Auswahl."
+            ],
+            [
+              "Was gehört in die Arbeitsdatei?",
+              "Speichern Sie Land, Zeitraum, Suchtyp, Klicks und Impressionen. Verwenden Sie dieselbe Property und denselben Seitenfilter. Eine deutschsprachige URL kann auch außerhalb der beiden Länder erscheinen. Sprache und Land sind getrennte Merkmale."
+            ],
+            [
+              "Wann lohnt eine Textänderung?",
+              "Prüfen Sie für dieselbe Seite die Suchfragen und Geräte pro Land. Bei wenigen Impressionen kann ein einzelner Klick viel verändern. Vergleichen Sie erst danach die tatsächlichen Titel und Textauszüge in den Suchergebnissen."
+            ]
+          ],
+          "related": [
+            [
+              "/de/articles/new-search-console-small-data/",
+              "Kleine Stichproben"
+            ],
+            [
+              "/de/articles/google-snippet-meta-description-audit/",
+              "Snippets prüfen"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "検索表示が増えたのにCTRが下がったら、タイトルを直すべき？",
+          "description": "検索パフォーマンスの表示回数とクリック数を、既存ページと新規ページに分けて確認します。",
+          "lead": "全体のCTRが下がっただけでは、既存ページのタイトルを直す根拠になりません。新しいページが多く表示されると、以前と同じ記事が同じ率でクリックされても、集計値は変わります。",
+          "source_label": "Google：検索パフォーマンス",
+          "sections": [
+            [
+              "既存ページだけなら？",
+              "架空の例として、前期は既存記事の表示が500回、クリックが25回で、CTRは5%とします。今期もこのグループの数値は同じです。当サイトで観測した検索実績ではありません。"
+            ],
+            [
+              "新しい記事が加わると？",
+              "新規記事の表示が1,500回、クリックが15回なら、このグループは1%です。両者を合わせたクリックは40回、表示は2,000回で、CTRは2%です。5%と1%の単純平均の3%とは一致しません。"
+            ],
+            [
+              "表をどう分ける？",
+              "同じ集計方法で、重複しないページ群を作ります。対象期間、国、デバイス、検索タイプをそろえ、グループごとに件数を保存します。ページ別の試算をそのままプロパティ全体の値とは呼びません。"
+            ],
+            [
+              "次に見るポイントは？",
+              "新しい記事がどの検索語で表示されたかを調べ、質問と見出しが一致するか確認します。既存記事の同じ検索語でも低下している場合は、日付付きで検索画面を残してから修正候補を決めます。"
+            ]
+          ],
+          "related": [
+            [
+              "/ja/articles/new-search-console-small-data/",
+              "少数データ"
+            ],
+            [
+              "/ja/articles/google-snippet-meta-description-audit/",
+              "スニペットの確認"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "A CTR caiu mesmo com mais cliques: como conferir o relatório do Google?",
+          "description": "Separe o crescimento das impressões da mudança na taxa de cliques usando duas campanhas editoriais fictícias.",
+          "lead": "Mais cliques podem vir com uma CTR menor quando as impressões crescem mais depressa. No Search Console, calcule cliques divididos por impressões para cada período. Depois verifique quais páginas passaram a representar a maior parcela da exposição.",
+          "source_label": "Google: relatório de performance",
+          "sections": [
+            [
+              "Como ler o primeiro período?",
+              "Em uma simulação, um grupo de guias recebe 400 impressões e 20 cliques. A taxa é 5%. São números didáticos, sem relação com os dados reais do 1688EX."
+            ],
+            [
+              "O que mudou com a nova série?",
+              "Os guias mantêm 20 cliques em 400 impressões. Uma série nova soma 12 em 1.200. Juntos são 32 em 1.600, ou 2%. Os cliques cresceram 60%, enquanto a taxa caiu três pontos percentuais."
+            ],
+            [
+              "Por que a média simples falha?",
+              "As taxas de 5% e 1% dariam 3% se cada grupo tivesse o mesmo peso. A série nova responde por três quartos das impressões. Para reproduzir a conta, use grupos sem sobreposição e o mesmo critério de agregação."
+            ],
+            [
+              "Qual página revisar primeiro?",
+              "Compare o mesmo país, dispositivo e tipo de pesquisa. No grupo novo, procure consultas compatíveis com a oferta e examine o título exibido. Registre contatos reais à parte: um clique na pesquisa não comprova uma venda."
+            ]
+          ],
+          "related": [
+            [
+              "/pt-br/articles/new-search-console-small-data/",
+              "Amostras pequenas"
+            ],
+            [
+              "/pt-br/articles/google-snippet-meta-description-audit/",
+              "Revisão de snippets"
+            ]
+          ]
+        },
+        "th": {
+          "title": "ทำไมค่า CTR ของหลายหน้าใน Search Console จึงเฉลี่ยตรง ๆ ไม่ได้",
+          "description": "ลองรวมจำนวนคลิกและการแสดงผลของหน้าบริการกับบทความก่อนตัดสินใจแก้ชื่อหน้า",
+          "lead": "ถ้าต้องการรู้ว่าการแสดงผลทั้งหมดในกลุ่มที่เลือกทำให้เกิดการคลิกกี่เปอร์เซ็นต์ ให้รวมจำนวนคลิกแล้วหารด้วยจำนวนการแสดงผลรวม การนำเปอร์เซ็นต์ของแต่ละหน้ามาเฉลี่ยจะให้น้ำหนักเท่ากันแม้ว่ายอดแสดงผลต่างกันมาก",
+          "source_label": "Google: รายงานประสิทธิภาพ",
+          "sections": [
+            [
+              "ตัวอย่างสองหน้าต่างกันแค่ไหน",
+              "สมมติหน้าบริการแสดงผล 50 ครั้ง มีคนคลิก 5 ครั้ง คิดเป็น 10% ส่วนบทความแสดงผล 950 ครั้ง มีการคลิก 19 ครั้ง คิดเป็น 2% ตัวเลขเหล่านี้ใช้สาธิตวิธีคำนวณ ไม่ใช่สถิติจริงของเว็บไซต์"
+            ],
+            [
+              "ค่าใดใช้สรุปกลุ่มนี้",
+              "รวมแล้วมี 24 คลิกจากการแสดงผล 1,000 ครั้ง จึงได้ 2.4% หากเฉลี่ย 10% กับ 2% จะได้ 6% ซึ่งตอบคำถามเรื่องค่าเฉลี่ยรายหน้า ไม่ใช่สัดส่วนการคลิกต่อการแสดงผลทั้งหมดในกลุ่ม"
+            ],
+            [
+              "ทำไมยอดอาจไม่ตรงกับกราฟ",
+              "ตรวจว่ากำลังรวมข้อมูลรายหน้าหรืออ่านกราฟระดับเว็บไซต์ อย่านำยอดรวมมาบวกซ้ำกับแถวรายละเอียด ใช้ช่วงวันที่ ประเทศ อุปกรณ์ และประเภทการค้นหาเดียวกัน หากไม่มีการแสดงผล จะยังคำนวณอัตราไม่ได้"
+            ],
+            [
+              "ควรแก้หน้าบริการก่อนหรือไม่",
+              "หน้าบริการมีการแสดงผลเพียง 50 ครั้ง เพิ่มหนึ่งคลิกก็เปลี่ยนค่าได้สองจุดเปอร์เซ็นต์ ตรวจคำค้นและภาพผลการค้นหาของแต่ละหน้าก่อน แล้วติดตามการติดต่อจริงแยกจากยอดคลิก"
+            ]
+          ],
+          "related": [
+            [
+              "/th/articles/new-search-console-small-data/",
+              "ข้อมูลน้อย"
+            ],
+            [
+              "/th/articles/google-snippet-meta-description-audit/",
+              "ตรวจตัวอย่างข้อมูล"
+            ]
+          ]
+        }
+      }
+    }
+  }
+}
