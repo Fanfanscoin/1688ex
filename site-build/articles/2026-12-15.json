@@ -1,0 +1,547 @@
+{
+  "date": "2026-12-15",
+  "articles": {
+    "google-article-publication-dates": {
+      "source": "https://developers.google.com/search/docs/appearance/publication-dates",
+      "locales": {
+        "zh-hans": {
+          "title": "文章改了一个链接，要把发布日期改成今天吗？",
+          "description": "张富强复查 1688EX 七语 224 篇文章的日期，说明链接纠错、正文重写与搜索日期各该怎样处理。",
+          "lead": "修正一个引用链接通常只需记录纠错，保留文章首次公开的日期。判断是否值得标出更新日期，我会看原来的读者重读之后，是否需要改变判断或操作。",
+          "source_label": "Google：文章日期",
+          "sections": [
+            [
+              "这次查了哪些页面？",
+              "我取了 1688EX 2026 年 12 月 14 日的发布版本，只统计七个语言目录下的 articles 文章，每语 32 篇，共 224 篇。日期从 11 月 27 日至 12 月 14 日。专题、首页和行业页不在这个样本里。"
+            ],
+            [
+              "四处日期相同能证明什么？",
+              "我逐页读取页首、作者署名旁的日期，再与 Article 的 datePublished、dateModified 对照，224 页全部相符。回看生成模板，四处都取自同一批次日期。这个结果能排查输出冲突，却发现不了源头日期填错或遗漏的修订。"
+            ],
+            [
+              "只改链接与改结论，记录有何不同？",
+              "例如一篇讲链接报告的文章，修正指向同一说明的错误网址，可在编辑记录中写清原地址和新地址。若新资料推翻了原来的判断，则要重写相应步骤，保留首次发布日期，另标更新日期和具体变化，并让 dateModified 与之相符。"
+            ],
+            [
+              "正文出现其他日期怎么办？",
+              "把“样本截止日”写在数据旁，把“发布”和“更新”放在标题附近并明确标注。本文引用的 12 月 14 日属于旧版快照，不能用它代替本文的发布日期。确实需要写时分时，也要核对时区。"
+            ],
+            [
+              "如何检查 Google 可能看到的日期？",
+              "选一篇有修订历史的旧文，用第一次发布记录和最近一次实质改稿记录反查线上 HTML。Google 会综合多项信号决定是否显示日期，模板检查通过并不保证搜索结果采用某一天。下次复查应保存查询、网址和观察时间。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hans/articles/multilingual-article-author-url/",
+              "署名样本"
+            ],
+            [
+              "/zh-hans/articles/sitemap-lastmod-meaningful-update/",
+              "站点地图日期"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "多語文章晚幾天上線，該標原稿日還是公開日？",
+          "description": "從 1688EX 七個語言目錄的日期核對，拆解翻譯上線、資料截止與修訂紀錄。",
+          "lead": "我會把讀者正在看的語言版本首次公開的日子標在頁面上。若原稿更早發表，另列原文來源和日期，讓讀者分得清資料有多新、譯文何時可讀。",
+          "source_label": "Google：文章日期",
+          "sections": [
+            [
+              "同一篇研究可以有三個日期嗎？",
+              "假設資料統計到 12 月 1 日，原稿 3 日發表，繁體版 6 日公開。表格旁寫資料截至 1 日，原文連結旁註明 3 日，繁體版的發布欄記 6 日。不要讓三個沒有標籤的日期並排在標題下。"
+            ],
+            [
+              "我怎麼檢查七語網站？",
+              "以 1688EX 在 2026 年 12 月 14 日發布的版本為準，我只取各語言 articles 目錄下的文章，每種語言 32 頁，共 224 頁。把頁首與署名旁的日期抽出，逐一比對 Article 裡的 datePublished 和 dateModified。"
+            ],
+            [
+              "全部吻合，還漏了哪一個問題？",
+              "224 頁的四處日期一致，但範本直接共用批次日期。若某個語言因審稿延後上線，欄位仍可能全部相同。查這一點要回到各網址的首次公開紀錄，不能光靠畫面比對。"
+            ],
+            [
+              "改完譯文就得換日期嗎？",
+              "修正標點可留在校對紀錄。若原文把適用條件譯反，改正後會改變讀者的決定，就保留原發布日，另標修訂日與更正內容，同步核對 dateModified。沒有修訂證據，不補造時間。"
+            ],
+            [
+              "可以指定 Google 顯示哪一天嗎？",
+              "Google 會綜合多項線索，搜尋結果也可能不列日期。我會選一篇跨日上線的文章，保存公開紀錄、頁面與查詢畫面，分別核對；本站的抽查沒有量測搜尋結果。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hant/articles/multilingual-article-author-url/",
+              "署名樣本"
+            ],
+            [
+              "/zh-hant/articles/sitemap-lastmod-meaningful-update/",
+              "網站地圖日期"
+            ]
+          ]
+        },
+        "en": {
+          "title": "All 224 article dates matched. What did the audit miss?",
+          "description": "A seven-language audit of visible bylines and Article markup shows how a shared publishing field can hide an incorrect date.",
+          "lead": "A template can repeat one wrong date perfectly. I checked the rendered dates on 1688EX against the structured data, then traced the values back to their source to see which mistakes the test could detect.",
+          "source_label": "Google: byline dates",
+          "sections": [
+            [
+              "What was in the sample?",
+              "I used the December 14, 2026 release. Each of seven language folders contained 32 pages under articles, for 224 in total. The displayed dates spanned November 27 to December 14. Service pages, industry guides and search result snippets were outside the sample."
+            ],
+            [
+              "How did I compare the dates?",
+              "For each URL I read the date above the headline and beside the author. I compared both with datePublished and dateModified on the Article object. All four agreed on every page. The builder uses the same batch date in all four places, so these are four outputs of one input."
+            ],
+            [
+              "Which mistake would pass that test?",
+              "Suppose a draft was scheduled for Monday but first became public on Thursday. A Monday batch date could pass every comparison. Check the first successful public release for that URL against the publication field. A build timestamp alone does not establish availability."
+            ],
+            [
+              "How should a substantive correction appear?",
+              "Keep the original publication date. If a corrected method changes what readers should do, label the revision date, explain the change and align dateModified with it. Keep a separate record for minor edits such as repairing a citation URL."
+            ],
+            [
+              "What would I check in Search next?",
+              "Pick one revised article and save its query, URL, observed date and screenshot. Google uses multiple signals and may omit the date. This audit measured consistency in HTML; it did not measure which date Google selected or any change in ranking."
+            ]
+          ],
+          "related": [
+            [
+              "/en/articles/multilingual-article-author-url/",
+              "Sample byline"
+            ],
+            [
+              "/en/articles/sitemap-lastmod-meaningful-update/",
+              "Sitemap dates"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Veröffentlicht oder aktualisiert? Datumsangaben bei einer überarbeiteten Anleitung",
+          "description": "Wie ich bei 224 Beiträgen sichtbare Daten und Article-Markup geprüft habe und warum eine Versionshistorie nötig bleibt.",
+          "lead": "Wer eine Anleitung überarbeitet, sollte das ursprüngliche Veröffentlichungsdatum erhalten. Ändert sich ein Arbeitsschritt wesentlich, hilft ein zweites, klar beschriftetes Datum mit einer kurzen Erklärung der Änderung.",
+          "source_label": "Google: Datumsangaben",
+          "sections": [
+            [
+              "Welches Datum gehört an die Tabelle?",
+              "Ein Bericht kann am 15. Dezember erscheinen und Daten bis zum 10. Dezember auswerten. Ich schreibe „Datenstand: 10. Dezember“ direkt an die Tabelle. Am Titel steht das Veröffentlichungsdatum des Beitrags. So erkennt der Leser das Alter der Zahlen."
+            ],
+            [
+              "Was ergab die Prüfung bei 1688EX?",
+              "Für den Stand vom 14. Dezember 2026 habe ich je 32 Beiträge aus sieben Sprachverzeichnissen untersucht. Bei allen 224 Seiten stimmten die Angaben am Titel und am Autorennamen mit datePublished und dateModified im Article-Markup überein."
+            ],
+            [
+              "Wieso reicht dieser Befund nicht aus?",
+              "Die Vorlage übernimmt für alle vier Stellen dasselbe Datum aus dem Veröffentlichungspaket. Eine nachträglich korrigierte Anleitung kann so weiterhin wie die erste Fassung aussehen. Erst ein Vergleich der Textversionen zeigt, ob ein wesentlicher Schritt geändert wurde."
+            ],
+            [
+              "Welche Änderung rechtfertigt einen neuen Hinweis?",
+              "Ein reparierter Link zum gleichen Dokument lässt sich im Redaktionsprotokoll festhalten. Wenn eine zuvor empfohlene Einstellung wegfällt, beschreibe ich die neue Vorgehensweise, ergänze „Aktualisiert am“ und prüfe dateModified gegen die tatsächliche Freigabe der Änderung."
+            ],
+            [
+              "Wie lässt sich die Anzeige in Google prüfen?",
+              "Dokumentieren Sie Suchanfrage, URL und Beobachtungstag getrennt vom Änderungsprotokoll. Google berücksichtigt mehrere Signale und zeigt nicht immer ein Datum. Die Stichprobe umfasste nur die Artikelseiten der Website."
+            ]
+          ],
+          "related": [
+            [
+              "/de/articles/multilingual-article-author-url/",
+              "Autorenzeile"
+            ],
+            [
+              "/de/articles/sitemap-lastmod-meaningful-update/",
+              "Sitemap-Daten"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "調査日と記事の公開日が違うとき、どちらを見出しに出す？",
+          "description": "1688EXの7言語224ページを対象に、調査の基準日、公開日、更新日をどう区別するか検証しました。",
+          "lead": "見出しの近くには記事を公開した日を明記し、調査の基準日は結果を示す表や本文に添えます。読者が知りたい「いつの話か」と「いつ読めるようになったか」を区別できます。",
+          "source_label": "Google：日付の表示",
+          "sections": [
+            [
+              "今回の調査日はどこに書きますか？",
+              "対象は2026年12月14日版の1688EXです。各言語のarticlesにある32ページずつ、計224ページを確認しました。12月14日は調べた版の日付です。この記事自体の公開日として使うものではありません。"
+            ],
+            [
+              "どの項目を照合しましたか？",
+              "見出しの上と著者名の横にある日付を読み取り、ArticleのdatePublishedとdateModifiedに突き合わせました。全件で四つの値が一致し、日付の範囲は11月27日から12月14日まででした。"
+            ],
+            [
+              "一致していても見逃すことは？",
+              "生成処理を見ると、四つとも同じ一括公開用の日付から作られています。公開が延期された記事で元の予定日が残っていても、この検査だけでは分かりません。該当URLが初めて公開された記録と照合する必要があります。"
+            ],
+            [
+              "毎回の校正で更新日を変えますか？",
+              "誤字の修正は編集記録に残します。手順や結論を変更した場合は、初出を保ったまま更新日と変更点を示し、dateModifiedにも反映します。日付の違う旧版を一つ選び、変更履歴から確認すると効果的です。"
+            ],
+            [
+              "検索結果にも同じ日が出ますか？",
+              "Googleは複数の手掛かりを使い、日付を表示しない場合もあります。今回確認したのは記事のHTMLです。検索での表示を調べるには、検索語、対象URL、観察日時を別に記録します。"
+            ]
+          ],
+          "related": [
+            [
+              "/ja/articles/multilingual-article-author-url/",
+              "署名の例"
+            ],
+            [
+              "/ja/articles/sitemap-lastmod-meaningful-update/",
+              "サイトマップの日付"
+            ]
+          ]
+        },
+        "th": {
+          "title": "วันที่เผยแพร่บทความกับวันที่เก็บข้อมูล ควรแสดงตรงไหน?",
+          "description": "บทเรียนจากการตรวจบทความ 224 หน้าใน 7 ภาษาของ 1688EX เพื่อแยกวันที่ของข้อมูลออกจากวันที่เผยแพร่และแก้ไขเนื้อหา",
+          "lead": "ถ้าบทความเผยแพร่หลังวันเก็บข้อมูล ให้ใส่วันที่เผยแพร่ใกล้ชื่อเรื่องและใส่วันที่ตัดยอดไว้ข้างตาราง ผู้อ่านจะรู้ทั้งเวลาที่บทความออกและช่วงที่ตัวเลขครอบคลุม",
+          "source_label": "Google: วันที่เผยแพร่",
+          "sections": [
+            [
+              "ถ้าหน้าเดียวมีหลายวันที่จะเขียนอย่างไร?",
+              "สมมติว่าข้อมูลสิ้นสุดวันที่ 8 ธันวาคม แต่เผยแพร่บทความวันที่ 12 ธันวาคม ให้เขียนว่า “ข้อมูลถึงวันที่ 8 ธันวาคม” ใต้ตาราง และ “เผยแพร่ 12 ธันวาคม” ที่หัวเรื่อง หากแสดงปี พ.ศ. ให้ตรวจว่าปี ค.ศ. ในข้อมูลที่เครื่องอ่านได้ตรงกับวันเดียวกัน เช่น พ.ศ. 2569 ตรงกับ ค.ศ. 2026"
+            ],
+            [
+              "ตรวจอะไรจากเว็บไซต์จริงบ้าง?",
+              "ผมใช้เว็บไซต์ 1688EX รุ่นวันที่ 14 ธันวาคม 2026 ตรวจเฉพาะบทความในหมวด articles จำนวน 32 หน้าต่อภาษา รวม 7 ภาษา 224 หน้า โดยเทียบวันที่เหนือชื่อเรื่องและข้างชื่อผู้เขียนกับ datePublished และ dateModified ใน Article"
+            ],
+            [
+              "ผลตรงกันทั้งหมดแปลว่าวันที่ถูกต้องหรือยัง?",
+              "ทั้งสี่ตำแหน่งตรงกันครบ 224 หน้า แต่แม่แบบดึงค่าจากวันที่เดียวของชุดเผยแพร่ ถ้าบทความภาษาไทยเผยแพร่ช้ากว่ากำหนด วันที่เดิมอาจยังตรงกันทุกช่อง จึงต้องเทียบกับบันทึกวันที่เปิด URL ภาษาไทยให้คนทั่วไปอ่านได้จริง"
+            ],
+            [
+              "เมื่อไรจึงควรใส่วันที่แก้ไข?",
+              "ถ้าเพียงแก้คำสะกด ผมจะบันทึกไว้ในประวัติงาน หากเปลี่ยนวิธีคำนวณจนผู้อ่านต้องทำใหม่ ให้เก็บวันเผยแพร่เดิม เพิ่มวันที่แก้ไขพร้อมระบุสิ่งที่เปลี่ยน และตรวจ dateModified ให้ตรงกับการแก้ไขครั้งนั้น"
+            ],
+            [
+              "จะรู้ได้อย่างไรว่า Google เลือกวันไหน?",
+              "เลือกหนึ่งบทความแล้วบันทึกคำค้น URL และวันที่เห็นผลค้นหาไว้แยกกัน Google ใช้หลายสัญญาณและอาจไม่แสดงวันที่เลย การตรวจครั้งนี้ครอบคลุมเฉพาะหน้าเว็บ ไม่ได้วัดผลอันดับหรือวันที่ในผลค้นหา"
+            ]
+          ],
+          "related": [
+            [
+              "/th/articles/multilingual-article-author-url/",
+              "ตัวอย่างชื่อผู้เขียน"
+            ],
+            [
+              "/th/articles/sitemap-lastmod-meaningful-update/",
+              "วันที่ในแผนผังเว็บไซต์"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Atualizar a data de um artigo antigo só porque o site foi republicado?",
+          "description": "A conferência de 224 artigos do 1688EX mostra como separar a publicação original, a revisão do texto e a data de geração do site.",
+          "lead": "Uma nova compilação do site pode gerar centenas de arquivos sem mudar o que o leitor encontra. Para decidir se cabe uma data de atualização, comparo o conteúdo da página com a versão pública anterior.",
+          "source_label": "Google: datas de publicação",
+          "sections": [
+            [
+              "O que conferi no 1688EX?",
+              "Na versão de 14 de dezembro de 2026, selecionei 32 artigos em cada um dos sete idiomas. Nas 224 páginas, comparei a data acima do título e ao lado do autor com datePublished e dateModified do objeto Article. As quatro referências coincidiram em todas elas."
+            ],
+            [
+              "Qual erro passaria despercebido?",
+              "O gerador preenche as quatro posições com a data do lote. Se um artigo entrou no ar depois dos demais, a conferência ainda pode passar. Para testar esse caso, procure a primeira publicação bem-sucedida daquela URL no histórico de versões."
+            ],
+            [
+              "E se a alteração for apenas na navegação?",
+              "Imagine que o menu ganhou um novo link e o texto permaneceu igual. Eu registraria a mudança no histórico do site e manteria a publicação do artigo. A data de geração do arquivo não informa quando o método descrito foi revisto."
+            ],
+            [
+              "Como apresentar uma correção relevante?",
+              "Se a fórmula de um exemplo mudou, explique qual cálculo foi corrigido, preserve a publicação original e mostre a data da revisão junto de dateModified. Deixe o período dos dados ao lado do exemplo para não confundi-lo com a revisão."
+            ],
+            [
+              "Como verificar o resultado na busca?",
+              "Escolha uma URL revisada e guarde a consulta, o dia da observação e uma captura. O Google combina vários sinais e pode não exibir data. A conferência das 224 páginas avaliou o HTML, sem medir a aparência do resultado na busca."
+            ]
+          ],
+          "related": [
+            [
+              "/pt-br/articles/multilingual-article-author-url/",
+              "Exemplo de autoria"
+            ],
+            [
+              "/pt-br/articles/sitemap-lastmod-meaningful-update/",
+              "Datas no sitemap"
+            ]
+          ]
+        }
+      }
+    },
+    "search-console-missing-query-clicks": {
+      "source": "https://developers.google.com/search/blog/2022/10/performance-data-deep-dive",
+      "locales": {
+        "zh-hans": {
+          "title": "Search Console 查询表少了 17 次点击，能当成长尾词流量吗？",
+          "description": "用一份假设周报复算搜索点击差额，区分匿名查询、筛选影响和可见行数限制。",
+          "lead": "不能把差额直接计入长尾词。图表可能包含为保护隐私而未列出的查询，表格也可能只返回部分行。单凭两个总数无法还原具体词、人数或用户意图。",
+          "source_label": "Google：查询过滤与数据限制",
+          "sections": [
+            [
+              "先排除哪种最常见的误算？",
+              "假设一份周报图表为 120 次点击，导出的查询行合计 103 次。先对照资源、日期、搜索类型、页面、国家和设备，再确认导出的确是“查询”维度的全部可用行。只加屏幕第一页，17 次差额就没有解释价值。"
+            ],
+            [
+              "为什么加上查询筛选后总数变小？",
+              "Google 在未使用查询筛选时，可将匿名查询计入图表总数，但不会在查询表列出这些词。按查询文字筛选后，匿名查询会被排除。即使筛选条件看似能匹配所有文字，也不能用来还原原始总数。"
+            ],
+            [
+              "品牌词加非品牌词为何对不上？",
+              "假设包含品牌词的筛选结果是 39 次，不包含的是 66 次，两组共 105 次。它与 120 相差 15，和最初的 17 又不同。两次运算比较的是筛选图表和可见明细两套数据，不宜把剩下的 2 次硬分配给某个词。"
+            ],
+            [
+              "给团队的周报怎么写？",
+              "我会写成“未加查询筛选：120；可见查询行：103；未由导出行解释：17”。可见行覆盖约 85.8%，分母为点击量。这个比例既不是点击率，也不表示找到了 85.8% 的关键词。"
+            ],
+            [
+              "下一篇文章该选哪个词？",
+              "把可见词按实际问题归组，检查对应落地页能否回答，再在下个相同长度的完整周期复查。只凭差额无法命名缺失的问题。上述数字均为演示，不是本站 Search Console 实测值。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hans/articles/new-search-console-small-data/",
+              "新站数据"
+            ],
+            [
+              "/zh-hans/articles/search-console-ctr-weighted-average/",
+              "点击率复算"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "品牌與非品牌點擊加總後，為什麼少於 Search Console 總數？",
+          "description": "用兩個互補篩選器核對品牌報表，拆開未分類點擊與查詢匯出缺口。",
+          "lead": "即使「包含」和「不包含」使用同一組品牌字，兩張篩選後的圖表加起來仍可能小於原始總數。套用查詢條件後，匿名查詢就不再納入統計。",
+          "source_label": "Google：查詢篩選與資料限制",
+          "sections": [
+            [
+              "先存哪一份數字？",
+              "先取消所有查詢文字條件，保留原來的搜尋類型、期間、國家、裝置和目標頁面，記下圖表點擊。以下是假設月報：原始總數 240 次，並非本站成效。"
+            ],
+            [
+              "怎麼做一對能比較的篩選？",
+              "把品牌中英文、縮寫及常見拼法整理成同一個規則，分別做符合和不符合兩次測試。假設兩張圖各為 70 與 146 次，合計 216 次。餘下 24 次先列為未分類，沒有依據把它們都算成非品牌。"
+            ],
+            [
+              "匯出查詢列只有 210 次又怎麼算？",
+              "回到沒有查詢篩選的報表，加總匯出檔內的查詢點擊。這裡與 240 差 30 次。Google 不顯示匿名查詢，也限制可取得的資料列。這 30 次和上一步的 24 次會有重疊，不能相加。"
+            ],
+            [
+              "品牌占比要除以 216 還是 240？",
+              "若要說明已分類的組成，分母採 216，品牌約占 32.4%；若要說明已辨識品牌點擊占整體的比例，分母採 240，約為 29.2%。保留分母和規則版本，避免下月比較時偷換定義。"
+            ],
+            [
+              "怎麼找下一個可改善的問題？",
+              "抽查可見的非品牌詞和對應頁面，先修正文不對題的入口。記下詞組、頁面和改動日，下一期用相同篩選重看。未分類點擊無法反推出特定用戶或關鍵字。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hant/articles/new-search-console-small-data/",
+              "新站數據"
+            ],
+            [
+              "/zh-hant/articles/search-console-ctr-weighted-average/",
+              "點閱率計算"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Why does my Search Console query export add up to fewer clicks than the chart?",
+          "description": "Reconcile a weekly export, calculate visible click coverage and keep missing rows out of keyword forecasts.",
+          "lead": "The chart can include clicks from anonymized queries that never appear as named rows. Search Console also limits the rows available. The gap alone cannot tell you how many phrases are missing or what those people searched for.",
+          "source_label": "Google: filtering and data limits",
+          "sections": [
+            [
+              "Which two numbers are comparable?",
+              "In Search results, record the property, date range, search type, country, device and page filters. Remove query filters and save the chart total. Export the Queries tab for that same view and sum clicks across the returned rows, not just the first screen."
+            ],
+            [
+              "How would I report a shortfall?",
+              "Suppose the chart has 800 clicks and the export accounts for 680. The visible rows cover 680 divided by 800, or 85% of clicks. Label the remaining 120 as unassigned to exported rows. This invented example measures neither CTR nor the share of distinct keywords captured."
+            ],
+            [
+              "Would a regular expression matching everything fix it?",
+              "No. Applying a query filter excludes anonymized queries, even when the expression is broad. Save the filtered chart as a separate view. Replacing the original denominator with the filtered total can make coverage appear better without revealing any additional terms."
+            ],
+            [
+              "Should I allocate the missing clicks across topic clusters?",
+              "Consider two exports with the same gap: one might omit many individually rare phrases, another might run into a row limit. Proportional allocation assumes an intent mix you have not observed. Keep a separate unassigned line and describe clusters using named rows only."
+            ],
+            [
+              "What can an editor act on now?",
+              "Pick a visible question, open its Pages tab and inspect the answer on the landing page. Save the question, URL and proposed edit. Compare another complete week using the same filters before expanding that topic."
+            ]
+          ],
+          "related": [
+            [
+              "/en/articles/new-search-console-small-data/",
+              "Small samples"
+            ],
+            [
+              "/en/articles/search-console-ctr-weighted-average/",
+              "Recalculate CTR"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Warum fehlen Klicks im Suchanfragen-Export der Search Console?",
+          "description": "So prüfen Sie bei einem Seitenbericht, welcher Anteil der Klicks durch sichtbare Anfragen belegt ist und welche Zuordnung offenbleibt.",
+          "lead": "Die Summe der sichtbaren Suchanfragen kann kleiner sein als der Wert im Diagramm. Anonymisierte Anfragen fehlen in der Tabelle. Zusätzlich begrenzt Google die verfügbaren Datenzeilen. Daraus lässt sich keine Liste fehlender Suchbegriffe ableiten.",
+          "source_label": "Google: Filter und Datenlimits",
+          "sections": [
+            [
+              "Wie grenze ich den Bericht auf eine Zielseite ein?",
+              "Wählen Sie die genaue URL als Seitenfilter. Halten Sie Property, Zeitraum, Suchtyp, Land und Gerät fest. Entfernen Sie Filter auf den Suchtext. Vergleichen Sie das Diagramm dieser Ansicht mit dem Export des Reiters Suchanfragen für dieselbe URL."
+            ],
+            [
+              "Wie berechne ich die Abdeckung?",
+              "Ein fiktives Beispiel: Das Diagramm zählt 360 Klicks, die exportierten Zeilen ergeben 306. Damit lassen sich 85 Prozent der Klicks sichtbaren Anfragen zuordnen. Die übrigen 54 Klicks sind weder 54 verschiedene Suchbegriffe noch 54 Personen."
+            ],
+            [
+              "Warum verändert ein Textfilter die Basis?",
+              "Ohne Suchanfragenfilter können anonymisierte Anfragen in die Gesamtsumme einfließen. Bei einem Filter auf die Suchanfrage entfallen sie. Wer den Produktnamen einschließt und danach ausschließt, darf die Differenz zur ursprünglichen Summe nicht pauschal der zweiten Gruppe zurechnen."
+            ],
+            [
+              "Was gehört in den Monatsvergleich?",
+              "Speichern Sie Gesamtwert, Zeilensumme, Differenz und Filterdefinition je Zeitraum. Steigt die Abdeckung, kann sich allein die Zusammensetzung der sichtbaren Anfragen geändert haben. Prüfen Sie die absoluten Klickzahlen, bevor Sie einen Reichweitengewinn melden."
+            ],
+            [
+              "Wie folgt daraus eine redaktionelle Entscheidung?",
+              "Wählen Sie eine sichtbare Frage mit konkretem Bezug zur Zielseite und prüfen Sie, ob die Antwort dort leicht auffindbar ist. Dokumentieren Sie die Änderung und vergleichen Sie den nächsten vollständigen Zeitraum mit denselben Filtern."
+            ]
+          ],
+          "related": [
+            [
+              "/de/articles/new-search-console-small-data/",
+              "Kleine Stichproben"
+            ],
+            [
+              "/de/articles/search-console-ctr-weighted-average/",
+              "CTR prüfen"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "検索クエリが数件しかないのに、クリック合計が多いのはなぜ？",
+          "description": "Search Consoleで小規模サイトのクリックを集計するとき、匿名化された検索と表の行数制限をどう扱うか説明します。",
+          "lead": "クエリ表に検索語が出なくても、クリックがなかったとは限りません。検索語による絞り込みがない場合、匿名化されたクエリのクリックがグラフの合計に含まれることがあります。",
+          "source_label": "Google：データの絞り込みと制限",
+          "sections": [
+            [
+              "まず何をそろえますか？",
+              "同じプロパティで集計期間、検索タイプ、国、デバイス、ページ条件を固定します。クエリのフィルタを外した状態でグラフを保存し、クエリのタブから取得した全行のクリック数を合計します。"
+            ],
+            [
+              "差がわずかでも記録しますか？",
+              "説明用にグラフが12回、表の合計が9回とします。表で確認できるのはクリックの75％で、差は3回です。この3回を三つの新しい検索語や三人の訪問者と読み替えることはできません。"
+            ],
+            [
+              "検索語を指定すると合計まで変わる理由は？",
+              "クエリで絞り込むと匿名化された分が除外されます。また、取得できる行数にも制限があります。絞り込み後の数字で元のグラフを上書きすると、どの段階で差が生じたか分からなくなります。"
+            ],
+            [
+              "少ないデータで前週と比べるには？",
+              "表の合計が9回のまま、全体が12回から10回になれば、割合は75％から90％に上がります。見えているクリックは増えていません。週報には割合と一緒に分子と分母も残します。"
+            ],
+            [
+              "記事を増やす判断に使えますか？",
+              "実際に表示された疑問文を一つ選び、該当するページで回答にたどり着けるか確認します。差の3回からテーマを推測せず、同じ条件で次の集計期間を確認してください。数値は実績ではなく計算例です。"
+            ]
+          ],
+          "related": [
+            [
+              "/ja/articles/new-search-console-small-data/",
+              "少数データ"
+            ],
+            [
+              "/ja/articles/search-console-ctr-weighted-average/",
+              "CTRの計算"
+            ]
+          ]
+        },
+        "th": {
+          "title": "คลิกในกราฟ Search Console มากกว่าผลรวมคำค้น ต้องรายงานอย่างไร?",
+          "description": "วิธีตรวจตัวกรองและคำนวณสัดส่วนคลิกที่ระบุคำค้นได้ โดยไม่เดาว่าคลิกส่วนที่เหลือมาจากคำใด",
+          "lead": "กราฟอาจรวมคลิกจากคำค้นที่ Google ปกปิดเพื่อความเป็นส่วนตัว แต่ตารางไม่แสดงคำเหล่านั้น อีกทั้งจำนวนแถวที่ดึงได้มีขีดจำกัด จึงไม่ควรนำส่วนต่างไปนับเป็นคำค้นใหม่ทั้งหมด",
+          "source_label": "Google: การกรองข้อมูล",
+          "sections": [
+            [
+              "ก่อนดาวน์โหลดต้องตรวจอะไรบ้าง?",
+              "เลือกพร็อพเพอร์ตี้ ช่วงวันที่ ประเภทการค้นหา ประเทศ อุปกรณ์ และหน้าเว็บให้ตรงกับรายงานที่ต้องการ เอาตัวกรองคำค้นออก บันทึกยอดจากกราฟ แล้วส่งออกข้อมูลจากแท็บคำค้น รวมคลิกทุกแถวในไฟล์แทนการบวกเฉพาะหน้าแรกที่เห็น"
+            ],
+            [
+              "ถ้ากราฟแสดง 75 คลิก แต่ในไฟล์รวมได้ 60 คลิกล่ะ?",
+              "ตัวเลขสมมตินี้หมายถึงแถวที่เห็นอธิบายได้ 60 จาก 75 คลิก หรือ 80% อีก 15 คลิกยังระบุคำค้นจากไฟล์นี้ไม่ได้ ตัวเลข 15 ไม่ได้บอกจำนวนคนหรือจำนวนวลี และ 80% ไม่ใช่อัตราการคลิกผ่าน"
+            ],
+            [
+              "กรองเฉพาะคำภาษาไทยแล้วใช้ยอดนั้นแทนได้ไหม?",
+              "เมื่อกรองตามข้อความค้นหา ระบบจะตัดคำค้นที่ปกปิดออกจากยอดรวมด้วย การเลือกเฉพาะคำที่มีอักษรไทยยังอาจตัดชื่อรุ่นที่เขียนด้วยอักษรละตินออกไป ควรเก็บผลที่กรองแล้วแยกจากยอดเดิมและบันทึกเงื่อนไขไว้"
+            ],
+            [
+              "จะแบ่งคลิกที่เหลือให้แต่ละหมวดอย่างไร?",
+              "ผมจะแสดงแถว “ยังระบุคำค้นไม่ได้” แยกต่างหาก การเฉลี่ย 15 คลิกตามสัดส่วนหมวดที่เห็นจะตั้งสมมติฐานว่าผู้ค้นหาส่วนที่มองไม่เห็นสนใจเรื่องเดียวกัน ทั้งที่รายงานไม่ได้ให้หลักฐานนั้น"
+            ],
+            [
+              "ทีมเขียนบทความควรทำอะไรต่อ?",
+              "เลือกคำถามที่ปรากฏจริง เปิดดูหน้าเว็บที่ได้รับคลิก แล้วตรวจว่ามีคำตอบตรงประเด็นหรือไม่ บันทึก URL วันที่แก้ไข และเงื่อนไขรายงาน ก่อนเปรียบเทียบกับช่วงถัดไปที่มีจำนวนวันเท่ากัน"
+            ]
+          ],
+          "related": [
+            [
+              "/th/articles/new-search-console-small-data/",
+              "ข้อมูลน้อย"
+            ],
+            [
+              "/th/articles/search-console-ctr-weighted-average/",
+              "ตรวจค่า CTR"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Por que a soma das consultas no Search Console fica abaixo dos cliques do gráfico?",
+          "description": "Confira a cobertura das linhas exportadas e evite atribuir a diferença a buscas sem marca ou a termos de cauda longa.",
+          "lead": "O gráfico sem filtro de consulta pode incluir cliques de buscas anonimizadas. A tabela omite esses termos e há limites para as linhas disponíveis. A diferença não identifica a intenção de quem pesquisou.",
+          "source_label": "Google: filtros e limites",
+          "sections": [
+            [
+              "Como refazer a conta para o Brasil?",
+              "Selecione o país Brasil e mantenha a mesma propriedade, período, tipo de pesquisa, página e dispositivo. Retire filtros de texto da consulta. Anote os cliques do gráfico e some a coluna de cliques no arquivo exportado da aba Consultas. O país selecionado não determina o idioma de cada busca."
+            ],
+            [
+              "Que número entra no relatório?",
+              "Em um exemplo fictício, o gráfico registra 500 cliques e as linhas somam 425. A cobertura é de 85% dos cliques. Registre os 75 restantes como cliques sem consulta identificável no arquivo. Não há base para afirmar que são 75 palavras distintas."
+            ],
+            [
+              "Posso somar consultas com e sem a marca?",
+              "É possível apresentar as duas categorias usando a mesma regra de inclusão e exclusão. Ao filtrar por consulta, porém, as buscas anonimizadas ficam de fora do total. Guarde o total sem filtro em outra coluna e não transfira a diferença para a categoria sem marca."
+            ],
+            [
+              "E se a cobertura cair no mês seguinte?",
+              "Se o total subir para 600 e as linhas visíveis chegarem a 450, a cobertura cai para 75% mesmo com 25 cliques visíveis a mais. Compare as duas quantidades antes de concluir que um grupo perdeu tráfego."
+            ],
+            [
+              "Como escolher uma pauta com esses dados?",
+              "Selecione uma pergunta visível, confira qual página recebeu cliques e veja se a resposta resolve o problema. Anote a URL e a mudança proposta. Refaça a leitura em outro período completo com os mesmos filtros. Os valores acima são didáticos."
+            ]
+          ],
+          "related": [
+            [
+              "/pt-br/articles/new-search-console-small-data/",
+              "Amostras pequenas"
+            ],
+            [
+              "/pt-br/articles/search-console-ctr-weighted-average/",
+              "Conferir CTR"
+            ]
+          ]
+        }
+      }
+    }
+  }
+}
