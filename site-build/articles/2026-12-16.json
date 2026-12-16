@@ -1,0 +1,547 @@
+{
+  "date": "2026-12-16",
+  "articles": {
+    "internal-link-anchor-text-audit": {
+      "source": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
+      "locales": {
+        "zh-hans": {
+          "title": "内链写“查看详情”还是文章标题？我检查了 238 条目录链接",
+          "description": "用 1688EX 七语方法页复核链接文字、目标语言和主标题，给容易混淆的内链做一次改写测试。",
+          "lead": "文章目录里，读者需要在多个选项之间做决定。我会把链接写成能区分目标页的问题或任务。正文中已有足够上下文时，短一些的描述也能达到同样目的。",
+          "source_label": "Google：链接文字",
+          "sections": [
+            [
+              "这 238 条链接从哪里来？",
+              "我读取了 1688EX 在 2026 年 12 月 15 日发布的版本。只取七个语言目录中 method 页主内容里指向 articles 的链接，每页 34 条。逐条提取显示文字、目标路径和目标页 H1，页头导航与页脚不计入。"
+            ],
+            [
+              "一个链接能打开，还要检查什么？",
+              "我把每条链接的文字与目标主标题对照，并核对路径的首个语言目录。238 条文字均非空，全部与目标 H1 一致，全部留在对应语言目录。各目录内 34 个目标均不同。这些检查能发现串语种和标题错配，无法证明标题本身写得清楚。"
+            ],
+            [
+              "哪些标题容易让人选错？",
+              "本站有两篇文章，一篇谈 Google 站点名称，另一篇谈搜索结果标题。若两个链接都写“Google 标题问题”，读者很难选。我会分别写“排查搜索结果中的站点名称”和“对照搜索标题与网页 title”，让用户先看出要查哪个位置。"
+            ],
+            [
+              "链接一定要逐字复制 H1 吗？",
+              "不必。目录可以复用完整标题，正文可用“核对多语言互返链接”引出 hreflang 检查。把链接文字单独摘出来，试着说出点击后能完成什么，再放回原句读一遍。若读起来像关键词清单，就删掉无关修饰。"
+            ],
+            [
+              "改完用什么验收？",
+              "先把最相似的两条链接交给一位没读过文章的人，给出具体任务，请他点选并说出理由。记录选项、实际落地页和误选原因。此次只做了页面核查，尚未测量读者选择或搜索排名变化。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hans/articles/multilingual-internal-links-orphan-pages/",
+              "孤立页排查"
+            ],
+            [
+              "/zh-hans/articles/google-title-link-not-page-title/",
+              "搜索标题"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "多語網站的內鏈怎麼查？繁體標題也可能連到簡體頁",
+          "description": "用七個方法頁的 238 條文章連結，檢查顯示文字、語言路徑與落地頁是否對得上。",
+          "lead": "繁體頁上的連結即使寫得通順，也要打開目標頁核對。檢查時我會把來源語言、連結文字、目標路徑和主標題放在同一列，先找出跨語言誤連，再判斷讀者能否選對文章。",
+          "source_label": "Google：連結文字",
+          "sections": [
+            [
+              "這次實際檢查了哪些入口？",
+              "我以 1688EX 的 2026 年 12 月 15 日版本為準，抽出七個語言 method 頁主內容中的文章連結，每頁 34 條，合計 238 條。導覽列的語言切換本來就會跳往其他語言，所以不放進這次比較。"
+            ],
+            [
+              "只看網址前綴就夠嗎？",
+              "前綴可以找出路徑錯置，但不能判斷文字是否對題。這次 238 條都有文字，目標都在同一語言目錄，連結文字也和各自的 H1 相同。若簡體內容誤放進繁體路徑，標題也一起複製錯了，這項檢查仍可能通過。"
+            ],
+            [
+              "怎麼測試讀者看不看得懂？",
+              "以本站的手機與電腦點閱率文章為例，若旁邊還有品牌點擊統計，兩條都寫「看報表」便難以選擇。可以改成「合併手機與電腦點閱率」及「核對品牌與非品牌點擊」，保留動作和比較對象。"
+            ],
+            [
+              "有意連到外語原文怎麼處理？",
+              "若繁體版沒有對應資料，我會在連結旁直接標出「英文原始文件」，並在檢查表註明理由。這和翻譯頁誤連到其他版本是不同情況，不宜把所有跨語言連結一律改回首頁。"
+            ],
+            [
+              "下一次抽查先看哪裡？",
+              "選兩篇名稱接近的文章，先看手機上最先顯示的詞，再點入核對第一段是否回答預期問題。本次結果只涵蓋指定入口，沒有量測誤點率或 Google 排名。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hant/articles/multilingual-internal-links-orphan-pages/",
+              "孤立頁檢查"
+            ],
+            [
+              "/zh-hant/articles/google-title-link-not-page-title/",
+              "搜尋標題"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Should internal links repeat the H1? A check of 238 directory links",
+          "description": "A seven-language link audit shows when a full headline helps readers choose and when a shorter phrase works better in a sentence.",
+          "lead": "A directory link can use the full headline. A link inside a paragraph can be shorter if it still names the destination clearly. I checked 238 links on 1688EX to separate a useful consistency test from an editorial choice.",
+          "source_label": "Google: link text",
+          "sections": [
+            [
+              "What did I count?",
+              "I used the December 15, 2026 release. For each of seven method pages, I selected article links inside the main content and recorded the anchor, destination path and destination H1. Each page had 34 distinct targets. Language switchers and footer links were outside the sample."
+            ],
+            [
+              "What did a perfect match tell me?",
+              "All 238 labels were nonempty, matched their target H1 and pointed into the same language directory. That catches a swapped destination when headlines differ. It cannot catch a vague headline copied perfectly into the directory."
+            ],
+            [
+              "Which links would I test side by side?",
+              "The English directory has separate guides to a rewritten title and a changed site name. Calling both “Google display issues” hides the choice. In running text I would use “compare the search title with the page title” for one and “check the site name above the result” for the other."
+            ],
+            [
+              "How short is too short?",
+              "Read the anchor without its sentence and predict the next page. Then read the complete sentence for repetition. “Check hreflang return links” can work in a paragraph even when the directory uses a longer question. Google recommends relevant, reasonably concise link text; an exact headline match was my test criterion."
+            ],
+            [
+              "What should happen after an edit?",
+              "Give a reader a specific task without showing the destination. Record the first link they choose and whether the opening paragraph resolves that task. I have measured template consistency here. I have no click or ranking result from a label change."
+            ]
+          ],
+          "related": [
+            [
+              "/en/articles/multilingual-internal-links-orphan-pages/",
+              "Find orphan pages"
+            ],
+            [
+              "/en/articles/google-title-link-not-page-title/",
+              "Search titles"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Interne Links: Wann ist „Mehr erfahren“ im Artikelverzeichnis zu ungenau?",
+          "description": "Ein Vergleich von 238 Linktexten mit ihren Zielseiten zeigt, wie sich ähnliche Suchfragen im Verzeichnis unterscheiden lassen.",
+          "lead": "Wenn mehrere Links nebeneinanderstehen, sollte der Text den entscheidenden Unterschied zwischen den Zielen nennen. Für eine Auswahl zwischen zwei Anleitungen ist „Mehr erfahren“ allein zu wenig.",
+          "source_label": "Google: Linktexte",
+          "sections": [
+            [
+              "Wie habe ich die Links ausgewählt?",
+              "Ich habe die Fassung von 1688EX vom 15. Dezember 2026 geprüft. Aus dem Hauptbereich der sieben Methodenseiten habe ich jeweils 34 Artikellinks erfasst. Zu jeder Zeile gehören Sprache, sichtbarer Linktext, Zielpfad und Hauptüberschrift der Zielseite."
+            ],
+            [
+              "Was ergab der Abgleich?",
+              "Alle 238 Links hatten Text, blieben im jeweiligen Sprachverzeichnis und stimmten mit der H1 des Ziels überein. Pro Sprache gab es 34 verschiedene Zielpfade. Diese Prüfung findet Zuordnungsfehler, aber auch zwei schwer unterscheidbare Überschriften können sie bestehen."
+            ],
+            [
+              "Welche Formulierung würde ich ändern?",
+              "Im deutschen Verzeichnis stehen Anleitungen zu einem abweichenden Websitenamen und zu einem geänderten Suchtreffer-Titel. Statt beide mit „Google-Anzeige prüfen“ anzukündigen, würde ich im Fließtext „Websitenamen prüfen“ und „Titellink mit dem Seitentitel vergleichen“ verwenden."
+            ],
+            [
+              "Muss der vollständige Titel im Satz stehen?",
+              "Nein. Ich lese zuerst nur den verlinkten Teil und benenne die erwartete Aufgabe. Danach prüfe ich den gesamten Satz. Wenn ein langer Fragesatz die Erklärung doppelt, kürze ich den Link auf Gegenstand und Handlung."
+            ],
+            [
+              "Wie lässt sich die Auswahl prüfen?",
+              "Bitten Sie eine Person, die Anleitung für einen falschen Websitenamen zu öffnen. Notieren Sie den ersten Klick und die Begründung. Der technische Abgleich allein misst weder die Verständlichkeit noch eine Änderung der Suchposition."
+            ]
+          ],
+          "related": [
+            [
+              "/de/articles/multilingual-internal-links-orphan-pages/",
+              "Verwaiste Seiten"
+            ],
+            [
+              "/de/articles/google-title-link-not-page-title/",
+              "Titellinks"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "「詳しくはこちら」が並ぶ記事一覧で、リンク名をどう書き分ける？",
+          "description": "7言語の238リンクを調べ、サイト名と検索結果タイトルのような似たテーマを区別する方法を紹介します。",
+          "lead": "一覧ではリンクを押す前に調べたい項目を選べるようにします。似た質問が並ぶときは、違いが分かる名詞を先に書くと、短い表示でも行き先を判断しやすくなります。",
+          "source_label": "Google：リンクテキスト",
+          "sections": [
+            [
+              "どのページを確認しましたか？",
+              "2026年12月15日版の1688EXで、各言語のmethodページの本文から記事へのリンクを取り出しました。7言語で各34件、計238件です。言語切り替えとフッターのリンクは含めていません。"
+            ],
+            [
+              "リンク先と何を照合しましたか？",
+              "表示文字、リンク先のパス、移動先のH1を並べました。全件に文字があり、同じ言語のディレクトリに移動し、H1とも一致しました。ただし見出し自体が曖昧なら、この照合では分かりません。"
+            ],
+            [
+              "日本語の一覧ではどんな例がありますか？",
+              "「Googleのサイト名」と「Googleの検索結果タイトル」の記事があります。両方とも「表示の違いを確認する」では選びにくいため、本文では「サイト名を点検する」と「検索結果のタイトルを比較する」に分けられます。"
+            ],
+            [
+              "記事名をそのまま使う必要はありますか？",
+              "一覧では質問文を残し、本文では前後の説明に合わせて短くできます。リンク部分だけを読んで行き先を予想し、次に一文全体で同じ言葉が続いていないかを確認します。"
+            ],
+            [
+              "次の確認に向く課題は？",
+              "スマートフォンで「サイト名が違うときの手順を探す」という課題を出し、最初に選んだリンクと理由を記録します。今回の集計はHTMLの照合で、読者の選択や検索順位の変化は測っていません。"
+            ]
+          ],
+          "related": [
+            [
+              "/ja/articles/multilingual-internal-links-orphan-pages/",
+              "孤立ページ"
+            ],
+            [
+              "/ja/articles/google-title-link-not-page-title/",
+              "タイトルリンク"
+            ]
+          ]
+        },
+        "th": {
+          "title": "ลิงก์ “อ่านเพิ่มเติม” หลายอันในหน้าเดียว ควรเปลี่ยนเป็นคำอะไร?",
+          "description": "ตรวจลิงก์บทความ 238 รายการจาก 7 ภาษา เพื่อดูว่าข้อความบนลิงก์ช่วยแยกหัวข้อที่คล้ายกันได้อย่างไร",
+          "lead": "ถ้าผู้อ่านต้องเลือกบทความจากหลายรายการ ให้ใช้ข้อความที่บอกว่าจะไปตรวจอะไร เช่น “ตรวจชื่อเว็บไซต์” หรือ “เทียบชื่อผลค้นหากับชื่อหน้า” แทนการใช้คำว่า “อ่านเพิ่มเติม” เหมือนกันทุกแถว",
+          "source_label": "Google: ข้อความลิงก์",
+          "sections": [
+            [
+              "ตรวจจากส่วนไหนของเว็บไซต์?",
+              "ผมใช้ 1688EX รุ่นวันที่ 15 ธันวาคม 2026 เก็บเฉพาะลิงก์ไปยังบทความในเนื้อหาหลักของหน้า method ทั้ง 7 ภาษา ภาษาละ 34 รายการ รวม 238 รายการ ไม่รวมเมนูเปลี่ยนภาษาและส่วนท้ายของหน้า"
+            ],
+            [
+              "ผลตรวจบอกอะไรได้บ้าง?",
+              "ผมเทียบข้อความที่เห็นกับเส้นทางของหน้าปลายทางและหัวข้อหลัก H1 ทั้ง 238 รายการมีข้อความ ตรงกับ H1 และไปยังหน้าภาษาเดียวกัน แต่ถ้าชื่อบทความสองเรื่องคล้ายกันมาก การตรวจแบบนี้ก็ยังผ่านได้"
+            ],
+            [
+              "ตัวอย่างในหน้าไทยต่างกันอย่างไร?",
+              "บทความเรื่องชื่อเว็บไซต์กับบทความเรื่องชื่อผลค้นหาต่างพูดถึง Google ถ้าใช้คำว่า “แก้ชื่อบน Google” เหมือนกัน ผู้อ่านจะไม่รู้ว่าต้องเลือกข้อใด ผมจะแยกเป็น “ตรวจชื่อเว็บไซต์ที่แสดง” และ “เทียบชื่อผลค้นหากับ title ของหน้า”"
+            ],
+            [
+              "ต้องคัดลอกชื่อบทความทั้งประโยคหรือไม่?",
+              "ในหน้ารวมใช้ชื่อเต็มได้ แต่ในย่อหน้าที่มีบริบทอยู่แล้วให้ลองอ่านเฉพาะส่วนที่กดได้ ถ้ายังบอกได้ว่าจะไปทำอะไร ให้กลับมาอ่านทั้งประโยคแล้วตัดคำซ้ำที่ไม่จำเป็นออก"
+            ],
+            [
+              "หลังแก้จะตรวจอย่างไร?",
+              "ให้คนที่ยังไม่เคยอ่านบทความลองเปิดหน้าที่อธิบายเรื่องชื่อเว็บไซต์บนมือถือ บันทึกลิงก์แรกที่เลือกและเหตุผล การตรวจครั้งนี้ยังไม่ได้วัดการคลิกจริงหรือการเปลี่ยนแปลงอันดับค้นหา"
+            ]
+          ],
+          "related": [
+            [
+              "/th/articles/multilingual-internal-links-orphan-pages/",
+              "หน้าที่ไม่มีลิงก์เข้า"
+            ],
+            [
+              "/th/articles/google-title-link-not-page-title/",
+              "ชื่อลิงก์"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Texto de link interno: quando trocar “saiba mais” pelo assunto do artigo?",
+          "description": "Uma análise de 238 links em sete idiomas para distinguir destinos parecidos e revisar o texto que aparece no celular.",
+          "lead": "Em uma lista de artigos, prefiro indicar o problema resolvido no destino. Quando dois links começam com a mesma expressão, leio apenas o trecho que aparece primeiro na tela e verifico se já consigo escolher entre eles.",
+          "source_label": "Google: texto do link",
+          "sections": [
+            [
+              "Como delimitei a análise?",
+              "Na versão de 15 de dezembro de 2026 do 1688EX, selecionei os links para artigos na área principal da página de métodos de cada idioma. Foram 34 destinos distintos por idioma, 238 links ao todo. Excluí o rodapé e o seletor de idioma."
+            ],
+            [
+              "O que encontrei ao abrir os destinos?",
+              "Todos os links tinham texto, apontavam para o mesmo diretório de idioma da origem e reproduziam o H1 do destino. Uma troca de URL entre dois títulos diferentes apareceria no relatório. Um título pouco informativo repetido nos dois lugares passaria sem alerta."
+            ],
+            [
+              "Como eu diferenciaria duas pautas de métricas?",
+              "Na lista em português há um artigo sobre queda da CTR com aumento de cliques e outro sobre a diferença entre a tabela de consultas e o gráfico. No texto corrido, usaria “recalcular a CTR” e “conferir os cliques que faltam na tabela”. O rótulo “ver relatório” não resolve a escolha."
+            ],
+            [
+              "É obrigatório copiar o título inteiro?",
+              "Não. A pergunta completa pode funcionar no índice. Dentro de uma frase, leia a expressão clicável sozinha e depois a frase inteira. Preserve o objeto da ação e retire repetições que não ajudem o leitor."
+            ],
+            [
+              "Como avaliar uma mudança?",
+              "Peça a alguém que encontre a explicação para uma diferença no total de cliques. Registre o primeiro destino escolhido e o motivo. A conferência das 238 linhas mede consistência técnica; não mede facilidade de uso nem ganho de posição no Google."
+            ]
+          ],
+          "related": [
+            [
+              "/pt-br/articles/multilingual-internal-links-orphan-pages/",
+              "Páginas órfãs"
+            ],
+            [
+              "/pt-br/articles/google-title-link-not-page-title/",
+              "Títulos na busca"
+            ]
+          ]
+        }
+      }
+    },
+    "search-console-average-position-explained": {
+      "source": "https://support.google.com/webmasters/answer/7042828?hl=en",
+      "locales": {
+        "zh-hans": {
+          "title": "Search Console 平均排名从 4 变成 8，老关键词真的掉了吗？",
+          "description": "用 100 次假设展示拆解平均排名，检查新增查询、同站多个结果和页面筛选怎样影响 SEO 周报。",
+          "lead": "平均排名从 4 变成 8，不能直接断言原来的词掉了四位。我会先固定查询、国家、设备和搜索类型，再看哪些已有词真的后退，哪些只是本周首次获得展示。",
+          "source_label": "Google：平均排名",
+          "sections": [
+            [
+              "同一次搜索出现本站两条结果，取哪一条？",
+              "以普通网页结果、按资源汇总为例，假设本站在一次搜索里出现在第 3 和第 9 位，该次取最靠前的第 3 位，并不把两条相加除以二。切到具体网址后，观察对象已经改变，应另存一份页面报告。"
+            ],
+            [
+              "旧词位置不变，整体怎么会变差？",
+              "假设上周只有旧词，80 次展示都在第 4 位。本周这 80 次仍在第 4 位，另有新词 20 次展示在第 24 位。整体为（80×4＋20×24）÷100＝8。这里假设两组互不重叠，数字是教学示例，不是本站业绩。"
+            ],
+            [
+              "应该先导出哪两组数据？",
+              "选两个等长的完整周期，保持筛选条件一致，保存查询、展示和平均排名。把两期都能看到的查询单列一组，把仅本期可见的查询放在另一组。表里上周没出现的词，只能标为上周未见，不能自动写成之前从未排名。"
+            ],
+            [
+              "怎么决定是否改旧文章？",
+              "在两期共有词里选出展示较多且位置持续后移的词，再查对应页面是否更换、标题是否仍回答原问题。若旧词稳定，先看新词和现有段落的匹配情况，不要为拉低平均数字就删掉有价值的新入口。"
+            ],
+            [
+              "周报怎么写才方便复核？",
+              "同时保留整体平均排名、可比查询的变化和新增可见查询的展示量。附上报告日期与筛选条件。没有产生展示的搜索不会提供一个可直接拿来平均的排名，手动搜一次也不能替代整周记录。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hans/articles/new-search-console-small-data/",
+              "新站数据"
+            ],
+            [
+              "/zh-hans/articles/search-console-ctr-weighted-average/",
+              "点击率复算"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "手機平均排名變差，是否代表繁體站整體退步？",
+          "description": "分開裝置與查詢組合，從 Search Console 的曝光次數還原平均排名變化，避免誤判行動版成效。",
+          "lead": "手機流量占比一改變，整站平均排名也可能跟著變動。先分開看手機與電腦在同一查詢下的曝光與位置，再判斷問題出在行動版頁面，或只是兩種裝置的比重不同。",
+          "source_label": "Google：平均排名",
+          "sections": [
+            [
+              "排名數字怎麼讀？",
+              "數字愈小，表示位置愈靠前。以一般網頁搜尋、按資源彙整為例，同一次曝光中若同站結果在第 2 與第 7 位，該次取第 2 位。切到特定網址後，要按該頁的曝光來看。"
+            ],
+            [
+              "兩種裝置都沒退步，整體會變差嗎？",
+              "假設第一期電腦 80 次曝光都在第 3 位，手機 20 次在第 13 位，整體是 5。第二期改成電腦 40 次、手機 60 次，各自位置相同，整體變為 9。這是示範算例，並非本站搜尋紀錄。"
+            ],
+            [
+              "如何重做一份能比較的報表？",
+              "固定搜尋類型、地區、查詢與日期長度，在裝置分頁分別記錄曝光和平均排名，再回到頁面分頁查看手機實際出現的網址。若限定繁體站，另外記下使用的網址路徑條件，不要把所在地直接當作語言。"
+            ],
+            [
+              "何時才需要測行動版內容？",
+              "若相同查詢、相同網址在手機上的位置連續後移，而電腦相對穩定，就在較窄畫面檢查答案是否可讀、主要連結能否操作。找到具體差異才列入修改單，不能把排名變動直接歸因於版面。"
+            ],
+            [
+              "缺少曝光的格子如何處理？",
+              "沒有曝光時不填第 0 名，也不任意補成第 100 名。標示無資料，保留原始篩選與週期，下次再核對。這樣才能區分缺少觀察和確實後退。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hant/articles/new-search-console-small-data/",
+              "新站數據"
+            ],
+            [
+              "/zh-hant/articles/search-console-ctr-weighted-average/",
+              "點閱率計算"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Why does Search Console show position 3 when my page appears at 9?",
+          "description": "Separate property and page measurements, then check whether a change in query mix explains a weekly average.",
+          "lead": "A property can hold position 3 while one of its URLs appears at 9 in the same set of ordinary web results. The property measurement uses its highest result. A page report answers a narrower question about that URL.",
+          "source_label": "Google: average position",
+          "sections": [
+            [
+              "What does one impression contribute?",
+              "Suppose a guide appears at 3 and a glossary entry from the same property appears at 9. For that property impression the position is 3. If the glossary entry earns an impression at 9, its own page measurement can be 9. Averaging the two URLs to get 6 would answer neither question."
+            ],
+            [
+              "Why might the weekly number move even if the guide holds steady?",
+              "Imagine 90 property impressions at 3 and 10 separate impressions at 23. The average is (90 × 3 + 10 × 23) / 100 = 5. With 70 at 3 and 30 at 23, it becomes 9. The positions stayed fixed; the mix changed. These are invented observations."
+            ],
+            [
+              "How do I reproduce the comparison?",
+              "Save the unfiltered property view first. Select one complete period, Web search, one country, one device and one query. Inspect the Pages tab, then isolate the exact URL. Record which level each figure describes before comparing a second period."
+            ],
+            [
+              "Can a manual search settle the discrepancy?",
+              "One search gives a result for a particular time and context. Save it as a dated observation. It cannot reconstruct all the impressions behind the report. A query with no observed impressions has no position to enter as zero."
+            ],
+            [
+              "Which finding calls for an edit?",
+              "If the same query now leads to a different URL, compare the opening answers on both pages. If the intended URL is stable and only the topic mix changed, document that separately. This check identifies candidates for review; it does not establish why a ranking changed."
+            ]
+          ],
+          "related": [
+            [
+              "/en/articles/new-search-console-small-data/",
+              "Small samples"
+            ],
+            [
+              "/en/articles/search-console-ctr-weighted-average/",
+              "Recalculate CTR"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Durchschnittliche Position in der Search Console: Warum verzerrt ein Ländermix den Vergleich?",
+          "description": "Ein Rechenbeispiel für Deutschland und Österreich zeigt, wann eine getrennte Auswertung sinnvoll ist und welche Filter gleich bleiben müssen.",
+          "lead": "Eine gemeinsame deutschsprachige Seite kann in zwei Ländern unveränderte Positionen erreichen, während sich der Gesamtwert verschlechtert. Prüfen Sie zunächst, aus welchem Land die zusätzlichen Impressionen stammen.",
+          "source_label": "Google: Durchschnittsposition",
+          "sections": [
+            [
+              "Wie wird eine einzelne Beobachtung gezählt?",
+              "Stehen zwei Ergebnisse derselben Property bei einer gewöhnlichen Websuche auf Position 4 und 11, zählt bei der Auswertung nach Property die 4. Für eine einzelne URL ist deren eigene Position maßgeblich. Die Werte aus den beiden Ansichten lassen sich nicht einfach austauschen."
+            ],
+            [
+              "Was bewirkt ein anderer Ländermix?",
+              "Ein fiktiver Monat hat 150 Impressionen aus Deutschland auf Position 4 und 50 aus Österreich auf 12. Der Mittelwert beträgt 6. Im zweiten Monat entfallen je 100 Impressionen auf beide Länder. Der Wert steigt auf 8, obwohl sich in keinem Land die Position verändert hat."
+            ],
+            [
+              "Welche Einstellungen gehören ins Protokoll?",
+              "Vergleichen Sie gleich lange abgeschlossene Zeiträume mit demselben Suchtyp, Gerät und derselben Suchanfrage. Prüfen Sie die Länder getrennt und halten Sie Impressionen sowie Position fest. Wenn Sie eine bestimmte URL auswählen, wenden Sie diesen Filter auf beide Zeiträume an."
+            ],
+            [
+              "Wann lohnt sich eine eigene Seite pro Land?",
+              "Der Mittelwert allein liefert keinen Grund. Prüfen Sie zuerst, ob die sichtbaren Fragen unterschiedliche Informationen verlangen und ob Sie diese Unterschiede belegen können. Bleibt die Aufgabe gleich, dokumentieren Sie die veränderte Verteilung und prüfen Sie den nächsten Zeitraum."
+            ],
+            [
+              "Was mache ich mit fehlenden Werten?",
+              "Ohne Impression gibt es keine beobachtete Position. Vermerken Sie fehlende Daten statt einer Null. Eine einzelne manuelle Suche kann einen konkreten Treffer dokumentieren, aber keinen Monatsmittelwert widerlegen."
+            ]
+          ],
+          "related": [
+            [
+              "/de/articles/new-search-console-small-data/",
+              "Kleine Stichproben"
+            ],
+            [
+              "/de/articles/search-console-ctr-weighted-average/",
+              "CTR prüfen"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "Search Consoleの平均掲載順位が小数になるのはなぜ？",
+          "description": "少ない表示回数で順位が動く例を使い、サイトとページの違いや表示のない日の扱いを整理します。",
+          "lead": "平均掲載順位の2.5は、検索画面に2.5番目の枠があるという意味ではありません。表示されたときの掲載位置を平均した値なので、個々の検索結果では整数でも集計値には小数が出ます。",
+          "source_label": "Google：平均掲載順位",
+          "sections": [
+            [
+              "同じサイトから複数のページが出たときは？",
+              "通常のウェブ検索で自サイトの結果が2位と8位に表示されたとします。プロパティ単位では最上位の2位を使います。8位のページ自体を調べるときは、そのURLで絞り込み、ページの表示状況を確認します。"
+            ],
+            [
+              "少ない表示回数でどれくらい変わりますか？",
+              "仮に4回の掲載位置が2、2、3、3なら平均は2.5です。さらに1回だけ15位で表示されると、合計25を5で割って平均は5になります。元の4回が下がったわけではありません。これは説明用の数値です。"
+            ],
+            [
+              "表示のなかった日は何位と数えますか？",
+              "表示がなければ観測できた位置もありません。0位や100位を補うと集計の意味が変わります。日別に平均を計算し直すときは、同じ集計条件の下で各日の表示回数も確認します。"
+            ],
+            [
+              "自分で検索した順位と違うときは？",
+              "検索した日時、地域、端末、表示されたURLを残します。Search Console側では検索タイプ、国、端末、検索語をそろえ、対象ページを確認します。一度の検索と期間全体の値を直接比較しないようにします。"
+            ],
+            [
+              "次に見直すべきページは？",
+              "二つの期間で継続して表示された検索語を選び、同じURLの位置と表示回数を並べます。別のページに切り替わった場合は、両方の冒頭がどの質問に答えているかを先に確認します。"
+            ]
+          ],
+          "related": [
+            [
+              "/ja/articles/new-search-console-small-data/",
+              "少数データ"
+            ],
+            [
+              "/ja/articles/search-console-ctr-weighted-average/",
+              "CTRの計算"
+            ]
+          ]
+        },
+        "th": {
+          "title": "อันดับเฉลี่ยใน Search Console แย่ลงทั้งที่คำค้นเดิมยังอยู่ที่เดิมได้ไหม?",
+          "description": "ตัวอย่างการแยกคำค้นเดิมกับคำค้นที่เพิ่งเห็นในรายงาน เพื่อดูว่าอันดับเฉลี่ยเปลี่ยนเพราะอะไร",
+          "lead": "เป็นไปได้ หากเว็บไซต์เริ่มมีการแสดงผลจากคำค้นกลุ่มใหม่ในอันดับที่อยู่ไกลลงไป ค่าเฉลี่ยรวมอาจสูงขึ้นแม้คำค้นเดิมยังอยู่ตำแหน่งเดิม ควรดูจำนวนการแสดงผลของแต่ละกลุ่มควบคู่กัน",
+          "source_label": "Google: อันดับเฉลี่ย",
+          "sections": [
+            [
+              "ถ้าเว็บไซต์เดียวกันติดสองตำแหน่งจะนับอย่างไร?",
+              "สมมติว่าผลค้นหาเว็บทั่วไปครั้งหนึ่งมีลิงก์ของเว็บไซต์เดียวกันที่อันดับ 5 และ 12 เมื่อดูระดับพร็อพเพอร์ตี้จะใช้ตำแหน่งบนสุดคือ 5 ถ้าต้องการดูอันดับของหน้าที่สอง ให้เลือก URL นั้นแล้วตรวจการแสดงผลของหน้านั้นโดยเฉพาะ"
+            ],
+            [
+              "ลองคำนวณจากตัวอย่างได้อย่างไร?",
+              "สมมติว่าคำค้นเดิมมีการแสดงผล 60 ครั้งที่อันดับ 5 ต่อมามีคำค้นอีกกลุ่มแสดงผล 40 ครั้งที่อันดับ 20 ค่าเฉลี่ยรวมคือ (60 × 5 + 40 × 20) ÷ 100 เท่ากับ 11 ตัวเลขนี้ใช้สาธิตวิธีคิด ไม่ใช่ข้อมูลจริงของเว็บไซต์"
+            ],
+            [
+              "จะแยกคำค้นภาษาไทยกับชื่อรุ่นภาษาอังกฤษอย่างไร?",
+              "เก็บรายงานสองช่วงเวลาที่มีจำนวนวันเท่ากัน กำหนดประเทศ อุปกรณ์ และประเภทการค้นหาให้เหมือนกัน แล้วแยกคำถามภาษาไทย ชื่อรุ่น และคำผสมออกจากกัน อย่าใช้ประเทศเป็นตัวแทนของภาษา เพราะผู้ใช้ในไทยอาจค้นด้วยชื่อรุ่นภาษาอังกฤษ"
+            ],
+            [
+              "ถ้าสัปดาห์ก่อนหาแถวเดิมไม่เจอล่ะ?",
+              "ให้ระบุว่าไม่พบในตารางรอบก่อน หลีกเลี่ยงการเติมอันดับศูนย์หรือสรุปว่าไม่เคยแสดงผล คำค้นที่เห็นในทั้งสองช่วงเหมาะสำหรับเปรียบเทียบตำแหน่งมากกว่า"
+            ],
+            [
+              "ควรแก้บทความเมื่อใด?",
+              "เลือกคำค้นที่เห็นต่อเนื่องแล้วเปิดรายงานหน้าเว็บ ตรวจว่า URL ที่แสดงยังเป็นหน้าเดิมหรือไม่ หากเปลี่ยนหน้า ให้เปรียบเทียบคำตอบในย่อหน้าแรกก่อนตัดสินใจแก้เนื้อหา ค่าเฉลี่ยรวมเพียงค่าเดียวระบุสาเหตุไม่ได้"
+            ]
+          ],
+          "related": [
+            [
+              "/th/articles/new-search-console-small-data/",
+              "ข้อมูลน้อย"
+            ],
+            [
+              "/th/articles/search-console-ctr-weighted-average/",
+              "ตรวจค่า CTR"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "A posição média piorou no Google, mas as impressões cresceram. O que conferir?",
+          "description": "Um exemplo com buscas de marca e perguntas genéricas mostra como separar mudança de posição de mudança no perfil das pesquisas.",
+          "lead": "Uma posição média maior pode acompanhar o crescimento das impressões quando o site começa a aparecer em perguntas mais amplas. Antes de alterar uma página, compare as mesmas consultas em dois períodos e confira a participação de cada grupo.",
+          "source_label": "Google: posição média",
+          "sections": [
+            [
+              "Como contar duas páginas do mesmo site?",
+              "Em uma busca comum na Web, suponha que dois resultados da propriedade apareçam nas posições 2 e 10. Na visão por propriedade, vale a melhor posição, 2. Para estudar a URL que apareceu em 10, abra a visão da página e confira suas próprias impressões."
+            ],
+            [
+              "O que muda quando entram perguntas sem marca?",
+              "Imagine 100 impressões de marca na posição 2. No período seguinte elas continuam iguais e entram outras 100 impressões na posição 18. A média passa para 10, pois (100 × 2 + 100 × 18) ÷ 200 = 10. São valores fictícios, sem atribuição ao site."
+            ],
+            [
+              "Como conferir a hipótese no relatório?",
+              "Fixe país, dispositivo, tipo de pesquisa e períodos completos de igual duração. Salve o total antes de filtrar. Separe as consultas visíveis de marca e as perguntas genéricas, mantendo a mesma regra nos dois períodos. Não atribua a diferença entre as linhas e o total a uma das categorias."
+            ],
+            [
+              "Quando investigar uma troca de página?",
+              "Selecione uma consulta recorrente e compare as URLs na aba Páginas. Se o Google passou a mostrar uma página geral no lugar de um guia específico, leia as respostas iniciais de ambas. Essa mudança indica onde investigar, sem comprovar a causa."
+            ],
+            [
+              "O que levar para a reunião editorial?",
+              "Mostre posição e impressões de cada grupo, junto da URL e dos filtros. Marque os períodos sem impressões como sem observação. Se as consultas antigas ficaram estáveis, avalie se as novas dúvidas merecem uma explicação própria antes de reescrever o conteúdo existente."
+            ]
+          ],
+          "related": [
+            [
+              "/pt-br/articles/new-search-console-small-data/",
+              "Amostras pequenas"
+            ],
+            [
+              "/pt-br/articles/search-console-ctr-weighted-average/",
+              "Conferir CTR"
+            ]
+          ]
+        }
+      }
+    }
+  }
+}
