@@ -1,0 +1,548 @@
+{
+  "date": "2026-12-17",
+  "articles": {
+    "outbound-links-nofollow-sponsored-ugc": {
+      "source": "https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links",
+      "locales": {
+        "zh-hans": {
+          "title": "给外部资料加 nofollow 吗？我查了 252 篇文章的出站链接",
+          "description": "从 1688EX 的 266 处站外链接区分编辑引用、付费推广与读者留言，说明 rel 属性能证明什么。",
+          "lead": "编辑为了让读者核查资料而主动引用的普通链接，通常无需统一加 nofollow。决定标记前，我先问是谁选了这个网址、是否存在付费安排，以及链接出现在正文还是用户提交区。",
+          "source_label": "Google：出站链接",
+          "sections": [
+            [
+              "这次具体检查了什么？",
+              "我取 1688EX 在 2026 年 12 月 16 日发布的版本，检查七种语言各 36 篇文章。只统计正文 article 元素中的站外链接，记录来源页、可见文字、目标地址与 rel。252 篇共 266 处，按目标网址字符串去重后是 33 个。"
+            ],
+            [
+              "为什么有 266 处引用，却不能说获得了 266 条外链？",
+              "方向不同。这里从本站出发，210 处指向 Google 开发者文档，42 处指向 Google 帮助，14 处指向 GitHub。要核对谁引用了本站，需要另查对方页面与指向本站的链接。重复引用同一份说明也不会变成多个独立来源。"
+            ],
+            [
+              "看到 noopener noreferrer，能当成 nofollow 吗？",
+              "不能。252 处使用了这组属性，另有 14 处 GitHub 链接没有 rel 值。前两项涉及浏览器打开页面及来源信息的处理，不说明链接有没有付费。看到空值也不能直接认定漏标，应回到发布约定核对。"
+            ],
+            [
+              "如果资料页以后收取推广费呢？",
+              "假设同一工具的文档原先由编辑自行引用，后来另增一个付费推广位。对推广位优先标 sponsored；评论或论坛里由用户提交的链接可标 ugc。若两种情况都成立，可以同时使用两个值。普通引用则按它自身的关系判断。"
+            ],
+            [
+              "上线前怎样抽查最省事？",
+              "挑一条正文引用、一条付费入口和一条留言链接，分别对照编辑记录与最终 HTML。没有相应栏目就写不适用。这次核查只测了正文输出，不能从属性反推出交易关系、Google 如何处理每条链接或排名变化。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hans/articles/search-console-links-report-backlink-audit/",
+              "外链报告"
+            ],
+            [
+              "/zh-hans/articles/internal-link-anchor-text-audit/",
+              "内链文字"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "合作文章與讀者留言放同一個網址，rel 要一樣嗎？",
+          "description": "以七語站 266 個連結位置示範，按刊登關係判斷 sponsored、ugc 與一般引用。",
+          "lead": "同一個網址可以在不同位置扮演不同角色。編輯查資料時主動引用、廠商付費刊登，以及讀者在留言區補充，三者應逐一判斷，不能只按目標網域統一設定。",
+          "source_label": "Google：外部連結",
+          "sections": [
+            [
+              "為什麼要按位置保留紀錄？",
+              "我檢查 1688EX 在 2026 年 12 月 16 日的版本，從七種語言各 36 篇文章取出正文的站外連結。共 266 個位置，目標網址去重後只剩 33 個。若一開始只保留網址，就會丟掉語言、段落和刊登脈絡。"
+            ],
+            [
+              "什麼情況優先使用 sponsored？",
+              "假設一篇合作報導含有廠商付費安排的導購連結，我會在該連結標記 sponsored。Google 也接受以 nofollow 標示付費連結，但偏好前者。文章末尾由編輯自行挑選的中立參考文件，應另行判斷。"
+            ],
+            [
+              "留言中的連結如何處理？",
+              "Google 建議以 ugc 說明留言或討論區等使用者提供的連結。若某則投稿同時涉及付費推廣，可同時使用 ugc 和 sponsored。這是判斷範例，並非本次樣本發現付費留言。"
+            ],
+            [
+              "模板已經輸出 noreferrer，還需要判斷嗎？",
+              "需要。樣本中 252 處有 noopener noreferrer，14 處 GitHub 連結沒有 rel 值。這些瀏覽器設定不會代替贊助關係標記。沒有 rel 也可能是正常的編輯引用，不能光看欄位判定違規。"
+            ],
+            [
+              "怎麼交給維護人員複查？",
+              "保留來源頁、可見文字、目標、提交者、付費依據和實際輸出六欄。同一目標若出現在兩個不同欄位，分兩列查。此次只涵蓋文章正文，未量測站外反向連結或搜尋成效。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hant/articles/search-console-links-report-backlink-audit/",
+              "反向連結報表"
+            ],
+            [
+              "/zh-hant/articles/internal-link-anchor-text-audit/",
+              "內鏈文字"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Does noreferrer count as nofollow? An audit of 266 outbound links",
+          "description": "What an HTML export reveals about source links, and what you still need to know before marking a placement as sponsored or user-generated.",
+          "lead": "No. A link can suppress referrer information without telling Google it is sponsored, user-generated or marked nofollow. I check the browser settings and the editorial relationship separately.",
+          "source_label": "Google: outbound links",
+          "sections": [
+            [
+              "What was in the export?",
+              "I took the December 16, 2026 build of 1688EX and inspected external anchors inside the article body of 36 posts per language across seven languages. That gave me 252 articles, 266 link occurrences and 33 distinct destination URL strings. I excluded navigation and footers."
+            ],
+            [
+              "Which result was easiest to misread?",
+              "I found 252 links with noopener noreferrer and 14 GitHub links without a rel value. Neither group carried nofollow. The first pair of tokens concerns browser behavior. The absence of a relationship label on an ordinary editorial citation is not by itself an error."
+            ],
+            [
+              "Would I label every link to the same vendor alike?",
+              "Consider an independently selected manual and a paid call to action pointing to the same domain. The manual may be a normal citation. Google prefers sponsored on the paid placement. A rule keyed only to the hostname would discard the very distinction that matters."
+            ],
+            [
+              "Where does ugc fit?",
+              "Google recommends ugc for links submitted through comments or forums. A paid user submission can warrant both ugc and sponsored. Where those categories do not apply and you do not want Google to associate your site with a target, consider nofollow. These are examples, not findings of paid placements in the sample."
+            ],
+            [
+              "What would make this a useful release check?",
+              "Keep the source page, anchor text and occurrence alongside the destination. Ask the editor who selected each sample and whether compensation affected inclusion. Compare that answer with the delivered HTML. An outbound inventory cannot prove an incoming backlink, a contractual relationship or a ranking change."
+            ]
+          ],
+          "related": [
+            [
+              "/en/articles/search-console-links-report-backlink-audit/",
+              "Backlink report"
+            ],
+            [
+              "/en/articles/internal-link-anchor-text-audit/",
+              "Internal link text"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Müssen externe Quellen in einem Fachartikel immer nofollow tragen?",
+          "description": "Eine Auswertung von 252 Beiträgen zeigt, warum sich redaktionelle Belege und bezahlte Platzierungen nicht allein am Ziel erkennen lassen.",
+          "lead": "Für einen frei ausgewählten Beleg ist in der Regel keine besondere Kennzeichnung für Google nötig. Bei einer bezahlten Platzierung empfiehlt Google sponsored. Entscheidend ist, wie der konkrete Link in den Beitrag gelangt ist.",
+          "source_label": "Google: ausgehende Links",
+          "sections": [
+            [
+              "Welche Links habe ich gezählt?",
+              "In der Fassung von 1688EX vom 16. Dezember 2026 habe ich je 36 Artikel aus sieben Sprachverzeichnissen geprüft. Im eigentlichen Artikeltext fand ich 266 externe Verweise auf 33 unterschiedliche Zieladressen. Menüs und Fußzeilen blieben außen vor."
+            ],
+            [
+              "Warum ist die Zahl der Verweise größer als die Zahl der Ziele?",
+              "Mehrere Sprachfassungen zitieren dieselbe Dokumentation. 210 Verweise führten zu developers.google.com, 42 zu support.google.com und 14 zu GitHub. Wer nur Zieladressen speichert, kann später nicht mehr nachvollziehen, in welchem Beitrag eine konkrete Platzierung stand."
+            ],
+            [
+              "Bedeutet ein vorhandenes rel bereits nofollow?",
+              "Nein. Bei 252 Verweisen stand noopener noreferrer, bei den übrigen 14 fehlte ein rel-Wert. Die beiden Begriffe steuern Browserfunktionen. Ob ein Link bezahlt wurde, lässt sich aus diesem Befund nicht ableiten."
+            ],
+            [
+              "Wie behandle ich einen Gastbeitrag?",
+              "Prüfen Sie die Vereinbarung für jeden Verweis. Ein bezahlter Link erhält vorzugsweise sponsored. Für Links aus Nutzerkommentaren empfiehlt Google ugc. Treffen beide Sachverhalte zu, können beide Werte zusammen stehen. Die Bezeichnung „Gastbeitrag“ allein beantwortet die Frage nicht."
+            ],
+            [
+              "Was sollte die Redaktion vor der Freigabe sehen?",
+              "Legen Sie Quellseite, Linktext, Ziel, Auswahlgrund und ausgegebenen rel-Wert nebeneinander. Bei unklarem Auftrag fragen Sie die zuständige Redaktion. Die Stichprobe erfasst ausgehende Verweise und sagt nichts über eingehende Empfehlungen oder Suchpositionen aus."
+            ]
+          ],
+          "related": [
+            [
+              "/de/articles/search-console-links-report-backlink-audit/",
+              "Backlink-Bericht"
+            ],
+            [
+              "/de/articles/internal-link-anchor-text-audit/",
+              "Interne Linktexte"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "記事の参考リンクにnofollowは必要？広告枠と引用を分ける確認方法",
+          "description": "7言語252記事の外部リンクを調べ、同じURLでも掲載理由ごとに記録する方法を紹介します。",
+          "lead": "編集者が根拠を示すために選んだ通常の参考リンクには、一律にnofollowを付ける必要はありません。広告料を受けて掲載したリンクか、読者が投稿したリンクかを掲載箇所ごとに確認します。",
+          "source_label": "Google：外部リンク",
+          "sections": [
+            [
+              "何を集計しましたか？",
+              "2026年12月16日版の1688EXで各言語36記事、合計252記事を調べました。本文のarticle要素から外部へのリンクを抽出すると266件あり、同一のURL文字列をまとめると33件でした。メニューは対象外です。"
+            ],
+            [
+              "14件のGitHubリンクはなぜ別に確認しましたか？",
+              "各言語で二つのリポジトリを紹介するリンクにはrelの値がありませんでした。残り252件にはnoopener noreferrerがありました。この違いから分かるのは出力形式です。リンク先との契約関係までは分かりません。"
+            ],
+            [
+              "広告と資料が同じサイトを指す場合は？",
+              "例えば、製品の操作資料を編集者が引用し、別の位置に有料の申込ボタンを載せる場合です。有料のリンクにはsponsoredが推奨されます。資料へのリンクは独立した引用かどうかを確認します。"
+            ],
+            [
+              "読者がコメントに貼ったURLは？",
+              "Googleはコメントやフォーラムへの投稿に含まれるリンクにugcを推奨しています。有料掲載にも該当すれば複数の値を記述できます。ブラウザ向けのnoreferrerはこれらの代用にはなりません。"
+            ],
+            [
+              "次にどこを点検しますか？",
+              "リンク元、表示文字、リンク先、選定者、掲載理由、実際のrelを一行に並べます。同じURLでも場所が違えば別の行に残します。今回の件数は自サイトから外部への参照であり、獲得した被リンク数ではありません。"
+            ]
+          ],
+          "related": [
+            [
+              "/ja/articles/search-console-links-report-backlink-audit/",
+              "外部リンクレポート"
+            ],
+            [
+              "/ja/articles/internal-link-anchor-text-audit/",
+              "内部リンクの文言"
+            ]
+          ]
+        },
+        "th": {
+          "title": "ลิงก์อ้างอิงต้องใส่ nofollow ทุกครั้งไหม? ตัวอย่างจาก 252 บทความ",
+          "description": "วิธีแยกลิงก์ที่ผู้เขียนเลือกเอง ลิงก์โฆษณา และลิงก์ในความคิดเห็น โดยตรวจตำแหน่งที่เผยแพร่จริง",
+          "lead": "ลิงก์ที่ผู้เขียนเลือกเพื่อให้ผู้อ่านตรวจสอบเอกสารต้นฉบับทั่วไปไม่จำเป็นต้องใส่ nofollow ทุกครั้ง ควรตรวจว่าใครเป็นผู้เลือกและมีค่าตอบแทนสำหรับการลงลิงก์นั้นหรือไม่",
+          "source_label": "Google: ลิงก์ขาออก",
+          "sections": [
+            [
+              "ตรวจลิงก์ส่วนใดของเว็บ?",
+              "ผมใช้ 1688EX รุ่นวันที่ 16 ธันวาคม 2026 ตรวจเฉพาะลิงก์ออกในเนื้อหาบทความ 7 ภาษา ภาษาละ 36 บทความ รวม 252 บทความ พบลิงก์ 266 ตำแหน่ง เมื่อตัด URL ที่ซ้ำกันออกเหลือ 33 ที่อยู่ ไม่รวมเมนูและส่วนท้ายหน้า"
+            ],
+            [
+              "ทำไมลิงก์ 266 ตำแหน่งจึงไม่ใช่แบ็กลิงก์ที่ได้มา?",
+              "ลิงก์ทั้งหมดเริ่มจากบทความของเรา โดย 210 ตำแหน่งไปยังเอกสารนักพัฒนาของ Google อีก 42 ตำแหน่งไปยังศูนย์ช่วยเหลือ และ 14 ตำแหน่งไปยัง GitHub ถ้าต้องการนับลิงก์ที่เว็บไซต์อื่นส่งมา ต้องตรวจในทิศทางตรงกันข้าม"
+            ],
+            [
+              "ถ้ามีคำว่า noreferrer อยู่แล้วถือว่าเป็น nofollow ไหม?",
+              "ไม่ได้หมายความเช่นนั้น ในตัวอย่างมี 252 ตำแหน่งที่ใช้ noopener noreferrer และอีก 14 ตำแหน่งไม่มีค่า rel คำที่เกี่ยวกับวิธีเปิดหน้าและการส่งข้อมูลอ้างอิงของเบราว์เซอร์ไม่ได้บอกว่ามีการจ่ายเงินเพื่อลงลิงก์หรือไม่"
+            ],
+            [
+              "กรณีใดควรใช้ sponsored หรือ ugc?",
+              "Google แนะนำ sponsored สำหรับลิงก์ที่มีการจ่ายเงินเพื่อลงโฆษณา และแนะนำ ugc สำหรับลิงก์ที่ผู้ใช้โพสต์ในความคิดเห็นหรือกระดานสนทนา หากเข้าเงื่อนไขทั้งสองข้อสามารถใช้สองค่าร่วมกันได้ นี่เป็นตัวอย่างการตัดสินใจ ไม่ใช่ข้อสรุปว่าตัวอย่างที่ตรวจมีโฆษณา"
+            ],
+            [
+              "ทีมงานควรเริ่มตรวจจากตรงไหน?",
+              "เลือกหนึ่ง URL ที่ปรากฏหลายหน้า แล้วบันทึกข้อความที่กดได้ ผู้เลือก เหตุผลในการลง และค่า rel ของแต่ละตำแหน่ง เปรียบเทียบกับข้อตกลงก่อนแก้แม่แบบ เพราะการดูโค้ดอย่างเดียวไม่ยืนยันความสัมพันธ์ทางการค้า"
+            ]
+          ],
+          "related": [
+            [
+              "/th/articles/search-console-links-report-backlink-audit/",
+              "รายงานลิงก์"
+            ],
+            [
+              "/th/articles/internal-link-anchor-text-audit/",
+              "ข้อความลิงก์ภายใน"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Link de afiliado e fonte editorial devem receber o mesmo atributo rel?",
+          "description": "Veja como verificar a origem de cada indicação a partir de 266 links externos encontrados no corpo de artigos do 1688EX.",
+          "lead": "Uma referência escolhida pela redação e uma indicação remunerada podem apontar para o mesmo site. Antes de definir o atributo rel, verifico se houve pagamento ou comissão pela inclusão daquele link específico.",
+          "source_label": "Google: links externos",
+          "sections": [
+            [
+              "Qual foi o recorte da análise?",
+              "Na versão de 16 de dezembro de 2026, examinei 36 artigos por idioma em sete idiomas. Registrei apenas links externos no corpo dos 252 artigos. As 266 ocorrências apontavam para 33 URLs distintas. Uma fonte repetida em vários textos continua sendo o mesmo destino."
+            ],
+            [
+              "Que diferença apareceu no HTML?",
+              "Encontrei 252 ocorrências com noopener noreferrer e 14 referências ao GitHub sem valor de rel. Os dois termos tratam do comportamento do navegador. Nenhum deles substitui a identificação de um vínculo pago, e a ausência de rel não comprova uma irregularidade."
+            ],
+            [
+              "Como trataria um botão com comissão?",
+              "Se o editor recebe comissão pela indicação, o Google recomenda sponsored no link remunerado. Um link para documentação escolhido de forma independente pode continuar como referência comum. O exemplo do botão é hipotético; a contagem não identificou contratos."
+            ],
+            [
+              "E os links deixados pelos leitores?",
+              "Para links em comentários ou fóruns, o Google recomenda ugc. Uma publicação de usuário também remunerada pode reunir os dois valores. Reserve nofollow para situações em que os demais valores não descrevem a relação e você não quer associar seu site ao destino."
+            ],
+            [
+              "O que vale guardar para a próxima revisão?",
+              "Mantenha uma linha por ocorrência com URL de origem, texto, destino, responsável pela escolha, motivo e rel publicado. Verifique o primeiro botão comercial separadamente do rodapé. Este levantamento não mede backlinks recebidos ou ganhos de posição."
+            ]
+          ],
+          "related": [
+            [
+              "/pt-br/articles/search-console-links-report-backlink-audit/",
+              "Relatório de backlinks"
+            ],
+            [
+              "/pt-br/articles/internal-link-anchor-text-audit/",
+              "Texto de links internos"
+            ]
+          ]
+        }
+      }
+    },
+    "search-console-regex-language-folders": {
+      "source": "https://support.google.com/webmasters/answer/17011165?hl=en",
+      "locales": {
+        "zh-hans": {
+          "title": "Search Console 怎么只看简体中文文章？用 364 个网址测试正则筛选",
+          "description": "用完整网址和路径对照，排查 Search Console 页面过滤器返回零行或混入其他语言的原因。",
+          "lead": "只看简体文章时，在搜索效果报告中添加“网页”筛选，选择自定义正则表达式，按简体目录和文章目录一起匹配。先从网页表复制一个完整网址，确认开头究竟是协议还是路径。",
+          "source_label": "Google：正则筛选",
+          "sections": [
+            [
+              "为什么输入 ^/zh-hans/ 可能一条也没有？",
+              "符号 ^ 指向整个字符串开头。本站的完整网址以 https:// 开始，所以把路径放在 ^ 后面会错过这些网址。单一域名下可先试 /zh-hans/articles/，再用 ^https://www[.]1688ex[.]com/zh-hans/articles/ 限定到本站这个主机。方括号里的点表示字面句点。"
+            ],
+            [
+              "在本站实际能分出多少页？",
+              "我取 2026 年 12 月 16 日的 1688EX 站点地图，在本地用上述完整前缀核对 364 个网址。简体文章命中 36 个；只匹配 /articles/ 会命中七种语言共 252 个。这里统计的是网址字符串，不是 Search Console 的展示或收录数。"
+            ],
+            [
+              "想同时看简体和繁体，怎样避免混进英文？",
+              "本站可用 /zh-(hans|hant)/articles/，括号内任选一个语言后缀。样本中简繁各 36 个，共 72 个。上线前先选简体文章、繁体文章、英文文章、简体服务页各一个，检查前两个命中、后两个排除。"
+            ],
+            [
+              "为什么正则在本地通过，报告仍可能为空？",
+              "Google 的正则筛选使用 RE2，默认可匹配文本的一部分，默认不区分大小写。本地只验证网址规则。请在报告里核对资源、日期、搜索类型及其他条件，并先确认有可见的目标网页行。不要把零行直接解释成网页没有收录。"
+            ],
+            [
+              "下一次周报该保存什么？",
+              "保留筛选维度、原始表达式、一个命中和一个排除样本、日期与设备。固定这些条件后再比较展示和点击。若改成“查询”维度，同一串表达式查的是用户输入文字，已经不是网址筛选。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hans/articles/search-console-missing-query-clicks/",
+              "查询表的差额"
+            ],
+            [
+              "/zh-hans/articles/search-console-average-position-explained/",
+              "平均排名"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "Search Console 如何分開繁體與簡體目錄？先用四個網址驗證",
+          "description": "用繁體文章、簡體文章、英文文章與服務頁測試頁面規則，避免把語言版本當作訪客地區。",
+          "lead": "要看繁體版文章，先在「網頁」維度篩選 /zh-hant/articles/。若要知道台灣使用者看了哪些頁面，再加入國家或地區條件。兩個篩選回答的是不同問題。",
+          "source_label": "Google：規則運算式",
+          "sections": [
+            [
+              "怎麼挑四個測試網址？",
+              "從同一站取一篇繁體文章、對應簡體版、一篇英文文章及繁體服務頁。第一輪只要繁體文章命中。若服務頁也入選，表示規則只寫了語言，還沒有指定文章目錄。"
+            ],
+            [
+              "簡繁一起統計怎麼寫？",
+              "選擇自訂規則運算式，輸入 /zh-(hans|hant)/articles/。括號將兩個選項限制在同一段路徑。Google 使用 RE2，預設可比對部分文字，因此用這個短式前，先確認報表裡沒有其他主機重複使用相同路徑。"
+            ],
+            [
+              "在本站的測試結果如何？",
+              "我用 2026 年 12 月 16 日版 1688EX 的 364 個站點地圖網址做本機比對。限制主機後，繁體文章 36 個，簡繁合計 72 個，其餘 292 個不符合合併條件。這是路徑測試，並未讀取搜尋曝光。"
+            ],
+            [
+              "為何把 ^ 加到路徑前反而找不到？",
+              "完整網址從 https:// 開始，^ 代表字串開頭。若報表中的網址包含協定，可用 ^https://www[.]1688ex[.]com/zh-hant/articles/。若只想找中間那段路徑，拿掉開頭符號，再抽查不該入選的網址。"
+            ],
+            [
+              "交給同事時要附上什麼？",
+              "附上四個網址的預期結果、實際規則、資源與期間。若資料列很少，先移除地區和裝置條件，再逐一加回。繁體內容的曝光與特定地區的流量要分欄呈現，缺少資料也不代表未收錄。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hant/articles/search-console-missing-query-clicks/",
+              "查詢落差"
+            ],
+            [
+              "/zh-hant/articles/search-console-average-position-explained/",
+              "平均排名"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Why does my Search Console page regex match zero URLs?",
+          "description": "Debug a path-only pattern against full URLs, then isolate English articles with a tested positive and negative example.",
+          "lead": "A leading caret anchors the start of the whole value. If the Pages table contains complete URLs, a rule beginning with ^/en/ expects the first character to be a slash and misses the protocol. Copy one actual page value before changing the rule.",
+          "source_label": "Google: regex filters",
+          "sections": [
+            [
+              "How did I reproduce a zero match?",
+              "I tested the 364 URL strings in the December 16, 2026 sitemap of 1688EX locally. The pattern ^/en/articles/ returned zero. Searching for /articles/ without the language matched 252 across seven languages. Neither count came from a Search Console performance export."
+            ],
+            [
+              "Which expression narrows the result to English articles?",
+              "In the Search results report choose a Page filter, Custom (regex), then Matches regex. For this site I used ^https://www[.]1688ex[.]com/en/articles/ to match the exact host and prefix. It selected 36 URLs in that snapshot. The bracketed dots are literal periods."
+            ],
+            [
+              "How do I exclude nested folders?",
+              "Try ^https://www[.]1688ex[.]com/en/articles/[^/]+/$ for one nonempty segment followed by a slash at the end. It also matched 36 here. A nested path or a URL with a query string after the slash would fail the stricter test. Choose that behavior deliberately."
+            ],
+            [
+              "What should be in a small test set?",
+              "Include one article, its translated counterpart, an English service page and a hypothetical nested article. Predict each result before running the pattern. Google uses RE2 and partial matches by default, so a substring that works for one host may admit another."
+            ],
+            [
+              "What if the report still has no rows?",
+              "Check the property, date range and search type. Remove other filters and look for the intended URL in Pages before applying the expression again. A sitemap match tests scope; it cannot tell you whether that URL earned an impression or was indexed."
+            ]
+          ],
+          "related": [
+            [
+              "/en/articles/search-console-missing-query-clicks/",
+              "Missing clicks"
+            ],
+            [
+              "/en/articles/search-console-average-position-explained/",
+              "Average position"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Search Console: Wie filtere ich deutsche und englische Artikel mit einer Regex?",
+          "description": "Zwei Sprachordner in einer Ansicht zusammenfassen und mit Gegenbeispielen prüfen, ob auch Serviceseiten erfasst werden.",
+          "lead": "Für einen gemeinsamen Bericht zu deutschen und englischen Artikeln sollte die Alternative nur den Sprachordner betreffen. Der gemeinsame Teil des Pfads bleibt außerhalb der Klammer. Dafür wähle ich in der Search Console den Seitenfilter und eine benutzerdefinierte Regex.",
+          "source_label": "Google: reguläre Ausdrücke",
+          "sections": [
+            [
+              "Welche Regel habe ich getestet?",
+              "Für die Hauptdomain von 1688EX lautet die Regel „^https://www[.]1688ex[.]com/(de|en)/articles/“. Der Ausdruck in Klammern erlaubt de oder en. Die Punkte in eckigen Klammern stehen für echte Punkte im Hostnamen."
+            ],
+            [
+              "Warum ist die Klammer wichtig?",
+              "Bei /de/|/en/articles/ reicht bereits /de/ für den ersten Zweig. Damit würde auch eine deutsche Leistungsseite erfasst. Bei /(de|en)/articles/ benötigen beide Sprachvarianten den Artikelordner. Prüfen Sie die Regel mit einer deutschen Leistungsseite als Gegenbeispiel."
+            ],
+            [
+              "Wie viele Ziele blieben im Test übrig?",
+              "Ich habe die 364 Adressen der Sitemap vom 16. Dezember 2026 lokal geprüft. Die vollständige Regel traf 36 deutsche und 36 englische Artikel, insgesamt 72. Die übrigen 292 Adressen lagen außerhalb der Auswahl. Diese Zahlen betreffen URL-Strings und keine Suchimpressionen."
+            ],
+            [
+              "Ist das zugleich ein Bericht für Deutschland und Großbritannien?",
+              "Nein. Die Auswahl grenzt Zielseiten ein. Das Land der Suchenden ist eine eigene Dimension. Wer die deutsche Version in Österreich untersuchen möchte, wählt zuerst die deutschen Seiten und ergänzt anschließend Österreich als Länderfilter."
+            ],
+            [
+              "Wie bleibt der Vergleich wiederholbar?",
+              "Speichern Sie die Regel mit einem Treffer und einem ausgeschlossenen Beispiel. Google verwendet RE2 und standardmäßig Teiltreffer. Vergleichen Sie gleiche Zeiträume und Suchtypen. Wenn keine Zeilen erscheinen, kontrollieren Sie die vollständigen Seitenadressen und entfernen Sie weitere Filter einzeln."
+            ]
+          ],
+          "related": [
+            [
+              "/de/articles/search-console-missing-query-clicks/",
+              "Fehlende Klicks"
+            ],
+            [
+              "/de/articles/search-console-average-position-explained/",
+              "Durchschnittsposition"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "Search Consoleで日本語記事だけを抽出する正規表現は？",
+          "description": "日本語の全ページと記事だけの件数を比べ、サービスページを除外する条件を確認しました。",
+          "lead": "日本語版の配下に記事とサービス案内がある場合、/ja/だけでは両方が入ります。記事の分析では「ページ」の条件で/ja/articles/まで指定し、対象外のページが混ざっていないかを確認します。",
+          "source_label": "Google：正規表現",
+          "sections": [
+            [
+              "実際のURLでは何件違いましたか？",
+              "2026年12月16日版の1688EXのサイトマップから364件のURLを取り出し、手元で照合しました。同じホストの日本語ディレクトリ全体は52件、記事に絞ると36件でした。除外された16件を検索流入の減少と解釈してはいけません。"
+            ],
+            [
+              "どの画面に入力しますか？",
+              "検索パフォーマンスで「ページ」を選び、カスタムの正規表現で一致する条件を追加します。今回使った完全な接頭辞は「^https://www[.]1688ex[.]com/ja/articles/」です。角括弧の中の点はドメインの区切りを表します。"
+            ],
+            [
+              "なぜ先頭を ^/ja/ にすると失敗しますか？",
+              "先頭記号は文字列の開始位置を指定します。ページの値がhttps://から始まる完全なURLなら、最初の文字はスラッシュではありません。実際の行を一つコピーし、想定する先頭と比べてください。"
+            ],
+            [
+              "公開前にどんな例で確認しますか？",
+              "日本語記事、日本語のサービス案内、同じ記事の英語版を用意し、日本語記事だけが残るかを見ます。Googleの正規表現はRE2を使い、既定では部分一致です。複数のホストを扱う場合はホスト名も確認します。"
+            ],
+            [
+              "レポートに数字が出ない場合は？",
+              "他の条件をいったん外し、対象期間と検索タイプを確認します。日本語ページへの流入と日本からの検索は別の集計です。今回の検証で確認できたのはURLの範囲で、インデックス登録や表示回数ではありません。"
+            ]
+          ],
+          "related": [
+            [
+              "/ja/articles/search-console-missing-query-clicks/",
+              "クエリの差分"
+            ],
+            [
+              "/ja/articles/search-console-average-position-explained/",
+              "平均掲載順位"
+            ]
+          ]
+        },
+        "th": {
+          "title": "กรองเฉพาะบทความภาษาไทยใน Search Console ทำไมใส่เครื่องหมาย $ แล้วไม่พบหน้า?",
+          "description": "ทดสอบเงื่อนไขต้นและท้าย URL กับแผนผังเว็บไซต์จริง เพื่อแยกหน้าบทความภาษาไทยออกจากหน้ารวมและภาษาอื่น",
+          "lead": "เครื่องหมาย $ บังคับให้ข้อความจบตรงตำแหน่งนั้น ถ้าใส่หลัง /th/articles/ ทันที เงื่อนไขจะไม่รับหน้าที่ยังมีชื่อบทความต่อท้าย ควรดู URL ของหน้าที่ต้องการก่อนเลือกจุดสิ้นสุด",
+          "source_label": "Google: นิพจน์ทั่วไป",
+          "sections": [
+            [
+              "ทดสอบกับข้อมูลชุดใด?",
+              "ผมนำ URL ทั้ง 364 รายการจากแผนผังเว็บไซต์ 1688EX รุ่นวันที่ 16 ธันวาคม 2026 มาตรวจในเครื่อง เมื่อกำหนดให้จบที่ /th/articles/ บนโฮสต์หลัก ไม่พบ URL ที่ตรงเงื่อนไข แต่เมื่ออนุญาตให้มีชื่อบทความต่อท้าย พบ 36 รายการ ตัวเลขนี้ไม่ใช่จำนวนการแสดงผลใน Google"
+            ],
+            [
+              "ควรใส่เงื่อนไขตรงไหน?",
+              "ในรายงานผลการค้นหา เลือกตัวกรองหน้าเว็บและกำหนดนิพจน์ทั่วไปที่ตรงกัน ตัวอย่างสำหรับเว็บไซต์นี้คือ ^https://www[.]1688ex[.]com/th/articles/ เครื่องหมาย ^ ระบุจุดเริ่มของ URL ส่วน [.] หมายถึงจุดจริงในชื่อโฮสต์"
+            ],
+            [
+              "จะตรวจว่าเลือกถูกหน้าได้อย่างไร?",
+              "เตรียมบทความภาษาไทยหนึ่งหน้า หน้าบริการภาษาไทยหนึ่งหน้า และบทความภาษาอังกฤษเรื่องเดียวกันอีกหนึ่งหน้า ผลที่ต้องการคือเหลือเฉพาะบทความภาษาไทย หากยังเจอหน้าบริการ ให้ตรวจว่าเงื่อนไขมีส่วน articles ครบหรือไม่"
+            ],
+            [
+              "เลือกประเทศไทยแทนภาษาไทยได้ไหม?",
+              "ตัวกรองประเทศบอกพื้นที่ของผู้ค้นหา ส่วนเส้นทาง URL ใช้เลือกหน้าเว็บ ผู้ที่อยู่ในไทยอาจเปิดหน้าอังกฤษได้ หากต้องการดูสองเงื่อนไขพร้อมกัน ให้บันทึกผลจากตัวกรองหน้าก่อนแล้วจึงเพิ่มประเทศ"
+            ],
+            [
+              "ถ้ารายงานไม่มีข้อมูลให้ตรวจอะไรต่อ?",
+              "Google ใช้ RE2 และจับคู่บางส่วนของข้อความได้ตามค่าเริ่มต้น ลองเอาตัวกรองอื่นออก ตรวจช่วงเวลาและประเภทการค้นหา แล้วเทียบกับ URL เต็มในตารางหน้าเว็บ การทดลองนี้บอกขอบเขตของรูปแบบเท่านั้น ไม่ได้ยืนยันว่าหน้าถูกจัดทำดัชนีแล้ว"
+            ]
+          ],
+          "related": [
+            [
+              "/th/articles/search-console-missing-query-clicks/",
+              "คลิกที่ขาดไป"
+            ],
+            [
+              "/th/articles/search-console-average-position-explained/",
+              "อันดับเฉลี่ย"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Como filtrar artigos em português do Brasil no Search Console sem incluir serviços?",
+          "description": "Compare o recorte por pasta com o filtro de país e teste a expressão em uma lista real de URLs antes de analisar o tráfego.",
+          "lead": "Para medir os artigos em português do Brasil, comece pelo caminho das páginas. O filtro de país responde onde ocorreu a pesquisa. Uma pessoa no Brasil pode acessar um artigo em inglês e um leitor de outro país pode abrir a versão em português.",
+          "source_label": "Google: expressões regulares",
+          "sections": [
+            [
+              "Qual expressão usei no filtro de página?",
+              "No relatório de resultados da pesquisa, escolha Página e a opção de expressão regular personalizada. Para restringir ao domínio e à pasta deste site, usei “^https://www[.]1688ex[.]com/pt-br/articles/”. Os pontos entre colchetes representam pontos literais. O início considera a URL completa."
+            ],
+            [
+              "O que mudou ao acrescentar a pasta de artigos?",
+              "Testei localmente as 364 URLs do sitemap de 16 de dezembro de 2026. O prefixo completo até /pt-br/ selecionou 52 páginas. Com /pt-br/articles/ sobraram 36. As 16 restantes ficaram fora pelo tipo de página, independentemente de terem impressões ou não."
+            ],
+            [
+              "Como detectar uma seleção ampla demais?",
+              "Separe um artigo em português, uma página de serviços em português e a edição em inglês do artigo. Apenas o primeiro deve passar. Com /articles/ sozinho, o teste deste site selecionou 252 URLs em sete idiomas."
+            ],
+            [
+              "Por que uma expressão válida pode trazer uma tabela vazia?",
+              "O Google usa RE2 e permite correspondência parcial por padrão. Um acento circunflexo antes de uma barra exige que o primeiro caractere seja essa barra. Confira se a tabela mostra o protocolo e retire os demais filtros para identificar qual condição eliminou as linhas."
+            ],
+            [
+              "Como levar o teste ao relatório mensal?",
+              "Guarde a expressão, o período, o tipo de pesquisa e dois exemplos de controle. Compare o resultado por pasta antes e depois de acrescentar Brasil. Identifique as contagens do sitemap como teste de escopo, sem apresentá-las como páginas indexadas ou cliques."
+            ]
+          ],
+          "related": [
+            [
+              "/pt-br/articles/search-console-missing-query-clicks/",
+              "Cliques ausentes"
+            ],
+            [
+              "/pt-br/articles/search-console-average-position-explained/",
+              "Posição média"
+            ]
+          ]
+        }
+      },
+      "wrapLongTokens": true
+    }
+  }
+}
