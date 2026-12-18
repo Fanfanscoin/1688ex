@@ -1,0 +1,549 @@
+{
+  "date": "2026-12-18",
+  "articles": {
+    "hreflang-x-default-fallback-choice": {
+      "source": "https://developers.google.com/search/blog/2023/05/x-default",
+      "locales": {
+        "zh-hans": {
+          "title": "七语网站没写 x-default，要不要补？我对比了两套站点",
+          "description": "对照 1688EX 的 378 页和另一站 317 个文章页，判断默认语言该落到对应文章、选择页还是暂不指定。",
+          "lead": "先选一篇文章，问清楚读者的语言没有对应版本时，最适合让他看到哪一页。存在明确答案时才值得加 x-default。仅仅因为检查工具提示少了这个值，就把全站指向首页，可能让读者找不回原来的问题。",
+          "source_label": "Google：默认语言入口",
+          "sections": [
+            [
+              "没有 x-default 就代表少了一种翻译吗？",
+              "它表达的是已标注语言或地区都不匹配时的备选网址。假设网站没有意大利语，现成的英语文章也适合这部分读者，那么同一个英语网址可以既标 en，又作为 x-default。无需为此复制一份正文。"
+            ],
+            [
+              "两个站的实际写法有什么不同？",
+              "我检查了 2026 年 12 月 17 日发布版的 HTML 头部。1688EX 站点地图中的 378 页每页各有 7 个语言标记，没有单列 x-default。另一个站 PSMT5 的 317 个文章详情页都指向各自的简体中文文章作为备选，共 46 个不同目标。"
+            ],
+            [
+              "为什么 317 页只有 46 个目标？",
+              "其中 45 组各有 7 个语言版本，另有一组只有 2 个版本，合计 315 加 2。按文章主题合并后，每组复用一个对应的默认地址。这个数量说明模板怎样生成链接，不能证明简体中文最适合所有未覆盖市场。"
+            ],
+            [
+              "选择页和默认文章怎么选？",
+              "用户已在找一篇具体教程时，我会先打开候选地址，检查问题、步骤和原文是否对应。如果使用语言选择页，选完语言还应能回到同一篇教程。只有首页有选择器时，先测试首页，别让每篇深层文章都丢掉路径。"
+            ],
+            [
+              "改动前用什么验收？",
+              "先抽一组七语文章、一组双语文章和一个首页，逐页核对备选目标、返回链接与规范地址。保留真实语言标签，另记读者是否需要再次搜索。此次只数了 HTML 中的标记，没有测 Google 实际选页、点击或排名。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hans/articles/hreflang-reciprocal-check/",
+              "语言互链"
+            ],
+            [
+              "/zh-hans/articles/canonical-duplicate-urls/",
+              "规范网址"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Should x-default point to the homepage or the matching article?",
+          "description": "Compare two production builds and decide whether a language selector can preserve the task behind a deep link.",
+          "lead": "For an article, start with a fallback that keeps the reader on the same subject. A general homepage is a poor substitute if the visitor must search again. A language selector can work when it remembers which article the reader wanted.",
+          "source_label": "Google: x-default",
+          "sections": [
+            [
+              "What happens when no listed language matches?",
+              "Google describes x-default as the fallback for an unmatched language or region. An existing English article can carry both en and x-default if it is the intended fallback. That choice does not create an English translation for a reader who needs another language."
+            ],
+            [
+              "What did I find in the December 17 builds?",
+              "I inspected the HTML heads of all 378 sitemap pages on 1688EX. Each listed seven language alternatives and none declared x-default. In a separate sample of 317 PSMT5 article pages, every page declared a corresponding Simplified Chinese article as its fallback. These were different scopes, so I did not score the sites against each other."
+            ],
+            [
+              "How can a complete set still send people to the wrong place?",
+              "Imagine every troubleshooting guide points to the same language picker. A crawler sees a valid address. Choose a language yourself: if you land on the news index, the original task has disappeared. Test with two unrelated guides so a hard-coded destination cannot pass by accident."
+            ],
+            [
+              "What can the target count reveal?",
+              "The 317 articles mapped to 46 fallback URLs: 45 groups of seven and one group of two. One repeated destination per subject makes sense here. A single target for all 317 would prompt a review of whether the selector retained the path."
+            ],
+            [
+              "What would I change first?",
+              "Choose a single article group. Check its fallback, declared language versions and canonical URLs, then follow the selection flow on a phone. The audit measured markup only. It did not show which result Google served or which fallback readers preferred."
+            ]
+          ],
+          "related": [
+            [
+              "/en/articles/hreflang-reciprocal-check/",
+              "Return links"
+            ],
+            [
+              "/en/articles/canonical-duplicate-urls/",
+              "Canonical URLs"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "繁體站沒有對應語言時，x-default 一定要指向英文嗎？",
+          "description": "用兩個站的實際標記，分辨語言版本、地區需求與找不到相符版本時的備選網址。",
+          "lead": "x-default 沒有指定必須使用英文。若讀者的語言沒有對應版本，備選網址應以他能否繼續完成原來的工作為準。繁體、簡體和英文有各自的語言標記，不能靠填一個預設值就省略。",
+          "source_label": "Google：預設語言入口",
+          "sections": [
+            [
+              "我在兩個網站看到什麼？",
+              "以 2026 年 12 月 17 日的發布版本為準，1688EX 站點地圖內 378 頁的 HTML 頭部各列 7 種語言，沒有另列 x-default。PSMT5 的 317 個文章頁則各有一個備選，全部保留文章路徑並指向簡體版。"
+            ],
+            [
+              "如果讀者只看得懂繁體中文呢？",
+              "先確認繁體頁有自己的網址與 zh-Hant 標記，再確認頁面上的語言選單能回到同一篇文章。x-default 是無相符選項時的提示，不能代替已存在的繁體版本，也不能保證每次搜尋都採用預期語言。"
+            ],
+            [
+              "同一個網址出現兩次算重複嗎？",
+              "假設一篇繁體指南本身就是預設備選，同一網址可分別承擔 zh-Hant 和 x-default 兩個角色。稽核時應記錄標記和值，再看是否誤把兩個不同主題指到同一頁。只用網址去重會漏掉這個差別。"
+            ],
+            [
+              "如何測試語言選單有沒有丟失路徑？",
+              "從兩篇不同文章進入選單，各選一次相同語言。如果最後都回到同一個首頁，就記下來源頁和最後停留頁。若確實沒有翻譯，應讓讀者看得出還有哪些可讀版本。"
+            ],
+            [
+              "能從這次檢查選出成效較好的版本嗎？",
+              "不能。這次只檢查 HTML，兩站取樣範圍也不同。下一步應抽同一主題的各語言網址，記錄實際搜尋顯示與讀者切換後的落點，再決定是否調整。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hant/articles/hreflang-reciprocal-check/",
+              "語言互連"
+            ],
+            [
+              "/zh-hant/articles/canonical-duplicate-urls/",
+              "標準網址"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "多言語サイトのx-defaultは英語版と同じURLでもよい？",
+          "description": "言語指定と予備の行き先を分けて、記事の内容を保ったまま案内できるかを確認します。",
+          "lead": "英語版を共通の案内先に選ぶなら、enとx-defaultに同じURLを指定できます。前者は英語版を示し、後者は明示した言語や地域に当てはまらない場合の候補を示します。",
+          "source_label": "Google：x-default",
+          "sections": [
+            [
+              "同じURLが二つあったら削除しますか？",
+              "URLだけを重複判定のキーにすると役割の違いが消えます。私は元ページ、hreflangの値、リンク先を一組として保存します。同じ言語に異なる候補が混ざっている場合は別に確認します。"
+            ],
+            [
+              "実際のサイトではどうなっていましたか？",
+              "2026年12月17日版の1688EXではサイトマップ内の378ページを調べ、各ページのHTMLに7言語の指定があり、x-defaultはありませんでした。別のPSMT5では記事本文のある317ページすべてに、同じ記事の簡体字版が予備のリンク先として指定されていました。"
+            ],
+            [
+              "なぜ記事ごとのリンク先を確認するのですか？",
+              "例えば設定方法を探した読者が言語を選んだ後でトップページに戻ると、もう一度記事を探すことになります。異なる二つの記事から同じ言語を選び、別々の該当記事に着くかを確認します。"
+            ],
+            [
+              "翻訳が二つしかない記事はどう扱いますか？",
+              "PSMT5のサンプルには7言語が45組、2言語が1組ありました。実際に存在する翻訳を基準に確認します。存在しない翻訳の代わりに無関係な一覧を登録する必要はありません。"
+            ],
+            [
+              "この集計で分からないことは？",
+              "HTML上の指定だけでは検索で表示された言語や読者の満足度は分かりません。まず一組のページで候補先、言語切り替え、元の記事との対応を記録します。"
+            ]
+          ],
+          "related": [
+            [
+              "/ja/articles/hreflang-reciprocal-check/",
+              "相互リンク"
+            ],
+            [
+              "/ja/articles/canonical-duplicate-urls/",
+              "正規URL"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Hreflang ohne x-default: Wann ist die Warnung eines SEO-Tools relevant?",
+          "description": "An zwei Websites prüfe ich, ob eine fehlende Standardadresse wirklich eine Lücke für Leser hinterlässt.",
+          "lead": "Eine Warnung zu x-default ist für mich Anlass, den gewünschten Einstieg für nicht abgedeckte Sprachen zu klären. Erst wenn ein passendes Ziel feststeht, lässt sich entscheiden, ob eine zusätzliche Auszeichnung sinnvoll ist.",
+          "source_label": "Google: x-default",
+          "sections": [
+            [
+              "Was stand im ausgelieferten HTML?",
+              "In der Fassung vom 17. Dezember 2026 enthielten alle 378 Sitemap-Seiten von 1688EX sieben Sprachverweise im HTML-Kopf und keinen Eintrag für x-default. Bei PSMT5 prüfte ich nur die 317 Artikelseiten. Jede nannte als Rückfallziel den zugehörigen Artikel auf vereinfachtem Chinesisch."
+            ],
+            [
+              "Wann wäre Englisch ein sinnvolles Ziel?",
+              "Wenn eine technische Anleitung in Englisch vollständig verfügbar ist und als gemeinsamer Einstieg dienen soll, kann dieselbe Adresse für en und x-default stehen. Für einen deutschen Leser muss der vorhandene deutsche Artikel weiterhin als eigene Variante erkennbar sein."
+            ],
+            [
+              "Wie lässt sich eine falsche Startseite erkennen?",
+              "Öffnen Sie zwei verschiedene Anleitungen und folgen Sie dem vorgesehenen Sprachwechsel. Landen beide nach der Auswahl auf derselben Startseite, prüfen Sie, ob der ursprüngliche Artikel noch erreichbar ist. Ein erfolgreicher HTTP-Abruf allein beantwortet diese Frage nicht."
+            ],
+            [
+              "Warum habe ich die Ziele gruppiert?",
+              "Die 317 Seiten verwiesen auf 46 verschiedene Standardadressen. 45 Gruppen hatten je sieben Fassungen, eine Gruppe nur zwei. Eine starre Regel mit sieben Pflichtsprachen hätte die zweisprachige Gruppe beanstandet, ohne dass fünf weitere Übersetzungen vorlagen."
+            ],
+            [
+              "Was gehört in den Prüfbericht?",
+              "Dokumentieren Sie je Gruppe den Anlass, die vorhandenen Sprachen, die Zieladresse und den tatsächlichen Weg nach der Auswahl. Mein Vergleich erfasst HTML-Tags. Er erlaubt keine Aussage über bessere Rankings oder die von Google gewählte Fassung."
+            ]
+          ],
+          "related": [
+            [
+              "/de/articles/hreflang-reciprocal-check/",
+              "Rückverweise"
+            ],
+            [
+              "/de/articles/canonical-duplicate-urls/",
+              "Kanonische URLs"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "O x-default deve enviar o visitante para a página inicial do site?",
+          "description": "Como testar se o seletor de idiomas mantém o leitor no artigo certo quando falta uma tradução.",
+          "lead": "Para quem chegou procurando um tutorial, a página inicial pode exigir uma segunda busca. Antes de adotá-la como destino de x-default, verifique se o leitor consegue escolher um idioma e continuar no mesmo assunto.",
+          "source_label": "Google: x-default",
+          "sections": [
+            [
+              "Qual é o papel de pt-BR nesse cenário?",
+              "O marcador pt-BR identifica a versão destinada ao português do Brasil. O x-default indica uma opção para idiomas ou regiões sem correspondência explícita. Se a própria versão brasileira for escolhida como alternativa, os dois valores podem apontar para a mesma URL."
+            ],
+            [
+              "O que apareceu na análise dos sites?",
+              "Examinei o HTML de 17 de dezembro de 2026. As 378 páginas do sitemap do 1688EX tinham sete alternativas de idioma e nenhuma indicação x-default. Em outro recorte, os 317 artigos do PSMT5 apontavam para a versão em chinês simplificado de cada texto como alternativa."
+            ],
+            [
+              "Por que contar destinos e não só etiquetas?",
+              "Os 317 artigos tinham 46 destinos distintos. Havia 45 grupos com sete versões e um grupo com duas. Se todos apontassem para uma única página, eu verificaria se o seletor preservava o endereço original ou se o visitante precisaria recomeçar."
+            ],
+            [
+              "Como fazer um teste rápido no celular?",
+              "Abra dois artigos com tarefas bem diferentes. Acesse a opção de idioma prevista em cada um e escolha português. Anote o título final e confira se o primeiro parágrafo ainda responde à pergunta inicial. Se faltar a tradução, veja se há uma alternativa compreensível."
+            ],
+            [
+              "Quando vale mudar a configuração?",
+              "Comece por um grupo para o qual a equipe consegue justificar o destino escolhido. Confira os links entre versões e a URL canônica de cada página. A contagem de marcações não mede a preferência dos leitores nem confirma qual versão aparece na busca."
+            ]
+          ],
+          "related": [
+            [
+              "/pt-br/articles/hreflang-reciprocal-check/",
+              "Links recíprocos"
+            ],
+            [
+              "/pt-br/articles/canonical-duplicate-urls/",
+              "URLs canônicos"
+            ]
+          ]
+        },
+        "th": {
+          "title": "เว็บไซต์หลายภาษาควรให้ x-default ไปหน้าเลือกภาษาหรือหน้าบทความ?",
+          "description": "วิธีตรวจว่าผู้อ่านยังพบเรื่องเดิมหลังเลือกภาษา โดยใช้ตัวอย่างจากเว็บไซต์สองแห่ง",
+          "lead": "ถ้าผู้อ่านกำลังหาวิธีแก้ปัญหาเฉพาะเรื่อง ควรเลือกปลายทางที่ยังพาไปยังเรื่องนั้นได้ หน้าเลือกภาษาเหมาะเมื่อเลือกแล้วกลับไปยังบทความเดิมได้โดยไม่ต้องค้นหาใหม่",
+          "source_label": "Google: x-default",
+          "sections": [
+            [
+              "เมื่อไรจึงใช้ x-default?",
+              "ค่านี้ระบุหน้าสำรองสำหรับกรณีที่ภาษาและภูมิภาคของผู้ใช้ไม่ตรงกับตัวเลือกที่ประกาศไว้ หากมีหน้าไทยอยู่แล้ว ควรคงการระบุภาษาไทยไว้ต่างหาก การเพิ่มหน้าสำรองไม่ได้ทำให้เกิดคำแปลใหม่"
+            ],
+            [
+              "จากเว็บไซต์จริงพบอะไรบ้าง?",
+              "ผมตรวจส่วนหัวของ HTML รุ่นวันที่ 17 ธันวาคม 2026 ใน 1688EX ทั้ง 378 หน้าที่อยู่ในแผนผังเว็บไซต์ แต่ละหน้ามีตัวเลือก 7 ภาษาและไม่มี x-default ส่วน PSMT5 ตรวจเฉพาะหน้าบทความ 317 หน้า ทุกหน้าระบุบทความเรื่องเดียวกันฉบับจีนตัวย่อเป็นหน้าสำรอง"
+            ],
+            [
+              "ทำไม 317 หน้าจึงมีปลายทางเพียง 46 แห่ง?",
+              "มีบทความ 45 กลุ่มที่มี 7 ภาษา และอีกหนึ่งกลุ่มมีเพียง 2 ภาษา แต่ละกลุ่มใช้ปลายทางร่วมกันตามหัวข้อ ถ้านับเฉพาะจำนวน URL โดยไม่ดูหัวข้อ อาจเข้าใจผิดว่าลิงก์ที่ซ้ำกันเป็นข้อผิดพลาดทั้งหมด"
+            ],
+            [
+              "จะลองทดสอบหน้าเลือกภาษาอย่างไร?",
+              "เปิดบทความสองเรื่องที่มีคำถามต่างกันแล้วเลือกภาษาเดียวกันทั้งสองครั้ง บันทึกชื่อหน้าหลังเลือกและอ่านย่อหน้าแรก หากทั้งสองครั้งไปหน้าแรกของเว็บ ให้ดูว่าผู้อ่านยังกลับไปยังคำตอบเดิมได้หรือไม่"
+            ],
+            [
+              "ผลนี้บอกได้ไหมว่าแบบใดทำอันดับดีกว่า?",
+              "การตรวจครั้งนี้ดูเฉพาะสิ่งที่เขียนไว้ใน HTML และใช้กลุ่มตัวอย่างคนละขอบเขต ควรเริ่มจากบทความหนึ่งกลุ่ม บันทึกหน้าที่เห็นในผลค้นหาและปลายทางหลังเปลี่ยนภาษาก่อนตัดสินใจแก้ทั้งเว็บไซต์"
+            ]
+          ],
+          "related": [
+            [
+              "/th/articles/hreflang-reciprocal-check/",
+              "ลิงก์กลับ"
+            ],
+            [
+              "/th/articles/canonical-duplicate-urls/",
+              "URL หลัก"
+            ]
+          ]
+        }
+      },
+      "wrapLongTokens": true
+    },
+    "google-site-operator-index-count": {
+      "source": "https://developers.google.com/search/docs/monitor-debug/search-operators/all-search-site",
+      "locales": {
+        "zh-hans": {
+          "title": "Google 怎么查网站收录？为什么不能把 site: 结果当总数",
+          "description": "给出域名、目录和单篇文章的查询写法，再用 Search Console 分别核对站点规模与具体网址状态。",
+          "lead": "想快速看看 Google 能搜出本站哪些页面，在搜索框输入 site:1688ex.com，冒号后不要加空格。想知道究竟有多少网址已编入索引，应查看对应资源的网页索引报告；要判断某一篇，再检查它的完整网址。",
+          "source_label": "Google：site 搜索",
+          "sections": [
+            [
+              "查整个域名和查一个栏目，写法差在哪？",
+              "site:1688ex.com 可以覆盖该域名下的不同主机。只查本站简体文章，可以用 site:https://www.1688ex.com/zh-hans/articles/ 。如果目标是找某一类旧文，在这个前缀后留一个空格再输入“平均排名”。这一步查的是能找到的样本。"
+            ],
+            [
+              "我怎样确定自己查对了目录？",
+              "我从 2026 年 12 月 17 日版的站点地图读出 378 个网址，其中简体目录 54 个，简体文章 38 个。前缀由语言目录缩到文章目录，正好排除了 16 个其他网址。这些都是本站文件里的计数，并非 Google 搜索返回的条数。"
+            ],
+            [
+              "为什么范围缩小，反而可能看到更多结果？",
+              "Google 说明 site: 返回的列表不一定完整，有时更具体的前缀会列出更丰富的结果。因此拿站点地图的 378 减去一次搜索看到的条数，得不到未收录页面数。没有关键词时，也别把第一条当成业务词排名第一。"
+            ],
+            [
+              "一篇新文章找不到，先查什么？",
+              "复制最终打开的完整地址，到 Search Console 的网址检查里查看已编入索引的版本，记录检查日期、索引状态和 Google 选择的规范网址。如果只做了实时测试，就把结果记在另一列；实时可访问不能证明已入库。"
+            ],
+            [
+              "周报怎样避免把不同数字混在一起？",
+              "我会分开记录站点地图列出的地址数、同范围网页索引报告中的已收录数，以及 site: 抽查时实际看到的示例网址。没有后台数据时，收录数留空。下次用相同资源、相同前缀复查，才有可比性。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hans/articles/search-console-live-test-vs-index-status/",
+              "网址检查"
+            ],
+            [
+              "/zh-hans/articles/sitemap-vs-indexing/",
+              "站点地图与收录"
+            ]
+          ]
+        },
+        "en": {
+          "title": "How do I check Google indexing when site: misses a page?",
+          "description": "Use a domain search to discover examples, narrow the host and path, then inspect the exact URL before reporting a missing page.",
+          "lead": "Start with site:1688ex.com to see examples Google can serve. If one article is missing, inspect its exact URL in Search Console. A domain search is not an exhaustive inventory, so absence from that list is not a verdict on the page.",
+          "source_label": "Google: site operator",
+          "sections": [
+            [
+              "Which search should I run first?",
+              "For the English article folder, try site:https://www.1688ex.com/en/articles/ and add a distinctive phrase such as average position after a space. Keep the colon attached to the address. A bare domain includes a wider set of possible hosts than the specific HTTPS prefix."
+            ],
+            [
+              "What did the local inventory establish?",
+              "I counted 378 URLs in the December 17, 2026 sitemap. The English folder contained 54 addresses, including 38 article details. Adding the articles path excluded 16 other pages. Those figures describe the file I tested. I did not observe 38 indexed English articles in Google."
+            ],
+            [
+              "Why might the narrower search return more examples?",
+              "Google documents that a more specific prefix can yield more results than a broader one. Neither list is guaranteed complete. Subtracting the number of visible results from the sitemap count would label unseen URLs as missing without checking them."
+            ],
+            [
+              "How should I investigate one absent article?",
+              "Open the final URL and copy it into URL Inspection. Record the indexed status and the Google-selected canonical if available. If another address is selected, inspect it too. Save the live test separately because it checks the current page rather than proving inclusion in the index."
+            ],
+            [
+              "What would I send to a client?",
+              "Provide the property and reporting date, the Page indexing report for the intended scope and a few inspected URLs with their outcomes. Keep a site: screenshot as a discovery example. A result shown first in an unqualified site search is not evidence of first place for a commercial query."
+            ]
+          ],
+          "related": [
+            [
+              "/en/articles/search-console-live-test-vs-index-status/",
+              "URL inspection"
+            ],
+            [
+              "/en/articles/sitemap-vs-indexing/",
+              "Sitemaps and indexing"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "Google 的 site 指令查不到繁體文章，就代表沒收錄嗎？",
+          "description": "從網址前綴、主機名稱和語言路徑逐步排除查錯範圍，再用網址檢查判讀單頁狀態。",
+          "lead": "不一定。site: 適合找出 Google 當下能列出的例子，結果未必完整。若只少了一篇繁體文章，先確定輸入的是繁體版最後開啟的完整網址，再查 Search Console 中該頁的索引狀態。",
+          "source_label": "Google：site 搜尋",
+          "sections": [
+            [
+              "繁體版怎麼查才不會混進簡體內容？",
+              "可輸入 site:https://www.1688ex.com/zh-hant/articles/ 再加一個空格與主題詞，例如「點閱率」。若只輸入 site:1688ex.com，其他語言與子網域也可能出現。目錄查詢只限制網址，不能證明讀者所在的地區。"
+            ],
+            [
+              "怎樣確認查詢範圍沒有寫錯？",
+              "我核對 2026 年 12 月 17 日的 1688EX 網站地圖。共 378 個網址，繁體目錄有 54 個，其中 38 個是文章；簡體目錄也有 38 個文章網址。兩組數量相同，打錯路徑時單看總數很難察覺，要抽看一個具體網址。"
+            ],
+            [
+              "查到簡體版，該立刻改繁體標題嗎？",
+              "先記錄實際出現的網址，再分別檢查繁體、簡體兩個頁面的索引資訊與 Google 選用的標準網址。若搜尋顯示的是另一個版本，尚不能只憑這次畫面判定標題或語言標記錯誤。"
+            ],
+            [
+              "為何加上目錄後反而多找到幾篇？",
+              "Google 說明明確的前綴有時比整個網域列出更多結果，兩次都未必完整。別把畫面上的差額當成新增收錄，也不要拿搜尋頁數乘每頁筆數估算索引量。"
+            ],
+            [
+              "我會保留哪些紀錄？",
+              "保存查詢字串、觀察日、出現的範例與網址檢查結果。要報整體數量時另查同一資源的網頁索引報表，並註明選用的範圍。沒有後台數字就標示待查。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hant/articles/search-console-live-test-vs-index-status/",
+              "網址檢查"
+            ],
+            [
+              "/zh-hant/articles/sitemap-vs-indexing/",
+              "網站地圖與索引"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Wie viele Seiten sind bei Google indexiert? Was die site-Abfrage wirklich zeigt",
+          "description": "Mit einer deutschsprachigen Teilmenge den Suchbereich prüfen und einzelne fehlende Treffer von der Indexstatistik trennen.",
+          "lead": "Die Suche site:1688ex.com zeigt Beispiele aus der Domain. Für eine belastbare Gesamtzahl verwende ich den Bericht zur Seitenindexierung in der passenden Search-Console-Property. Für einen bestimmten Artikel ist die URL-Prüfung der nächste Schritt.",
+          "source_label": "Google: site-Abfrage",
+          "sections": [
+            [
+              "Wie beschränke ich die Suche auf deutsche Artikel?",
+              "Geben Sie site:https://www.1688ex.com/de/articles/ ein. Nach einem Leerzeichen können Sie einen Begriff wie Durchschnittsposition ergänzen. Der vollständige Präfix legt Protokoll, Host und Verzeichnis fest. Zwischen dem Doppelpunkt von site: und der Adresse steht kein Leerzeichen."
+            ],
+            [
+              "Welche Kontrollzahl liefert die Sitemap?",
+              "In der Fassung vom 17. Dezember 2026 zählte ich 378 Adressen. Im deutschen Verzeichnis lagen 54 URLs, davon 38 unter dem Artikelpfad. Die Differenz von 16 erklärt sich durch die Auswahl des Ordners. Keine dieser Zahlen ist eine gemessene Google-Trefferzahl."
+            ],
+            [
+              "Kann ein engerer Filter mehr Treffer liefern?",
+              "Ja. Google weist darauf hin, dass ein spezifischerer Präfix mehr URLs zurückgeben kann als eine breitere Abfrage. Eine Liste muss nicht vollständig sein. Deshalb lässt sich aus der Differenz zur Sitemap keine Zahl fehlender Indexeinträge berechnen."
+            ],
+            [
+              "Wie prüfe ich einen einzelnen fehlenden Beitrag?",
+              "Kopieren Sie die endgültige Adresse in die URL-Prüfung. Halten Sie den Indexstatus und gegebenenfalls die von Google ausgewählte kanonische URL fest. Die Live-Prüfung beschreibt den aktuellen Abruf. Sie beantwortet nicht allein, ob Google die Seite bereits indexiert hat."
+            ],
+            [
+              "Welche Angabe gehört in einen Monatsbericht?",
+              "Nennen Sie Property, Datenstand und Filter des Indexberichts. Dokumentieren Sie gesondert ein paar tatsächlich gefundene URLs. Für die Platzierung bei einer konkreten Suchanfrage benötigen Sie Leistungsdaten; die Reihenfolge einer allgemeinen site-Abfrage reicht dafür nicht aus."
+            ]
+          ],
+          "related": [
+            [
+              "/de/articles/search-console-live-test-vs-index-status/",
+              "URL-Prüfung"
+            ],
+            [
+              "/de/articles/sitemap-vs-indexing/",
+              "Sitemaps und Index"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "Googleのsite検索で日本語ページが少ないとき、どこを確認する？",
+          "description": "ドメイン全体と記事ディレクトリの違いを、サイトマップの実数と個別URLの検査手順で説明します。",
+          "lead": "site検索だけで未登録のページ数は確定できません。まず日本語記事のURLの先頭部分を確認し、見つからない記事が決まっている場合はSearch ConsoleでそのURLを検査します。",
+          "source_label": "Google：site 検索",
+          "sections": [
+            [
+              "日本語の記事に絞る書き方は？",
+              "検索欄に「site:https://www.1688ex.com/ja/articles/」と入力します。特定のテーマを探す場合は、その後ろに空白を入れて「平均掲載順位」などを加えます。site:とURLの間は空けません。"
+            ],
+            [
+              "記事以外のページは何件ありましたか？",
+              "2026年12月17日版の1688EXのサイトマップには378件のURLがありました。日本語ディレクトリは54件で、そのうち記事は38件です。残る16件は記事の条件から外れます。これはファイルの集計であり、Googleでの登録件数ではありません。"
+            ],
+            [
+              "絞り込むと結果が増えるのは異常ですか？",
+              "Googleの説明では、より具体的なURLの先頭部分を指定した方が多くの結果を得られる場合があります。どちらの一覧も全件を保証しません。昨日の表示件数との差から登録解除を断定することはできません。"
+            ],
+            [
+              "特定の記事だけが見つからない場合は？",
+              "公開先のURLをコピーして、URL検査でインデックス登録の状態とGoogleが選んだ正規URLを確認します。別のURLが選ばれている場合はそちらも調べます。ライブテストの結果は現在の取得状況として別に記録します。"
+            ],
+            [
+              "担当者にはどう報告しますか？",
+              "サイトマップの件数、ページのインデックス登録レポートの対象範囲、個別確認したURLを分けて記載します。検索画面は見つかった例として残し、一般キーワードでの順位を示す資料には使いません。"
+            ]
+          ],
+          "related": [
+            [
+              "/ja/articles/search-console-live-test-vs-index-status/",
+              "URL検査"
+            ],
+            [
+              "/ja/articles/sitemap-vs-indexing/",
+              "サイトマップと登録"
+            ]
+          ]
+        },
+        "th": {
+          "title": "ค้นด้วย site: แล้วเจอบทความไม่ครบ จะตรวจว่า Google จัดทำดัชนีหรือยังได้อย่างไร?",
+          "description": "แยกจำนวน URL ในแผนผังเว็บไซต์ออกจากตัวอย่างที่ค้นเจอ แล้วตรวจบทความภาษาไทยเป็นรายหน้า",
+          "lead": "ถ้าต้องการดูตัวอย่างหน้าที่ Google แสดงได้ ให้ค้นด้วย site:1688ex.com แต่ถ้าต้องการตรวจบทความที่หายไปหนึ่งเรื่อง ให้นำ URL ของบทความนั้นไปตรวจใน Search Console รายการจากการค้นหาอาจไม่ครบทุกหน้า",
+          "source_label": "Google: ตัวดำเนินการ site",
+          "sections": [
+            [
+              "จะเลือกเฉพาะบทความภาษาไทยอย่างไร?",
+              "พิมพ์ site:https://www.1688ex.com/th/articles/ ในช่องค้นหา โดยไม่เว้นวรรคหลังเครื่องหมายทวิภาคของ site: ถ้าต้องการหาเรื่องใดเรื่องหนึ่ง ให้เว้นวรรคหลัง URL แล้วใส่หัวข้อ เช่น อันดับเฉลี่ย"
+            ],
+            [
+              "ตัวเลขในแผนผังเว็บไซต์ช่วยตรวจอะไรได้บ้าง?",
+              "ผมนับ URL ในแผนผังเว็บไซต์ 1688EX รุ่นวันที่ 17 ธันวาคม 2026 ได้ 378 รายการ ในหมวดภาษาไทยมี 54 รายการ และในหมวดบทความภาษาไทยมี 38 รายการ อีก 16 รายการอยู่นอกหมวดบทความ จำนวนนี้ใช้ตรวจขอบเขตของ URL ไม่ใช่จำนวนหน้าที่ Google จัดทำดัชนีแล้ว"
+            ],
+            [
+              "ทำไมค้นในหมวดย่อยแล้วอาจพบหน้ามากกว่าเดิม?",
+              "Google ระบุว่าการเจาะจงส่วนต้นของ URL อาจให้ผลมากกว่าการค้นหาทั้งเว็บไซต์ จึงไม่ควรนำจำนวนที่เห็นในผลค้นหาไปลบออกจาก 38 แล้วสรุปว่าส่วนต่างคือบทความที่ยังไม่อยู่ในดัชนี"
+            ],
+            [
+              "ถ้าหายไปเพียงบทความเดียวควรทำอย่างไร?",
+              "เปิดบทความแล้วคัดลอกที่อยู่สุดท้ายไปยังเครื่องมือตรวจสอบ URL ดูสถานะการจัดทำดัชนีและ URL หลักที่ Google เลือกถ้ามี บันทึกผลการทดสอบหน้าเว็บที่ใช้งานจริงแยกไว้ เพราะการเปิดหน้าได้ในตอนนี้ยังไม่ยืนยันว่าหน้าอยู่ในดัชนี"
+            ],
+            [
+              "จะรายงานผลกับทีมอย่างไร?",
+              "ระบุพร็อพเพอร์ตี้ วันที่ และตัวกรองในรายงานการจัดทำดัชนีหน้าเว็บ เก็บตัวอย่างที่ค้นพบและ URL ที่ตรวจทีละหน้าไว้คนละช่อง หากไม่มีข้อมูลจากรายงาน ให้ระบุว่ายังไม่ได้ตรวจแทนการใส่เลขศูนย์"
+            ]
+          ],
+          "related": [
+            [
+              "/th/articles/search-console-live-test-vs-index-status/",
+              "ตรวจ URL"
+            ],
+            [
+              "/th/articles/sitemap-vs-indexing/",
+              "แผนผังเว็บไซต์"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Quantas páginas o Google indexou? Por que a busca site: não fecha com o sitemap",
+          "description": "Use uma pasta de artigos em português para conferir o alcance da consulta e investigar uma URL ausente no Search Console.",
+          "lead": "A consulta site:1688ex.com ajuda a localizar exemplos de páginas. Para informar quantas foram indexadas, consulte o relatório de indexação da propriedade correta. Se a dúvida for sobre um endereço específico, comece pela inspeção dessa URL.",
+          "source_label": "Google: operador site",
+          "sections": [
+            [
+              "Como procurar só os artigos em português?",
+              "Digite site:https://www.1688ex.com/pt-br/articles/ e acrescente, depois de um espaço, um assunto como posição média. Não separe site: do endereço. O prefixo restringe o caminho das páginas, sem identificar o país de quem fez a pesquisa."
+            ],
+            [
+              "Qual foi o recorte no site real?",
+              "Conferi as 378 URLs do sitemap do 1688EX de 17 de dezembro de 2026. A pasta pt-br continha 54 endereços e a pasta de artigos continha 38. Restringir o caminho retirou 16 páginas da seleção. Essa contagem foi feita no arquivo e não nos resultados do Google."
+            ],
+            [
+              "Por que uma consulta mais específica pode mostrar mais páginas?",
+              "O Google explica que o conjunto exibido pode ser incompleto e que um prefixo mais específico pode trazer mais resultados. Se a consulta ampla mostrar menos exemplos, não calcule uma taxa de indexação dividindo esse total pelo tamanho do sitemap."
+            ],
+            [
+              "Como investigar um artigo que não aparece?",
+              "Copie o endereço final e abra a inspeção de URL. Confira o status da versão indexada e, quando disponível, a URL canônica escolhida pelo Google. Registre o teste ao vivo em separado. Uma página acessível agora pode ainda não estar no índice."
+            ],
+            [
+              "Que números entram na apresentação?",
+              "Mostre a data, a propriedade e o filtro do relatório de indexação. Anexe exemplos encontrados com site: e identifique quais páginas foram inspecionadas. Para falar de posição em uma consulta comercial, use os dados de desempenho daquela consulta, não a ordem dessa lista."
+            ]
+          ],
+          "related": [
+            [
+              "/pt-br/articles/search-console-live-test-vs-index-status/",
+              "Inspeção de URL"
+            ],
+            [
+              "/pt-br/articles/sitemap-vs-indexing/",
+              "Sitemap e indexação"
+            ]
+          ]
+        }
+      },
+      "wrapLongTokens": true
+    }
+  }
+}

@@ -25,4 +25,4 @@ node site-build/build.js
 node site-build/verify.js
 ```
 
-The checked release on 2026-12-17 listed 378 indexable URLs in its sitemap. This count does not establish Google indexing or rankings. Live deployment uses a separate verified release process.
+The checked release on 2026-12-18 listed 392 indexable URLs in its sitemap. This count does not establish Google indexing or rankings. Live deployment uses a separate verified release process.
