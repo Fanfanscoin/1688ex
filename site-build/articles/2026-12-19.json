@@ -1,0 +1,549 @@
+{
+  "date": "2026-12-19",
+  "articles": {
+    "google-data-nosnippet-controls": {
+      "source": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag",
+      "locales": {
+        "zh-hans": {
+          "title": "怎样让 Google 搜索摘要跳过活动文案，又保留正文？",
+          "description": "从两站 905 页静态 HTML 检查出发，说明 data-nosnippet 的适用标签、范围和上线验收步骤。",
+          "lead": "如果要保留文章的搜索摘要，只排除一小段活动文字，可以用 data-nosnippet 标记那一段。先查清文字出现在哪里，尤其留意模板、摘要描述和正文里的重复副本。",
+          "source_label": "Google：摘要控制",
+          "sections": [
+            [
+              "怎样确定该圈住哪一段？",
+              "假设正文写着“申请前请核对地区。周末活动即将结束。”只想排除第二句，就写成：申请前请核对地区。<span data-nosnippet>周末活动即将结束。</span>。把属性放在整个正文外层会连第一句也一起排除。"
+            ],
+            [
+              "从现有网站能查出什么？",
+              "我按 2026 年 12 月 18 日两个发布版本的站点地图逐页读取 HTML：1688EX 有 392 页，PSMT5 有 513 页，905 页中都没找到带这个属性的元素。这是静态文件检查，脚本后来插入的活动条仍需单独看。"
+            ],
+            [
+              "max-snippet:-1 已经设过，还需要局部标记吗？",
+              "两个设置解决的问题不同。PSMT5 样本中 506 页的 robots 指令含 max-snippet:-1，表示由 Google 决定摘要长度。它没有指定跳过哪一句。若只想排除活动条，应检查活动条自身的标记。"
+            ],
+            [
+              "为什么标记后还要找同一句话？",
+              "如果活动文案也写进 meta description，或者移动端另有一份未标记的副本，改一处就无法覆盖全部来源。用活动中独有的一小段文字同时检索原始 HTML 和渲染后的页面，列出每个命中位置。"
+            ],
+            [
+              "怎么验收才不会误判？",
+              "先在一个模板样本核对标签闭合、正文仍可阅读、目标文字确实在标记内，再记录网址、查询词和日期，等重新抓取后观察。局部排除不能指定替代文字，也不能保护应当登录后才可见的信息。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hans/articles/google-snippet-meta-description-audit/",
+              "摘要改写"
+            ],
+            [
+              "/zh-hans/articles/robots-disallow-vs-noindex/",
+              "Disallow / noindex"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "設定 data-nosnippet=\"false\"，為何 Google 摘要仍可能略過這段？",
+          "description": "從布林屬性與繁中模板檢查，找出關閉摘要排除功能時最容易漏掉的標記。",
+          "lead": "要恢復某段文字作為 Google 摘要候選的資格，請移除 data-nosnippet 屬性。它是布林屬性，值寫成 false 仍代表屬性存在。",
+          "source_label": "Google：摘要設定",
+          "sections": [
+            [
+              "模板開關怎麼寫才看得出差別？",
+              "假設會員通知只在活動期間需要排除。開啟時輸出 <span data-nosnippet>會員通知</span>；關閉時輸出 <span>會員通知</span>。驗收時找元素上有沒有這個屬性，不能只看後台的開關文字。"
+            ],
+            [
+              "把屬性放在 aside 上有效嗎？",
+              "Google 文件列出的是 span、div 與 section。若側欄只有一行通知要略過，就在那行外面加 span，保留側欄的作者說明與導覽。不需要把整個側欄改成另一種版型。"
+            ],
+            [
+              "實際可以怎樣抽查？",
+              "在 2026 年 12 月 18 日的 1688EX 發布檔，我依網站地圖選出 56 個繁中網址，逐頁解析 HTML，沒有找到 data-nosnippet。這提供修改前的基準，不能據此判斷搜尋結果曾經引用哪一句。"
+            ],
+            [
+              "如何分辨父層與子層的問題？",
+              "從預期可以出現的句子往外檢查。如果外面的 section 仍有排除屬性，只移除內層 span 上的屬性並不會把這句移出排除範圍。也要查看頁面是否另有整頁 nosnippet 指令。"
+            ],
+            [
+              "恢復之後要看什麼？",
+              "先對照伺服器回傳內容與瀏覽器最後顯示的元素，再選同一查詢、網址及語言追蹤重新擷取後的結果。恢復候選資格不等於指定採用，機密內容仍須由存取權限控制。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hant/articles/google-snippet-meta-description-audit/",
+              "摘要改寫"
+            ],
+            [
+              "/zh-hant/articles/robots-disallow-vs-noindex/",
+              "Disallow / noindex"
+            ]
+          ]
+        },
+        "en": {
+          "title": "How to exclude a banner from Google snippets without hiding the article",
+          "description": "Audit a shared banner, test the HTML boundary and distinguish data-nosnippet from a page-wide snippet rule.",
+          "lead": "Put data-nosnippet on the smallest supported element containing the banner copy. Keep the article summary outside it. This controls eligibility for Google snippets while the text stays visible to readers.",
+          "source_label": "Google: snippet controls",
+          "sections": [
+            [
+              "What would the change look like?",
+              "For a reusable notice, try <div data-nosnippet>Registration closes Friday.</div> followed by the ordinary introduction. Google documents div, span and section. If your component renders an aside, use a supported element inside it for the specific notice."
+            ],
+            [
+              "How did I check the starting point?",
+              "I parsed the static HTML behind the December 18, 2026 sitemaps: 392 URLs on 1688EX and 513 on PSMT5. None had an element with this attribute. A script can insert a banner later, so this inventory cannot settle what a rendered page contains."
+            ],
+            [
+              "What if a JavaScript component creates the banner?",
+              "Inspect the element when it is first inserted. Include the attribute at creation instead of toggling it after a timer. Compare the original response with the rendered tree and check a narrow viewport for a second mobile instance."
+            ],
+            [
+              "Will a page-wide rule do the same job?",
+              "A robots nosnippet rule suppresses the text snippet for the page. A positive max-snippet value limits length without selecting which words to omit. Neither expresses the instruction to skip just the banner. Check the HTTP response headers as well as the head."
+            ],
+            [
+              "What counts as a successful test?",
+              "Record one affected URL and a control using the same template. Confirm the article introduction sits outside the marked node, then track the same query after recrawling. A different snippet is an observation, not proof that traffic improved. Keep private material behind access controls."
+            ]
+          ],
+          "related": [
+            [
+              "/en/articles/google-snippet-meta-description-audit/",
+              "Snippet rewrites"
+            ],
+            [
+              "/en/articles/robots-disallow-vs-noindex/",
+              "Disallow / noindex"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Google-Snippets: Was unterscheidet max-snippet:-1 von data-nosnippet?",
+          "description": "Eine Prüfung zweier Websites zeigt, wie sich Längenregeln und der Ausschluss einzelner Textstellen getrennt testen lassen.",
+          "lead": "Mit max-snippet:-1 überlässt man Google die Wahl der Textlänge. Soll ein bestimmter Hinweis im Suchergebnis fehlen, muss der betreffende Textbereich gesondert gekennzeichnet werden.",
+          "source_label": "Google: Snippet-Regeln",
+          "sections": [
+            [
+              "Wie lässt sich der Unterschied am Bestand prüfen?",
+              "Ich habe die HTML-Dateien zu den Sitemap-URLs vom 18. Dezember 2026 ausgewertet. Bei PSMT5 enthielten 506 von 513 Seiten die Angabe max-snippet:-1 im Robots-Metatag. Auf keiner der 513 Seiten fand ich ein Element mit data-nosnippet. Beide Merkmale wurden getrennt gezählt."
+            ],
+            [
+              "Was wäre eine gezielte Änderung?",
+              "Steht neben dem eigentlichen Vergleich ein befristeter Messehinweis, kann dieser als <span data-nosnippet>Nur am Messestand erhältlich</span> ausgegeben werden. Die sachliche Beschreibung bleibt außerhalb des Elements. Google nennt dafür span, div und section."
+            ],
+            [
+              "Reicht ein kürzeres Snippet aus?",
+              "Auch ein kurzer Text kann mit dem Messehinweis beginnen. Eine Zeichenbegrenzung bestimmt die Länge, aber nicht die Auswahl der Passage. Ein seitenweites nosnippet würde hingegen auch den erwünschten Textauszug unterdrücken."
+            ],
+            [
+              "Welche Fehler findet ein Test im Browser?",
+              "Prüfen Sie, ob das Ende des markierten Elements vor dem nächsten Absatz liegt. Suchen Sie außerdem nach einer zweiten Fassung des Hinweises in der mobilen Navigation und in der Meta-Beschreibung. Der statische Befund erfasst keine später eingefügten Elemente."
+            ],
+            [
+              "Wie dokumentiert man das Ergebnis?",
+              "Halten Sie URL, Suchanfrage, Sprache und Datum vor der Änderung fest. Vergleichen Sie nach einem erneuten Abruf dieselbe Anfrage. Die Kennzeichnung gibt keinen Ersatztext vor und ersetzt keine Zugriffskontrolle für vertrauliche Angaben."
+            ]
+          ],
+          "related": [
+            [
+              "/de/articles/google-snippet-meta-description-audit/",
+              "Meta-Beschreibungen"
+            ],
+            [
+              "/de/articles/robots-disallow-vs-noindex/",
+              "Disallow / noindex"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "Googleの検索スニペットから共通のお知らせだけを外すには？",
+          "description": "記事の冒頭を残したまま、共通テンプレートの告知文に data-nosnippet を付ける範囲と確認方法を解説します。",
+          "lead": "告知文だけを除外するには、その部分を span、div、section のいずれかで囲み、data-nosnippet を付けます。記事の要約を同じ要素に入れないことが大切です。",
+          "source_label": "Google：スニペットの制御",
+          "sections": [
+            [
+              "日付だけを除外したい場合は？",
+              "例えば「受付方法は次の通りです。<span data-nosnippet>年末の受付は終了しました。</span>」のように期間限定の文だけを囲みます。記事全体の section に指定すると、残したい説明も範囲に入ってしまいます。"
+            ],
+            [
+              "共通部品の影響範囲をどう数える？",
+              "2026年12月18日版の1688EXのサイトマップから日本語の56件を抽出しました。このうち /ja/articles/ は40件です。静的HTMLでは56件とも指定がありませんでした。記事用の部品だけを変更するなら、残り16件は比較対象になります。"
+            ],
+            [
+              "公開前にどこを見る？",
+              "告知の直後の段落を選び、祖先要素に除外指定がないか確認します。次にスマートフォン用の別の告知がないかを検索します。HTMLの閉じタグが抜けていると、想定より広い範囲を囲むことがあります。"
+            ],
+            [
+              "設定を解除するには？",
+              "data-nosnippet=\"false\" でも属性が存在するため除外の指定は残ります。解除時は属性ごと取り除き、ページ全体の robots メタタグや HTTP ヘッダーにも nosnippet がないか確認します。"
+            ],
+            [
+              "検索結果の確認はいつ行う？",
+              "再クロール後に同じ検索語とURLで表示を記録します。指定で代わりの文章を固定することはできません。公開してはいけない情報は、スニペットの設定に頼らずアクセスを制限します。"
+            ]
+          ],
+          "related": [
+            [
+              "/ja/articles/google-snippet-meta-description-audit/",
+              "説明文の確認"
+            ],
+            [
+              "/ja/articles/robots-disallow-vs-noindex/",
+              "Disallow / noindex"
+            ]
+          ]
+        },
+        "th": {
+          "title": "ทำอย่างไรให้ Google ข้ามข้อความโปรโมชันในตัวอย่างผลค้นหา แต่ยังแสดงเนื้อหาบทความได้",
+          "description": "ตรวจขอบเขตของ data-nosnippet บนหน้าไทย พร้อมตัวอย่างสำหรับแถบแจ้งข่าวที่แสดงต่างกันบนมือถือและคอมพิวเตอร์",
+          "lead": "ถ้าต้องการให้ผู้อ่านเห็นโปรโมชันบนเว็บ แต่ไม่ต้องการให้ Google นำประโยคนั้นไปใช้ในตัวอย่างผลค้นหา ให้ใส่ data-nosnippet เฉพาะส่วนที่เป็นโปรโมชัน และวางคำตอบหลักไว้นอกส่วนนั้น",
+          "source_label": "Google: การควบคุมตัวอย่างข้อมูล",
+          "sections": [
+            [
+              "ควรใส่ตรงไหนในหน้าเว็บ?",
+              "สมมติว่ามีข้อความแจ้งวันปิดรับสมัครอยู่เหนือบทความ ใช้ <div data-nosnippet>ปิดรับสมัครวันศุกร์นี้</div> แล้วเริ่มคำอธิบายขั้นตอนในย่อหน้าถัดไป Google รองรับแอตทริบิวต์นี้บน div, span และ section"
+            ],
+            [
+              "ทำไมต้องตรวจทั้งมือถือและจอใหญ่?",
+              "บางเว็บสร้างแถบข่าวสองชุดแล้วซ่อนชุดหนึ่งตามความกว้างหน้าจอ ลองค้นหาคำว่า “ปิดรับสมัคร” ในโค้ดที่เซิร์ฟเวอร์ส่งมาและในหน้าเว็บหลังสคริปต์ทำงาน ถ้าพบสองตำแหน่งให้ตรวจขอบเขตของแต่ละชุดแยกกัน"
+            ],
+            [
+              "ตรวจอะไรได้จากหน้าไทยของเว็บนี้?",
+              "ผมตรวจไฟล์ HTML ตามแผนผังเว็บไซต์ 1688EX รุ่นวันที่ 18 ธันวาคม 2026 พบ URL ใต้ /th/ จำนวน 56 รายการ ในนี้เป็น /th/articles/ 40 รายการ ไม่พบองค์ประกอบที่มี data-nosnippet ในไฟล์ทั้ง 56 ไฟล์ ตัวเลขนี้ไม่ได้บอกว่า Google เลือกแสดงข้อความใด"
+            ],
+            [
+              "ใช้ nosnippet ทั้งหน้าแทนได้ไหม?",
+              "ถ้าอยากให้คำตอบในบทความยังมีโอกาสปรากฏ ไม่ควรปิดตัวอย่างข้อความทั้งหน้าด้วย nosnippet ส่วน max-snippet ใช้กำหนดความยาว จึงไม่ได้ระบุว่าต้องตัดประโยคโปรโมชันออก"
+            ],
+            [
+              "รู้ได้อย่างไรว่าแก้ถูกจุด?",
+              "ตรวจว่าข้อความหลักอยู่นอกแท็กที่ปิดแล้ว และผู้อ่านยังเห็นประกาศได้ตามปกติ เก็บ URL คำค้นและวันที่ไว้เปรียบเทียบหลัง Google กลับมาเก็บหน้าอีกครั้ง วิธีนี้เลือกข้อความทดแทนไม่ได้ และใช้ป้องกันการเข้าถึงข้อมูลลับไม่ได้"
+            ]
+          ],
+          "related": [
+            [
+              "/th/articles/google-snippet-meta-description-audit/",
+              "ตรวจคำอธิบาย"
+            ],
+            [
+              "/th/articles/robots-disallow-vs-noindex/",
+              "Disallow / noindex"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Como retirar um cupom do snippet do Google sem excluir a página?",
+          "description": "Veja onde usar data-nosnippet em uma oferta repetida e como conferir o HTML, a versão móvel e a descrição da página.",
+          "lead": "Para excluir apenas o texto de um cupom do snippet, marque o trecho da oferta com data-nosnippet. Mantenha a explicação do produto fora desse trecho e confira se o cupom também aparece em outro componente.",
+          "source_label": "Google: controle de snippets",
+          "sections": [
+            [
+              "Como fica a marcação de uma oferta curta?",
+              "Um exemplo fictício é <span data-nosnippet>Cupom válido até sexta</span>. Para um bloco inteiro, o Google também aceita div e section. Feche a marcação antes das informações permanentes, como as condições de atendimento."
+            ],
+            [
+              "Por que procurar cópias do cupom?",
+              "A mesma frase pode estar na faixa do computador, no menu móvel e na meta description. Procure uma sequência exclusiva em cada versão. Marcar a primeira faixa deixa as demais cópias fora do alcance daquela alteração."
+            ],
+            [
+              "Como dimensionei a conferência?",
+              "No recorte de 18 de dezembro de 2026, contei 56 URLs de 1688EX sob /pt-br/, das quais 40 em /pt-br/articles/. Nenhum dos 56 arquivos HTML continha um elemento com data-nosnippet. Esse levantamento não inclui alterações feitas pelo navegador após carregar scripts."
+            ],
+            [
+              "O que acontece quando a promoção termina?",
+              "Remova a oferta vencida da página e dos metadados. Para voltar a permitir um trecho permanente no snippet, remova o atributo por completo. Escrever data-nosnippet=\"false\" mantém o atributo presente e, portanto, a exclusão."
+            ],
+            [
+              "Como acompanhar o efeito?",
+              "Compare a página alterada e outra que usa o mesmo modelo. Registre consulta, URL e data após um novo rastreamento. O Google pode escolher textos diferentes para buscas diferentes. Não use essa marcação para proteger cupons privados ou dados pessoais."
+            ]
+          ],
+          "related": [
+            [
+              "/pt-br/articles/google-snippet-meta-description-audit/",
+              "Descrições"
+            ],
+            [
+              "/pt-br/articles/robots-disallow-vs-noindex/",
+              "Disallow / noindex"
+            ]
+          ]
+        }
+      },
+      "wrapLongTokens": true
+    },
+    "search-console-domain-vs-url-prefix": {
+      "source": "https://support.google.com/webmasters/answer/34592?hl=en",
+      "locales": {
+        "zh-hans": {
+          "title": "Search Console 查不到网址？先分清网域资源与网址前缀资源",
+          "description": "用两个网站的 905 个网址演示 www、协议和语言目录如何影响 Google Search Console 的资源范围。",
+          "lead": "如果网址检查提示当前资源不包含该网址，先把完整网址和所选资源逐段对照。资源范围选错时，页面即使能正常打开，也可能无法在当前资源中检查。",
+          "source_label": "Google：添加资源",
+          "sections": [
+            [
+              "两个官网共用服务器，能否只加一个网域资源？",
+              "不能靠共用服务器把两个独立域名合在一起。1688ex.com 这个网域资源覆盖它自己的子域名和协议，不包含 psmt5.com。需要全站核查时，分别添加两个域名并按提示完成 DNS 验证。"
+            ],
+            [
+              "漏写 www 有多大影响？",
+              "我把 2026 年 12 月 18 日的两份站点地图合并后按完整前缀匹配。https://www.1688ex.com/ 匹配 392 条，https://1688ex.com/ 匹配 0 条；另外 513 条属于 www.psmt5.com。这是网址字符串的检查结果，不代表 Google 收录量。"
+            ],
+            [
+              "只关心简体中文文章，应该选哪一级？",
+              "在该版 1688EX 中，/zh-hans/ 下有 56 条，继续限定到 /zh-hans/articles/ 则有 40 条。若还要看方法页引流，选前一个范围；若只做一次文章分析，可在覆盖全站的资源中用页面筛选。"
+            ],
+            [
+              "另一个站能直接复用这套路径吗？",
+              "不能照搬。PSMT5 的简中文章位于根目录下的 /articles/，这次匹配 /zh-hans/ 得到零条。开始建立语言报表前，先复制该站一篇真实文章和一个栏目页的网址。"
+            ],
+            [
+              "如何验证资源选择正确？",
+              "选一个应包含的网址、一个其他语言的网址和一个其他域名的网址，先写下各自是否该匹配，再切换资源逐个核对。只有确认范围后，才继续检查索引状态、统计日期与查询筛选条件。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hans/articles/search-console-regex-language-folders/",
+              "语言目录筛选"
+            ],
+            [
+              "/zh-hans/articles/google-site-operator-index-count/",
+              "收录核查"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "Search Console 要看繁中內容，該新增網址前置字元資源嗎？",
+          "description": "用繁中目錄、文章列表及另一個網域實測網址範圍，釐清何時用報表篩選，何時需要獨立資源。",
+          "lead": "只想臨時查看繁中流量，可以先在既有的全站資源中篩選網頁。若要長期把繁中目錄當成獨立檢查範圍，再考慮建立含完整通訊協定及主機名稱的網址前置字元資源。",
+          "source_label": "Google：新增資源",
+          "sections": [
+            [
+              "網域資源包含哪些版本？",
+              "以 1688ex.com 為例，網域資源可涵蓋 www 等子網域與不同通訊協定，通常要透過 DNS 驗證。它不能填入 /zh-hant/ 來縮小範圍，也不會一併包含另一個獨立網域 psmt5.com。"
+            ],
+            [
+              "繁中目錄和繁中文章相差多少？",
+              "我依 2026 年 12 月 18 日的網站地圖逐條比對。https://www.1688ex.com/zh-hant/ 符合 56 個網址，延伸至 /zh-hant/articles/ 就剩 40 個。若改看文章前綴，方法頁等另外 16 個網址就不在這個集合裡。"
+            ],
+            [
+              "同樣叫繁中站，為何不能合併計算？",
+              "同一日的 PSMT5 有 69 個網址位於 /zh-hant/，其中 47 個在文章路徑下。兩站的主機名稱與頁面組成都不同。跨站彙整時，先留一欄記錄網域，避免只按路徑去重。"
+            ],
+            [
+              "如何準備三個測試網址？",
+              "在 1688EX 繁中首頁、繁中方法頁與英文首頁各取一個網址。以前述繁中目錄為範圍時，前兩個應符合，英文首頁應排除。若三個都符合，先確認目前是否選了整個網域資源。"
+            ],
+            [
+              "是否等於有 56 頁已被收錄？",
+              "不是。這是靜態網址的前綴比對。實際收錄要回到正確資源檢查，查詢成效還要記錄日期和篩選條件。交接報表時把資源全名連同條件一起保存。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hant/articles/search-console-regex-language-folders/",
+              "語言目錄篩選"
+            ],
+            [
+              "/zh-hant/articles/google-site-operator-index-count/",
+              "索引核對"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Why does Search Console say a URL is outside my property after an HTTPS migration?",
+          "description": "Test the protocol, hostname and path against a sitemap before diagnosing an indexing problem or replacing a verification record.",
+          "lead": "A URL-prefix property includes the protocol and host you entered. An old HTTP property does not expand to include HTTPS just because the old URL redirects. Check the destination against the property selector first.",
+          "source_label": "Google: property types",
+          "sections": [
+            [
+              "What can I verify without account access?",
+              "I compared literal prefixes with the December 18, 2026 sitemap for 1688EX. All 392 entries started with https://www.1688ex.com/ and zero started with http://www.1688ex.com/. These counts describe the file. They say nothing about historical HTTP traffic or which properties exist in Search Console."
+            ],
+            [
+              "Would changing only the protocol fix it?",
+              "Only if the host and path also match. The HTTPS prefix without www matched zero entries in the same sample. Copy the final URL from the browser, including its hostname, and compare it with the saved prefix character by character."
+            ],
+            [
+              "When does a Domain property help?",
+              "A Domain property for 1688ex.com covers its subdomains and protocols. Verify ownership through DNS. It gives a useful wider scope for migration checks, but does not cover a different registered domain such as psmt5.com."
+            ],
+            [
+              "How can a valid property still omit some English pages?",
+              "In this snapshot the /en/ folder included 56 URLs, while /en/articles/ included 40. A property restricted to the latter leaves out the English method page. Test that page as a negative control and one English article as a positive control."
+            ],
+            [
+              "What should go into a migration note?",
+              "Save an old URL, its destination, the selected property and the expected match for each. After scope is confirmed, inspect the destination’s indexing status separately. A matched prefix does not establish that Google indexed the URL or credited it with impressions."
+            ]
+          ],
+          "related": [
+            [
+              "/en/articles/search-console-regex-language-folders/",
+              "Language filters"
+            ],
+            [
+              "/en/articles/google-site-operator-index-count/",
+              "Index checks"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Domain-Property oder URL-Präfix in der Search Console: Was gehört in den Deutschland-Bericht?",
+          "description": "Am Beispiel zweier Sprachverzeichnisse lässt sich prüfen, warum ein deutscher Seitenpfad keine Ländergrenze darstellt.",
+          "lead": "Eine Property für das Verzeichnis /de/ grenzt URLs ein. Für die Frage, welche Seiten bei Suchenden in Deutschland erscheinen, braucht man zusätzlich die passende Länderauswertung. Beide Fragen können unterschiedliche Seiten betreffen.",
+          "source_label": "Google: Property-Typen",
+          "sections": [
+            [
+              "Welche Property eignet sich für die Gesamtübersicht?",
+              "Eine Domain-Property für 1688ex.com umfasst Protokolle und Subdomains dieser Domain. Die Bestätigung erfolgt über DNS. Ein URL-Präfix wie https://www.1688ex.com/de/ bindet dagegen Protokoll, Host und Pfad und lässt etwa /en/ außen vor."
+            ],
+            [
+              "Wie groß ist der Unterschied im Beispiel?",
+              "Ich habe die Sitemap vom 18. Dezember 2026 nach Präfixen ausgewertet. Von 392 URLs bei 1688EX lagen 56 unter /de/ und 40 unter /de/articles/. Wer nur die Artikel erfasst, lässt 16 weitere deutsche URLs aus der Betrachtung heraus."
+            ],
+            [
+              "Warum ist das kein Bericht über Deutschland?",
+              "Ein deutschsprachiger Beitrag kann auch in Österreich gelesen werden. Umgekehrt kann eine Suche aus Deutschland auf eine englische Seite führen. Notieren Sie getrennt, ob die Auswertung den Pfad, das Land oder die Schnittmenge beider Merkmale meint."
+            ],
+            [
+              "Kann dieselbe Property die zweite Website abdecken?",
+              "Nein. Bei www.psmt5.com fand ich 69 URLs unter /de/, davon 47 im Artikelverzeichnis. Trotz gleicher Pfadnamen braucht diese Domain einen eigenen passenden Zugriff. Für einen Vergleich sollte die Domain in jeder exportierten Zeile erhalten bleiben."
+            ],
+            [
+              "Wie prüfe ich die Auswahl vor dem Export?",
+              "Testen Sie eine deutsche Artikelseite, die deutsche Methodenseite und die englische Startseite. Schreiben Sie vorab auf, welche davon zum gewählten Präfix gehören. Die Sitemap-Zahlen sind Kontrollwerte für URLs und keine Messung von Klicks oder indexierten Seiten."
+            ]
+          ],
+          "related": [
+            [
+              "/de/articles/search-console-regex-language-folders/",
+              "Sprachfilter"
+            ],
+            [
+              "/de/articles/google-site-operator-index-count/",
+              "Indexprüfung"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "サーチコンソールのプロパティタイプはどちらを選ぶ？日本語記事だけを調べる例",
+          "description": "ドメインとURLプレフィックスの違いを、記事と案内ページを含む日本語ディレクトリで確認します。",
+          "lead": "サイト全体の運用にはドメインプロパティ、特定のホストやディレクトリを独立した範囲として扱う場合にはURLプレフィックスが候補です。一度だけの集計なら既存の全体レポートを絞る方法もあります。",
+          "source_label": "Google：プロパティの追加",
+          "sections": [
+            [
+              "入力欄には何を入れる？",
+              "ドメインの場合は 1688ex.com のようにプロトコルやパスを省き、DNS で所有権を確認します。日本語に限ったURLプレフィックスの例は https://www.1688ex.com/ja/ です。こちらは https と www も範囲の一部です。"
+            ],
+            [
+              "記事だけに限定すると何が外れる？",
+              "2026年12月18日版のサイトマップを照合すると、日本語の56件のうち /ja/articles/ で始まるパスは40件でした。記事から誘導する /ja/method/ は後者に含まれません。案内ページも調べるなら一段上の範囲を選びます。"
+            ],
+            [
+              "別サイトにも同じ条件を使える？",
+              "PSMT5では /ja/ が69件、/ja/articles/ が47件でした。ディレクトリ名が同じでも 1688ex.com のプロパティから psmt5.com は確認できません。ホスト名を省いて集計するとこの違いを見落とします。"
+            ],
+            [
+              "公開後の確認用に何を残す？",
+              "日本語の記事、案内ページ、英語の記事を一つずつ保存します。日本語全体を選んだときと記事だけを選んだときで、案内ページの扱いが変わることを先に確認します。"
+            ],
+            [
+              "件数が一致すれば登録済み？",
+              "今回数えたのは静的ファイルに記載されたURLです。インデックス登録は対象のプロパティで個別に確認してください。報告書には集計日、プロパティ名、ページの絞り込み条件を併記します。"
+            ]
+          ],
+          "related": [
+            [
+              "/ja/articles/search-console-regex-language-folders/",
+              "言語別フィルタ"
+            ],
+            [
+              "/ja/articles/google-site-operator-index-count/",
+              "登録状況の確認"
+            ]
+          ]
+        },
+        "th": {
+          "title": "เริ่มใช้ Search Console กับเว็บหลายภาษา ควรเลือกโดเมนหรือคำนำหน้า URL?",
+          "description": "ใช้หน้าไทยของ 1688EX เปรียบเทียบขอบเขตทั้งเว็บ หมวดภาษาไทย และบทความภาษาไทยก่อนอ่านรายงาน",
+          "lead": "หากดูแลทั้งเว็บไซต์และยืนยันสิทธิ์ผ่าน DNS ได้ ให้เริ่มจากพร็อพเพอร์ตี้โดเมน หากต้องการกำหนดขอบเขตเฉพาะหน้าไทย ให้ใช้คำนำหน้า URL ที่มีทั้งโปรโตคอล ชื่อโฮสต์ และเส้นทางจริง",
+          "source_label": "Google: ประเภทพร็อพเพอร์ตี้",
+          "sections": [
+            [
+              "ต้องกรอกชื่อเว็บแบบไหน?",
+              "แบบโดเมนกรอก 1688ex.com โดยไม่ใส่ https หรือชื่อโฟลเดอร์ ขอบเขตนี้ครอบคลุมโดเมนย่อยอย่าง www ด้วย ส่วนแบบคำนำหน้าสำหรับหน้าไทยใช้ https://www.1688ex.com/th/ ซึ่งไม่รวมหน้าภายใต้ /en/"
+            ],
+            [
+              "หน้าไทยทั้งหมดต่างจากบทความไทยอย่างไร?",
+              "ผมเทียบ URL ในแผนผังเว็บไซต์รุ่นวันที่ 18 ธันวาคม 2026 จากทั้งหมด 392 รายการ มี 56 รายการใต้ /th/ และ 40 รายการใต้ /th/articles/ อีก 16 รายการจึงหายไปจากขอบเขตเมื่อเลือกดูเฉพาะบทความ เช่น หน้าวิธีทำงานที่ /th/method/"
+            ],
+            [
+              "ถ้าต้องการดูเฉพาะครั้งเดียวต้องเพิ่มพร็อพเพอร์ตี้ไหม?",
+              "ถ้ามีสิทธิ์ดูทั้งเว็บอยู่แล้ว ลองกรองหน้าตามคำนำหน้าที่ต้องการก่อน จดเงื่อนไขไว้ให้ผู้ร่วมงานใช้ซ้ำ และแยกการกรองหน้าไทยออกจากการกรองประเทศ เพราะผู้ค้นหาในไทยอาจเปิดหน้าอังกฤษได้"
+            ],
+            [
+              "ตรวจขอบเขตแบบง่าย ๆ ได้อย่างไร?",
+              "เลือกบทความไทยหนึ่งหน้า หน้าวิธีทำงานภาษาไทย และหน้าแรกภาษาอังกฤษ เมื่อใช้คำนำหน้า /th/ บนโฮสต์เดียวกัน สองหน้าแรกควรอยู่ในขอบเขต แต่ถ้าใช้ /th/articles/ จะเหลือเฉพาะบทความ"
+            ],
+            [
+              "ทำไมตัวเลขนี้จึงไม่ตรงกับจำนวนหน้าที่ Google จัดทำดัชนี?",
+              "ตัวเลขข้างต้นนับจากข้อความ URL ในไฟล์เท่านั้น ไม่ได้ดึงจากบัญชี Search Console เมื่อเลือกขอบเขตถูกแล้ว ให้ตรวจสถานะของ URL จริงและบันทึกวันที่ก่อนสรุปเรื่องการจัดทำดัชนี"
+            ]
+          ],
+          "related": [
+            [
+              "/th/articles/search-console-regex-language-folders/",
+              "ตัวกรองภาษา"
+            ],
+            [
+              "/th/articles/google-site-operator-index-count/",
+              "ตรวจดัชนี"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Search Console: como separar a pasta /pt-br/ sem perder páginas do relatório?",
+          "description": "Compare o domínio, o prefixo completo e o recorte de artigos com números de dois sitemaps e um teste de inclusão.",
+          "lead": "Para analisar todo o conteúdo em português do Brasil, comece pelo endereço completo da pasta /pt-br/. Se o prefixo terminar em /articles/, páginas de orientação e contato fora dessa pasta ficam de fora.",
+          "source_label": "Google: tipos de propriedade",
+          "sections": [
+            [
+              "Quando escolher a propriedade de domínio?",
+              "Use 1688ex.com para abranger subdomínios e protocolos desse domínio, com verificação por DNS. Para isolar a pasta, o prefixo é https://www.1688ex.com/pt-br/. Se você já tem a visão geral, um filtro de páginas pode bastar para uma análise pontual."
+            ],
+            [
+              "Quanto muda ao acrescentar /articles/?",
+              "Conferi o sitemap de 18 de dezembro de 2026. Na 1688EX, 56 URLs começavam pelo prefixo brasileiro e 40 pertenciam à subpasta de artigos. As 16 restantes incluem a página /pt-br/method/. Excluir esse destino dificulta comparar a visibilidade das duas etapas."
+            ],
+            [
+              "O mesmo recorte funciona em outro domínio?",
+              "No arquivo da PSMT5 encontrei 69 URLs sob /pt-br/ e 47 em /pt-br/articles/. Uma propriedade de 1688ex.com não inclui psmt5.com. Ao combinar exportações, mantenha o domínio em cada linha para não confundir caminhos iguais."
+            ],
+            [
+              "Como testar se o prefixo está correto?",
+              "Copie uma URL de artigo, a página de método e uma URL em inglês. Compare primeiro protocolo e host, depois o caminho. O prefixo brasileiro completo deve incluir os dois primeiros exemplos e excluir o terceiro."
+            ],
+            [
+              "Isso mede visitas vindas do Brasil?",
+              "Não. A contagem representa endereços nos arquivos, sem informação sobre país, impressões ou indexação. Para analisar o país de origem da busca, registre o filtro geográfico separadamente do filtro de páginas e use o mesmo período nos dois relatórios."
+            ]
+          ],
+          "related": [
+            [
+              "/pt-br/articles/search-console-regex-language-folders/",
+              "Filtros por idioma"
+            ],
+            [
+              "/pt-br/articles/google-site-operator-index-count/",
+              "Verificar indexação"
+            ]
+          ]
+        }
+      },
+      "wrapLongTokens": true
+    }
+  }
+}
