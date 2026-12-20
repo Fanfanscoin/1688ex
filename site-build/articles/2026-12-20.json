@@ -1,0 +1,633 @@
+{
+  "date": "2026-12-20",
+  "articles": {
+    "googlebot-304-etag-test": {
+      "source": "https://developers.google.com/search/blog/2024/12/crawling-december-caching",
+      "locales": {
+        "zh-hans": {
+          "title": "网站返回 304 是没抓到正文吗？用 21 个网址实测 Google 缓存规则",
+          "description": "张富强记录两站 84 次 HTTP 请求，说明如何用 ETag、Last-Modified 和不匹配的对照请求判断 304 是否合理。",
+          "lead": "如果客户端已有一份页面，再带着这份页面的版本标识来询问，服务器确认内容未变时可以返回 304。此时没有正文是正常现象。排查时要把请求条件和响应放在一起看。",
+          "source_label": "Google：HTTP 缓存",
+          "sections": [
+            [
+              "这次具体测了什么？",
+              "2026 年 12 月 20 日更新前，我选取 1688EX 七个语言的方法页、七篇摘要控制文章，以及 PSMT5 的七篇 MAE/MFE 文章。每个网址发四次 GET，共 84 次，固定请求未压缩版本。这是自有站点测试，没有模拟 Googlebot 身份。"
+            ],
+            [
+              "第一步为什么要拿一次 200？",
+              "先不带缓存条件获取页面，记录响应状态、正文长度、哈希、ETag 和 Last-Modified。以本站简中摘要文章为例，首次返回 200，正文为 8,245 字节。先有这份副本，才知道后续 304 对应哪个版本。"
+            ],
+            [
+              "如何分别验证两种缓存条件？",
+              "第二次把原 ETag 原样放入 If-None-Match，第三次单独把原 Last-Modified 放入 If-Modified-Since。21 个网址两轮均返回 304，正文均为零字节。分开发送是为了看清每种条件的结果。"
+            ],
+            [
+              "为什么还要故意传一个不同的标识？",
+              "若只测匹配条件，就无法排除服务器总是返回 304 的情况。第四次仅传一个不匹配的 ETag，21 次全部返回 200，正文哈希与各自首次一致。这里验证的是不同请求条件，尚未模拟真实内容更新。"
+            ],
+            [
+              "能据此判断 Google 已经收录吗？",
+              "不能。测试只证明这些网址在当时如何应答。要确认真实抓取需核对访问日志，索引状态另看 Search Console。下次正文改变后，可用旧标识再请求，检查是否获得带新正文的 200。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hans/articles/sitemap-lastmod-meaningful-update/",
+              "Sitemap lastmod"
+            ],
+            [
+              "/zh-hans/articles/multilingual-404-vs-soft-404-check/",
+              "404 / Soft 404"
+            ],
+            [
+              "https://developers.google.com/crawling/docs/troubleshooting/http-status-codes",
+              "Google: HTTP 304"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "網站改版後仍看到舊文章，如何用 ETag 檢查 304？",
+          "description": "比較繁中文章與方法頁的回應，保留改版前的版本識別值，讓更新後的測試有可以比對的基準。",
+          "lead": "要查改版後為何仍有舊內容，先取出改版前同一個網址的 ETag，再用它請伺服器重新驗證。只在改版後連續重新整理兩次，測到的可能都是新版。",
+          "source_label": "Google：HTTP 快取",
+          "sections": [
+            [
+              "為什麼每個網址要各留一份？",
+              "2026 年 12 月 20 日更新前，我分別取得本站繁中摘要文章與方法頁。未壓縮的 HTML 本文各為 8,067 與 11,237 位元組，兩者 Last-Modified 相同，ETag 卻不同。只拿共同時間當作版本清單，無法辨認兩份內容。"
+            ],
+            [
+              "怎樣建立改版前的對照？",
+              "對同一網址先發一般 GET，再把回應中的 ETag 連同引號放進 If-None-Match。兩頁第一次都是 200，第二次都是 304，沒有傳回本文。瀏覽器仍可使用原本儲存的副本。"
+            ],
+            [
+              "如何排除一律回傳 304 的設定？",
+              "我另用不相符的識別值測試，兩頁均回到 200，各自的內容雜湊與第一次一致。這一步無須修改線上文章，也不能當成真正改版後的驗收結果。"
+            ],
+            [
+              "正式更新後要怎麼驗收？",
+              "挑確實更動的段落作為辨識點。沿用相同網址、編碼及舊版識別值，檢查能否取回新版本文，再以新版 ETag 重測未變更的狀況。若不同節點傳回不同版本，分別記下時間與回應標頭。"
+            ],
+            [
+              "這代表 Google 看到哪一版？",
+              "這次記錄來自網站測試用戶端，沒有觀察 Googlebot 的要求。先解決伺服器版本差異，再分別查看實際抓取與索引資料，不能只靠一個 304 判斷搜尋結果的更新時間。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hant/articles/sitemap-lastmod-meaningful-update/",
+              "Sitemap lastmod"
+            ],
+            [
+              "/zh-hant/articles/multilingual-404-vs-soft-404-check/",
+              "404 / Soft 404"
+            ],
+            [
+              "https://developers.google.com/crawling/docs/troubleshooting/http-status-codes",
+              "Google: HTTP 304"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Is HTTP 304 bad for SEO? A four-request test for cached articles",
+          "description": "Use a matching ETag, a date validator and a deliberate mismatch to distinguish a healthy conditional response from an always-304 configuration.",
+          "lead": "A 304 can be the correct answer when a crawler already holds an unchanged representation. The status alone leaves out the most useful piece of evidence: what did the client ask the server to validate?",
+          "source_label": "Google: HTTP caching",
+          "sections": [
+            [
+              "What was in the test set?",
+              "Before the December 20, 2026 release I requested 21 public URLs: seven method pages and seven snippet guides on 1688EX, plus seven backtest articles on PSMT5. I used GET with identity encoding throughout. This was a controlled client test, not a sample of Googlebot traffic."
+            ],
+            [
+              "What does the baseline establish?",
+              "The English snippet guide returned 200 with an 8,038-byte body. I saved its hash and both validators. A HEAD request could have shown the headers but would not have given me the article body to compare against the release file."
+            ],
+            [
+              "How do you isolate the validators?",
+              "Send the returned ETag in If-None-Match, including the quotes. In a separate request send only the Last-Modified value in If-Modified-Since. Each method produced 21 responses with status 304 and zero body bytes. The two requests answer separate questions."
+            ],
+            [
+              "Why add a negative control?",
+              "A server that always replies 304 would pass both matching tests. I sent an unrelated entity tag without a date condition. All 21 URLs returned 200, and each body matched the hash of its own baseline. That rules out a blanket 304 for this sample."
+            ],
+            [
+              "What remains untested?",
+              "A made-up tag is not a prior production release. On the next substantive edit, repeat the request with the real old tag and check for the new text. To establish what Google fetched, inspect verified crawler logs separately from Search Console indexing evidence."
+            ]
+          ],
+          "related": [
+            [
+              "/en/articles/sitemap-lastmod-meaningful-update/",
+              "Sitemap lastmod"
+            ],
+            [
+              "/en/articles/multilingual-404-vs-soft-404-check/",
+              "404 / Soft 404"
+            ],
+            [
+              "https://developers.google.com/crawling/docs/troubleshooting/http-status-codes",
+              "Google: HTTP 304"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Gleiche Last-Modified-Zeit, unterschiedliche ETags: Was sagt ein HTTP 304 aus?",
+          "description": "Zwei deutsche Seiten aus einem gemeinsamen Build zeigen, warum eine Zeitangabe allein keine eindeutige Inhaltsprüfung ermöglicht.",
+          "lead": "Ein identischer Last-Modified-Wert auf zwei URLs belegt keine inhaltliche Übereinstimmung. Für eine Cache-Prüfung wird der jeweilige Validator an genau die URL zurückgeschickt, von der er stammt.",
+          "source_label": "Google: HTTP-Caching",
+          "sections": [
+            [
+              "Was fiel beim deutschen Vergleich auf?",
+              "Vor der Veröffentlichung am 20. Dezember 2026 habe ich den deutschen Beitrag zur Snippet-Steuerung und die Methodenseite von 1688EX abgerufen. Beide meldeten den 19. Dezember um 01:08:29 GMT. Die unkomprimierten Antwortkörper waren aber 8.080 und 10.936 Byte lang und trugen unterschiedliche ETags."
+            ],
+            [
+              "Wie wurde das Datum geprüft?",
+              "Ich habe für jede URL einen eigenen GET mit If-Modified-Since und dem zuvor empfangenen Datum gesendet. Beide Antworten hatten den Status 304 und keinen Seiteninhalt. Das Datum diente hier zur Prüfung der eigenen gespeicherten Fassung."
+            ],
+            [
+              "Was bringt die getrennte ETag-Probe?",
+              "Mit dem jeweiligen ETag in If-None-Match kam ebenfalls zweimal 304 zurück. Ich habe dabei keine Datumsbedingung mitgeschickt. So lässt sich dokumentieren, welche Bedingung der Server tatsächlich erhalten hat."
+            ],
+            [
+              "Wie erkennt man einen irreführenden Test?",
+              "Wer nur gültige Werte sendet, bemerkt eine pauschale 304-Antwort unter Umständen nicht. Mit einem fremden Testwert erhielt ich zweimal 200. Die Prüfsumme jeder Seite entsprach ihrem eigenen ersten Abruf. Ein ETag selbst muss dafür nicht als Prüfsumme interpretiert werden."
+            ],
+            [
+              "Welche Aussage ist für SEO zulässig?",
+              "Die beiden URLs reagierten in dieser Messung auf die Bedingungen. Ob Googlebot die Seiten besucht oder die neue Fassung indexiert hat, lässt sich daraus nicht ableiten. Für den nächsten Vergleich die alte Kennung pro URL zusammen mit der Inhaltsfassung sichern."
+            ]
+          ],
+          "related": [
+            [
+              "/de/articles/sitemap-lastmod-meaningful-update/",
+              "Sitemap lastmod"
+            ],
+            [
+              "/de/articles/multilingual-404-vs-soft-404-check/",
+              "404 / Soft 404"
+            ],
+            [
+              "https://developers.google.com/crawling/docs/troubleshooting/http-status-codes",
+              "Google: HTTP 304"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "HTTP 304 で本文が 0 バイトでも問題ない？日本語記事での確認手順",
+          "description": "日本語の解説記事と一覧ページを使い、初回取得と再検証で応答本文の長さが変わる理由を確認します。",
+          "lead": "保存済みのページが変わっていないかを問い合わせた場合、304 なら本文が空でも正常です。初回の 200 で本文が空だった場合とは分けて調べます。",
+          "source_label": "Google：HTTP キャッシュ",
+          "sections": [
+            [
+              "最初の本文は何バイトだった？",
+              "2026年12月20日の更新前に、1688EXの日本語のスニペット解説記事と手法ページを圧縮なしで取得しました。どちらも 200 で、本文は順に 8,366 バイトと 11,606 バイトでした。これは文字数ではありません。"
+            ],
+            [
+              "再取得では何を送った？",
+              "最初の応答から ETag を引用符ごと保存し、同じURLへの次の GET で If-None-Match に指定しました。両方とも 304 で本文は 0 バイトです。保存済みの本文を再利用できるため、空のページに置き換える必要はありません。"
+            ],
+            [
+              "日付の条件でも同じ結果になる？",
+              "別の GET では ETag を送らず、Last-Modified の値だけを If-Modified-Since に入れました。この二つのURLでは同じく 304 でした。二つの条件を一度に送らずに確認すると、テストの記録が明確になります。"
+            ],
+            [
+              "本文が返ることも確認できる？",
+              "一致しない識別子を送ると両方とも 200 に戻り、本文のハッシュはそれぞれ初回と一致しました。履歴にはステータスと本文の長さに加え、送った条件も残します。"
+            ],
+            [
+              "検索結果が古い場合は？",
+              "この測定は独自のクライアントによるものです。更新前の ETag で更新後の本文を取得できるかを確認し、その後にクローラーのアクセス記録とインデックスの状態を別々に調べます。"
+            ]
+          ],
+          "related": [
+            [
+              "/ja/articles/sitemap-lastmod-meaningful-update/",
+              "Sitemap lastmod"
+            ],
+            [
+              "/ja/articles/multilingual-404-vs-soft-404-check/",
+              "404 / Soft 404"
+            ],
+            [
+              "https://developers.google.com/crawling/docs/troubleshooting/http-status-codes",
+              "Google: HTTP 304"
+            ]
+          ]
+        },
+        "th": {
+          "title": "รหัส 304 ทำให้ Google เห็นหน้าเว็บว่างหรือไม่? ลองตรวจด้วยหน้าไทยสองหน้า",
+          "description": "แยกกรณีที่เซิร์ฟเวอร์ให้ใช้สำเนาเดิมออกจากกรณีที่เนื้อหาหาย โดยดูคำขอและขนาดข้อมูลที่ตอบกลับพร้อมกัน",
+          "lead": "ถ้าผู้ขอมีสำเนาเดิมและส่งเงื่อนไขมาตรวจว่าเนื้อหาเปลี่ยนหรือยัง รหัส 304 พร้อมเนื้อหา 0 ไบต์อาจเป็นผลที่ถูกต้อง จึงต้องดูก่อนว่าคำขอครั้งแรกได้เนื้อหาครบหรือไม่",
+          "source_label": "Google: แคช HTTP",
+          "sections": [
+            [
+              "เริ่มเก็บข้อมูลจากหน้าไหน?",
+              "ก่อนอัปเดตวันที่ 20 ธันวาคม 2026 ผมทดสอบบทความไทยเรื่องข้อความตัวอย่างใน Google และหน้า /th/method/ ของ 1688EX ด้วย GET แบบไม่บีบอัด ทั้งคู่ตอบ 200 ได้เนื้อหา 11,767 และ 15,990 ไบต์ตามลำดับ ตัวเลขนี้เป็นขนาดข้อมูล ไม่ใช่จำนวนคำ"
+            ],
+            [
+              "ทำไมครั้งถัดไปจึงเหลือศูนย์ไบต์?",
+              "ผมเก็บค่า ETag ของแต่ละหน้าแล้วส่งกลับไปที่ URL เดิมในช่อง If-None-Match ทั้งสองหน้าตอบ 304 โดยไม่ส่งเนื้อหาซ้ำ ผู้ที่เก็บสำเนาไว้จึงใช้เนื้อหาเดิมได้"
+            ],
+            [
+              "ถ้าใช้เวลาแทนรหัสจะเป็นอย่างไร?",
+              "ผมแยกคำขออีกชุดโดยใช้ค่า Last-Modified ใน If-Modified-Since เพียงอย่างเดียว ทั้งสองหน้าตอบ 304 เช่นกัน การแยกคำขอช่วยให้รู้ว่าทดสอบเงื่อนไขใดอยู่"
+            ],
+            [
+              "จะรู้ได้อย่างไรว่าเซิร์ฟเวอร์ไม่ได้ตอบ 304 ทุกครั้ง?",
+              "เมื่อส่งค่า ETag ที่ไม่ตรง ทั้งคู่กลับมาตอบ 200 และค่าแฮชของเนื้อหาตรงกับที่เก็บไว้ครั้งแรกของแต่ละหน้า จึงควรมีทั้งกรณีที่ตรงและไม่ตรงในบันทึกทดสอบ"
+            ],
+            [
+              "ตรวจอะไรต่อหลังแก้บทความ?",
+              "เก็บค่าเดิมไว้แล้วลองขอหน้าอีกครั้งหลังแก้เนื้อหาจริง ตรวจว่าข้อความใหม่ปรากฏหรือไม่ การทดสอบนี้ใช้โปรแกรมของเว็บไซต์เอง จึงไม่ยืนยันว่า Googlebot มาเก็บหน้าแล้วหรือว่า Google จัดทำดัชนีแล้ว"
+            ]
+          ],
+          "related": [
+            [
+              "/th/articles/sitemap-lastmod-meaningful-update/",
+              "Sitemap lastmod"
+            ],
+            [
+              "/th/articles/multilingual-404-vs-soft-404-check/",
+              "404 / Soft 404"
+            ],
+            [
+              "https://developers.google.com/crawling/docs/troubleshooting/http-status-codes",
+              "Google: HTTP 304"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "HTTP 304 é erro de SEO? Como medir o que deixou de ser transferido",
+          "description": "Um teste em páginas em português separa o tamanho do HTML, os cabeçalhos da resposta e o comportamento de um rastreador real.",
+          "lead": "Quando o cliente já tem a versão válida, o servidor pode responder 304 sem repetir o HTML. Para estimar o volume de conteúdo que deixou de circular, compare os corpos das respostas sob as mesmas condições.",
+          "source_label": "Google: cache HTTP",
+          "sections": [
+            [
+              "Qual foi o ponto de partida?",
+              "Antes da atualização de 20 de dezembro de 2026, fiz um GET sem compressão no artigo em português sobre snippets e na página /pt-br/method/. Recebi 200 e corpos com 8.091 e 11.067 bytes. Juntos, os dois documentos tinham 19.158 bytes de HTML."
+            ],
+            [
+              "O que aconteceu com os validadores?",
+              "Reenviei cada ETag no campo If-None-Match da própria URL. As respostas vieram com 304 e zero bytes de corpo. Em outra rodada, usando apenas If-Modified-Since com a data recebida, o resultado se repetiu."
+            ],
+            [
+              "Posso dizer que economizei 19.158 bytes de rede?",
+              "Essa é a diferença no corpo de uma rodada em relação à primeira. Ainda há cabeçalhos e custos de transporte. Além disso, quem usa compressão pode receber outra quantidade de bytes. Não extrapole a medição para a conta mensal de tráfego."
+            ],
+            [
+              "Como descartei uma resposta fixa?",
+              "Enviei uma etiqueta diferente sem a condição de data. As duas páginas retornaram 200 e os conteúdos correspondiam aos respectivos hashes iniciais. O controle verifica se o servidor também sabe devolver o documento inteiro."
+            ],
+            [
+              "E o Googlebot?",
+              "O teste foi feito com um cliente próprio. Para analisar o rastreamento real, confira os registros de acesso e separe respostas condicionais das demais. Para validar uma edição, guarde o ETag antigo e procure o novo texto na resposta após publicar."
+            ]
+          ],
+          "related": [
+            [
+              "/pt-br/articles/sitemap-lastmod-meaningful-update/",
+              "Sitemap lastmod"
+            ],
+            [
+              "/pt-br/articles/multilingual-404-vs-soft-404-check/",
+              "404 / Soft 404"
+            ],
+            [
+              "https://developers.google.com/crawling/docs/troubleshooting/http-status-codes",
+              "Google: HTTP 304"
+            ]
+          ]
+        }
+      },
+      "wrapLongTokens": true
+    },
+    "search-console-time-zone-24-hours": {
+      "source": "https://developers.google.com/search/blog/2024/12/recent-data-search-console",
+      "locales": {
+        "zh-hans": {
+          "title": "Search Console 的 24 小时数据为什么和 API 差一天？",
+          "description": "用一次北京时间 09:11 的真实发布记录，核对浏览器本地时间、太平洋时间和 Search Analytics API 的日期边界。",
+          "lead": "Search Console 的“24 小时”视图按浏览器本地时区展示最近的小时数据，Search Analytics API 的起止日期按美国太平洋时间填写。同一次发布可能落在两个不同的日历日。",
+          "source_label": "Google：24 小时视图",
+          "sections": [
+            [
+              "北京上午发布，为什么要查 API 的前一天？",
+              "我从本站发布台账取出 2026 年 12 月 19 日 09:11:18 北京时间。换算为 UTC 是当天 01:11:18，换到洛杉矶则是 12 月 18 日 17:11:18。若只请求太平洋时间 12 月 19 日，就漏掉了发布瞬间。"
+            ],
+            [
+              "要覆盖北京时间 12 月 19 日一整天，日期怎么选？",
+              "当天本地零点对应太平洋时间 12 月 18 日 08:00，次日零点对应 12 月 19 日 08:00。API 的 startDate 和 endDate 都包含在范围内，可先取 18、19 两天；若要精确截取本地日，还需按小时切分，不能直接把两天总数相加。"
+            ],
+            [
+              "为什么 24 小时图也不等于今天？",
+              "在北京时间上午九点查看，窗口会跨过前一天的部分时段。先记下截图时刻、浏览器时区和图上的首尾小时，再与相同时间段比较。最近几小时的数据可能仍在补充。"
+            ],
+            [
+              "两个同事看到的高峰时间不同怎么办？",
+              "把同一资源、查询条件、页面范围和搜索类型写在截图旁。先把各自时间换成 UTC，再比对小时位置。网站语言和搜索用户所在国家都不能替代查看者的浏览器时区。"
+            ],
+            [
+              "这次记录能说明多久获得展示吗？",
+              "不能。台账证明页面何时上线，尚未取得同一网址的首次展示数据。下次导出时保留原始时区、数据是否完整和网址筛选条件，再与发布时间并排核对。夏令时期间要重新换算。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hans/articles/search-console-domain-vs-url-prefix/",
+              "资源范围"
+            ],
+            [
+              "/zh-hans/articles/search-console-regex-language-folders/",
+              "语言目录筛选"
+            ],
+            [
+              "https://developers.google.com/webmaster-tools/v1/searchanalytics/query",
+              "Search Analytics API"
+            ],
+            [
+              "https://support.google.com/webmasters/answer/7576553?hl=en",
+              "Google: Search Console"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "同一張 Search Console 小時圖，台北和東京同事為何相差一格？",
+          "description": "用同一次網站發布的時間戳示範跨地區交接，避免把瀏覽器顯示的時差看成搜尋流量延遲。",
+          "lead": "Search Console 最近 24 小時檢視依瀏覽器所在時區顯示。同一個事件在台北標成上午九點，在東京可能標成上午十點；先對齊實際時刻，才能比較折線。",
+          "source_label": "Google：24 小時檢視",
+          "sections": [
+            [
+              "交接時要附上哪個時間？",
+              "我取出本站 2026 年 12 月 19 日的發布紀錄，台北時間是 09:11:18，東京時間為 10:11:18，兩者都對應 01:11:18 UTC。保留時區偏移量，比只傳一張裁掉日期的截圖更容易核對。"
+            ],
+            [
+              "選了繁中頁面，時間會切到台北嗎？",
+              "頁面篩選決定要觀察的網址，不會把查看者的瀏覽器時區改成頁面語言所在市場。請兩人先確認使用同一資源、同一組網址與搜尋類型，再核對各自圖表的第一個小時。"
+            ],
+            [
+              "什麼情況下連日期也不同？",
+              "同一筆發布換成美國太平洋時間是 12 月 18 日 17:11:18。使用 Search Analytics API 查詢時，日期參數依太平洋時間解讀。若照抄台北的 19 日作為起始日，這個時刻會落在範圍外。"
+            ],
+            [
+              "怎麼分辨時間差和資料尚未完整？",
+              "將時段先換算為 UTC，標出兩張截圖真正重疊的部分。最近幾個小時仍可能是初步資料，可在資料較完整後再比較相同區間。滾動視窗的最左側也會隨時間移動。"
+            ],
+            [
+              "下一次怎麼留下可追查的證據？",
+              "交接表分列發布時刻、截圖時刻、所選資源、網頁篩選與時區。此例只有部署紀錄，並沒有證據顯示 Google 在任何一個指定小時完成收錄或帶來點擊。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hant/articles/search-console-domain-vs-url-prefix/",
+              "資源範圍"
+            ],
+            [
+              "/zh-hant/articles/search-console-regex-language-folders/",
+              "語言目錄篩選"
+            ],
+            [
+              "https://developers.google.com/webmaster-tools/v1/searchanalytics/query",
+              "Search Analytics API"
+            ],
+            [
+              "https://support.google.com/webmasters/answer/7576553?hl=en",
+              "Google: Search Console"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Which date should a Search Console API query use for a release near midnight UTC?",
+          "description": "Map a real deployment to the browser’s 24-hour view and Pacific date parameters without counting an extra day of traffic.",
+          "lead": "Use Pacific calendar dates for the Search Analytics API request. For a rolling 24-hour chart, record the browser’s local time zone and the hour labels. A date copied from a UTC deployment log can exclude the event you are investigating.",
+          "source_label": "Google: 24-hour view",
+          "sections": [
+            [
+              "Which date did the release fall on?",
+              "Our December 19, 2026 release log shows 01:11:18 UTC. That instant was December 18 at 17:11:18 in Los Angeles and 20:11:18 in New York. A request beginning on December 19 Pacific time starts after the release."
+            ],
+            [
+              "How would I request the entire UTC day?",
+              "For December 19 UTC, the interval starts at 16:00 Pacific on December 18 and ends just before 16:00 Pacific on December 19. Request both Pacific dates, which are inclusive, then trim hourly data to the UTC interval. Two daily totals alone cannot recover those boundaries."
+            ],
+            [
+              "Why can’t I use the last 24 hours instead?",
+              "That window moves with the time of viewing. At noon it spans portions of two local dates. Compare the first and last hour labels, the browser zone and the export timestamp. A country filter is a separate dimension."
+            ],
+            [
+              "What if the newest hour falls sharply?",
+              "Check for preliminary data before treating the change as a traffic loss. Repeat the comparison after the figures settle, using the same property, page filter and search type. Convert the dates with a regional time zone rather than assuming a fixed offset all year."
+            ],
+            [
+              "What does this example actually establish?",
+              "The release timestamp gives us a boundary for investigation. It does not establish a crawl, an impression or a click. Keep the deployment log and observed search metrics in separate columns until URL-level evidence connects them."
+            ]
+          ],
+          "related": [
+            [
+              "/en/articles/search-console-domain-vs-url-prefix/",
+              "Property scope"
+            ],
+            [
+              "/en/articles/search-console-regex-language-folders/",
+              "Language filters"
+            ],
+            [
+              "https://developers.google.com/webmaster-tools/v1/searchanalytics/query",
+              "Search Analytics API"
+            ],
+            [
+              "https://support.google.com/webmasters/answer/7576553?hl=en",
+              "Google: Search Console"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Search Console: Warum sind die letzten 24 Stunden kein Berliner Kalendertag?",
+          "description": "Ein reales Veröffentlichungsprotokoll zeigt, welche Stunden für einen Tagesbericht fehlen und warum zwei API-Tagessummen nicht reichen.",
+          "lead": "Die 24-Stunden-Ansicht läuft mit dem Betrachtungszeitpunkt mit und verwendet die lokale Browserzeit. Ein Berliner Kalendertag hat dagegen feste Grenzen von Mitternacht bis zur nächsten Mitternacht.",
+          "source_label": "Google: 24-Stunden-Ansicht",
+          "sections": [
+            [
+              "Wie prüfe ich einen konkreten Zeitstempel?",
+              "Unsere Veröffentlichung am 19. Dezember 2026 um 01:11:18 UTC lag in Berlin um 02:11:18 Uhr. In Los Angeles war es noch der 18. Dezember, 17:11:18 Uhr. Alle drei Angaben beschreiben denselben Vorgang."
+            ],
+            [
+              "Welche Daten gehören in die API-Anfrage?",
+              "Die Search Analytics API erwartet Start- und Enddatum nach pazifischer Zeit. Der Berliner 19. Dezember begann dort am 18. Dezember um 15 Uhr und endete am 19. Dezember um 15 Uhr. Die Endgrenze selbst gehört schon zum Folgetag in Berlin."
+            ],
+            [
+              "Warum reicht die Summe beider Tage nicht?",
+              "Beide Datumsparameter sind einschließlich zu verstehen. Zwei ganze Tage enthalten also auch Stunden vor und nach dem Zielzeitraum. Für eine genaue Zuordnung benötigen Sie Stundenwerte, die Sie nach der Umrechnung auf das gewünschte Intervall beschränken."
+            ],
+            [
+              "Kann ich dafür immer neun Stunden addieren?",
+              "Verwenden Sie für die jeweilige Kalenderwoche die Zeitzonen Europe/Berlin und America/Los_Angeles. Die Umstellung auf Sommerzeit erfolgt nicht überall gleichzeitig. Ein im Dezember geprüfter Abstand ist daher keine verlässliche Jahresregel."
+            ],
+            [
+              "Wie gehe ich mit den neuesten Werten um?",
+              "Kennzeichnen Sie vorläufige Stunden und wiederholen Sie die Auswertung mit denselben Filtern. Unser Beispiel belegt die Veröffentlichung, aber keine erste Impression. Vermerken Sie dafür separat die tatsächlich beobachteten Suchdaten."
+            ]
+          ],
+          "related": [
+            [
+              "/de/articles/search-console-domain-vs-url-prefix/",
+              "Property-Auswahl"
+            ],
+            [
+              "/de/articles/search-console-regex-language-folders/",
+              "Sprachfilter"
+            ],
+            [
+              "https://developers.google.com/webmaster-tools/v1/searchanalytics/query",
+              "Search Analytics API"
+            ],
+            [
+              "https://support.google.com/webmasters/answer/7576553?hl=en",
+              "Google: Search Console"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "サーチコンソールに公開時刻が反映されない？24時間表示の読み方",
+          "description": "日本時間の公開ログと検索パフォーマンスの時間帯を合わせ、反映の遅れと日付のずれを切り分けます。",
+          "lead": "公開直後にグラフの値が見えなくても、その時点では登録の遅れとは判断できません。24時間表示の時刻、集計中のデータ、実際の公開記録を分けて確認します。",
+          "source_label": "Google：24 時間表示",
+          "sections": [
+            [
+              "日本時間のどこに印を付ける？",
+              "当サイトの公開記録は 2026年12月19日 01:11:18 UTC でした。東京では同日 10:11:18 です。ブラウザが日本時間なら、まず10時台を公開時刻の目印にします。これは最初の表示回数を確認した時刻ではありません。"
+            ],
+            [
+              "なぜ前日のデータも調べる？",
+              "同じ瞬間は米国太平洋時間で12月18日 17:11:18 です。Search Analytics API の開始日と終了日は太平洋時間で指定するため、日本のカレンダーをそのまま転記すると公開直後の時間が抜ける場合があります。"
+            ],
+            [
+              "24時間表示のどこが変わる？",
+              "日本時間の正午に表示した直近24時間には前日分も含まれます。翌朝に同じ画面を開くと対象の時間帯も移動します。スクリーンショットには取得日時と左右の時刻を残します。"
+            ],
+            [
+              "最新の時間だけ数字が少ないときは？",
+              "直近の値は集計途中で変わることがあります。対象URLと検索タイプを固定し、後で同じ時間帯の数値を比較します。登録状況を知りたい場合は対象ページをURL検査で別に調べます。"
+            ],
+            [
+              "チームには何を共有する？",
+              "公開ログ、ブラウザのタイムゾーン、確認日時、対象プロパティ、ページ条件を一組にします。今回の記録だけでは、公開から検索結果への表示まで何時間かかったかは算出できません。"
+            ]
+          ],
+          "related": [
+            [
+              "/ja/articles/search-console-domain-vs-url-prefix/",
+              "プロパティの範囲"
+            ],
+            [
+              "/ja/articles/search-console-regex-language-folders/",
+              "言語別フィルタ"
+            ],
+            [
+              "https://developers.google.com/webmaster-tools/v1/searchanalytics/query",
+              "Search Analytics API"
+            ],
+            [
+              "https://support.google.com/webmasters/answer/7576553?hl=en",
+              "Google: Search Console"
+            ]
+          ]
+        },
+        "th": {
+          "title": "ทำไมรายงาน 24 ชั่วโมงใน Search Console ไม่ตรงกับยอดของวันนี้ตามเวลาไทย?",
+          "description": "เทียบเวลาที่เผยแพร่หน้าเว็บจริงกับเวลาในเบราว์เซอร์และวันที่ที่ใช้ดึงข้อมูลจาก Search Analytics API",
+          "lead": "ช่วง 24 ชั่วโมงล่าสุดเลื่อนไปตามเวลาที่เปิดรายงานและแสดงตามเขตเวลาของเบราว์เซอร์ ส่วนคำว่า “วันนี้” ในรายงานของทีมไทยมักเริ่มนับที่เที่ยงคืนของกรุงเทพฯ สองช่วงนี้จึงไม่ตรงกันเสมอไป",
+          "source_label": "Google: มุมมอง 24 ชั่วโมง",
+          "sections": [
+            [
+              "ถ้าเปิดรายงานตอนแปดโมงเช้าจะเห็นอะไร?",
+              "ช่วงย้อนหลัง 24 ชั่วโมงครอบคลุมเวลาของเมื่อวานด้วย หากต้องการดูเฉพาะหลังเที่ยงคืน ให้ดูป้ายกำกับรายชั่วโมงและจดเวลาที่เปิดรายงาน อย่าใช้ยอดรวมทั้งกราฟแทนยอดเช้าวันนี้"
+            ],
+            [
+              "เวลาเผยแพร่ของเว็บนี้ตรงกับกี่โมงในไทย?",
+              "ผมใช้บันทึกการเผยแพร่วันที่ 19 ธันวาคม 2026 เวลา 01:11:18 UTC เมื่อแปลงเป็นเวลาไทยได้ 08:11:18 ของวันเดียวกัน หากเบราว์เซอร์ตั้งเป็นเวลาไทย ให้ใช้ช่วงแปดโมงเป็นจุดอ้างอิงสำหรับเหตุการณ์นี้"
+            ],
+            [
+              "ทำไมทีมที่ใช้ API ต้องดูวันที่ 18 ด้วย?",
+              "เหตุการณ์เดียวกันตรงกับวันที่ 18 ธันวาคม เวลา 17:11:18 ตามเวลาแปซิฟิกของสหรัฐฯ ซึ่งเป็นเขตเวลาที่ Search Analytics API ใช้กำหนดวันเริ่มและวันสิ้นสุด การเลือกเพียงวันที่ 19 จึงไม่ครอบคลุมเวลาเผยแพร่ครั้งนี้"
+            ],
+            [
+              "ถ้าเลือกประเทศเป็นไทยแล้วต้องแปลงเวลาอีกไหม?",
+              "ตัวกรองประเทศระบุว่ากำลังวิเคราะห์การค้นหาจากที่ใด ส่วนเวลาในมุมมอง 24 ชั่วโมงขึ้นกับเบราว์เซอร์ ให้จดทั้งสองค่าแยกกัน พร้อม URL และประเภทการค้นหาเพื่อให้เพื่อนร่วมงานตรวจซ้ำได้"
+            ],
+            [
+              "ตัวเลขชั่วโมงล่าสุดลดลงแปลว่าอะไร?",
+              "ข้อมูลใหม่อาจยังรวบรวมไม่ครบ ควรกลับมาตรวจช่วงเดิมเมื่อข้อมูลนิ่งขึ้น บันทึกนี้ยืนยันได้เฉพาะเวลาที่เว็บไซต์เผยแพร่ ไม่ได้บอกว่า Google เริ่มแสดงหน้านี้หรือมีคนคลิกเมื่อใด"
+            ]
+          ],
+          "related": [
+            [
+              "/th/articles/search-console-domain-vs-url-prefix/",
+              "ขอบเขตของพร็อพเพอร์ตี้"
+            ],
+            [
+              "/th/articles/search-console-regex-language-folders/",
+              "ตัวกรองภาษา"
+            ],
+            [
+              "https://developers.google.com/webmaster-tools/v1/searchanalytics/query",
+              "Search Analytics API"
+            ],
+            [
+              "https://support.google.com/webmasters/answer/7576553?hl=en",
+              "Google: Search Console"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Search Console: por que uma publicação de sexta aparece no log de sábado?",
+          "description": "Converta o horário de São Paulo para UTC e horário do Pacífico antes de cruzar a visão de 24 horas com a API.",
+          "lead": "Um registro em UTC pode mudar de data antes de virar o dia em São Paulo. Para investigar uma publicação à noite, mantenha o instante original e identifique o fuso de cada relatório antes de comparar resultados.",
+          "source_label": "Google: últimas 24 horas",
+          "sections": [
+            [
+              "O que ocorreu neste exemplo?",
+              "O registro da publicação anterior equivale a 19 de dezembro de 2026 às 01:11:18 UTC, sábado. Em São Paulo ainda eram 22:11:18 de sexta-feira, dia 18. No horário do Pacífico eram 17:11:18 do mesmo dia 18."
+            ],
+            [
+              "Qual data usar na consulta da API?",
+              "A Search Analytics API interpreta as datas de início e fim no horário do Pacífico. Para incluir o instante do exemplo, a consulta precisa abranger o dia 18 nesse fuso. Copiar apenas o dia 19 do registro UTC deixaria o evento de fora."
+            ],
+            [
+              "Como fechar a sexta-feira inteira de São Paulo?",
+              "Em 18 de dezembro, a meia-noite de São Paulo correspondia às 19h do dia 17 no Pacífico. O fim do intervalo era às 19h do dia 18, sem incluir essa hora. Solicite ambas as datas e recorte os dados horários. Somar os dois dias completos incluiria horas extras."
+            ],
+            [
+              "Por que a tela das últimas 24 horas não resolve sozinha?",
+              "Ela usa o horário local do navegador e uma janela móvel. Se a captura for feita no sábado pela manhã, inclui uma parte de sábado e deixa de fora uma parte de sexta. Registre as extremidades do gráfico e sinalize dados ainda preliminares."
+            ],
+            [
+              "O que anotar no relatório de SEO?",
+              "Separe a hora de publicação, o filtro da página, o instante da exportação e a primeira impressão efetivamente observada. Aqui só temos o primeiro dado. A conversão de fuso não comprova rastreamento, indexação ou visitas."
+            ]
+          ],
+          "related": [
+            [
+              "/pt-br/articles/search-console-domain-vs-url-prefix/",
+              "Escopo da propriedade"
+            ],
+            [
+              "/pt-br/articles/search-console-regex-language-folders/",
+              "Filtros por idioma"
+            ],
+            [
+              "https://developers.google.com/webmaster-tools/v1/searchanalytics/query",
+              "Search Analytics API"
+            ],
+            [
+              "https://support.google.com/webmasters/answer/7576553?hl=en",
+              "Google: Search Console"
+            ]
+          ]
+        }
+      },
+      "wrapLongTokens": true
+    }
+  }
+}
