@@ -1,0 +1,549 @@
+{
+  "date": "2026-12-21",
+  "articles": {
+    "url-case-sensitivity-test": {
+      "source": "https://developers.google.com/search/docs/crawling-indexing/url-structure",
+      "locales": {
+        "zh-hans": {
+          "title": "网址只改一个大写字母，为什么网站就返回 404？",
+          "description": "张富强用 1688EX 七个语言目录的 49 次公开请求，说明如何区分大小写错误、重定向和重复页面。",
+          "lead": "同一个域名下，路径的大小写可能决定请求到达哪个页面。本站的 /zh-hans/method/ 返回 200，而 /zh-hans/Method/ 直接返回 404。要修正这条链接，先找到写出了大写 M 的地方。",
+          "source_label": "Google：网址结构",
+          "sections": [
+            [
+              "这次怎么测的？",
+              "2026 年 12 月 21 日更新前，本站地图有 420 个不同路径，全部小写。每个语言目录选方法、关于和一篇已发布文章，分别请求原路径，再改动目录或文章名的大小写。测试使用公开 HTTPS GET，关闭自动跳转，并记录首次状态、跳转目标和响应内容摘要。"
+            ],
+            [
+              "为何不能把 28 条 404 算成坏链？",
+              "21 条原路径全部成功，28 条大小写变体均返回 404。变体是本次为对照主动构造的，不能据此说站内存在 28 条错误链接，也不能说 Google 抓取过这些地址。要查真实影响，还需要访问日志或实际链接来源。"
+            ],
+            [
+              "应当改内链还是设跳转？",
+              "若导航写错，先改生成导航的模板。若旧宣传资料确实使用过大写地址，且有唯一对应的新页面，可为已核对的旧路径设置永久跳转。若两种拼写都返回 200，先核对内容是否相同，避免合并两个不同资源。"
+            ],
+            [
+              "怎么验收？",
+              "保留大小写原样，依次记录来源页、原始链接、首个状态、最终页面和规范网址。修复后先从来源页点击，再直接请求旧路径。既要保证读者到达正确语言，也要确认不会经首页绕行。本站的结果只适用于这批路径。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hans/articles/multilingual-url-change-redirect-checklist/",
+              "301 / 308"
+            ],
+            [
+              "/zh-hans/articles/multilingual-404-vs-soft-404-check/",
+              "404 / Soft 404"
+            ],
+            [
+              "/zh-hans/articles/googlebot-304-etag-test/",
+              "ETag / HTTP 304"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "hreflang 寫 zh-Hant，網址也該改成大寫嗎？",
+          "description": "用繁中站的語言選單與路徑測試，釐清語言標籤、實際連結和伺服器回應。",
+          "lead": "語言標籤和資料夾名稱用途不同。本站以 zh-Hant 標記繁體中文，連結卻必須指向實際存在的 /zh-hant/ 路徑。不要把標籤直接拼成網址。",
+          "source_label": "Google：網址結構",
+          "sections": [
+            [
+              "哪個欄位會讓訪客走錯？",
+              "切換語言時，瀏覽器會請求連結的 href。即使 hreflang 正確，href 裡的字母若和部署路徑不同，訪客仍可能進入錯誤頁。請分別檢視選單連結、頁首替代網址與該頁的標準網址。"
+            ],
+            [
+              "繁中站的對照結果如何？",
+              "12 月 21 日更新前，我們保留尾端斜線，請求 /zh-hant/method/ 得到 200，只把語言目錄改成 /ZH-HANT/method/ 則是 404。另測 /zh-hant/About/ 也得到 404。這些是測試用拼法，未實測的混合大小寫仍須另外查證。"
+            ],
+            [
+              "如何避免下次改版重犯？",
+              "在語言對照表裡分成「顯示名稱、語言標籤、路徑」三欄。例如繁體中文、zh-Hant、zh-hant。由同一筆資料產生選單與替代連結，建置後保留原始大小寫逐一比對，別先全部轉成小寫再驗證。"
+            ],
+            [
+              "驗收時應留哪兩張紀錄？",
+              "保存來源頁實際輸出的 href，以及該網址第一次回應的狀態和最終頁標題。若網址可以開啟但出現簡中內容，仍算切換失敗。這項檢查驗證的是連結可用性，無法判斷 Google 會選哪個版本。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hant/articles/multilingual-url-change-redirect-checklist/",
+              "301 / 308"
+            ],
+            [
+              "/zh-hant/articles/multilingual-404-vs-soft-404-check/",
+              "404 / Soft 404"
+            ],
+            [
+              "/zh-hant/articles/googlebot-304-etag-test/",
+              "ETag / HTTP 304"
+            ]
+          ]
+        },
+        "en": {
+          "title": "How do you test URL case sensitivity without hiding the first redirect?",
+          "description": "A reproducible GET test for three routes across seven locales, with separate controls for language folders and article slugs.",
+          "lead": "Keep redirects off for the first request. A final 200 can mean the original spelling worked, a redirect repaired it, or the request ended on an unrelated home page. Those outcomes call for different fixes.",
+          "source_label": "Google: URL structure",
+          "sections": [
+            [
+              "What did the control look like?",
+              "Before the December 21 release, we took the method page, author profile and December 20 caching article from each of seven 1688EX locales. The English article ended in /googlebot-304-etag-test/. Changing only its initial g to G produced a 404. The original returned 200."
+            ],
+            [
+              "How can I repeat one pair?",
+              "Run curl -sS -o /dev/null -D - https://www.1688ex.com/en/method/ in a Unix shell. Repeat with /en/Method/ and leave off the redirect-following option. Save the first status line and any Location header. Keep the scheme, host and trailing slash fixed."
+            ],
+            [
+              "What did 49 requests establish?",
+              "All 21 controls returned 200. We changed one path segment in each of 28 additional requests, including an uppercase language directory on the method route. All variants returned 404. These were deliberate probes, not broken links discovered on the site or observed Googlebot requests."
+            ],
+            [
+              "How would the fix change on another server?",
+              "For a 301 or 308, inspect the destination and chain. For two 200 responses, compare page identity and canonical links before consolidating anything. For a 404, find a real referring link before creating an alias. Retest the original and the variant as a pair."
+            ]
+          ],
+          "related": [
+            [
+              "/en/articles/multilingual-url-change-redirect-checklist/",
+              "301 / 308"
+            ],
+            [
+              "/en/articles/multilingual-404-vs-soft-404-check/",
+              "404 / Soft 404"
+            ],
+            [
+              "/en/articles/googlebot-304-etag-test/",
+              "ETag / HTTP 304"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Warum funktioniert ein Link lokal, aber nach dem Upload nur in Kleinschreibung?",
+          "description": "Ein Vergleich von Dateinamen und öffentlichen HTTP-Antworten zeigt, wo ein lokaler Linktest einen Fehler übersehen kann.",
+          "lead": "Ein lokaler Existenztest kann eine abweichende Schreibweise akzeptieren. Entscheidend für Besucher ist der veröffentlichte Pfad. Auf 1688EX lieferte /de/about/ den Status 200, /de/About/ dagegen 404.",
+          "source_label": "Google: URL-Struktur",
+          "sections": [
+            [
+              "Wie lässt sich der Unterschied eingrenzen?",
+              "Kopieren Sie den tatsächlichen href aus dem erzeugten HTML. Behalten Sie Host, abschließenden Schrägstrich und Sprachverzeichnis bei. Ändern Sie nur das A. So verwechseln Sie einen Fehler im Seitennamen nicht mit einer Weiterleitung wegen des Schrägstrichs."
+            ],
+            [
+              "Was zeigte die Dateiliste?",
+              "Vor der Veröffentlichung am 21. Dezember enthielt unsere Sitemap 420 unterschiedliche Pfade. Auch nach der Umwandlung in Kleinbuchstaben blieben es 420. Das schließt Kollisionen in dieser Liste aus, sagt aber nichts über nicht aufgeführte Dateien aus."
+            ],
+            [
+              "Wie prüft man unabhängig vom Betriebssystem?",
+              "Erzeugen Sie aus dem Ausgabeverzeichnis eine Liste der tatsächlichen relativen Dateinamen. Ordnen Sie bei diesem statischen Aufbau /de/about/ der Datei de/about/index.html zu. Vergleichen Sie die Zeichenfolgen exakt, bevor Sie eine zweite Liste nur zur Suche nach ähnlichen Schreibweisen verwenden."
+            ],
+            [
+              "Wann ist die Korrektur abgeschlossen?",
+              "Ändern Sie bei einem falschen internen Verweis die Vorlage und prüfen Sie die neu erzeugte Seite über HTTPS. Unsere Stichprobe mit 21 gültigen Pfaden und 28 absichtlich veränderten Varianten belegt das Verhalten dieser Adressen, aber nicht die Konfiguration des zugrunde liegenden Dateisystems."
+            ]
+          ],
+          "related": [
+            [
+              "/de/articles/multilingual-url-change-redirect-checklist/",
+              "301 / 308"
+            ],
+            [
+              "/de/articles/multilingual-404-vs-soft-404-check/",
+              "404 / Soft 404"
+            ],
+            [
+              "/de/articles/googlebot-304-etag-test/",
+              "ETag / HTTP 304"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "記事URLの先頭を大文字にしたら404に。公開済みリンクはどう直す？",
+          "description": "英字の自動大文字化を想定し、日本語記事のURLを一文字だけ変えて応答と修正方法を確認しました。",
+          "lead": "見出しを読みやすく直す作業と、リンク先の編集は分けます。日本語の記事でも英字のパスが含まれていれば、一文字の変更で別のURLを指定することがあります。",
+          "source_label": "Google：URL 構造",
+          "sections": [
+            [
+              "どの文字を変えたのか？",
+              "12月21日の更新前に、前日公開した記事の /ja/articles/googlebot-304-etag-test/ を取得すると200でした。末尾の識別子を Googlebot-304-etag-test に変えると、最初の応答は404でした。本文の表記をGooglebotにすること自体は問題ありません。"
+            ],
+            [
+              "配信済みの案内をどう調べるか？",
+              "表示された文字列と、リンクをコピーしたときの宛先を別々に保存します。短縮URLを使った場合は中継先も確認します。文字が正しく見えても、実際の宛先だけが変わっている場合があります。"
+            ],
+            [
+              "いつ転送を設定するか？",
+              "自分で編集できる記事なら正しい宛先に直します。配布済みの資料など、差し替えにくい場所に誤った宛先が残り、対応先が一つに定まる場合は、そのパスだけの恒久転送を検討します。他の記事まで一律に変換しません。"
+            ],
+            [
+              "何をもって完了とするか？",
+              "案内から開いて日本語の該当記事に到着し、記事名と正規URLが一致することを確認します。今回作った大文字のURLは比較用であり、実際に案内文で誤記が起きたという記録ではありません。"
+            ]
+          ],
+          "related": [
+            [
+              "/ja/articles/multilingual-url-change-redirect-checklist/",
+              "301 / 308"
+            ],
+            [
+              "/ja/articles/multilingual-404-vs-soft-404-check/",
+              "404 / Soft 404"
+            ],
+            [
+              "/ja/articles/googlebot-304-etag-test/",
+              "ETag / HTTP 304"
+            ]
+          ]
+        },
+        "th": {
+          "title": "ลิงก์หน้าแนะนำตัวเปิดไม่ได้เพราะ About กับ about ต่างกันหรือไม่",
+          "description": "ทดสอบเส้นทางหน้าไทยบน 1688EX และแยกปัญหาชื่อหน้าออกจากปัญหาการเลือกภาษา",
+          "lead": "ตัวพิมพ์ในส่วนเส้นทางของ URL มีผลกับเว็บไซต์นี้ แม้ข้อความที่คนอ่านเห็นจะเป็นภาษาไทยทั้งหมด ลิงก์ที่ชี้ไปยัง /th/About/ ก็อาจเปิดไม่ได้ ในขณะที่ /th/about/ เปิดได้ตามปกติ",
+          "source_label": "Google: โครงสร้าง URL",
+          "sections": [
+            [
+              "ตรวจจากตรงไหนก่อนแก้เมนู",
+              "คัดลอกที่อยู่จริงจากปุ่มแนะนำตัว แล้วเทียบกับที่อยู่ในแผนผังเว็บไซต์ทีละส่วน เก็บชื่อโดเมน ภาษา และเครื่องหมายทับท้ายไว้เหมือนเดิม ลองเปลี่ยนเฉพาะตัวแรกของชื่อหน้า เพื่อไม่ให้ผลทดสอบปะปนกับการเปลี่ยนภาษา"
+            ],
+            [
+              "หน้าไทยตอบกลับอย่างไร",
+              "ก่อนอัปเดตวันที่ 21 ธันวาคม เราส่งคำขอ GET โดยไม่ตามการเปลี่ยนเส้นทางอัตโนมัติ หน้า /th/about/ ตอบ 200 แต่ /th/About/ ตอบ 404 ส่วน /th/method/ ตอบ 200 และ /TH/method/ ตอบ 404 จึงควรตรวจทั้งชื่อหน้าและชื่อโฟลเดอร์ภาษา"
+            ],
+            [
+              "ถ้ามีคนส่งลิงก์ผิดในแชตควรทำอย่างไร",
+              "ส่งลิงก์ที่คัดลอกจากหน้าจริงกลับไป แล้วตรวจต้นทางว่ามาจากเมนู ข้อความที่พิมพ์เอง หรือเอกสารที่แจกไปแล้ว หากแก้ที่ต้นทางได้ให้แก้ตรงนั้นก่อน หากเป็นเอกสารที่แก้ไม่ได้และมีหน้าปลายทางชัดเจนจึงพิจารณาส่งต่อเฉพาะที่อยู่นั้น"
+            ],
+            [
+              "ต้องบันทึกอะไรหลังแก้",
+              "เก็บลิงก์เดิม สถานะแรก ที่อยู่สุดท้าย และชื่อหน้าภาษาไทย ลองเปิดจากเมนูบนมือถืออีกครั้ง การเปิดไปถึงหน้าแรกแทนหน้าแนะนำตัวยังไม่ถือว่าแก้สำเร็จ ข้อมูลนี้มาจากลิงก์ที่สร้างขึ้นเพื่อทดสอบ ไม่ใช่จำนวนผู้ใช้ที่พบปัญหา"
+            ]
+          ],
+          "related": [
+            [
+              "/th/articles/multilingual-url-change-redirect-checklist/",
+              "301 / 308"
+            ],
+            [
+              "/th/articles/multilingual-404-vs-soft-404-check/",
+              "404 / Soft 404"
+            ],
+            [
+              "/th/articles/googlebot-304-etag-test/",
+              "ETag / HTTP 304"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Posso converter todas as URLs para minúsculas antes de redirecionar um site?",
+          "description": "Como procurar colisões no sitemap e testar variantes de caixa antes de escrever uma regra de redirecionamento.",
+          "lead": "Não aplique a conversão em massa sem conferir se dois caminhos diferentes passariam a apontar para a mesma chave. O teste deve preservar a grafia de origem até que o destino de cada endereço esteja definido.",
+          "source_label": "Google: estrutura de URLs",
+          "sections": [
+            [
+              "Como detectar uma colisão?",
+              "Crie duas colunas: caminho publicado e cópia em minúsculas. Agrupe pela segunda e conte quantos originais distintos aparecem em cada grupo. Se /Manual/ e /manual/ identificarem documentos diferentes, uma conversão automática pode eliminar uma das rotas."
+            ],
+            [
+              "O que apareceu no 1688EX?",
+              "Antes da atualização de 21 de dezembro, os 420 caminhos do sitemap já estavam em minúsculas. A contagem distinta continuou em 420 após a conversão. O arquivo não informa, porém, quais links antigos circulam em materiais externos."
+            ],
+            [
+              "A resposta do servidor confirma o quê?",
+              "No recorte brasileiro, /pt-br/method/ respondeu 200 e /PT-BR/method/ respondeu 404. Também verificamos /pt-br/Method/ com retorno 404. São pedidos feitos por nós, sem seguir redirecionamentos. Não são visitas perdidas medidas no Search Console."
+            ],
+            [
+              "Qual seria a decisão de migração?",
+              "Cruze o inventário com referências externas e acessos reais. Verifique o conteúdo de cada destino e teste um redirecionamento permanente apenas para equivalências confirmadas. Mantenha parâmetros sensíveis a maiúsculas fora da conversão e confirme que a página final continua em português."
+            ]
+          ],
+          "related": [
+            [
+              "/pt-br/articles/multilingual-url-change-redirect-checklist/",
+              "301 / 308"
+            ],
+            [
+              "/pt-br/articles/multilingual-404-vs-soft-404-check/",
+              "404 / Soft 404"
+            ],
+            [
+              "/pt-br/articles/googlebot-304-etag-test/",
+              "ETag / HTTP 304"
+            ]
+          ]
+        }
+      },
+      "wrapLongTokens": true
+    },
+    "search-console-page-vs-property": {
+      "source": "https://support.google.com/webmasters/answer/17011364?hl=en",
+      "locales": {
+        "zh-hans": {
+          "title": "Search Console 各网页的展示次数相加，为什么比图表总数多？",
+          "description": "用同一网站的两条自然结果复算展示、点击和点击率，排查把网页行当成网站总数的错误。",
+          "lead": "同一次搜索中，一个网站可能展示多个网页。按资源统计时，同一资源的多条结果可合计为一次展示；按网页统计时，每个不同网页都可能各有一次。把网页行相加不能还原去重后的网站总数。",
+          "source_label": "Google：汇总方式",
+          "sections": [
+            [
+              "最小例子怎么复算？",
+              "取本站简中方法页和个人介绍页为例。假设同一次普通网页搜索中，两页都获得展示，访客只点击方法页。按资源统计为一次展示、一次点击；按网页分别是一次展示一次点击、一次展示零点击。这是假设记录，不是本站的真实搜索表现。"
+            ],
+            [
+              "点击率为什么也变了？",
+              "按资源算是 1 除以 1，即 100%。合并网页行则是 1 除以 2，即 50%。这里没有新增或流失访客，只是分母改变。把两种比例画成改版前后的趋势，会制造一次并不存在的下跌。"
+            ],
+            [
+              "在哪一步检查口径？",
+              "在效果报告中保留相同日期、搜索类型、国家和设备。先记录没有网页筛选的总图，再查看网页表格。点选某一页会改变筛选范围，不能把此时的图表当成最初的全站总数。"
+            ],
+            [
+              "如何交付一份能复查的周报？",
+              "把网站总展示和网页展示行合计放在两列，写明维度与筛选条件。若网页行反而较少，另查导出上限和筛选差异。只靠汇总数字无法反推出哪些网址曾同屏出现。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hans/articles/search-console-ctr-weighted-average/",
+              "CTR"
+            ],
+            [
+              "/zh-hans/articles/search-console-average-position-explained/",
+              "平均排名"
+            ],
+            [
+              "https://developers.google.com/webmaster-tools/v1/searchanalytics/query",
+              "Search Analytics API"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "同一個人先後點兩個搜尋結果，Search Console 算幾次點擊？",
+          "description": "以方法頁與個人簡介頁的往返動線，拆解按資源與按網頁彙整時的點擊差異。",
+          "lead": "在同一次搜尋中，使用者按下同一資源的第一筆結果，返回搜尋頁後再點另一個網址，按資源彙整可能只計一次點擊，按網頁彙整則可讓兩個網址各記一次。",
+          "source_label": "Google：彙整方式",
+          "sections": [
+            [
+              "怎麼做一張對照表？",
+              "先畫一列搜尋紀錄，填入兩個出現在結果中的不同網址。假設使用者先進入 /zh-hant/method/，返回同一份搜尋結果，再開啟 /zh-hant/about/。兩次點擊都從搜尋頁出發，這是教學情境，非本站實測流量。"
+            ],
+            [
+              "若第二次是站內導覽呢？",
+              "使用者從方法頁的作者連結直接前往簡介，第二步就不是點擊 Google 搜尋結果。網站分析工具可以記到第二個頁面瀏覽，卻不能因此在 Search Console 的簡介頁補記一次搜尋點擊。"
+            ],
+            [
+              "兩種統計能否推算人數？",
+              "不能。在前一個搜尋範例中，兩個網頁各有一次點擊，並不代表兩位訪客。資源點擊數也不是跨搜尋去重的獨立使用者數。要討論人數，請另列分析工具的使用者定義與期間。"
+            ],
+            [
+              "接到差異回報怎麼查？",
+              "先把匯出日期、搜尋類型、網頁篩選和統計維度貼在報表旁，接著詢問第二步究竟來自搜尋結果還是站內連結。若只有彙總數據，保留兩種可能，不把假設動線寫成真實旅程。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hant/articles/search-console-ctr-weighted-average/",
+              "CTR"
+            ],
+            [
+              "/zh-hant/articles/search-console-average-position-explained/",
+              "平均排序"
+            ],
+            [
+              "https://developers.google.com/webmaster-tools/v1/searchanalytics/query",
+              "Search Analytics API"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Should the Search Console API use byPage or byProperty for an SEO dashboard?",
+          "description": "Design two compatible Search Analytics requests and check the returned aggregation before joining results.",
+          "lead": "Use a property aggregate for site visibility and a page grouping for URL diagnostics. Store them as different measures. A page dimension or page filter is incompatible with forcing byProperty in the Search Analytics API.",
+          "source_label": "Google: data aggregation",
+          "sections": [
+            [
+              "What goes in the control request?",
+              "Choose one verified property and a completed date range. Set type to web, use date as the dimension, request byProperty and omit page filters. Keep the returned responseAggregationType alongside the date and metrics. If the response is empty, record the missing observation rather than manufacturing a zero."
+            ],
+            [
+              "How does the detail query change?",
+              "Keep the property, dates and search type. Add page to the dimensions and use byPage for this web example. Save each date and page key. If you use auto, inspect the response instead of assuming the server used the same unit for both requests."
+            ],
+            [
+              "What breaks during a join?",
+              "Suppose two URLs from the same property appear together in one ordinary search. The control has one impression. Each page row has one. Joining the control to both rows on date and summing its repeated value turns one into two even before you interpret the page metric. This is a synthetic test case."
+            ],
+            [
+              "How do I test the dashboard?",
+              "Build a fixture with one daily control row and two detail rows. Verify that selecting a URL changes only the detail panel unless a new filtered total is requested and labeled. Keep the control in a separate table keyed by property, date, search type and filter set. API row limits are another reason not to reconstruct totals from details."
+            ]
+          ],
+          "related": [
+            [
+              "/en/articles/search-console-ctr-weighted-average/",
+              "CTR"
+            ],
+            [
+              "/en/articles/search-console-average-position-explained/",
+              "Average position"
+            ],
+            [
+              "https://developers.google.com/webmaster-tools/v1/searchanalytics/query",
+              "Search Analytics API"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Warum verbessert sich die durchschnittliche Position, wenn ich den Seitenfilter entferne?",
+          "description": "Ein Rechenbeispiel für zwei Treffer einer Domain zeigt, wie sich die Bezugsgröße im Leistungsbericht ändert.",
+          "lead": "Bei einer Auswertung nach Property zählt bei mehreren Treffern derselben Property die höchste Position pro Impression. Bei einer Auswertung nach Seite erhält jede angezeigte URL ihre eigene Position. Dadurch kann sich der Mittelwert ohne jede Rankingänderung verschieben.",
+          "source_label": "Google: Datenaggregation",
+          "sections": [
+            [
+              "Welche Werte enthält das Beispiel?",
+              "Nehmen wir zwei gewöhnliche Suchergebnisseiten an. Bei der ersten Suche steht die Methodenseite auf Platz 2 und das Profil auf Platz 8. Bei der zweiten erscheint nur das Profil auf Platz 6. Alle drei Treffer werden als sichtbar angenommen. Es sind Rechenwerte, keine Messungen von 1688EX."
+            ],
+            [
+              "Wie entstehen zwei verschiedene Mittelwerte?",
+              "Für die Property zählen 2 und 6. Der Mittelwert ist 4. Für das Profil allein zählen 8 und 6, also 7. Der Wechsel von 7 auf 4 nach Entfernen des Filters dokumentiert keinen Sprung des Profils um drei Plätze."
+            ],
+            [
+              "Hilft eine Gewichtung nach Impressionen?",
+              "Die Gewichtung aller Seitenpositionen ergibt hier 16 geteilt durch 3, also rund 5,33. Damit beschreiben Sie die drei Seiteneinblendungen. Welche davon gemeinsam erschienen, geht aus aggregierten Seitenzeilen nicht hervor. Deshalb lässt sich der Property-Wert nicht einfach zurückrechnen."
+            ],
+            [
+              "Was gehört in den Monatsvergleich?",
+              "Vergleichen Sie die Profilseite mit ihrem eigenen Vorzeitraum bei identischen Länder-, Geräte- und Suchtypfiltern. Stellen Sie den Property-Wert daneben und kennzeichnen Sie die andere Bezugsgröße. Bei einem URL-Wechsel prüfen Sie zusätzlich die Zuordnung zur kanonischen Seite."
+            ]
+          ],
+          "related": [
+            [
+              "/de/articles/search-console-ctr-weighted-average/",
+              "CTR"
+            ],
+            [
+              "/de/articles/search-console-average-position-explained/",
+              "Durchschnittsposition"
+            ],
+            [
+              "https://developers.google.com/webmaster-tools/v1/searchanalytics/query",
+              "Search Analytics API"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "サーチコンソールで日本語ページだけに絞ると表示回数の単位も変わる？",
+          "description": "/ja/ のページフィルタを使う前に、サイト全体と日本語URL群の集計条件を整理します。",
+          "lead": "ページで絞り込むと対象が日本語URLに限られるだけでなく、集計もページ単位になります。絞り込み前のプロパティ単位の表示回数を分母にすると、日本語版の構成比を誤って解釈するおそれがあります。",
+          "source_label": "Google：集計方法",
+          "sections": [
+            [
+              "どのような場合に100％を超えますか？",
+              "仮に検索が10回あり、毎回日本語の解説記事が表示され、そのうち4回は日本語の著者ページも同時に表示されたとします。ほかに結果がなければプロパティでは10回、日本語の各ページでは合計14回です。実際のアクセス記録ではありません。"
+            ],
+            [
+              "140％は何を表しますか？",
+              "14を10で割った値は、ここでは1回のプロパティ表示につき平均1.4件の日本語ページが表示されたことを示します。検索した人の140％が日本語を選んだわけではありません。"
+            ],
+            [
+              "言語別の構成比はどう作りますか？",
+              "同じ期間と検索タイプで、ページ単位のデータを一度取得します。その表の中で /ja/ の行を分子、全言語の行を分母にします。取得行に上限がある場合は「取得できたページ表示の内訳」と明記します。"
+            ],
+            [
+              "国別の集計で代用できますか？",
+              "日本からの検索と日本語URLの表示は異なります。国外から日本語ページを見る場合もあるため、国とディレクトリを別の列に残します。翌月も同じ抽出条件で比較できるよう、対象プロパティとフィルタを保存してください。"
+            ]
+          ],
+          "related": [
+            [
+              "/ja/articles/search-console-ctr-weighted-average/",
+              "CTR"
+            ],
+            [
+              "/ja/articles/search-console-average-position-explained/",
+              "平均掲載順位"
+            ],
+            [
+              "https://developers.google.com/webmaster-tools/v1/searchanalytics/query",
+              "Search Analytics API"
+            ]
+          ]
+        },
+        "th": {
+          "title": "ยอดการแสดงผลรวมของเว็บไซต์เท่ากับผลบวกของทุกหน้าเสมอหรือไม่",
+          "description": "ตัวอย่างสองสถานการณ์ที่ยอดรายหน้าเท่ากัน แต่ยอดรวมใน Search Console ต่างกันเพราะหน้าเว็บปรากฏพร้อมกัน",
+          "lead": "ผลรวมของแถวรายหน้าเพียงอย่างเดียวบอกไม่ได้ว่าเว็บไซต์ปรากฏในการค้นหากี่ครั้ง เพราะหลายหน้าในพร็อพเพอร์ตี้เดียวกันอาจปรากฏในการค้นหาครั้งเดียวกัน",
+          "source_label": "Google: การรวมข้อมูล",
+          "sections": [
+            [
+              "ลองเขียนตารางแบบแรกอย่างไร",
+              "สมมติว่าหน้าวิธีทำงานของเว็บไซต์ปรากฏ 4 ครั้ง และหน้าแนะนำตัวปรากฏ 3 ครั้ง โดยทั้งสองหน้าไม่เคยอยู่ในผลการค้นหาครั้งเดียวกันเลย ถ้ามีเพียงสองหน้านี้ ยอดตามพร็อพเพอร์ตี้จะเป็น 7 ครั้ง ตัวเลขนี้เป็นแบบฝึกหัด ไม่ใช่ข้อมูลผู้เข้าชมจริง"
+            ],
+            [
+              "ถ้าสองหน้าแสดงพร้อมกันล่ะ",
+              "ให้หน้าแนะนำตัวทั้ง 3 ครั้งอยู่ในผลการค้นหาเดียวกับหน้าวิธีทำงาน อีกหนึ่งครั้งมีเฉพาะหน้าวิธีทำงาน ยอดในตารางรายหน้ายังเป็น 4 และ 3 เหมือนเดิม แต่เมื่อรวมตามพร็อพเพอร์ตี้จะเหลือ 4 ครั้ง เพราะนับการปรากฏร่วมกันเพียงครั้งเดียวต่อการค้นหา"
+            ],
+            [
+              "รู้ได้ไหมว่ากรณีใดเกิดขึ้นจริง",
+              "หากมีเพียงยอดรายหน้าจะเลือกระหว่างสองกรณีนี้ไม่ได้ ต้องดูยอดที่รวมตามพร็อพเพอร์ตี้โดยตรงด้วย และตรวจช่วงเวลา ประเทศ อุปกรณ์ และประเภทการค้นหาให้ตรงกันก่อน ตัวเลขรวมยังไม่ระบุคำค้นที่ทำให้สองหน้าปรากฏพร้อมกัน"
+            ],
+            [
+              "ควรส่งรายงานแบบไหนให้ทีม",
+              "แยกยอดรวมของเว็บไซต์ออกจากตารางจัดอันดับหน้า ระบุว่ามีการกรอง URL หรือไม่ และเก็บสำเนาการตั้งค่าไว้ หากส่งออกเพียงบางแถว ให้ระบุขอบเขตชัดเจนก่อนเปรียบเทียบกับเดือนก่อน"
+            ]
+          ],
+          "related": [
+            [
+              "/th/articles/search-console-ctr-weighted-average/",
+              "CTR"
+            ],
+            [
+              "/th/articles/search-console-average-position-explained/",
+              "อันดับเฉลี่ย"
+            ],
+            [
+              "https://developers.google.com/webmaster-tools/v1/searchanalytics/query",
+              "Search Analytics API"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Por que a soma das impressões por URL ficou menor que o total do Search Console?",
+          "description": "Separe o efeito de resultados simultâneos das linhas ausentes na exportação antes de corrigir uma planilha de SEO.",
+          "lead": "Quando a soma das páginas fica abaixo do total da propriedade, a presença de vários resultados do mesmo site não explica sozinha a diferença. Confira primeiro se a lista está completa e se os filtros coincidem.",
+          "source_label": "Google: agregação de dados",
+          "sections": [
+            [
+              "Qual é o sentido esperado da diferença?",
+              "Em um exemplo de resultados comuns da Web, imagine 100 buscas com uma página exibida em todas elas e uma segunda página em 20 dessas buscas. São 100 impressões da propriedade e 120 impressões por página. A sobreposição aumenta a soma das páginas nesse exemplo."
+            ],
+            [
+              "Como uma planilha inverte o sinal?",
+              "Considere outra distribuição: uma página aparece 80 vezes e outra 40, com 20 aparições em comum. A propriedade continua com 100. Se a planilha importar apenas a primeira linha, mostrará 80. As 20 impressões de diferença não equivalem às 40 da linha omitida."
+            ],
+            [
+              "Onde procurar a perda?",
+              "Confira o intervalo, o tipo de pesquisa e os filtros de dispositivo, país e página. Veja se uma fórmula deixou de fora as últimas linhas ou se a consulta da API retornou apenas o primeiro lote. A API prioriza linhas principais e não garante um inventário completo."
+            ],
+            [
+              "Como fechar o relatório sem inventar tráfego?",
+              "Guarde o indicador da propriedade em uma tabela própria. Na outra, informe quantas URLs foram recebidas e marque o subtotal como parcial quando necessário. Não distribua o saldo proporcionalmente entre páginas. Os números acima são simulações para testar a planilha."
+            ]
+          ],
+          "related": [
+            [
+              "/pt-br/articles/search-console-ctr-weighted-average/",
+              "CTR"
+            ],
+            [
+              "/pt-br/articles/search-console-average-position-explained/",
+              "Posição média"
+            ],
+            [
+              "https://developers.google.com/webmaster-tools/v1/searchanalytics/query",
+              "Search Analytics API"
+            ]
+          ]
+        }
+      },
+      "wrapLongTokens": true
+    }
+  }
+}
