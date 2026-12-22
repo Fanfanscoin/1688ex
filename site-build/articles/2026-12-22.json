@@ -1,0 +1,549 @@
+{
+  "date": "2026-12-22",
+  "articles": {
+    "utm-canonical-test": {
+      "source": "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls",
+      "locales": {
+        "zh-hans": {
+          "title": "公众号推广链接带 UTM，Google 会把它当成另一篇文章吗？",
+          "description": "张富强用七语站的 21 个页面实测原链接和两种参数顺序，检查跳转、HTML 与 canonical。",
+          "lead": "带 UTM 的推广链接与原链接是不同网址。若两者展示同一篇文章，可以保留推广链接，把页面的规范网址指向不带追踪参数的正式地址。Google 最终选择哪个版本，需要另查索引记录。",
+          "source_label": "Google: rel=canonical",
+          "sections": [
+            [
+              "本次怎么做对照？",
+              "12 月 22 日发布前，从 1688EX 每种语言各选个人介绍、方法页和前一天的网址大小写文章。先访问原地址，再附上 ?utm_source=qa&utm_medium=link，最后交换两个参数的顺序。每次都记录 HTTP 状态、最终地址和 HTML 文件摘要。"
+            ],
+            [
+              "63 次请求能说明什么？",
+              "21 组请求全部返回 200，最终地址保留原始拼写。每组内三份 HTML 的 SHA-256 一致，规范链接都指向对应语言的无参数地址。也就是说，在这两种参数组合下，服务器没有换掉正文或把参数写入规范链接。"
+            ],
+            [
+              "为什么还要查站内链接？",
+              "推广人员可能直接从浏览器地址栏复制链接，再粘进下一篇文章。为此我们还检查了更新前站点地图的 434 个网址，以及对应 HTML 的链接、规范网址和语言替代地址，未检出 utm_。这项检查不覆盖外部渠道或运行后才生成的链接。"
+            ],
+            [
+              "发布前如何分工验收？",
+              "运营保留带参数的渠道链接，编辑在文章和导航中用正式地址。上线后先从公众号实际入口走一遍，再分别检查浏览器地址、页面规范链接和分析工具的来源记录。本站只做了公开请求测试，没有验证微信内跳转或真实归因。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hans/articles/canonical-duplicate-urls/",
+              "Canonical"
+            ],
+            [
+              "/zh-hans/articles/hreflang-reciprocal-check/",
+              "hreflang"
+            ],
+            [
+              "/zh-hans/articles/url-case-sensitivity-test/",
+              "URL: Aa / aa"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "繁中廣告頁加上 UTM，canonical 應該指向繁中還是英文？",
+          "description": "檢查廣告落地頁的語系、標準網址和語言替代連結，避免把追蹤參數與跨語版本混在一起。",
+          "lead": "若繁中廣告開啟的是完整繁中內容，追蹤版應優先對應同一篇繁中的乾淨網址。英文是另一個語言版本，應透過語言替代連結相互指引。",
+          "source_label": "Google: rel=canonical",
+          "sections": [
+            [
+              "實際檢查哪個頁面？",
+              "12 月 22 日更新前，我們對 /zh-hant/method/ 送出三次公開請求：原網址、附來源與媒介參數的網址，以及兩個參數對調的網址。三次都是 200，回傳的 HTML 完全一致，canonical 仍指向 /zh-hant/method/。"
+            ],
+            [
+              "標準網址正確就夠了嗎？",
+              "還要檢視選單與頁首的語言替代標記。本站這個頁面有七個語言替代連結。若使用者從繁中切到日文，應到同主題的日文方法頁；若連結全部回英文首頁，即使標準網址正確，訪客仍會迷路。"
+            ],
+            [
+              "何時不能直接拿掉參數？",
+              "假設網站用參數切換服務地區，選取後會改變可用服務、幣別與聯絡窗口，就應先確認差異是否構成獨立頁面。不能因為參數都在問號後方，就把地區選項當成純追蹤欄位。"
+            ],
+            [
+              "如何留下驗收紀錄？",
+              "將投放網址、實際落地網址、內容語言、canonical 和語言選單目的地各存一欄。先以繁中頁驗證，再回到對應外語頁檢查回程連結。這份紀錄證明本站輸出了什麼，不能代替 Google 選定標準網址的資料。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hant/articles/canonical-duplicate-urls/",
+              "Canonical"
+            ],
+            [
+              "/zh-hant/articles/hreflang-reciprocal-check/",
+              "hreflang"
+            ],
+            [
+              "/zh-hant/articles/url-case-sensitivity-test/",
+              "URL: Aa / aa"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Does reversing UTM parameters change the page a crawler receives?",
+          "description": "A three-request comparison across 21 multilingual URLs separates response identity, canonical signals and cache behavior.",
+          "lead": "Compare the response body and canonical URL before drawing conclusions from the query string. On 1688EX, reversing two UTM parameters preserved the HTML on every sampled route. That observation says nothing about whether a CDN stored one object or three.",
+          "source_label": "Google: rel=canonical",
+          "sections": [
+            [
+              "What was held constant?",
+              "Before the December 22 release we selected the profile, method page and December 21 URL case study in each of seven locales. For each path we fetched the bare URL, then ?utm_source=qa&utm_medium=link, then ?utm_medium=link&utm_source=qa. The hostname, path and trailing slash stayed fixed."
+            ],
+            [
+              "How did the responses compare?",
+              "All 63 GET requests ended at the requested URL with HTTP 200. We computed SHA-256 over each response body and compared within each group. All 21 triples matched internally. Each group declared its own clean URL as canonical. We did not compare different translations as if they should match."
+            ],
+            [
+              "What would a mismatch mean?",
+              "Save the two bodies and compare the title, main text, selected language and canonical separately. A rotating token can change the digest without changing the article. A different offer, language or selected product warrants closer inspection before you consolidate anything."
+            ],
+            [
+              "How would you check caching separately?",
+              "Inspect the cache configuration and available cache-status headers under controlled requests. Identical bytes do not identify a cache key. Likewise, our HTTP client did not execute analytics scripts. Validate campaign attribution in a separate browser session and check the indexed canonical through URL Inspection."
+            ]
+          ],
+          "related": [
+            [
+              "/en/articles/canonical-duplicate-urls/",
+              "Canonical"
+            ],
+            [
+              "/en/articles/hreflang-reciprocal-check/",
+              "hreflang"
+            ],
+            [
+              "/en/articles/url-case-sensitivity-test/",
+              "URL: Aa / aa"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Gehören UTM-Links aus dem Newsletter in die XML-Sitemap?",
+          "description": "Ein Abgleich von 434 Sitemap-Einträgen mit kanonischen URLs und internen Links zeigt, wie Kampagnenadressen aus dem Seitenbestand herausgehalten werden können.",
+          "lead": "Für einen Newsletter darf die Zieladresse Kampagnenparameter enthalten. In die Sitemap gehört bei inhaltsgleichen Varianten die bevorzugte Artikeladresse. Wer beide Listen aus derselben Tabelle erzeugt, sollte die beiden Felder getrennt führen.",
+          "source_label": "Google: rel=canonical",
+          "sections": [
+            [
+              "Was haben wir gezählt?",
+              "Vor dem Update am 22. Dezember enthielt die Sitemap von 1688EX genau 434 Adressen ohne Abfragezeichen. Für jede zugehörige HTML-Datei prüften wir die href-Werte der Links, der kanonischen Angabe und der Sprachalternativen auf utm_. In diesen Feldern fanden wir keinen Treffer."
+            ],
+            [
+              "Was passiert beim Aufruf aus einer Kampagne?",
+              "Für /de/about/ verglichen wir die Grundadresse mit zwei Reihenfolgen von utm_source und utm_medium. Alle drei Anfragen lieferten Status 200 und identische HTML-Inhalte. Der kanonische Verweis blieb bei der deutschen Grundadresse. Die Messung fand ohne Newsletter-Software statt."
+            ],
+            [
+              "Wo kann der Fehler trotzdem entstehen?",
+              "Eine Redaktion kopiert einen Link aus einer Testmail in den nächsten Beitrag. Die Zieldatei ist korrekt, aber der interne Link enthält jetzt die Kampagnenkennung. Ein Test allein auf der Zielseite übersieht diesen Fehler. Suchen Sie daher auch im HTML der verlinkenden Seite."
+            ],
+            [
+              "Wie organisiere ich die Freigabe?",
+              "Speichern Sie Artikeladresse und Versandadresse in getrennten Spalten. Erzeugen Sie Sitemap und Navigation aus der ersten Spalte. Kontrollieren Sie die zweite nach dem Versand im tatsächlichen Mailprogramm, da ein Versanddienst eigene Weiterleitungen ergänzen kann. Die öffentliche Stichprobe belegt keine korrekte Zuordnung in der Webanalyse."
+            ]
+          ],
+          "related": [
+            [
+              "/de/articles/canonical-duplicate-urls/",
+              "Canonical"
+            ],
+            [
+              "/de/articles/hreflang-reciprocal-check/",
+              "hreflang"
+            ],
+            [
+              "/de/articles/url-case-sensitivity-test/",
+              "URL: Aa / aa"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "UTM付きURLが200を返したら広告の計測も成功したと言える？",
+          "description": "日本語ページで取得したHTMLと、広告担当者が別に確認すべき流入元の記録を分けます。",
+          "lead": "HTTP 200はページを取得できたことを示します。広告の流入元が集計されたかどうかは、実際の導線でブラウザを開き、計測側の記録と照合しないと分かりません。",
+          "source_label": "Google: rel=canonical",
+          "sections": [
+            [
+              "今回の検証範囲は？",
+              "12月22日の更新前に、日本語のプロフィール、手法の紹介、前日に公開したURLの大文字と小文字に関する記事を選びました。通常のURL、utm_sourceとutm_mediumを付けたURL、順番を入れ替えたURLの計9件を取得しました。"
+            ],
+            [
+              "どこまで確認できた？",
+              "日本語の9件すべてが200で、最終URLは入力したものと一致しました。各ページで3種類のHTMLのハッシュ値は同じでした。正規URLには追跡用の値が含まれず、別の言語にも切り替わっていません。"
+            ],
+            [
+              "どの段階で記録が途切れる？",
+              "配信システムの転送先、ブラウザに到着した時点のURL、同意後の計測処理を順番に確認します。今回の取得ではJavaScriptを動かしていないため、計測タグの発火や管理画面への反映は未確認です。"
+            ],
+            [
+              "担当者への引き継ぎ方は？",
+              "個人情報を含まないテスト用の識別値を決め、配信時刻、実際のリンク、最終URL、計測で確認した値を一組にします。正規URLが通常版でも、アドレス欄からパラメータが消えたことにはなりません。"
+            ]
+          ],
+          "related": [
+            [
+              "/ja/articles/canonical-duplicate-urls/",
+              "Canonical"
+            ],
+            [
+              "/ja/articles/hreflang-reciprocal-check/",
+              "hreflang"
+            ],
+            [
+              "/ja/articles/url-case-sensitivity-test/",
+              "URL: Aa / aa"
+            ]
+          ]
+        },
+        "th": {
+          "title": "ส่งลิงก์ภาษาไทยพร้อม UTM แล้วควรตรวจอะไรเมื่อเปิดจากแชต",
+          "description": "เทียบลิงก์ต้นฉบับกับปลายทางจริงและแยกการตรวจหน้าเว็บออกจากการวัดผลแคมเปญ",
+          "lead": "ให้ตรวจลิงก์ที่คัดลอกจากข้อความก่อน แล้วเปิดดูว่าถึงบทความภาษาไทยที่ตั้งใจไว้หรือไม่ การเห็นชื่อบทความในภาพตัวอย่างของแชตยังไม่ยืนยันว่าพารามิเตอร์เดินทางไปถึงหน้าปลายทางครบ",
+          "source_label": "Google: rel=canonical",
+          "sections": [
+            [
+              "เราใช้หน้าใดเป็นตัวควบคุม",
+              "ก่อนอัปเดตวันที่ 22 ธันวาคม เราเลือกหน้า /th/about/ หน้า /th/method/ และบทความเรื่องตัวพิมพ์ใน URL ของวันที่ 21 ธันวาคม ทดสอบแต่ละหน้าทั้งแบบไม่มีพารามิเตอร์ แบบใส่ utm_source=qa กับ utm_medium=link และแบบสลับลำดับสองค่านี้"
+            ],
+            [
+              "ผลที่ได้บอกอะไร",
+              "คำขอทั้งเก้าครั้งของหน้าไทยได้สถานะ 200 และที่อยู่ปลายทางตรงกับที่ส่งไป เนื้อหา HTML ของแต่ละหน้าตรงกันทั้งสามแบบ ลิงก์ canonical กลับไปยังหน้าไทยที่ไม่มีรหัสแคมเปญ เราทดสอบด้วยคำขอเว็บโดยตรง ไม่ได้ส่งผ่านแอปแชตจริง"
+            ],
+            [
+              "ถ้าลิงก์ในแชตขาดค่าที่สองล่ะ",
+              "ตรวจข้อความต้นทางว่ามีการเว้นวรรคหรือตัดบรรทัดกลาง URL หรือไม่ คัดลอกปลายทางจริงจากข้อความแล้วเทียบชื่อและค่าทีละคู่ หากใช้บริการย่อลิงก์ให้ตรวจปลายทางหลังการส่งต่อด้วย การสลับลำดับไม่เหมือนกับการทำค่าหาย"
+            ],
+            [
+              "ควรส่งหลักฐานอะไรให้ทีม",
+              "บันทึกเวลา ชื่อช่องทาง ลิงก์ที่ส่ง ที่อยู่หลังเปิด และชื่อบทความที่เห็น จากนั้นตรวจรายงานแคมเปญแยกต่างหาก ใช้รหัสทดสอบที่ไม่มีข้อมูลส่วนบุคคล และอย่าตีความผลการเปิดหน้าว่าเป็นยอดคลิกจากผู้ใช้จริง"
+            ]
+          ],
+          "related": [
+            [
+              "/th/articles/canonical-duplicate-urls/",
+              "Canonical"
+            ],
+            [
+              "/th/articles/hreflang-reciprocal-check/",
+              "hreflang"
+            ],
+            [
+              "/th/articles/url-case-sensitivity-test/",
+              "URL: Aa / aa"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Posso remover todos os parâmetros ao definir a URL canônica de uma campanha?",
+          "description": "Veja como distinguir uma etiqueta de divulgação de um filtro que altera o conteúdo antes de consolidar endereços.",
+          "lead": "Só retire um parâmetro da referência canônica depois de entender sua função. Uma etiqueta de campanha pode servir o mesmo texto, enquanto uma seleção de produto ou idioma pode mudar a tarefa que a página resolve.",
+          "source_label": "Google: rel=canonical",
+          "sections": [
+            [
+              "Qual controle usamos no site?",
+              "Na versão anterior à atualização de 22 de dezembro, consultamos /pt-br/method/ sem parâmetros, com ?utm_source=qa&utm_medium=link e com a ordem dos dois campos invertida. As três respostas foram 200, com o mesmo HTML e a mesma canônica sem a etiqueta."
+            ],
+            [
+              "Como testar um endereço misto?",
+              "Em um catálogo hipotético, compare primeiro o produto com e sem a seleção de modelo. Depois mantenha o modelo escolhido e acrescente apenas a campanha. Se mudarem a ficha técnica ou o item disponível, não atribua essa diferença ao UTM."
+            ],
+            [
+              "O que pode escapar da comparação?",
+              "Um site pode entregar o mesmo HTML inicial e carregar outra oferta pelo navegador. Confira também o título visível, o modelo selecionado e o destino do botão depois do carregamento. Nossa comparação de 63 respostas em sete idiomas cobriu somente os arquivos recebidos."
+            ],
+            [
+              "Como registrar a decisão?",
+              "Monte uma linha por parâmetro com função, conteúdo alterado, endereço preferido e evidência. Preserve as opções necessárias para reproduzir a escolha do visitante. Para etiquetas que não mudam a página, use o endereço limpo na navegação e confira separadamente a atribuição da campanha."
+            ]
+          ],
+          "related": [
+            [
+              "/pt-br/articles/canonical-duplicate-urls/",
+              "Canonical"
+            ],
+            [
+              "/pt-br/articles/hreflang-reciprocal-check/",
+              "hreflang"
+            ],
+            [
+              "/pt-br/articles/url-case-sensitivity-test/",
+              "URL: Aa / aa"
+            ]
+          ]
+        }
+      },
+      "wrapLongTokens": true
+    },
+    "crawl-stats-requests": {
+      "source": "https://support.google.com/webmasters/answer/9679690?hl=en",
+      "locales": {
+        "zh-hans": {
+          "title": "Search Console 抓取次数超过网站页面数，说明 Google 已经全部收录了吗？",
+          "description": "用 1688EX 的发布清单拆开网址数、资源请求、重复抓取和索引状态，给出逐页核对办法。",
+          "lead": "抓取请求总数不能用来计算收录率。一个网址可能被访问多次，网页依赖的站内资源也可能单独产生请求，一部分请求甚至没有成功拿到内容。",
+          "source_label": "Google：抓取统计",
+          "sections": [
+            [
+              "用本站发布记录能算出什么？",
+              "12 月 21 日，1688EX 新增 14 篇文章，站点地图从 420 个网址增至 434 个。发布验收还检查了 7 个方法入口和站点地图本身，所以我们核对了 22 个公开地址。这是发布团队发出的请求，与 Google 的抓取次数分属两份记录。"
+            ],
+            [
+              "为什么 434 次请求仍可能漏掉文章？",
+              "假设一个网站收到 434 次抓取，其中 300 次访问不同的 HTML，90 次重新访问这些页面，其余 44 次访问图片与样式。即使所有请求都成功，按这个例子也只能确认访问过 300 个不同的 HTML 地址。这里的拆分是演算，不是后台实测。"
+            ],
+            [
+              "该从报告哪一栏开始？",
+              "先看主机状态和响应类型，确认是否出现持续的服务器错误。再看文件类型中的 HTML，结合抓取目的区分首次访问和重新访问。点开示例检查具体时间与地址，但不要把示例当成完整名单。"
+            ],
+            [
+              "如何判断昨天的新文有没有收录？",
+              "从逐篇台账取出 14 个正式网址，分别记录上线时间、网址检查中的上次抓取时间、索引状态与 Google 选定的规范网址。若只有实时测试成功，就先记为当前可访问；等索引记录更新后再填写收录结果。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hans/articles/sitemap-vs-indexing/",
+              "Sitemap"
+            ],
+            [
+              "/zh-hans/articles/googlebot-304-etag-test/",
+              "HTTP 304"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl",
+              "Google: URL Inspection"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "Google 檢索統計的範例網址找不到新文章，就表示沒來過嗎？",
+          "description": "從繁中站的發佈清單出發，辨識範例清單、單頁檢查和伺服器紀錄各自能回答的問題。",
+          "lead": "範例網址只呈現部分請求。某篇繁中文章沒有出現在範例裡，不能直接標成「從未檢索」。要判斷特定頁面，得回到該網址的檢查結果與對應時間。",
+          "source_label": "Google：檢索統計",
+          "sections": [
+            [
+              "先確認自己查的是哪個網址？",
+              "從發佈表複製不含追蹤參數的正式網址，保留 https、主機、語言目錄和尾端斜線。本站 12 月 21 日有兩篇繁中新文，方法頁也同步修改。找到方法頁的請求，只能確認入口曾被存取。"
+            ],
+            [
+              "為什麼換一個分類就看到了？",
+              "依回應、檔案類型或檢索目的展開的範例來自不同群組。先在 HTML 類型檢查，再記下回應時間和狀態。若同一筆資料在兩個分類裡出現，不能直接算成兩次獨立訪問。"
+            ],
+            [
+              "單頁資料顯示舊日期怎麼辦？",
+              "將上次檢索時間和本次修改時間換成同一時區再比較。若前者較早，舊紀錄無法證明新版已被讀取。可另做即時測試查目前是否能開啟，兩種時間要分欄保存。"
+            ],
+            [
+              "交接時如何標示未知？",
+              "建議用「範例未見、單頁已查、紀錄待補」等明確狀態，另列索引結果。若有已核實來源的伺服器紀錄，再補上完整路徑和回應。不要因為範例沒列出就反覆要求重新檢索。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hant/articles/sitemap-vs-indexing/",
+              "Sitemap"
+            ],
+            [
+              "/zh-hant/articles/googlebot-304-etag-test/",
+              "HTTP 304"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl",
+              "Google: URL Inspection"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Discovery or refresh: which Google crawl requests should change after a release?",
+          "description": "Use a release manifest to separate new article URLs from updated hubs before reading Crawl Stats trends.",
+          "lead": "Discovery describes a URL Google has not crawled before. Refresh concerns one it already knows. The distinction depends on Google’s history with the URL, not on the date your team added a row to a publishing spreadsheet.",
+          "source_label": "Google: Crawl Stats",
+          "sections": [
+            [
+              "What would a release manifest predict?",
+              "On December 21 we introduced 14 article URLs on 1688EX and edited seven existing method pages. The sitemap also changed. Mark the articles as new to our release and the hubs as updated. Do not assign an observed crawl purpose to any of them until there is evidence."
+            ],
+            [
+              "Why could an updated hub show up as discovery?",
+              "An old page in a repository may never have been crawled. Conversely, a newly published path could have been requested before it contained the finished article. First publication and first crawler contact are different events."
+            ],
+            [
+              "How do I investigate a refresh spike?",
+              "Inspect the affected host, response classes and file types for the same dates. A rise dominated by refreshed images or shared stylesheets needs a different explanation from a rise in article HTML. Example URLs help identify candidates, but do not form a complete inventory."
+            ],
+            [
+              "What closes the investigation?",
+              "Pick a new article and an edited hub from each locale. Compare deployment time with the last crawl reported for each URL, then record index status separately. Even a crawl after deployment cannot establish which wording was indexed without further evidence. Keep missing dates blank rather than assigning the date of the spike."
+            ]
+          ],
+          "related": [
+            [
+              "/en/articles/sitemap-vs-indexing/",
+              "Sitemap"
+            ],
+            [
+              "/en/articles/googlebot-304-etag-test/",
+              "HTTP 304"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl",
+              "Google: URL Inspection"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Warum steigt die mittlere Antwortzeit in den Crawling-Statistiken trotz schneller HTML-Seiten?",
+          "description": "So trennen Sie eine veränderte Mischung aus Bildern und HTML von einem tatsächlichen Leistungseinbruch des Servers.",
+          "lead": "Die mittlere Antwortzeit bezieht sich auf abgerufene Ressourcen unterschiedlicher Art. Schon ein anderer Anteil langsamer Dateien kann den Gesamtwert erhöhen, obwohl die HTML-Antworten gleich schnell bleiben.",
+          "source_label": "Google: Crawling-Statistiken",
+          "sections": [
+            [
+              "Wie groß kann dieser Effekt sein?",
+              "Angenommen, 90 HTML-Antworten benötigen je 100 Millisekunden und zehn Bilder je 900 Millisekunden. Das Mittel beträgt 180 Millisekunden. Bei je 50 Antworten beider Arten steigt es auf 500 Millisekunden. Die Einzelzeiten sind unverändert. Das ist ein Rechenbeispiel, keine Messung unserer Website."
+            ],
+            [
+              "Welche Ansicht hilft bei der Trennung?",
+              "Öffnen Sie die Aufteilung nach Dateityp und vergleichen Sie HTML und Bilder jeweils im selben Zeitraum. Notieren Sie Abrufzahl und mittlere Dauer pro Gruppe. Der prozentuale Anteil der Antworten beschreibt nicht den Anteil am übertragenen Datenvolumen."
+            ],
+            [
+              "Wann sollte der Betrieb eingreifen?",
+              "Prüfen Sie bei gleichzeitig steigender HTML-Dauer die Verfügbarkeit des Hosts und die Verteilung der Serverfehler. Vergleichen Sie betroffene Uhrzeiten mit eigenen Messungen und Änderungen am Cache. Eine einzelne langsame Beispieladresse erklärt noch keinen standortweiten Trend."
+            ],
+            [
+              "Was gehört in den Bericht?",
+              "Stellen Sie Gesamtdauer, Zusammensetzung und Zeit je Dateityp nebeneinander. Für die Ladeerfahrung eines Besuchers benötigen Sie eine separate Messung im Browser. Aus der Antwortzeit des Crawlers lässt sich nicht ablesen, wann der Hauptinhalt auf dem Bildschirm erscheint."
+            ]
+          ],
+          "related": [
+            [
+              "/de/articles/sitemap-vs-indexing/",
+              "Sitemap"
+            ],
+            [
+              "/de/articles/googlebot-304-etag-test/",
+              "HTTP 304"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl",
+              "Google: URL Inspection"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "リダイレクトを1回たどるとクロールのリクエストは何件になる？",
+          "description": "旧URLの転送と新しい記事の取得を分け、サイト移転後にリクエスト数が増えた場合の調べ方を説明します。",
+          "lead": "同じ集計範囲内で旧URLを取得し、転送先にも実際にアクセスすれば、通常は二つのリクエストとして数えられます。最終的に読める記事が一つでも、取得は一度とは限りません。",
+          "source_label": "Google：クロール統計情報",
+          "sections": [
+            [
+              "3件になるのはどんな場合？",
+              "旧記事が301を返し、中間URLがさらに308を返し、最後に日本語の記事が200を返す例を考えます。すべて同じホストで順に取得された場合は3件です。最初の301だけを確認して、残りの2件もあったとは判断できません。"
+            ],
+            [
+              "転送先が別のホストなら？",
+              "旧ドメインと新ドメインの集計対象を確認します。移転元だけのレポートで転送先の200を探しても、対象外なら表示されません。送信元と到着先のURLをそれぞれの記録に残します。"
+            ],
+            [
+              "公開前にできる検証は？",
+              "自動転送を止めて最初の応答とLocationを確認し、その宛先を別に取得します。最後のページで本文の言語、記事名、正規URLを照合します。この手動確認をGooglebotの取得実績として扱わないようにします。"
+            ],
+            [
+              "移転後は何を直す？",
+              "内部リンクやサイトマップに旧URLが残っている場合は、対応する最終URLへ直接変更します。必要な旧リンクの転送は維持し、検索登録については新しいURLの検査結果を別に確認します。"
+            ]
+          ],
+          "related": [
+            [
+              "/ja/articles/sitemap-vs-indexing/",
+              "Sitemap"
+            ],
+            [
+              "/ja/articles/googlebot-304-etag-test/",
+              "HTTP 304"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl",
+              "Google: URL Inspection"
+            ]
+          ]
+        },
+        "th": {
+          "title": "ทำไม Search Console แจ้งปัญหาโฮสต์ ทั้งที่เปิดบทความได้ตามปกติ",
+          "description": "ตรวจช่วงเวลาที่เกิดเหตุ แยกปัญหา DNS ไฟล์ robots.txt และการเชื่อมต่อเซิร์ฟเวอร์ก่อนสรุปว่าเว็บล่ม",
+          "lead": "การเปิดบทความได้ตอนนี้บอกเพียงว่าคำขอครั้งนี้สำเร็จ รายงานสถิติการรวบรวมข้อมูลอาจบันทึกปัญหาที่เกิดก่อนหน้านี้ หรือเกิดกับขั้นตอนที่การเปิดบทความในเบราว์เซอร์ไม่ได้ทดสอบโดยตรง",
+          "source_label": "Google: สถิติการ Crawl",
+          "sections": [
+            [
+              "เริ่มจากชื่อโฮสต์ไหน",
+              "จดชื่อโฮสต์ที่รายงานแจ้งเตือนให้ครบ รวมถึง www แล้วเทียบกับที่อยู่หลังเบราว์เซอร์ส่งต่อ หากรายงานรวมหลายโฮสต์ ให้เปิดดูโฮสต์ที่มีปัญหาก่อน การเปิดอีกโดเมนย่อยได้ยังไม่ยืนยันว่าโฮสต์เดิมตอบสนองปกติ"
+            ],
+            [
+              "สามกลุ่มปัญหาต่างกันอย่างไร",
+              "ถ้าเป็น DNS ให้ตรวจว่าชื่อโฮสต์แปลงเป็นที่อยู่ได้ในช่วงนั้นหรือไม่ ถ้าเป็น robots.txt ให้ตรวจการตอบกลับของไฟล์ที่รากของโฮสต์ หากเป็นการเชื่อมต่อเซิร์ฟเวอร์ ให้ตรวจเวลาที่เชื่อมต่อไม่ได้หรือหมดเวลาแยกจากรหัสตอบกลับของบทความ"
+            ],
+            [
+              "จะเทียบกับบันทึกของทีมอย่างไร",
+              "เก็บช่วงเวลาและเขตเวลาของกราฟ แล้วเทียบกับเวลาเปลี่ยน DNS การอัปเดตเว็บ หรือเหตุขัดข้องของผู้ให้บริการ ตัวอย่างเช่น หากเหตุเกิดตอนเช้าแต่ทีมเปิดทดสอบตอนบ่าย ให้บันทึกเป็นสองเหตุการณ์ ไม่ใช้ผลตอนบ่ายลบข้อมูลตอนเช้า"
+            ],
+            [
+              "เมื่อใดจึงปิดงานได้",
+              "ตรวจซ้ำที่โฮสต์เดิมและจุดที่เคยมีปัญหา บันทึกผลล่าสุดพร้อมเวลา แล้วติดตามว่ารายงานยังพบอาการเดิมหรือไม่ หากต้องการทราบสถานะบทความภาษาไทยให้ตรวจ URL นั้นต่างหาก ข้อมูลระดับโฮสต์ไม่บอกว่าบทความใดถูกจัดทำดัชนีแล้ว"
+            ]
+          ],
+          "related": [
+            [
+              "/th/articles/sitemap-vs-indexing/",
+              "Sitemap"
+            ],
+            [
+              "/th/articles/googlebot-304-etag-test/",
+              "HTTP 304"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl",
+              "Google: URL Inspection"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "O volume baixado pelo Google caiu, mas as solicitações continuam altas. É um problema?",
+          "description": "Compare respostas 200 e 304, tipos de arquivo e tamanho transferido antes de atribuir a queda a uma falha de rastreamento.",
+          "lead": "É possível manter o número de solicitações e transferir menos conteúdo. Uma resposta 304 informa que o recurso pode ser reutilizado sem enviar o corpo novamente. O diagnóstico depende das respostas observadas e de quais arquivos mudaram.",
+          "source_label": "Google: estatísticas de rastreamento",
+          "sections": [
+            [
+              "Qual seria a diferença em bytes?",
+              "Imagine 100 pedidos de arquivos com corpos de 50 kB cada. Se todos retornarem 200 com o corpo completo, serão 5000 kB de conteúdo. Se 60 retornarem 304 e os outros 40 enviarem o mesmo corpo, serão 2000 kB. A conta didática ignora cabeçalhos, compressão e falhas."
+            ],
+            [
+              "Como separar economia de indisponibilidade?",
+              "No relatório, compare a distribuição por resposta no mesmo período. Se crescerem os erros de servidor ou as tentativas sem resposta, investigue a disponibilidade. Se aumentarem os 304, selecione recursos com atualização conhecida e confira os validadores de cache."
+            ],
+            [
+              "Qual controle usamos no 1688EX?",
+              "No teste próprio de 20 de dezembro, repetimos pedidos com os ETags da versão anterior. As sete páginas de método alteradas retornaram 200 com conteúdo novo e os 14 artigos preservados retornaram 304. Esses pedidos foram nossos, não observações de tráfego do Googlebot."
+            ],
+            [
+              "Como decidir o próximo passo?",
+              "Escolha um artigo que mudou e outro intacto. Guarde o ETag anterior, envie a condição If-None-Match e confira se a versão atualizada entrega o texto novo. Se a resposta estiver correta, compare também a participação de imagens e HTML. Uma queda de bytes não mede a quantidade de páginas indexadas."
+            ]
+          ],
+          "related": [
+            [
+              "/pt-br/articles/sitemap-vs-indexing/",
+              "Sitemap"
+            ],
+            [
+              "/pt-br/articles/googlebot-304-etag-test/",
+              "HTTP 304"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl",
+              "Google: URL Inspection"
+            ]
+          ]
+        }
+      },
+      "wrapLongTokens": true
+    }
+  }
+}
