@@ -1,0 +1,561 @@
+{
+  "date": "2026-12-23",
+  "articles": {
+    "googlebot-html-size-test": {
+      "source": "https://developers.google.com/search/docs/crawling-indexing/googlebot",
+      "locales": {
+        "zh-hans": {
+          "title": "Googlebot 的 2 MB 抓取上限怎么算？用 448 个页面检查正文会不会被截断",
+          "description": "张富强对 1688EX 上一版七语站逐页测量未压缩 HTML，再用 21 次线上请求验证文件一致性。",
+          "lead": "检查 Googlebot 能否读到长文末尾，先测未压缩 HTML 的字节数，再看关键内容出现的位置。浏览器显示的整页下载量和文章字数都不能替代这两个数。",
+          "source_label": "Googlebot",
+          "sections": [
+            [
+              "这次检查的是哪一版？",
+              "12 月 23 日更新前，我们从站点地图取出 448 个正式网址，每种语言 64 个，其中共 336 个文章页。逐个读取发布目录对应的 HTML，记录文件字节数、一级标题开始位置及 main 结束标签的位置，不把未列入地图的演示页混入统计。"
+            ],
+            [
+              "最大的页面离上限多远？",
+              "样本最大的文件是泰语方法页，共 17340 字节。它的 main 结束标签从偏移量 16496 开始计，远早于 2 MB。简中方法页为 13399 字节。所有 448 份文件都找到了一级标题开头和其后的主内容结束标记。"
+            ],
+            [
+              "本地文件和线上会不同吗？",
+              "每种语言选方法页、案例页和前一天的抓取统计文章，各发一次不要求压缩的公开请求。21 次均返回 200，正文摘要与对应文件一致。其余页面做了文件检查，未逐个做线上比对，也没有模拟 Googlebot 身份。"
+            ],
+            [
+              "如果自己的内容确实在后半段呢？",
+              "用一段独有的结论和末尾内链做定位，按原始字节搜索。若它们排在大量内嵌图片或重复数据之后，先减少这些内容，再重新测量。若关键句根本不在 HTML 中，则另查脚本渲染。文件小只能排除这一项截断风险，不能证明已经收录。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hans/articles/crawl-stats-requests/",
+              "Google: Crawl Stats"
+            ],
+            [
+              "/zh-hans/articles/javascript-content-visibility/",
+              "JavaScript / HTML"
+            ],
+            [
+              "https://developers.google.com/search/blog/2026/03/crawler-blog-post",
+              "Google: 2 MB"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "案例頁有三張大圖，會一起占用 Googlebot 的 2 MB 額度嗎？",
+          "description": "從繁中案例頁的三個 img 標記，分辨外部圖片、內嵌資料和 HTML 文件本身的大小。",
+          "lead": "透過網址引用的圖片會另外請求，圖片檔的全部位元組不會加進原始 HTML 的大小。若直接將圖檔編成資料字串放進標記裡，這段字串才會占用文件空間。",
+          "source_label": "Googlebot",
+          "sections": [
+            [
+              "繁中頁實際量到多少？",
+              "12 月 23 日更新前，本站 /zh-hant/cases/psmt5/ 的 HTML 有 6437 個位元組，包含三個 img 標記。伺服器回傳的原始內容與本機發佈檔一致。這個數字包括網址與替代文字，並非三張圖片的檔案總和。"
+            ],
+            [
+              "怎麼知道圖片是哪種？",
+              "打開網頁原始碼，找出 img 的 src。若值是站內或外部檔案路徑，請在網路面板另外查圖片請求。若看到 data:image 開頭並接著很長的編碼，請直接量整份 HTML，不要再把編碼長度加第二次。"
+            ],
+            [
+              "為何縮圖變小，文件卻沒變？",
+              "若只把外部圖片壓縮，保留原來的網址與標記，圖片傳輸量會下降，HTML 大小可能完全相同。反過來，把長字串移出文件雖能縮小原始碼，仍應確認圖片能載入且替代文字有意義。"
+            ],
+            [
+              "這份結果能證明什麼？",
+              "它能說明這一版案例頁沒有接近 HTML 抓取上限。若要判斷圖片能否被搜尋，還須確認圖片網址、存取權限與圖文關係。手機載入速度也要另外實測，不能從文件大小直接推算。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hant/articles/crawl-stats-requests/",
+              "Google: Crawl Stats"
+            ],
+            [
+              "/zh-hant/articles/javascript-content-visibility/",
+              "JavaScript / HTML"
+            ],
+            [
+              "https://developers.google.com/search/blog/2026/03/crawler-blog-post",
+              "Google: 2 MB"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Does a small gzip transfer keep a long HTML page under Googlebot’s crawl limit?",
+          "description": "Measure decoded response bytes, locate the final answer and compare the served document with a static build before blaming truncation.",
+          "lead": "Googlebot applies its 2 MB HTML fetch limit to uncompressed data. A small transfer can expand into a much larger document. Check the decoded response body before using a network panel’s transfer column as evidence.",
+          "source_label": "Googlebot",
+          "sections": [
+            [
+              "What does the difference look like?",
+              "Before the December 23 update, the 1688EX English method page occupied 11,924 bytes. A local gzip experiment at compression level nine produced 4,211 bytes. That second figure describes our experiment, not the CDN’s actual transfer size. The uncompressed number is the relevant comparison."
+            ],
+            [
+              "How can I reproduce the measurement?",
+              "On a Unix shell, run curl -fsSL --compressed https://www.1688ex.com/en/method/ -o method.html and then wc -c method.html. Inspect the final URL separately if redirects are involved. A later release may legitimately produce another count. Do not use the compressed Content-Length as the decoded size."
+            ],
+            [
+              "Where is the content that matters?",
+              "Search the saved bytes for a distinctive sentence near the end and the link that follows it. In our snapshot the closing main tag started at byte offset 11,277, counting from zero. A closing tag is a structural marker; checking the actual sentence is stronger evidence that the desired answer is present."
+            ],
+            [
+              "How far can the result travel?",
+              "We compared 21 public responses with their release files across seven languages. Every sampled body matched. A personalized response, a different user agent or a JavaScript-only answer requires a separate check. These requests establish neither a Googlebot visit nor an indexing decision."
+            ]
+          ],
+          "related": [
+            [
+              "/en/articles/crawl-stats-requests/",
+              "Google: Crawl Stats"
+            ],
+            [
+              "/en/articles/javascript-content-visibility/",
+              "JavaScript / HTML"
+            ],
+            [
+              "https://developers.google.com/search/blog/2026/03/crawler-blog-post",
+              "Google: 2 MB"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Zählen externe Skripte und eingebettetes JSON zum 2-MB-Limit von Googlebot?",
+          "description": "So prüfen Sie an einer statischen Seite, ob große Datenblöcke den eigentlichen Artikel im HTML nach hinten verschieben.",
+          "lead": "Ein direkt eingebetteter JSON-Block ist Teil der HTML-Antwort. Bei einer externen Skriptdatei zählt im Dokument zunächst der Verweis. Die Datei wird separat abgerufen. Entscheidend ist deshalb der Speicherort der Daten, nicht allein die Anzahl der Skripte.",
+          "source_label": "Googlebot",
+          "sections": [
+            [
+              "Wie groß war die deutsche Vergleichsseite?",
+              "Vor dem Update vom 23. Dezember umfasste /de/method/ auf 1688EX unkomprimiert 11.757 Byte. Die erste H1-Markierung begann bei Byte 3.337, das schließende main-Tag bei 11.115. Die Zählung beginnt bei null. Die öffentlich abgerufene Datei stimmte mit dem geprüften Stand überein."
+            ],
+            [
+              "Wie findet man versteckte Datenmengen?",
+              "Speichern Sie die ursprüngliche Antwort. Suchen Sie vor der Überschrift nach großen Zustandsobjekten, mehrfach ausgegebenen Übersetzungen und eingebetteten Grafiken. Vergleichen Sie Anfang und Ende jedes Blocks in Byte. Die Zeilenzahl einer minimierten Datei ist dafür ungeeignet."
+            ],
+            [
+              "Was sollte zuerst geändert werden?",
+              "Entfernen Sie nachweislich doppelte Daten in einer Testversion. Vergleichen Sie danach die Position der letzten fachlichen Aussage und prüfen Sie, ob das sichtbare Ergebnis sowie die strukturierten Daten noch stimmen. Das bloße Auslagern aller Inhalte in JavaScript verlagert die Prüfung auf das Rendering."
+            ],
+            [
+              "Wie trennt man Abruf und Darstellung?",
+              "Wenn ein Satz bereits im kurzen HTML steht, erklärt die Größenbegrenzung sein Fehlen in der sichtbaren Ansicht nicht. Prüfen Sie dann die Darstellung und das tatsächlich gelieferte Dokument. Unser Test misst weder Ladezeit noch Suchposition."
+            ]
+          ],
+          "related": [
+            [
+              "/de/articles/crawl-stats-requests/",
+              "Google: Crawl Stats"
+            ],
+            [
+              "/de/articles/javascript-content-visibility/",
+              "JavaScript / HTML"
+            ],
+            [
+              "https://developers.google.com/search/blog/2026/03/crawler-blog-post",
+              "Google: 2 MB"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "日本語の記事は何文字でGooglebotの2 MBに達する？文字数だけで判断できない理由",
+          "description": "UTF-8の文字数、HTMLのバイト数、記事末尾の位置を同じファイルで比較します。",
+          "lead": "日本語の文字数だけで上限を決めることはできません。Googlebotが取得するHTMLには、本文だけでなくタグ、言語切り替え用のリンク、構造化データなども含まれます。圧縮を解いた状態のバイト数を確認します。",
+          "source_label": "Googlebot",
+          "sections": [
+            [
+              "日本語ページでの実測値は？",
+              "12月23日の更新前に /ja/method/ を調べました。UTF-8として読み込んだファイル全体は8945コードポイントで、元のデータは12485バイトでした。どちらも記事本文だけの文字数ではありません。公開サーバーの応答と配布ファイルの内容は一致しました。"
+            ],
+            [
+              "一律に3倍できないのはなぜ？",
+              "英数字を中心としたタグと日本語の文章では、同じ文字数でも必要なバイト数が異なります。絵文字や結合文字もあるため、画面で数えた文字数とプログラム上の長さが一致するとも限りません。"
+            ],
+            [
+              "どの位置を記録する？",
+              "ファイルをバイト列で開き、末尾の回答にだけ含まれる語句をUTF-8に変換して検索します。今回の日本語ページではmainの終了タグが先頭から11788バイトの位置にありました。文字列の添字をそのままバイト位置として扱わないようにします。"
+            ],
+            [
+              "次の公開時に残すものは？",
+              "同じURLについて更新前後の総バイト数、見出しの位置、末尾の一文の有無を保存します。急に増えた場合は、文章を短くする前に共通テンプレートの重複を調べます。上限内でも検索登録を保証するものではありません。"
+            ]
+          ],
+          "related": [
+            [
+              "/ja/articles/crawl-stats-requests/",
+              "Google: Crawl Stats"
+            ],
+            [
+              "/ja/articles/javascript-content-visibility/",
+              "JavaScript / HTML"
+            ],
+            [
+              "https://developers.google.com/search/blog/2026/03/crawler-blog-post",
+              "Google: 2 MB"
+            ]
+          ]
+        },
+        "th": {
+          "title": "หน้าเว็บภาษาไทยใหญ่กว่าภาษาอื่น ต้องตัดเนื้อหาเพื่อให้ Googlebot อ่านครบไหม",
+          "description": "วัดขนาด HTML ของหน้าวิธีทำงานทั้งเจ็ดภาษาก่อนตัดสินใจย่อบทความภาษาไทย",
+          "lead": "อย่าเพิ่งตัดเนื้อหาเพราะไฟล์ภาษาไทยใหญ่ที่สุดในกลุ่ม ให้ดูจำนวนไบต์ของ HTML หลังคลายการบีบอัดและตำแหน่งข้อความสำคัญเทียบกับขีดจำกัด 2 MB ของ Googlebot ก่อน",
+          "source_label": "Googlebot",
+          "sections": [
+            [
+              "หน้าไทยมีขนาดเท่าไร",
+              "ก่อนอัปเดตวันที่ 23 ธันวาคม เราตรวจไฟล์ HTML ตามแผนผังเว็บไซต์ 448 หน้า หน้าที่ใหญ่ที่สุดคือ /th/method/ ขนาด 17,340 ไบต์ ส่วน /en/method/ มีขนาด 11,924 ไบต์ ทั้งสองยังห่างจากขีดจำกัดมาก ตัวเลขนี้รวมเมนูและโค้ดในเอกสารด้วย"
+            ],
+            [
+              "ทำไมการนับตัวอักษรจึงให้ผลต่างกัน",
+              "เมื่ออ่านไฟล์หน้าไทยด้วย UTF-8 เรานับได้ 10,904 จุดรหัสยูนิโคด แต่ตัวอักษรไทยและเครื่องหมายประกอบอาจใช้หลายไบต์ ตัวเลขนี้จึงใช้แทนขนาดไฟล์ไม่ได้ และไม่ใช่จำนวนคำที่ผู้อ่านเห็น"
+            ],
+            [
+              "ตรวจส่วนท้ายหน้าอย่างไร",
+              "เก็บไฟล์ที่เซิร์ฟเวอร์ส่งกลับมาแล้วค้นหาประโยคสุดท้ายและลิงก์สำคัญ ในไฟล์ที่วัด ตำแหน่งเริ่มต้นของแท็กปิด main อยู่ที่ไบต์ 16,496 เมื่อนับจากศูนย์ เราตรวจด้วยว่าหน้าไทยที่เปิดจากเว็บไซต์ให้ข้อมูลตรงกับไฟล์ก่อนเผยแพร่รุ่นใหม่"
+            ],
+            [
+              "ถ้าเนื้อหายังหายควรทำอะไร",
+              "เทียบข้อความในไฟล์กับหน้าที่แสดงหลังเบราว์เซอร์ทำงาน หากไม่มีข้อความในไฟล์ตั้งแต่แรกให้ตรวจขั้นตอนสร้างหน้าและการโหลดผ่านสคริปต์ การตรวจขนาดนี้ไม่ยืนยันว่า Google จัดทำดัชนีแล้วหรือว่าผู้อ่านเห็นเนื้อหาครบทุกอุปกรณ์"
+            ]
+          ],
+          "related": [
+            [
+              "/th/articles/crawl-stats-requests/",
+              "Google: Crawl Stats"
+            ],
+            [
+              "/th/articles/javascript-content-visibility/",
+              "JavaScript / HTML"
+            ],
+            [
+              "https://developers.google.com/search/blog/2026/03/crawler-blog-post",
+              "Google: 2 MB"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Como testar o limite de HTML do Googlebot antes de publicar uma nova versão?",
+          "description": "Use o arquivo gerado e uma amostra pública para detectar crescimento do modelo sem depender do tamanho de uma captura de tela.",
+          "lead": "Meça os bytes do HTML sem compressão em cada versão e localize um trecho essencial no fim do conteúdo. A comparação ajuda a perceber quando uma mudança de modelo empurra o texto para além da parte que o Googlebot consegue buscar.",
+          "source_label": "Googlebot",
+          "sections": [
+            [
+              "Qual foi a referência brasileira?",
+              "Antes da atualização de 23 de dezembro, /pt-br/method/ tinha 11.901 bytes. A página do estudo de caso tinha 6.416 e o artigo sobre estatísticas de rastreamento, 7.972. Os três arquivos recebidos por HTTPS coincidiram com os respectivos arquivos locais. São medidas daquela versão, não metas editoriais."
+            ],
+            [
+              "Como organizar uma verificação automática?",
+              "Leia o sitemap e associe cada caminho ao arquivo que realmente será publicado. Grave URL, tamanho em bytes e posição de uma frase exclusiva. Separe arquivo ausente de frase ausente. Um caminho de diretório sem o arquivo esperado não deve aparecer como uma página com zero bytes."
+            ],
+            [
+              "Quando investigar uma diferença?",
+              "Se todas as páginas crescerem juntas, compare componentes compartilhados. Se apenas o estudo de caso crescer, procure dados incorporados ao próprio HTML. Um aumento abaixo de 2 MB pode justificar revisão técnica, mas não prova que houve corte pelo Googlebot."
+            ],
+            [
+              "Como conferir a entrega?",
+              "Depois da publicação, obtenha outra vez a resposta sem compressão e compare seu resumo digital com o arquivo aprovado. Se houver conteúdo dinâmico, compare os trechos relevantes em vez de exigir igualdade total. Em seguida confira a renderização e a indexação separadamente."
+            ]
+          ],
+          "related": [
+            [
+              "/pt-br/articles/crawl-stats-requests/",
+              "Google: Crawl Stats"
+            ],
+            [
+              "/pt-br/articles/javascript-content-visibility/",
+              "JavaScript / HTML"
+            ],
+            [
+              "https://developers.google.com/search/blog/2026/03/crawler-blog-post",
+              "Google: 2 MB"
+            ]
+          ]
+        }
+      },
+      "wrapLongTokens": true
+    },
+    "search-console-traffic-drop": {
+      "source": "https://support.google.com/webmasters/answer/9079473?hl=en",
+      "locales": {
+        "zh-hans": {
+          "title": "Google 搜索点击突然下降，先查排名还是先查收录？",
+          "description": "用两组同样少了 40 次点击的例子，判断应该先查展示、点击率还是网址索引状态。",
+          "lead": "先确认下降发生在哪些页面，再看同一批页面的展示和点击率。如果只有少数旧网址突然没有展示，优先查这些网址的索引与跳转；若展示仍在，先核对查询和搜索结果变化。",
+          "source_label": "Google：搜索流量下降",
+          "sections": [
+            [
+              "第一步如何避开假下跌？",
+              "在 Search Console 效果报告里固定同一资源和搜索类型。选两个已经完整结束、星期构成相同的区间，例如连续两个完整的 28 天。保存日期、国家、设备和网页筛选。不要把尚未完整的当天与上周全天比较。"
+            ],
+            [
+              "同样少 40 次点击，为何排查顺序不同？",
+              "假设原来有 2000 次展示，点击率 5%，获得 100 次点击。甲组变成 1200 次展示、点击率仍为 5%；乙组仍有 2000 次展示、点击率变为 3%。两组都是 60 次点击。甲先排查曝光减少，乙先看哪些查询仍有展示却少了点击。数字为演算。"
+            ],
+            [
+              "怎么从全站缩小到具体页面？",
+              "在网页维度按点击差额找出贡献最大的下滑页，保留一组稳定页面作对照。对每个下滑页再查看查询、国家和设备。若多个语言目录同时转折，检查共同模板和上线时间；若只在一个目录，先看该语言的页面与需求。"
+            ],
+            [
+              "什么时候才需要网址检查？",
+              "对原本有展示、如今持续没有展示的代表页，检查报告中的索引状态和 Google 选定的规范网址，并对照本次发布时间。实时测试用于查看当前可访问性。即使当前能打开，也无法证明过去几天始终正常。"
+            ],
+            [
+              "修复后怎样判断？",
+              "写下异常开始日期、受影响网址、对照页、改动和下次复查区间。先验证技术问题是否解决，再比较完整周期的展示和点击。若缺少历史数据，只记录观察，不把波动归因于某次发文。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hans/articles/search-console-ctr-weighted-average/",
+              "CTR"
+            ],
+            [
+              "/zh-hans/articles/search-console-page-vs-property/",
+              "byPage / byProperty"
+            ],
+            [
+              "https://support.google.com/webmasters/answer/17011165?hl=en",
+              "Google: Search Console"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "繁中網站搜尋流量下滑，是台灣需求變少還是繁中頁面出了問題？",
+          "description": "把繁中網址與搜尋者所在國家分開比較，找出多語網站流量變動的範圍。",
+          "lead": "「台灣的搜尋點擊」與「繁中目錄的點擊」是兩個範圍。先固定同一個網頁統計口徑，再交叉查看國家與網址，才能知道問題集中在地區還是內容版本。",
+          "source_label": "Google：搜尋流量下滑",
+          "sections": [
+            [
+              "先做哪四格？",
+              "用兩段完整且等長的期間，各自記錄台灣到繁中頁、台灣到其他語言頁、其他地區到繁中頁，以及其他地區到其他語言頁。本站繁中路徑是 /zh-hant/。這是網址分類，不代表訪客設定的瀏覽器語言。"
+            ],
+            [
+              "哪種情形值得先查語言切換？",
+              "假設台灣到繁中頁少 30 次點擊，台灣到其他語言頁卻多 25 次。兩格合計只少 5 次，不能直接寫成台灣市場少了 30 次。先查看增加的是哪些網址、對應查詢是否相近，再檢查替代語言與標準網址設定。"
+            ],
+            [
+              "若各地的繁中頁都下降呢？",
+              "取出下降最明顯的繁中頁與同主題的其他版本，對照最後更新日期、頁面內容和索引狀態。如果簡中與英文也在相同日期下滑，還要查共同改版或季節因素。只有時間重疊，仍無法確定原因。"
+            ],
+            [
+              "報告中要留下什麼？",
+              "保留每一格的篩選條件、原始次數和差額，標明是否只匯出部分資料。另列代表網址與待查問題。上面的數字是示例，沒有使用本站後台流量，也不能用國家欄推定使用者的母語。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hant/articles/search-console-ctr-weighted-average/",
+              "CTR"
+            ],
+            [
+              "/zh-hant/articles/search-console-page-vs-property/",
+              "byPage / byProperty"
+            ],
+            [
+              "https://support.google.com/webmasters/answer/17011165?hl=en",
+              "Google: Search Console"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Search clicks fell after a release. How do I test whether the release was responsible?",
+          "description": "Build changed and unchanged URL groups from a deployment manifest, then compare complete Search Console periods without adding new pages to the baseline.",
+          "lead": "Start with pages that existed before the release. Separate edited URLs from comparable untouched ones, then check whether their traffic moved differently. A drop on the release date is a useful clue, not a causal test by itself.",
+          "source_label": "Google: Traffic drops",
+          "sections": [
+            [
+              "Which URLs belong in the sample?",
+              "On December 22, 1688EX added 14 articles, edited seven method pages and changed its sitemap. The new articles have no prior history at those URLs. The sitemap is a discovery file. For a first pass, keep the seven edited hubs separate from older unedited hubs with similar traffic patterns."
+            ],
+            [
+              "How should the comparison be set up?",
+              "Keep search type, device, country and page aggregation consistent. Use equal windows containing the same weekdays. Check the pre-release trend before accepting a control page. One day after a release is too early for a completed four-week comparison."
+            ],
+            [
+              "What would the numbers mean?",
+              "Suppose a changed group fell from 200 clicks to 150 and a control group from 100 to 90. The respective changes are minus 25% and minus 10%, a gap of 15 percentage points. That gap warrants investigation. It is not an estimate of clicks lost to deployment. These are hypothetical counts."
+            ],
+            [
+              "What evidence could weaken the theory?",
+              "Inspect representative URLs for last crawl, chosen canonical and index status. A decline beginning before the edit, or confined to queries whose demand also fell across unrelated pages, weakens a simple release explanation. Do not equate a public HTTP check with a recrawl."
+            ],
+            [
+              "When would I act immediately?",
+              "A reproducible broken redirect or unintended noindex on an important edited page is actionable without waiting four weeks. Fix and verify the defect, record the intervention, and evaluate traffic separately when complete data arrives."
+            ]
+          ],
+          "related": [
+            [
+              "/en/articles/search-console-ctr-weighted-average/",
+              "CTR"
+            ],
+            [
+              "/en/articles/search-console-page-vs-property/",
+              "byPage / byProperty"
+            ],
+            [
+              "https://support.google.com/webmasters/answer/17011165?hl=en",
+              "Google: Search Console"
+            ]
+          ]
+        },
+        "de": {
+          "title": "SEO-Traffic vor Weihnachten gesunken: Vergleich mit dem Vormonat oder dem Vorjahr?",
+          "description": "Verwenden Sie zwei Vergleichszeiträume, um einen möglichen Feiertagseffekt von einem technischen Problem zu trennen.",
+          "lead": "Der vorige Zeitraum zeigt den jüngsten Verlauf. Die entsprechende Phase des Vorjahrs hilft bei der Prüfung eines saisonalen Musters. Bei einem jungen Angebot ohne Vorjahresdaten bleibt die saisonale Erklärung eine Hypothese.",
+          "source_label": "Google: Traffic-Rückgang",
+          "sections": [
+            [
+              "Wie wähle ich die Wochen aus?",
+              "Nehmen Sie zunächst vier vollständige Wochen und die vier davor. Prüfen Sie separat vergleichbare Wochen rund um den Feiertag im Vorjahr, sofern Daten vorhanden sind. Notieren Sie unterschiedliche Wochentage, Betriebsferien und abweichende Kampagnen. Vermeiden Sie einen Vergleich mit einer noch laufenden Woche."
+            ],
+            [
+              "Warum können beide Aussagen stimmen?",
+              "Ein Rechenbeispiel: 800 Klicks im aktuellen Fenster stehen 1000 im vorigen und 750 im vergleichbaren Vorjahresfenster gegenüber. Das sind minus 20 Prozent zum vorherigen Zeitraum und rund plus 6,7 Prozent zum Vorjahr. Die Bezugsgröße gehört deshalb direkt neben jede Prozentangabe."
+            ],
+            [
+              "Welche Daten sprechen für Nachfrageänderungen?",
+              "Vergleichen Sie dieselben Suchanfragen nach Land und Gerät. Sinken die Impressionen bei ähnlichen Positionen, prüfen Sie die Nachfrage separat, etwa mit Google Trends. Dessen relative Werte sind keine absoluten Klickzahlen. Eine stabile Gesamtposition kann Verschiebungen einzelner Begriffe verdecken."
+            ],
+            [
+              "Was darf nicht bis Januar warten?",
+              "Wenn nur ein Verzeichnis plötzlich keine Impressionen mehr erhält, prüfen Sie sofort einige betroffene URLs auf Erreichbarkeit, Indexierung und Weiterleitungen. Halten Sie funktionierende Vergleichsseiten fest. Ein Feiertag erklärt keinen nachweisbaren Fehler in der Seitenauslieferung."
+            ]
+          ],
+          "related": [
+            [
+              "/de/articles/search-console-ctr-weighted-average/",
+              "CTR"
+            ],
+            [
+              "/de/articles/search-console-page-vs-property/",
+              "byPage / byProperty"
+            ],
+            [
+              "https://support.google.com/webmasters/answer/17011165?hl=en",
+              "Google: Search Console"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "スマホの検索クリックだけ減ったとき、どのページから調べる？",
+          "description": "デバイス別の比較で減少幅の大きいURLを絞り、表示回数とクリック率を同じ条件で確認します。",
+          "lead": "まずスマートフォンとパソコンを分け、それぞれで前の期間との差を計算します。減少率が最も高いページよりも、実際に減ったクリック数が大きいページから確認すると、全体への影響を追いやすくなります。",
+          "source_label": "Google：検索流入の減少",
+          "sections": [
+            [
+              "減少率だけでは何を見落とす？",
+              "仮に記事Aが4クリックから1クリックに減り、記事Bが300から255に減ったとします。減少率はAが75％、Bが15％ですが、減った件数は3件と45件です。全体の変化を説明するなら、先にBの内訳を調べます。"
+            ],
+            [
+              "比較条件をどう固定する？",
+              "検索タイプと国をそろえ、完了した同じ長さの期間を比較します。モバイルで対象URLを絞ってからクエリを確認し、パソコンでも同じURLとクエリを見ます。タブレットを含めた場合は別に記録します。"
+            ],
+            [
+              "表示回数が維持されている場合は？",
+              "クリック率が下がったクエリを取り出し、同じ地域と端末で検索結果の見え方を確認します。タイトルの省略や検索結果の構成を記録しますが、今日の画面だけで過去の変化を断定することはできません。"
+            ],
+            [
+              "実機で確認する項目は？",
+              "検索から到着したページで、見出し、回答本文、次のリンクが読めるか確認します。表示不具合は修正対象ですが、到着後の不具合だけで検索結果上のクリック減少を説明しないようにします。修正日と次回の比較期間を残します。"
+            ]
+          ],
+          "related": [
+            [
+              "/ja/articles/search-console-ctr-weighted-average/",
+              "CTR"
+            ],
+            [
+              "/ja/articles/search-console-page-vs-property/",
+              "byPage / byProperty"
+            ],
+            [
+              "https://support.google.com/webmasters/answer/17011165?hl=en",
+              "Google: Search Console"
+            ]
+          ]
+        },
+        "th": {
+          "title": "เว็บไซต์ใหม่ยอดคลิกจาก Google ลดลงครึ่งหนึ่ง ควรแก้บทความทันทีไหม",
+          "description": "ดูจำนวนคลิกจริงและช่วงวันที่ข้อมูลครบก่อนตัดสินใจแก้หน้าที่เพิ่งเผยแพร่",
+          "lead": "ถ้ายอดเดิมมีเพียงไม่กี่คลิก ให้ตรวจจำนวนครั้งที่ลดลงและสถานะหน้าเว็บก่อน เปอร์เซ็นต์ที่สูงอาจเกิดจากการเปลี่ยนแปลงเพียงเล็กน้อย แต่ถ้าหน้าเข้าไม่ได้ควรแก้ทันทีโดยไม่ต้องรอข้อมูลเพิ่ม",
+          "source_label": "Google: การเข้าชมลดลง",
+          "sections": [
+            [
+              "ลดครึ่งหนึ่งต่างกันอย่างไร",
+              "สมมติว่าหน้าแรกมีคลิกลดจาก 4 เป็น 2 ครั้ง อีกหน้าลดจาก 400 เป็น 200 ครั้ง ทั้งคู่ลดลง 50% แต่จำนวนที่หายไปคือ 2 และ 200 ครั้ง ตัวเลขนี้เป็นตัวอย่างสำหรับจัดลำดับงาน ไม่ใช่ผลจากบัญชี Search Console ของเว็บไซต์นี้"
+            ],
+            [
+              "หน้าใหม่ควรเริ่มนับวันไหน",
+              "จดวันที่เผยแพร่และวันที่พบการแสดงผลครั้งแรกแยกกัน หากหน้าเพิ่งเปิดกลางสัปดาห์ อย่าเปรียบเทียบสามวันแรกกับเจ็ดวันเต็ม เลือกช่วงที่ข้อมูลครบและมีวันในสัปดาห์เหมือนกัน หากยังไม่มีช่วงเทียบให้บันทึกค่าตั้งต้นไว้ก่อน"
+            ],
+            [
+              "จะรู้ได้อย่างไรว่าต้องแก้ทางเทคนิค",
+              "เปิด URL ที่เคยมีผู้คลิก ตรวจว่าตอบกลับเป็นหน้าที่ต้องการ แล้วตรวจสถานะการจัดทำดัชนีและ URL หลักที่ Google เลือก หากมีการส่งต่อผิดหน้าหรือพบคำสั่ง noindex ที่ใส่โดยไม่ตั้งใจ ให้แก้จุดนั้นและบันทึกเวลา"
+            ],
+            [
+              "เมื่อใดจึงควรแก้เนื้อหา",
+              "ถ้าหน้ายังปรากฏในผลการค้นหา ให้ดูคำค้นที่มีการแสดงผลต่อเนื่องและตรวจว่าหัวข้อกับย่อหน้าแรกตอบคำถามนั้นหรือไม่ เก็บสำเนาก่อนแก้ ระบุสิ่งที่เปลี่ยนเพียงประเด็นเดียว แล้วกลับมาเทียบช่วงที่ข้อมูลครบอีกครั้ง"
+            ]
+          ],
+          "related": [
+            [
+              "/th/articles/search-console-ctr-weighted-average/",
+              "CTR"
+            ],
+            [
+              "/th/articles/search-console-page-vs-property/",
+              "byPage / byProperty"
+            ],
+            [
+              "https://support.google.com/webmasters/answer/17011165?hl=en",
+              "Google: Search Console"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Os cliques caíram no Search Console ou só as sessões no Analytics?",
+          "description": "Compare a chegada pela pesquisa com a medição dentro do site antes de atribuir uma queda a uma perda de posição.",
+          "lead": "Cliques na Pesquisa Google e sessões registradas no site medem etapas diferentes. Se apenas as sessões caíram, confira a medição e a página de entrada antes de reescrever o conteúdo ou concluir que houve perda de posição.",
+          "source_label": "Google: queda de tráfego",
+          "sections": [
+            [
+              "Como alinhar os dois recortes?",
+              "No Search Console, escolha a pesquisa na Web, o país, o dispositivo e um período completo. Na ferramenta de análise, isole as entradas orgânicas do Google para as mesmas páginas. Confira o fuso de cada relatório e registre como parâmetros e redirecionamentos são tratados."
+            ],
+            [
+              "O que indicaria uma diferença de medição?",
+              "Imagine 500 cliques em cada período e sessões caindo de 430 para 300. A redução é de 130 sessões observadas. Não se pode converter essa diferença em 130 cliques perdidos. Verifique se houve mudança no consentimento, na configuração da etiqueta ou no destino dos links."
+            ],
+            [
+              "Como reproduzir o caminho?",
+              "Selecione uma página afetada e outra estável do mesmo modelo. Abra o endereço em um navegador de teste, confirme a URL final e verifique se a medição ocorre de acordo com a escolha de consentimento. Não use um teste atual para afirmar qual era o comportamento antes da atualização."
+            ],
+            [
+              "E se as duas séries caírem?",
+              "Volte às impressões e à taxa de cliques das consultas relevantes. Compare páginas por perda absoluta e procure mudanças de indexação ou de demanda. Registre a evidência de cada sistema em uma coluna própria. As contagens acima são exemplos e não representam dados do 1688EX."
+            ]
+          ],
+          "related": [
+            [
+              "/pt-br/articles/search-console-ctr-weighted-average/",
+              "CTR"
+            ],
+            [
+              "/pt-br/articles/search-console-page-vs-property/",
+              "byPage / byProperty"
+            ],
+            [
+              "https://support.google.com/webmasters/answer/17011165?hl=en",
+              "Google: Search Console"
+            ],
+            [
+              "https://developers.google.com/search/docs/monitor-debug/google-analytics-search-console",
+              "Google Analytics / Search Console"
+            ]
+          ]
+        }
+      },
+      "wrapLongTokens": true
+    }
+  }
+}
