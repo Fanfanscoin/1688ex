@@ -1,0 +1,549 @@
+{
+  "date": "2026-12-25",
+  "articles": {
+    "html-head-metadata-test": {
+      "source": "https://developers.google.com/search/docs/crawling-indexing/valid-page-metadata",
+      "locales": {
+        "zh-hans": {
+          "title": "源码能搜到 canonical，为什么浏览器的 head 里没有？七语站实测",
+          "description": "检查 476 份 HTML，再用 35 个本地浏览器样本定位图片标签使网页头部提前结束的问题。",
+          "lead": "源码里出现规范网址，不代表浏览器解析后它仍在 head 内。若前面混入图片或内嵌框架，先检查哪个标签提前结束了头部，再决定是否改写网址。",
+          "source_label": "Google: HTML head",
+          "sections": [
+            [
+              "正式页面里查到了什么？",
+              "12 月 25 日发文前，本站地图列出 476 个页面。逐份检查原始 head 的开始标签，实际只见 meta、link、title、script。每页有一条指向自身的 canonical 和七条语言标记。另从七语各取方法页、案例页和昨日移除工具文章，21 次公开请求的内容摘要与文件一致。"
+            ],
+            [
+              "如何复现“明明有，检查却没有”？",
+              "取七份案例页副本，每份分别测试原版、规范链接前加 img、标题前加 img、正文开头加 img、规范链接前加 iframe。35 次本地 Chrome 解析均拦截外部请求。故意插入的标签只存在于实验副本。"
+            ],
+            [
+              "两种查询为什么给出不同答案？",
+              "把 img 放在 canonical 前时，每份副本在整个文档里仍找到一条规范链接，限定在 document.head 内则为零。七条语言链接也全部离开头部。把同一测试图片放入正文时，头部恢复到一条规范链接、七条语言链接。"
+            ],
+            [
+              "怎样用于上线检查？",
+              "先核对原始响应里标签的顺序，再在开发者工具里展开 head，检查元素的实际父节点。把展示元素放回正文，重新核对新旧页面。Google 的文档说明无效元素会影响其后元数据的读取；浏览器实验没有测量 Google 实际收录结果。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hans/articles/hreflang-reciprocal-check/",
+              "Hreflang"
+            ],
+            [
+              "/zh-hans/articles/canonical-duplicate-urls/",
+              "Canonical"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls",
+              "Google: Canonical"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "七條 hreflang 都在原始碼裡，為什麼多語檢查仍可能漏掉整組？",
+          "description": "從繁中案例頁的本機對照，分辨語言網址填錯與整組連結落在 head 外的差別。",
+          "lead": "若整組語言連結一起消失，先檢查共同的插入位置。當瀏覽器已經結束 head，即使每條語言代碼看起來都正確，這組連結也可能落在正文。",
+          "source_label": "Google: HTML head",
+          "sections": [
+            [
+              "從哪個頁面開始查？",
+              "選一個有固定對照版本的頁面，例如本站繁中案例。更新前的原始檔有七條語言標記，包含繁中本身。先抄下每條語言及目標，再比對解析後的頭部，避免只查總數。"
+            ],
+            [
+              "插入圖片後有何不同？",
+              "我們在副本的規範連結前加入一個沒有來源的測試 img。整份文件仍能找到七條 hreflang，但限定在 head 便一條也沒有。原先排在前面的描述標記仍在，所以只檢查描述會漏掉問題。"
+            ],
+            [
+              "如何區分單一網址錯誤？",
+              "若頭部仍有七條，但其中一條連到首頁或另一篇文章，請改查語言配對資料及回連。若整組都在頭部之外，先定位共用範本插入的第一個異常元素。"
+            ],
+            [
+              "修復後要驗收什麼？",
+              "把展示內容移入 body，逐一開啟七個語言版本，核對頭部內的連結、目標內容及回連。這次本機實驗驗證的是元素位置，並未確認搜尋結果會顯示哪個語言。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hant/articles/hreflang-reciprocal-check/",
+              "Hreflang"
+            ],
+            [
+              "/zh-hant/articles/canonical-duplicate-urls/",
+              "Canonical"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls",
+              "Google: Canonical"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Can an SEO test pass while the canonical link is outside the HTML head?",
+          "description": "Build a regression check that distinguishes source text, the parsed document and the actual head element.",
+          "lead": "A document-wide selector can pass even when the canonical link has left the head. Make the parent part of the test and compare the resolved destination against an independently prepared URL list.",
+          "source_label": "Google: HTML head",
+          "sections": [
+            [
+              "What is the smallest useful fixture?",
+              "Save a known-good article and make one local copy. Insert an empty iframe with a closing tag immediately before the canonical link in the copy. Keep the response text and parsed DOM as separate artifacts. Do not deploy the broken fixture."
+            ],
+            [
+              "Which two checks reveal the issue?",
+              "In the console, compare document.querySelectorAll('link[rel=canonical]').length with document.head.querySelectorAll('link[rel=canonical]').length. In our English case study the control returned 1 and 1. The iframe variant returned 1 and 0 even though we never edited the link."
+            ],
+            [
+              "What should fail a release?",
+              "Require one canonical in the head for this template, then compare its href with the expected destination. Also reject conflicting duplicates elsewhere. A single perfectly placed link to the wrong translation still fails the destination check."
+            ],
+            [
+              "How far does the evidence travel?",
+              "We repeated the iframe fixture in seven languages with network requests blocked. The same discrepancy appeared in each copy. This tests browser parsing of static markup. If a production tag manager changes the DOM, capture the deployed response and the post-script state separately."
+            ]
+          ],
+          "related": [
+            [
+              "/en/articles/hreflang-reciprocal-check/",
+              "Hreflang"
+            ],
+            [
+              "/en/articles/canonical-duplicate-urls/",
+              "Canonical"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls",
+              "Google: Canonical"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Warum bleibt der Canonical-Link erhalten, während der Seitentitel im HTML-Kopf fehlt?",
+          "description": "Ein lokaler Vergleich zeigt, wie die Reihenfolge der Elemente eine scheinbar widersprüchliche SEO-Prüfung erklärt.",
+          "lead": "Ein ungültiges Element kann den Kopf mitten in der vorgesehenen Reihenfolge beenden. Bereits gelesene Links bleiben dann im head, während der spätere Titel außerhalb landet. Prüfen Sie die Position der ersten Abweichung.",
+          "source_label": "Google: HTML head",
+          "sections": [
+            [
+              "Wie war die deutsche Vorlage aufgebaut?",
+              "Auf unserer deutschen Fallseite standen die Beschreibung, der Canonical-Link und sieben Sprachverweise vor dem Titel. Danach folgte unter anderem ein Skript mit strukturierten Daten. Die unveränderte Kopie enthielt alle diese Elemente im Kopf."
+            ],
+            [
+              "Was änderte ein einzelnes Bild?",
+              "Direkt vor dem Titel setzten wir lokal ein img ohne Bildquelle ein. Chrome fand im Kopf weiterhin einen Canonical-Link und sieben Sprachverweise, aber keinen Titel mehr. Eine Suche im gesamten Dokument fand den Titel weiterhin genau einmal."
+            ],
+            [
+              "Welcher Vergleich grenzt die Ursache ein?",
+              "Als dasselbe Testelement stattdessen am Anfang des body stand, befand sich der Titel wieder im Kopf. Der Text war in beiden Varianten identisch. Eine redaktionelle Änderung des Titels hätte die Ursache verfehlt."
+            ],
+            [
+              "Wie lässt sich das im Betrieb prüfen?",
+              "Sichern Sie die tatsächlich ausgelieferte Reihenfolge und vergleichen Sie den letzten korrekt eingeordneten Eintrag mit dem ersten fehlenden. Prüfen Sie dort eingebundene Vorlagen. Die Untersuchung sagt nichts darüber aus, welchen Titellink Google für eine bestimmte Suche auswählt."
+            ]
+          ],
+          "related": [
+            [
+              "/de/articles/hreflang-reciprocal-check/",
+              "Hreflang"
+            ],
+            [
+              "/de/articles/canonical-duplicate-urls/",
+              "Canonical"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls",
+              "Google: Canonical"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "計測用の画像を head に入れたら、どの SEO タグから影響を受ける？",
+          "description": "日本語の事例ページのコピーで挿入位置を変え、説明文、正規URL、タイトルの残り方を比較します。",
+          "lead": "影響範囲を調べるには、画像の表示サイズよりも挿入位置を確認します。head 内に直接置かれた img は、後ろの要素が本来の場所に入らなくなる原因になります。",
+          "source_label": "Google: HTML head",
+          "sections": [
+            [
+              "どんな条件で試した？",
+              "外部通信を止めた Chrome で、当サイトの日本語事例ページを読み込みました。計測サービスへの送信は行わず、画像の取得先を持たない img を使って、タグの配置だけを変えました。"
+            ],
+            [
+              "正規URLの直前に置くと？",
+              "元の head にあった説明文は一つ残りました。一方、正規URLを示すリンクは一つからゼロ、言語別リンクは七つからゼロになりました。説明文だけを監視していると気づけない変化です。"
+            ],
+            [
+              "タイトルの直前なら問題ない？",
+              "正規URLと言語別リンクは残りましたが、タイトルが head の外に出ました。正常な項目が増えても、画像を置く場所として適切になったわけではありません。"
+            ],
+            [
+              "担当者にどう伝える？",
+              "追加した部品の名前、前後の要素、元のHTMLと解析後の画面を渡します。本文の先頭に置いた対照例では調べた項目がすべて元に戻りました。実際の計測が動くかどうかは別の試験が必要です。"
+            ]
+          ],
+          "related": [
+            [
+              "/ja/articles/hreflang-reciprocal-check/",
+              "Hreflang"
+            ],
+            [
+              "/ja/articles/canonical-duplicate-urls/",
+              "Canonical"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls",
+              "Google: Canonical"
+            ]
+          ]
+        },
+        "th": {
+          "title": "เพิ่มวิดีโอแล้วลิงก์ภาษาหายจาก head ต้องตรวจส่วนใดของหน้าเว็บ",
+          "description": "แยกปัญหาตำแหน่งของ iframe ออกจากปัญหาลิงก์ภาษา ด้วยสำเนาหน้ากรณีศึกษาภาษาไทย",
+          "lead": "หากโค้ดฝังวิดีโอสร้าง iframe ไว้ใน head ให้ตรวจตำแหน่งนั้นก่อนแก้ที่อยู่ของแต่ละภาษา เพราะเบราว์เซอร์อาจปิดส่วนหัวก่อนถึงลิงก์ที่ตามมา",
+          "source_label": "Google: HTML head",
+          "sections": [
+            [
+              "ทดลองอย่างไรโดยไม่กระทบหน้าเว็บจริง",
+              "เราใช้สำเนาหน้ากรณีศึกษาภาษาไทยในเครื่อง ปิดการเชื่อมต่อภายนอก แล้วแทรก iframe ว่างที่มีแท็กปิดไว้ก่อนลิงก์ canonical วิธีนี้ทดสอบโครงสร้างโดยไม่ต้องโหลดวิดีโอจริง"
+            ],
+            [
+              "ผลต่างอยู่ตรงไหน",
+              "ต้นฉบับมีลิงก์ภาษาเจ็ดรายการใน head หลังแทรก iframe ยังพบทั้งเจ็ดรายการเมื่อค้นทั้งเอกสาร แต่ไม่พบเลยเมื่อค้นเฉพาะส่วนหัว ลิงก์ canonical ก็ย้ายออกจากส่วนหัวเช่นกัน"
+            ],
+            [
+              "ถ้ายังเห็นเมนูภาษาแปลว่าปกติไหม",
+              "เมนูที่ผู้อ่านใช้เปลี่ยนภาษาอยู่ในส่วนเนื้อหา จึงอาจยังกดได้แม้ข้อมูลภาษาในส่วนหัวมีปัญหา ให้ตรวจเมนูและตำแหน่งของลิงก์ hreflang แยกกัน แล้วเทียบหน้าที่ใช้แม่แบบเดียวกัน"
+            ],
+            [
+              "หลังแก้ไขควรตรวจอะไร",
+              "ย้ายส่วนแสดงวิดีโอไปยัง body แล้วตรวจจำนวนและปลายทางของลิงก์ภาษาอีกครั้ง ทดสอบการเล่นวิดีโอแยกต่างหาก ผลจากสำเนาในเครื่องบอกตำแหน่งแท็กเท่านั้น ไม่ได้ยืนยันการจัดอันดับของหน้าเว็บ"
+            ]
+          ],
+          "related": [
+            [
+              "/th/articles/hreflang-reciprocal-check/",
+              "Hreflang"
+            ],
+            [
+              "/th/articles/canonical-duplicate-urls/",
+              "Canonical"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls",
+              "Google: Canonical"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "O JSON-LD saiu do head depois de uma mudança. Preciso duplicar o bloco?",
+          "description": "Veja como localizar a quebra de estrutura e por que contar scripts em toda a página não resolve a investigação.",
+          "lead": "Não duplique o bloco antes de entender o que mudou. Um script fora do head pode continuar presente no documento. Verifique primeiro se outros elementos também mudaram de lugar e se o conteúdo do script continua correto.",
+          "source_label": "Google: HTML head",
+          "sections": [
+            [
+              "O que aconteceu na página brasileira?",
+              "Na cópia de controle de /pt-br/cases/psmt5/ havia um script JSON-LD no head. Inserimos uma imagem de teste antes do título. O navegador passou a encontrar zero scripts desse tipo no head e um no documento inteiro."
+            ],
+            [
+              "Qual foi a pista mais útil?",
+              "O título também saiu do head, mas a indicação canônica e os sete links de idioma permaneceram nele. A diferença delimitou a região do modelo a revisar: depois dos links e antes do título. Não alteramos o texto do JSON."
+            ],
+            [
+              "Como separar as verificações?",
+              "Compare a estrutura do documento, a leitura do JSON e a correspondência dos dados com o conteúdo visível. Uma falha no primeiro teste não prova que o JSON esteja malformado. Criar uma segunda cópia pode deixar duas versões diferentes após a próxima atualização."
+            ],
+            [
+              "Qual foi o controle final?",
+              "Colocamos a imagem no início do corpo em outra cópia. O título e o script voltaram ao head. O teste local não mediu o processamento do Google nem a exibição de resultados avançados. Para investigar esses pontos, use uma validação específica para o tipo de dado."
+            ]
+          ],
+          "related": [
+            [
+              "/pt-br/articles/hreflang-reciprocal-check/",
+              "Hreflang"
+            ],
+            [
+              "/pt-br/articles/canonical-duplicate-urls/",
+              "Canonical"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls",
+              "Google: Canonical"
+            ]
+          ]
+        }
+      },
+      "wrapLongTokens": true
+    },
+    "search-console-image-clicks": {
+      "source": "https://support.google.com/webmasters/answer/10268906?hl=en",
+      "locales": {
+        "zh-hans": {
+          "title": "一页放了三张截图，Search Console 能看出哪张图带来点击吗？",
+          "description": "用 1688EX 七语案例页的三张截图，拆解图片文件、承载页、搜索点击和站内放大事件。",
+          "lead": "单靠 Search Console 的网页数据，不能把同一页面的图片搜索点击分配给三张不同截图。Google 将图片关联到承载它的规范网页；同一页上的不同图片在这组统计里不单独列出。",
+          "source_label": "Google: Search Console",
+          "sections": [
+            [
+              "本站这三张图是怎样放的？",
+              "12 月 25 日发文前，本站七语案例页各引用三张证据图，分别记录 Google 品牌搜索、百度自然结果和百度 AI 摘要。七页合计 21 次引用，去重后只有三个图片路径。这里统计的是 HTML 引用，没有测量搜索曝光。"
+            ],
+            [
+              "要看哪张报表？",
+              "在效果报告选择图片搜索类型，固定完整日期区间，在网页维度查找案例页的规范网址。若显示的是繁中或英文版本，先核对具体路径和 Google 选择的规范页，再看查询和设备。不要先拿 PNG 文件名筛网页。"
+            ],
+            [
+              "能否把点击数除以三？",
+              "假设案例页获得 12 次图片搜索点击，除以三得到的 4 只是平均分摊，没有观测依据。查询词可以提示用户关心哪一类截图，却不能证明他点中了页面中的第几张。"
+            ],
+            [
+              "怎样补充单图证据？",
+              "为站内每个放大链接设置独立的图片标识，记录承载页、语言和操作时间。另做一列记录该页的图片搜索点击。前者说明访客进入网站后看了什么，后者说明多少次点击从搜索结果来到页面，二者不能直接配对。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hans/articles/product-screenshots-google-image-seo/",
+              "图片搜索"
+            ],
+            [
+              "/zh-hans/cases/psmt5/",
+              "PSMT5"
+            ],
+            [
+              "https://support.google.com/webmasters/answer/7042828?hl=zh-Hans",
+              "什么是展示次数、排名和点击次数？"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "同一張圖出現在七個語言版本，圖片搜尋曝光會直接算七次嗎？",
+          "description": "分開統計圖片引用次數、不同檔案和搜尋結果中的網頁曝光，避免把素材清單當成流量。",
+          "lead": "一張圖片被七個頁面引用，不會因此自動產生七次搜尋曝光。必須先有實際搜尋結果，再按該搜尋版面及承載頁網址的規則計算。",
+          "source_label": "Google: Search Console",
+          "sections": [
+            [
+              "如何盤點共用素材？",
+              "本站更新前的七個案例頁各有三個 img，引用相同的三個檔案。把圖片路徑放在第一欄、承載頁放在第二欄，會得到 21 筆關聯。這不是 21 個不同圖片檔，也不是 21 次曝光。"
+            ],
+            [
+              "同一頁有兩張圖同時出現呢？",
+              "若同一次查詢展示同一承載頁的多張圖，依 Google 的圖片統計說明，該頁網址只計一次曝光。把縮圖展開再縮小，也不能據此多算一次。"
+            ],
+            [
+              "語言目錄如何核對？",
+              "以 /zh-hant/cases/psmt5/ 為起點，分別記錄頁面宣告的規範網址和報表中的頁面，再對照其他語言。圖片路徑沒有語言代碼時，仍可由承載頁辨識內容版本，不能直接推定訪客所在地。"
+            ],
+            [
+              "如何呈現結果才清楚？",
+              "分三欄列出素材檔數、引用頁數和指定期間的圖片搜尋曝光。沒有取得報表時，第三欄填未取得。要比較地區需求，再用相同期間及國家篩選重新匯出。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hant/articles/product-screenshots-google-image-seo/",
+              "圖片搜尋"
+            ],
+            [
+              "/zh-hant/cases/psmt5/",
+              "PSMT5"
+            ],
+            [
+              "https://support.google.com/webmasters/answer/7042828?hl=zh-Hant",
+              "什麼是曝光次數、排名和點擊次數？"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Does expanding a thumbnail count as a Google Images click in Search Console?",
+          "description": "Trace a thumbnail preview, an outbound visit and an on-site zoom as three different events in an image search audit.",
+          "lead": "Opening a thumbnail preview within Google does not count as an outbound search click. A click that takes the searcher from Google to the host page does. A later zoom on your site belongs to your own measurement system.",
+          "source_label": "Google: Search Console",
+          "sections": [
+            [
+              "How can I draw the boundary?",
+              "Write down three destinations: the results grid, the enlarged Google preview and the destination on your domain. A reader can inspect a screenshot in the first two states without ever requesting the article. Do not equate an enlarged preview with a visit."
+            ],
+            [
+              "Which URL should I look up?",
+              "For our English case study, start with /en/cases/psmt5/ and verify the selected canonical. The page contains three evidence images. Searching the Pages table for the PNG filename can miss the host page that receives the credit."
+            ],
+            [
+              "Why might the site show more zooms than search clicks?",
+              "One visitor can enlarge several exhibits, return to the first one or arrive via an ordinary web result. A site event counter can include all of those actions. Subtracting outbound clicks from zooms does not yield a count of untracked Google previews."
+            ],
+            [
+              "What is a useful handoff to analytics?",
+              "Export image-search clicks by host page and date. In a separate table, retain page path, asset ID and the on-site action. Label whether the rows are events or visitors. Compare the trends without claiming a one-to-one match between individuals."
+            ]
+          ],
+          "related": [
+            [
+              "/en/articles/product-screenshots-google-image-seo/",
+              "Image SEO"
+            ],
+            [
+              "/en/cases/psmt5/",
+              "PSMT5"
+            ],
+            [
+              "https://support.google.com/webmasters/answer/7042828?hl=en",
+              "Google: Clicks / Impressions"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Warum fehlt ein Bild aus der normalen Google-Suche im Bericht für die Bildersuche?",
+          "description": "Prüfen Sie die Suchoberfläche, bevor Sie die Sichtbarkeit eines Screenshots anhand eines einzelnen Filters bewerten.",
+          "lead": "Ein Bild kann in den allgemeinen Suchergebnissen und im gesonderten Bilderbereich erscheinen. Die Leistungsdaten werden nach Suchtyp getrennt. Ein Screenshot aus der allgemeinen Suche belegt daher keine Impression im Filter für Bilder.",
+          "source_label": "Google: Search Console",
+          "sections": [
+            [
+              "Wie lässt sich der Fund einordnen?",
+              "Notieren Sie Suchanfrage, Land, Gerät und den ausgewählten Suchbereich. Prüfen Sie, ob ein Bildblock zwischen normalen Treffern zu sehen war oder ob die Person den Bilderbereich geöffnet hatte. Speichern Sie den sichtbaren Kontext mit dem Ausschnitt."
+            ],
+            [
+              "Welche zwei Exporte helfen?",
+              "Wählen Sie dieselbe Property und dieselben abgeschlossenen Tage. Filtern Sie zunächst nach der deutschen Zielseite und dem Suchtyp Web, anschließend nur nach dem Suchtyp Bild. Halten Sie alle übrigen Filter konstant."
+            ],
+            [
+              "Was lässt sich aus dem Web-Bericht nicht ablesen?",
+              "Unsere deutsche Fallseite enthält drei Screenshots und normalen Text. Eine Zeile für diese URL in der Websuche zeigt nicht, welches Bildelement angeklickt wurde. Auch die Differenz der beiden Exporte liefert diese Information nicht."
+            ],
+            [
+              "Wie geht man mit einer leeren Zeile um?",
+              "Prüfen Sie erst die kanonische Zielseite, dann entfernen Sie versuchsweise den einzelnen Suchbegriff als Filter. Dokumentieren Sie die fehlende Zeile unter den jeweiligen Bedingungen. Sie allein belegt weder eine technische Sperre noch die Entfernung der Bilddatei."
+            ]
+          ],
+          "related": [
+            [
+              "/de/articles/product-screenshots-google-image-seo/",
+              "Bildersuche"
+            ],
+            [
+              "/de/cases/psmt5/",
+              "PSMT5"
+            ],
+            [
+              "https://support.google.com/webmasters/answer/7042828?hl=de",
+              "Was sind Impressionen, Position und Klicks?"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "Google画像検索の掲載順位が同じでも、スマホでは画像が見つからないのはなぜ？",
+          "description": "画像の並び方と画面幅の違いを踏まえ、掲載順位と表示回数を端末別に確認します。",
+          "lead": "画像検索の順位は画面上の何段目かを示す固定値ではありません。同じ順位でも、一段に並ぶ画像の枚数や画面の高さによって、スクロールが必要になる場合があります。",
+          "source_label": "Google: Search Console",
+          "sections": [
+            [
+              "簡単な例で考えると？",
+              "左から右に並ぶ仮の一覧で、八番目の画像を探します。一段四枚なら二段目、一段二枚なら四段目です。実際には画像の幅も異なるため、この計算で実画面の位置を復元することはできません。"
+            ],
+            [
+              "表示回数との関係は？",
+              "画像検索タブでは、画像が画面内に表示されてから表示回数に数えられます。検索結果の下に読み込まれていても、その位置まで閲覧されたとは限りません。"
+            ],
+            [
+              "比較する条件をどうそろえる？",
+              "検索タイプを画像に固定し、同じ期間、国、検索語、対象ページでモバイルとパソコンを分けます。掲載順位だけでなく表示回数とクリック数も記録し、少数の観測は別に扱います。"
+            ],
+            [
+              "スクリーンショットは何を証明する？",
+              "取得した端末と時点の配置を確認できます。一方、レポートの平均順位は複数の表示をまとめた値です。画面幅、日時、スクロール位置を添え、単発の画面と平均値の違いを残します。"
+            ]
+          ],
+          "related": [
+            [
+              "/ja/articles/product-screenshots-google-image-seo/",
+              "画像検索"
+            ],
+            [
+              "/ja/cases/psmt5/",
+              "PSMT5"
+            ],
+            [
+              "https://support.google.com/webmasters/answer/7042828?hl=ja",
+              "表示回数、掲載順位、クリック数とは"
+            ]
+          ]
+        },
+        "th": {
+          "title": "เห็นภาพในแถบเลื่อนของ Google กับในแท็บรูปภาพ นับการแสดงผลเหมือนกันไหม",
+          "description": "ตรวจว่าผู้ค้นหาเห็นภาพจริงในส่วนใดของผลค้นหา ก่อนนำจำนวนการแสดงผลมาเทียบกับยอดคลิก",
+          "lead": "ภาพที่อยู่ในแถบเลื่อนต้องเลื่อนมาอยู่ในส่วนที่มองเห็นของแถบจึงจะนับการแสดงผล ส่วนแท็บรูปภาพจะนับเมื่อภาพนั้นเข้ามาอยู่ในหน้าจอ จึงควรระบุรูปแบบผลค้นหาก่อนอ่านตัวเลข",
+          "source_label": "Google: Search Console",
+          "sections": [
+            [
+              "ต้องเก็บหลักฐานอะไรจากหน้าจอ",
+              "ถ่ายให้เห็นว่าเลือกแท็บใดอยู่และมองเห็นภาพใดบ้าง หากต้องปัดไปทางขวาจึงจะเจอภาพ ให้บันทึกภาพก่อนและหลังปัด อย่าใช้จำนวนไฟล์ที่หน้าเว็บโหลดไว้แทนจำนวนภาพที่ผู้ใช้เห็น"
+            ],
+            [
+              "ถ้าเห็นหลายภาพจากหน้าเดียวกันล่ะ",
+              "หน้ากรณีศึกษาภาษาไทยของเรามีภาพประกอบสามภาพ หากผลค้นหาครั้งเดียวแสดงหลายภาพที่ชี้ไปยังหน้าเดียวกัน ระบบนับการแสดงผลของที่อยู่หน้านั้นเพียงครั้งเดียว จึงไม่ควรคูณจำนวนครั้งด้วยสาม"
+            ],
+            [
+              "ทำไมเปิดภาพใหญ่แล้วยอดคลิกไม่เพิ่ม",
+              "การขยายภาพขนาดย่อภายใน Google ยังไม่ใช่การคลิกออกไปเว็บไซต์ ให้แยกขั้นตอนเปิดภาพตัวอย่างออกจากขั้นตอนที่ผู้ใช้เลือกเข้าอ่านหน้าต้นทาง"
+            ],
+            [
+              "ควรทำรายงานอย่างไร",
+              "แยกประเภทการค้นหาเว็บและรูปภาพ ระบุวันที่ อุปกรณ์ และหน้าปลายทางให้ตรงกัน ถ้าไม่มีข้อมูลของแต่ละไฟล์ ให้รายงานระดับหน้าเว็บและระบุข้อจำกัดไว้ แทนการแบ่งยอดให้ภาพแต่ละภาพเท่า ๆ กัน"
+            ]
+          ],
+          "related": [
+            [
+              "/th/articles/product-screenshots-google-image-seo/",
+              "การค้นหารูปภาพ"
+            ],
+            [
+              "/th/cases/psmt5/",
+              "PSMT5"
+            ],
+            [
+              "https://support.google.com/webmasters/answer/7042828?hl=th",
+              "การแสดงผล ตำแหน่ง และการคลิกคืออะไร"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Os cliques do Google Imagens dobraram, mas a CTR caiu. A nova foto piorou o resultado?",
+          "description": "Use um exemplo numérico e a página que hospeda a imagem para separar ganho de exposição de mudança no comportamento de clique.",
+          "lead": "É possível receber mais cliques e ter uma taxa menor quando as impressões crescem mais depressa. A mudança agregada não identifica a imagem responsável nem demonstra que uma substituição prejudicou a página.",
+          "source_label": "Google: Search Console",
+          "sections": [
+            [
+              "Como as duas coisas acontecem juntas?",
+              "Em um exemplo hipotético, o período A teve 3 cliques em 120 impressões, ou 2,5%. No período B foram 6 em 300, ou 2%. Os cliques dobraram e a taxa perdeu 0,5 ponto percentual. Esses valores não são dados da conta do site."
+            ],
+            [
+              "Que recorte vale comparar?",
+              "Mantenha o tipo de pesquisa em Imagens e use intervalos completos de duração equivalente. Fixe a página canônica e compare países, consultas e dispositivos separadamente. Verifique se a expansão veio de buscas novas com outra intenção."
+            ],
+            [
+              "Por que a troca de uma foto não fica isolada?",
+              "Nossa página brasileira de estudo de caso reúne três capturas. O relatório associa as imagens à página de origem e não reparte os cliques entre os três arquivos. Uma mudança no título da página ou na composição das consultas também merece registro."
+            ],
+            [
+              "Como planejar uma comparação melhor?",
+              "Anote a data da troca, a imagem alterada e as demais mudanças na página. Acompanhe outra página semelhante que não recebeu a edição. Se houver apenas poucos cliques ou várias mudanças simultâneas, apresente o resultado como observação, sem atribuir causa à foto."
+            ]
+          ],
+          "related": [
+            [
+              "/pt-br/articles/product-screenshots-google-image-seo/",
+              "Pesquisa de imagens"
+            ],
+            [
+              "/pt-br/cases/psmt5/",
+              "PSMT5"
+            ],
+            [
+              "https://support.google.com/webmasters/answer/7042828?hl=pt-BR",
+              "O que são impressões, posição e cliques?"
+            ]
+          ]
+        }
+      },
+      "wrapLongTokens": true
+    }
+  }
+}
