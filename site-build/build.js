@@ -222,6 +222,28 @@ let prototype = fs.readFileSync(path.join(root,'index.html'),'utf8');
 prototype = prototype.replace('<meta name="theme-color"', '<meta name="robots" content="noindex, follow">\n  <meta name="theme-color"');
 prototype = prototype.replaceAll('zh-hans/industries/', '/demos/');
 write('/prototype/index.html',prototype);
+
+const partsSource = path.join(root,'excavator-parts');
+const partsTarget = path.join(out,'excavator-parts');
+fs.mkdirSync(path.join(partsTarget,'assets'),{recursive:true});
+for (const file of ['catalog.js','shop.js','style.css','mark.svg']) {
+  fs.copyFileSync(path.join(partsSource,file),path.join(partsTarget,file));
+}
+const inlineImage = file => 'data:image/webp;base64,' + fs.readFileSync(path.join(partsSource,'previews',file),'base64');
+const previews = {};
+for (const file of fs.readdirSync(path.join(partsSource,'assets')).filter(name=>name.endsWith('.webp'))) {
+  fs.copyFileSync(path.join(partsSource,'assets',file),path.join(partsTarget,'assets',file));
+  if (file !== 'quarry.webp') previews[path.parse(file).name] = inlineImage(file);
+}
+const partsText = file => fs.readFileSync(path.join(partsSource,file),'utf8');
+const partsHtml = partsText('index.html')
+  .replaceAll('"mark.svg"',`"data:image/svg+xml;base64,${Buffer.from(partsText('mark.svg')).toString('base64')}"`)
+  .replace('"assets/quarry.webp"',`"${inlineImage('quarry.webp')}"`)
+  .replace('<link rel="stylesheet" href="style.css">',()=>`<style>${partsText('style.css')}</style>`)
+  .replace('type="application/json">{}',()=>`type="application/json">${json(previews)}`)
+  .replace('<script src="catalog.js"></script>',()=>`<script>${partsText('catalog.js')}</script>`)
+  .replace('<script src="shop.js"></script>',()=>`<script>${partsText('shop.js')}</script>`);
+write('/excavator-parts/index.html',partsHtml);
 for (const [source,target] of evidenceFiles) {
   const dest = path.join(out,'assets','evidence',target);
   fs.mkdirSync(path.dirname(dest),{recursive:true});

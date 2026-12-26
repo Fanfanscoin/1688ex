@@ -101,7 +101,7 @@ for (const url of urls) {
     assert.ok(html.includes('developers.google.com') || html.includes('support.google.com'),`article missing source: ${url}`);
   }
 }
-for (const sample of ['demos/index.html','demos/travel/index.html','demos/online-education/index.html','prototype/index.html']) {
+for (const sample of ['demos/index.html','demos/travel/index.html','demos/online-education/index.html','prototype/index.html','excavator-parts/index.html']) {
   assert.match(fs.readFileSync(path.join(root,sample),'utf8'),/noindex/);
 }
 const prototype = fs.readFileSync(path.join(root,'prototype/index.html'),'utf8');
@@ -109,4 +109,19 @@ assert.ok(prototype.includes('<details class="prototype-language-switch">'),'pro
 for (const code of Object.keys(languages)) assert.ok(prototype.includes(`${origin}/${code}/`),`prototype missing ${code} link`);
 assert.ok(!sitemap.includes('/demos/'));
 assert.ok(!sitemap.includes('/prototype/'));
+assert.ok(!sitemap.includes('/excavator-parts/'));
+assert.ok(!fs.existsSync(path.join(root,'excavator-parts','README.md')));
+const storefront = fs.readFileSync(path.join(root,'excavator-parts','index.html'),'utf8');
+const catalogFile = path.join(root,'excavator-parts','catalog.js');
+assert.ok(storefront.includes(fs.readFileSync(catalogFile,'utf8')), 'Missing embedded catalog');
+const {groups,parts,modelsByMaker} = require(catalogFile);
+assert.equal(new Set(parts.map(part => part.number)).size,parts.length,'Duplicate quote keys');
+assert.ok(modelsByMaker.every(list => list.length > 1),'Each brand needs multiple models');
+assert.ok(groups.every((group,index) => parts.some(part => part.group === index)),'Empty category');
+assert.match(storefront, /class="scene" src="data:image\/webp;base64,/);
+const previews = JSON.parse(storefront.match(/id="previews" type="application\/json">([^<]+)</)[1]);
+for (const {image,number} of parts) assert.ok(previews[image],`Missing product image: ${number}`);
+for (const file of fs.readdirSync(path.join(root,'excavator-parts','assets'))) {
+  if (file !== 'quarry.webp') assert.ok(previews[path.parse(file).name]?.startsWith('data:image/webp;base64,'),`Missing inline preview: ${file}`);
+}
 console.log(`${checkedPages} HTML pages, ${checkedLinks} internal links/assets, ${urls.length} sitemap URLs verified`);

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>拓岩机械｜挖掘机配件一站式采购</title>
+  <meta name="description" content="按品牌、机型或件号查找小松、卡特彼勒、日立、三一、沃尔沃挖机配件，选购润滑油脂、保养滤芯和通用物料，整理采购询价单。">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="home">
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M8 4H5a1 1 0 0 0-1 1v16h16V5a1 1 0 0 0-1-1h-3M8.5 10h7m-7 4h7m-7 3h4"/><rect x="8" y="2" width="8" height="4" rx="1"/></symbol>
+    <symbol id="headset" viewBox="0 0 24 24"><path d="M3 13v-2a9 9 0 0 1 18 0v5c0 3-2 5-6 5h-3"/><rect x="2.5" y="10" width="4.5" height="8" rx="1.8"/><rect x="17" y="10" width="4.5" height="8" rx="1.8"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#home"><img src="mark.svg" width="54" height="44" alt=""><span>拓岩机械<small>TUOYAN PARTS</small></span></a>
+      <nav id="navigation" aria-label="主导航">
+        <a href="#home" aria-current="page">首页</a>
+        <a href="#categories">配件中心</a>
+        <button data-open="brands">适配品牌<svg class="down"><use href="#next"/></svg></button>
+        <a href="#guide">采购指南</a>
+        <button data-open="about">关于我们</button>
+      </nav>
+      <div class="tools">
+        <button class="quote" data-open="quote"><svg><use href="#list"/></svg>询价单<span id="count">0</span></button>
+        <button class="primary support" data-open="help"><svg><use href="#headset"/></svg>快速询价</button>
+        <button id="toggle" aria-label="导航菜单" aria-controls="navigation" aria-expanded="false"><svg><use href="#menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-label="挖掘机配件搜索">
+      <img class="scene" src="assets/quarry.webp" alt="矿场中的履带式液压挖掘机" fetchpriority="high">
+      <div class="wrap hero-inner">
+        <div class="lead">
+          <h1>挖掘机配件，一站配齐</h1>
+          <p>小松、卡特彼勒、日立、三一、沃尔沃配件及保养油品</p>
+          <form role="search" class="lookup">
+            <svg><use href="#search"/></svg>
+            <input id="term" type="search" aria-label="配件名称、机型或零件号" placeholder="请输入配件名称、机型或零件号" maxlength="80" autocomplete="off">
+            <button type="submit" class="primary">搜索配件</button>
+          </form>
+          <div class="hot"><span>热门搜索：</span><button data-query="PC200-8">PC200-8</button><button data-query="CAT 320D">CAT 320D</button><button data-query="液压泵">液压泵</button><button data-query="润滑油">润滑油</button><button data-query="滤芯">滤芯</button></div>
+        </div>
+        <div class="gallery">
+          <div class="steps"><button data-slide="0" aria-label="矿场挖掘" aria-pressed="true"></button><button data-slide="1" aria-label="夜间装载" aria-pressed="false"></button><button data-slide="2" aria-label="采石现场" aria-pressed="false"></button></div>
+          <div class="directions"><button data-offset="-1" aria-label="上一张"><svg class="back"><use href="#next"/></svg></button><button data-offset="1" aria-label="下一张"><svg><use href="#next"/></svg></button></div>
+        </div>
+      </div>
+    </section>
+    <section id="categories" class="wrap section">
+      <div class="section-head"><h2>配件分类</h2><button data-query="" class="more" id="all-parts">全部配件 <svg><use href="#arrow"/></svg></button></div>
+      <div class="categories"></div>
+      <div class="brands" aria-label="按品牌选购"></div>
+    </section>
+    <section id="catalog" class="wrap section">
+      <div class="section-head"><h2 id="results-title">热门配件</h2><button class="more" id="catalog-action" data-query="">查看全部 <svg><use href="#arrow"/></svg></button></div>
+      <div id="filters" hidden>
+        <input type="search" id="keyword" maxlength="80" aria-label="搜索配件" placeholder="搜索名称、机型、件号">
+        <select id="category" aria-label="配件分类"><option value="">全部分类</option></select>
+        <select id="maker" aria-label="品牌"><option value="">全部品牌</option></select>
+        <select id="model" aria-label="机型"><option value="">全部机型</option></select>
+        <button id="reset">清空筛选</button><span id="total" aria-live="polite"></span>
+      </div>
+      <div class="products"></div>
+      <button id="more-parts" class="outline" hidden>显示更多</button>
+    </section>
+    <section id="guide" class="wrap section">
+      <h2>采购指南</h2>
+      <details><summary>润滑油和通用物料能直接按品牌选吗？</summary><p>请按设备保养手册核对油品等级、黏度和工作温度，密封件和轴承还要核对尺寸、材质及安装位置。「通用」表示按规格询价，不代表适合所有机型。油品数量按所示包装计。</p></details>
+      <details><summary>只有挖机型号，怎么找配件？</summary><p>输入整机型号（例如 PC200-8），再按分类缩小范围。找不到时，点「快速询价」写下机器型号、配件位置和数量，整理成清单后发给销售。</p></details>
+      <details><summary>怎样确认配件适合我的挖机？</summary><p>先核对整机铭牌上的型号和序列号，再查看旧件上的零件号。相同型号也可能有不同配置，建议询价时同时提供铭牌和旧件接口照片。</p></details>
+      <details><summary>多种配件如何一起询价？</summary><p>点配件卡片上的「＋」加入询价单，调整各项数量，再填写收货城市、期望到货时间等要求。复制或下载清单后，可通过微信或邮件发送给销售核价。</p></details>
+    </section>
+  </main>
+  <footer><div class="wrap"><strong>拓岩机械</strong><p>产品图片仅作示意，适配关系请以整机序列号和旧件铭牌核对结果为准。</p><a href="#home">返回顶部 ↑</a></div></footer>
+  <dialog aria-labelledby="panel-title"><div class="panel-head"><h2 id="panel-title"></h2><button aria-label="关闭" id="dismiss"><svg><use href="#close"/></svg></button></div><div id="panel"></div></dialog>
+  <div id="notice" role="status"></div>
+  <script id="previews" type="application/json">{}</script>
+  <script src="catalog.js"></script>
+  <script src="shop.js"></script>
+</body>
+</html>
