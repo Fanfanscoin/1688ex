@@ -1,0 +1,549 @@
+{
+  "date": "2026-12-26",
+  "articles": {
+    "catalog-load-more-test": {
+      "source": "https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading",
+      "locales": {
+        "zh-hans": {
+          "title": "产品目录有 130 项，为什么搜索引擎未必能找到 130 个详情页？",
+          "description": "用 1688EX 配件样站实测推荐列表、加载更多、详情弹窗和刷新，区分商品记录、可见卡片与独立网址。",
+          "lead": "目录数据有 130 条，只能说明系统能展示这些记录。要让某个件号拥有独立搜索入口，还要检查它是否有稳定网址、可跟随的链接和足够的独立内容。",
+          "source_label": "Google: Pagination",
+          "sections": [
+            [
+              "这次测试了哪一版？",
+              "12 月 26 日，我们比对了本站配件样站线上 HTML 与本地发布文件，内容一致。样站用于演示询价流程，保留 noindex。随后在本地 Chrome 以 390 和 1440 像素宽度操作，屏蔽外部资源，记录卡片数与页面地址。"
+            ],
+            [
+              "点击“全部配件”后发生了什么？",
+              "两种宽度初始都是 12 张推荐卡片。进入全部列表后显示 24 张，连续点击加载更多，依次出现 48、72、96、120 和 130 张。12 张推荐是另一种视图，不能在 130 上再加 12。"
+            ],
+            [
+              "卡片能点，为什么还要查链接？",
+              "完整列表有 130 个详情按钮，产品卡片内带 href 的 a 元素为零。点最后一张会打开弹窗，地址仍是目录地址；刷新后又回到 12 张推荐。Google 的分页文档提醒，抓取程序一般不会主动按按钮加载内容。"
+            ],
+            [
+              "正式目录该怎样验收？",
+              "先选一条已核实的规格记录，为它准备可直接访问的页面。在分类页放普通文字链接，再从无登录的新窗口直接打开，核对件号、适用限制和询价入口。只有在资料足够且内容不同的情况下再扩展，不能把这次浏览器测试当成收录报告。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hans/articles/javascript-content-visibility/",
+              "JavaScript / HTML"
+            ],
+            [
+              "/zh-hans/articles/internal-link-anchor-text-audit/",
+              "HTML: a href"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
+              "Google: Links"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "客戶打開我分享的零件連結，為何只看到熱門清單？",
+          "description": "用配件展示站最後一張卡片，檢查彈窗、重新整理與可分享網址之間的差距。",
+          "lead": "分享按鈕若只複製目前網址，而商品細節只存在彈窗狀態，收件人可能看不到你選的品項。先確認網址有沒有記下該筆資料，再查分享工具。",
+          "source_label": "Google: Pagination",
+          "sections": [
+            [
+              "我們怎樣重現？",
+              "在本站不供索引的配件樣站副本中，先進入全部清單，再展開至 130 張卡片。點選最後一張後，對話框確實開啟，但網址仍是 /excavator-parts/。重新整理後只剩起始的 12 張推薦卡片。"
+            ],
+            [
+              "要讓同事做哪個對照？",
+              "把剛才的網址貼到另一個乾淨視窗，請同事在不點篩選的情況下回報件號。分別記錄有沒有開啟正確細節，以及能否從目錄重新走到該筆資料。這兩個任務可能有不同結果。"
+            ],
+            [
+              "可以繼續保留彈窗嗎？",
+              "可以把彈窗當作快速預覽。若正式資料值得獨立分享，另提供附有實際 href 的詳細規格連結，讓使用者能複製或另開分頁。詢價數量與個人備註不應放進共用網址。"
+            ],
+            [
+              "沒有獨立資料頁怎麼辦？",
+              "先在詢價摘要列清楚件號、規格及待確認的機型，讓對方可自行核對。這能改善交接，但沒有新增搜尋入口。樣站內容只用來測試流程，不能據此確認供貨。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hant/articles/javascript-content-visibility/",
+              "JavaScript / HTML"
+            ],
+            [
+              "/zh-hant/articles/internal-link-anchor-text-audit/",
+              "HTML: a href"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
+              "Google: Links"
+            ]
+          ]
+        },
+        "en": {
+          "title": "How do I test a Load more catalog without assuming Google clicks the button?",
+          "description": "Separate the interaction test from the link discovery test using a 130-record catalog and a reproducible browser trace.",
+          "lead": "Run two checks. First record what becomes visible after deliberate interaction. Then inspect which destinations can be discovered through actual links before any interaction. A passing button test answers only the first question.",
+          "source_label": "Google: Pagination",
+          "sections": [
+            [
+              "What should the initial snapshot include?",
+              "Save the response, rendered card count, product links with href and current URL. Our noindex demonstration catalog opened with 12 featured cards. Its initial HTML contained the catalog data and an empty product container, so searching the source for a part number would overstate the visible list."
+            ],
+            [
+              "How did the interaction test progress?",
+              "At both 390 and 1440 pixels, switching to the full list showed 24 cards. Five additional clicks produced 48, 72, 96, 120 and 130. The final increment was ten. A test expecting every batch to contain exactly 24 would falsely reject the last batch."
+            ],
+            [
+              "What did the discovery check find?",
+              "At the last step there were 130 detail buttons and no anchors with href inside the product cards. Opening the last detail left the address unchanged. That finding applies to the tested card markup; it does not rule out other discovery routes on a different deployment."
+            ],
+            [
+              "How would I test a production alternative?",
+              "Keep the interaction for readers and expose linked page URLs for traversal. Start from the category without clicking, follow each next-page link, collect unique item identifiers and compare them with the approved inventory. Record omissions and duplicates separately. This is a coverage test, not an indexing guarantee."
+            ]
+          ],
+          "related": [
+            [
+              "/en/articles/javascript-content-visibility/",
+              "JavaScript / HTML"
+            ],
+            [
+              "/en/articles/internal-link-anchor-text-audit/",
+              "HTML: a href"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
+              "Google: Links"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Soll Seite zwei eines Ersatzteilkatalogs auf Seite eins kanonisiert werden?",
+          "description": "Unterscheiden Sie eine echte Folgeseite von einer Ansicht, die lediglich weitere Karten in dasselbe Dokument einfügt.",
+          "lead": "Zeigt eine Folgeseite andere Einträge und besitzt sie eine eigene URL, empfiehlt Google für diese Seite eine eigene kanonische Adresse. Prüfen Sie zuerst, ob es überhaupt eine zweite abrufbare Seite gibt.",
+          "source_label": "Google: Pagination",
+          "sections": [
+            [
+              "Was zeigte unser Katalogversuch?",
+              "Im nicht indexierbaren Musterkatalog wuchs die vollständige Liste beim ersten Nachladen von 24 auf 48 Karten. Die Adresse blieb gleich. Die Zahl 48 bezeichnete den sichtbaren Bestand und keine zweite Adresse, deren Canonical man ändern könnte."
+            ],
+            [
+              "Wie würde eine echte zweite Seite aussehen?",
+              "Ein mögliches Schema wäre /teile/?page=2. Ein direkter Aufruf müsste die vorgesehene zweite Gruppe ohne vorherigen Klick liefern. Vergleichen Sie die erste und letzte Artikelnummer mit Seite eins und kontrollieren Sie Überschneidungen."
+            ],
+            [
+              "Reicht ein Sprungziel wie #seite2?",
+              "Google rät von Fragmenten für Seitenzahlen ab. Verwenden Sie für die tatsächliche Folge eine eigene URL und einen normalen Link von der vorigen Seite. Eine Schaltfläche für bequemes Nachladen kann daneben bestehen bleiben."
+            ],
+            [
+              "Was passiert mit Sortierungen?",
+              "Trennen Sie die Reihenfolge derselben Artikel von einer neuen Teilmenge. Prüfen Sie Filter und alternative Sortierungen gesondert, bevor Sie Regeln für die gesamte Kategorie anwenden. Der Versuch mit der Demo misst weder eine Google-Auswahl noch den Rang einer Produktseite."
+            ]
+          ],
+          "related": [
+            [
+              "/de/articles/javascript-content-visibility/",
+              "JavaScript / HTML"
+            ],
+            [
+              "/de/articles/internal-link-anchor-text-audit/",
+              "HTML: a href"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
+              "Google: Links"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "部品番号がHTMLにあるのに、商品詳細へのリンクが見つからないのはなぜ？",
+          "description": "同じページでデータ、表示用カード、移動先のURLを分けて数える方法を紹介します。",
+          "lead": "HTMLに商品番号が入っていても、それがスクリプト用のデータなら、利用者がたどれるリンクとは限りません。番号の出現箇所と、実際のリンク先を別々に調べます。",
+          "source_label": "Google: Pagination",
+          "sections": [
+            [
+              "どの状態から調べる？",
+              "当サイトの部品デモでは、配信ファイルに一覧用のデータを含めています。最初のHTMLで商品カードの入れ物は空です。ブラウザで処理した直後に表示されたのは、おすすめの12件でした。"
+            ],
+            [
+              "開発者ツールでは何を見る？",
+              "一覧をすべて展開した後、カード内の button[data-detail] と a[href] を別々に数えます。今回の結果は詳細ボタン130件、カード内のリンク0件でした。画面のほかの領域にあるリンクは集計に含めていません。"
+            ],
+            [
+              "クリック後の確認は必要？",
+              "最後の詳細ボタンを押すとダイアログが開きましたが、アドレスは変わりませんでした。再読み込みすると元の12件に戻ります。番号を含むデータ、表示機能、直接アクセスの可否は別の検査項目です。"
+            ],
+            [
+              "公開用の仕様書には何を書く？",
+              "検索対象にする部品について、一覧のリンク、直接開ける詳細URL、画面に表示する識別番号を一組で指定します。今回のデモは noindex のままで、実商品の在庫や適合を示すものではありません。"
+            ]
+          ],
+          "related": [
+            [
+              "/ja/articles/javascript-content-visibility/",
+              "JavaScript / HTML"
+            ],
+            [
+              "/ja/articles/internal-link-anchor-text-audit/",
+              "HTML: a href"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
+              "Google: Links"
+            ]
+          ]
+        },
+        "th": {
+          "title": "ปุ่มโหลดเพิ่มทำงานบนมือถือ แต่จะรู้ได้อย่างไรว่ารายการสุดท้ายไม่หาย",
+          "description": "ใช้แค็ตตาล็อกตัวอย่าง 130 รายการตรวจจำนวนบัตรในแต่ละรอบ แล้วแยกการแสดงผลออกจากการค้นพบลิงก์",
+          "lead": "ให้ตรวจจำนวนรายการที่เพิ่มขึ้นจริงในรอบสุดท้าย พร้อมตรวจว่าผู้ใช้เปิดรายละเอียดของรายการสุดท้ายได้ การทดสอบว่าปุ่มตอบสนองเพียงครั้งแรกยังไม่ครอบคลุมกรณีที่เหลือสินค้าไม่เต็มชุด",
+          "source_label": "Google: Pagination",
+          "sections": [
+            [
+              "เริ่มนับจากตรงไหน",
+              "เราใช้สำเนาหน้าตัวอย่างที่ตั้งค่า noindex ทดสอบความกว้าง 390 และ 1440 พิกเซล หน้าแรกมีรายการแนะนำ 12 ใบ เมื่อเปิดรายการทั้งหมดจึงเห็น 24 ใบ ให้เริ่มนับรอบการโหลดจากตรงนี้"
+            ],
+            [
+              "รอบสุดท้ายควรเพิ่มกี่รายการ",
+              "ทั้งสองขนาดหน้าจอแสดง 24, 48, 72, 96, 120 และ 130 รายการตามลำดับ รอบสุดท้ายเพิ่มเพียง 10 รายการ จากนั้นปุ่มโหลดเพิ่มไม่แสดงแล้ว หากระบบหยุดที่ 120 ต้องตรวจว่าข้อมูลส่วนที่เหลือถูกตัดออกหรือไม่"
+            ],
+            [
+              "จำนวนครบแปลว่าไม่มีรายการซ้ำไหม",
+              "ยังสรุปไม่ได้ ให้เปรียบเทียบรหัสแต่ละใบกับรายชื่อที่อนุมัติไว้ แยกรหัสที่ซ้ำออกจากรหัสที่หายไป เพราะยอดรวมอาจตรงกันแม้มีรหัสหนึ่งแสดงแทนอีกรหัสหนึ่ง"
+            ],
+            [
+              "แล้วระบบค้นหาจะตามไปได้หรือไม่",
+              "เมื่อเปิดรายละเอียดใบสุดท้าย หน้าต่างรายละเอียดปรากฏแต่ที่อยู่ไม่เปลี่ยน ในบัตรทั้ง 130 ใบไม่พบลิงก์ที่มี href หากต้องการหน้ารายละเอียดสำหรับการค้นหา ให้ตรวจเส้นทางที่เข้าถึงได้โดยไม่ต้องกดปุ่มด้วย ผลนี้เป็นการทดสอบหน้าเว็บ ไม่ใช่ข้อมูลการจัดทำดัชนี"
+            ]
+          ],
+          "related": [
+            [
+              "/th/articles/javascript-content-visibility/",
+              "JavaScript / HTML"
+            ],
+            [
+              "/th/articles/internal-link-anchor-text-audit/",
+              "HTML: a href"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
+              "Google: Links"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Um catálogo com filtros precisa de uma URL para cada combinação de marca e modelo?",
+          "description": "Separe páginas de categoria, sequência de resultados e escolhas temporárias com um teste de acesso direto.",
+          "lead": "Não transforme toda seleção em página de busca. Primeiro classifique a intenção: navegar por um conjunto estável, avançar para outra parte da lista ou ajustar uma consulta temporária. Cada tarefa pede um teste diferente.",
+          "source_label": "Google: Pagination",
+          "sections": [
+            [
+              "O que observamos no protótipo?",
+              "No catálogo demonstrativo marcado como noindex, a lista completa começou com 24 cartões e terminou com 130 após cinco cliques. Abrir o último detalhe manteve o endereço da coleção. Recarregar a página trouxe novamente os 12 destaques iniciais."
+            ],
+            [
+              "Quando vale estudar uma categoria própria?",
+              "Escolha um grupo com procura a investigar, descrição específica e informações verificáveis. Abra a URL diretamente em uma sessão limpa. O título, os itens e as restrições devem fazer sentido sem depender de uma seleção anterior. O protótipo não fornece evidência de demanda."
+            ],
+            [
+              "Como tratar o avanço na lista?",
+              "Se a coleção tiver páginas distintas, dê a cada etapa um endereço acessível por link e confira a ida da primeira à última. Uma mudança de ordenação que apenas reorganiza os mesmos itens exige avaliação separada. Não conte cada permutação como conteúdo novo."
+            ],
+            [
+              "Qual é o teste antes de liberar a busca?",
+              "Monte uma planilha com endereço, finalidade, primeiro e último identificador, acesso direto e política de indexação. Mantenha fora do conjunto aprovado as combinações sem resultado útil. A demonstração continua separada de qualquer oferta de estoque ou venda."
+            ]
+          ],
+          "related": [
+            [
+              "/pt-br/articles/javascript-content-visibility/",
+              "JavaScript / HTML"
+            ],
+            [
+              "/pt-br/articles/internal-link-anchor-text-audit/",
+              "HTML: a href"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
+              "Google: Links"
+            ]
+          ]
+        }
+      },
+      "wrapLongTokens": true
+    },
+    "inline-webp-preview-budget": {
+      "source": "https://developers.google.com/search/docs/appearance/google-images",
+      "locales": {
+        "zh-hans": {
+          "title": "把 43 张 WebP 预览图嵌进网页，到底增加了多少 HTML？",
+          "description": "对照配件样站的源文件、Base64 字符与本地 gzip 结果，复算减少图片请求需要付出的体积成本。",
+          "lead": "这份样站 HTML 共 171,894 字节，其中 43 段 WebP 的 Base64 数据占 115,884 字节，约 67.4%。把图片放进 HTML 能减少预览图的独立请求，代价是打开目录时就要接收这部分数据。",
+          "source_label": "Google Images",
+          "sections": [
+            [
+              "数字从哪里来？",
+              "12 月 26 日，我们核对了本站配件样站的公开响应和发布文件，两者内容一致。从文件中提取 43 段 WebP 数据，逐段解码后与本地预览文件比对，全部匹配。统计不含 SVG 图标、网址前缀或脚本本身。"
+            ],
+            [
+              "为什么图片文件合计只有 86,878 字节？",
+              "这是解码后预览图的总量。编码后的文本多出 29,006 字节。这里比较的是同一套预览图的两种表示；不能拿高清原图的大小去计算 Base64 编码开销。"
+            ],
+            [
+              "开启压缩后还差多少？",
+              "对原始 HTML 在本地使用 gzip，得到 110,046 字节。只清空 43 段编码正文、保留其他内容后，同样压缩得到 18,812 字节，相差 91,234 字节。清空版不能正常展示图片，只用来估算体积贡献，不是可替代的上线版本。"
+            ],
+            [
+              "下一版如何取舍？",
+              "准备一份只内嵌首屏关键图的可用版本，与完整内嵌版按同一网络条件比较首次访问、重复访问和打开详情的表现。分别记录传输量、首屏最大内容绘制及图片清晰度。当前是 noindex 演示页，没有测出排名变化或用户端提速比例。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hans/articles/product-screenshots-google-image-seo/",
+              "图片搜索"
+            ],
+            [
+              "/zh-hans/articles/googlebot-html-size-test/",
+              "Googlebot / HTML"
+            ],
+            [
+              "https://web.dev/articles/optimize-lcp",
+              "web.dev: LCP"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "130 張零件卡片只用 39 種縮圖，圖片用量該怎麼算？",
+          "description": "透過瀏覽器內的圖片來源與發布檔比對，區分卡片數量、唯一預覽圖和網路請求。",
+          "lead": "同一張縮圖可以出現在多張卡片。估算圖片用量時，先數圖片元素，再按實際來源去重，最後查另外發出的請求。三個數字回答不同問題。",
+          "source_label": "Google Images",
+          "sections": [
+            [
+              "在樣站裡怎麼數？",
+              "我們載入本站配件展示頁的本機副本，封鎖外部資源後展開清單。初始 12 張卡片有 12 種圖片來源；全部清單的前 24 張只用 19 種；展開到 130 張時，130 個圖片元素都能解碼，來源去重後為 39 種。"
+            ],
+            [
+              "為什麼發布檔有 43 張？",
+              "43 是整份 HTML 內嵌的 WebP 數量，39 則只統計完整商品卡片區。頁面還有場景圖與分類等用途。兩個集合範圍不同，不能直接宣稱四張圖片浪費了空間。"
+            ],
+            [
+              "怎麼找真正可移除的圖？",
+              "按圖片識別碼建立用途表，逐一走過輪播、分類、篩選與詳細視窗。標示哪個操作第一次引用每個識別碼。若只觀察初始畫面，稍後才需要的圖容易被誤判為無用。"
+            ],
+            [
+              "重複使用也要看內容嗎？",
+              "需要。範例頁用同類配件示意圖，不能當成逐件實拍。若要改為正式型錄，先確認哪些差異需要專屬照片，再決定是否共用縮圖。這次沒有衡量實際搜尋曝光。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hant/articles/product-screenshots-google-image-seo/",
+              "圖片搜尋"
+            ],
+            [
+              "/zh-hant/articles/googlebot-html-size-test/",
+              "Googlebot / HTML"
+            ],
+            [
+              "https://web.dev/articles/optimize-lcp",
+              "web.dev: LCP"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Does an inline preview still work when the full product image fails to load?",
+          "description": "Use a blocked-network test to distinguish a usable thumbnail from a successful high-resolution image request.",
+          "lead": "A preview can decode from the HTML while a later request for the original fails. Test both states separately. An image element with a nonzero natural width proves that some image decoded, not that the intended original arrived.",
+          "source_label": "Google Images",
+          "sections": [
+            [
+              "How did we isolate the fallback?",
+              "We matched the public HTML of our noindex parts demo to the local release, then served those bytes to Chrome in a controlled test. We blocked subsequent external requests. At widths of 390 and 1440 pixels all 12 initial card images decoded."
+            ],
+            [
+              "What happened after interaction?",
+              "Opening the full list and loading every batch produced 130 decoded card images at each width. Opening the last detail displayed a dialog. Those observations establish list coverage and dialog behavior. We did not verify fine detail in the enlarged picture with this test."
+            ],
+            [
+              "What should a second test capture?",
+              "Allow the image requests, open the same item and record the requested URL, response, selected source and decoded dimensions. Compare the final source with the preview. A visible placeholder can otherwise make a failed upgrade look successful."
+            ],
+            [
+              "Where does SEO enter the review?",
+              "Check the actual img source available to a visitor and keep a stable reference to the relevant original where image discovery matters. Separately assess text alternatives and visual accuracy. The blocked test measured neither indexing nor user performance, and the catalog is a demonstration."
+            ]
+          ],
+          "related": [
+            [
+              "/en/articles/product-screenshots-google-image-seo/",
+              "Image SEO"
+            ],
+            [
+              "/en/articles/googlebot-html-size-test/",
+              "Googlebot / HTML"
+            ],
+            [
+              "https://web.dev/articles/optimize-lcp",
+              "web.dev: LCP"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Sind 1,47 MB Bilddateien im Projekt auch 1,47 MB beim ersten Seitenaufruf?",
+          "description": "Trennen Sie den Bestand im Bildordner von eingebetteten Vorschaudaten und tatsächlich übertragenen Originalen.",
+          "lead": "Die Summe im Bildordner ist kein Messwert für einen Seitenaufruf. Im Musterkatalog liegen Originale als Dateien vor, während die HTML-Antwort bereits kleinere Vorschauen enthält. Erst die Netzwerkanfragen zeigen, welche Originale zusätzlich übertragen werden.",
+          "source_label": "Google Images",
+          "sections": [
+            [
+              "Was liegt auf dem Server?",
+              "Die WebP-Dateien im Verzeichnis assets unserer Demo umfassen zusammen 1.474.096 Byte. Die ausgelieferte HTML-Datei ist unkomprimiert 171.894 Byte groß. Beide Zahlen beschreiben verschiedene Objekte und dürfen nicht pauschal als Startkosten addiert werden."
+            ],
+            [
+              "Wie groß ist der Unterschied bei einem Motiv?",
+              "Beim Ölfilter umfasst das Original 29.128 Byte, die dekodierte Vorschau 1.728 Byte. Im HTML steht außerdem eine textuelle Kodierung. Wer nur die kleine Binärdatei zählt, unterschätzt ihren Platz im Dokument."
+            ],
+            [
+              "Wie sollte eine Messung ablaufen?",
+              "Starten Sie mit leerem Browsercache und protokollieren Sie Dokument und Bildanfragen bis zur ersten Darstellung. Markieren Sie anschließend den Wechsel des Titelbildes und das Öffnen eines Details. Ordnen Sie spätere Anfragen diesen Aktionen zu, sofern das Protokoll dies zulässt."
+            ],
+            [
+              "Was fehlt für eine Aussage zur Geschwindigkeit?",
+              "Wiederholen Sie dieselben Schritte mit gefülltem Cache. Vergleichen Sie übertragene Bytes und den Zeitpunkt der größten sichtbaren Darstellung getrennt. Unsere Dateizählung liefert dafür eine Ausgangsbasis, aber keine Ladezeit auf einem realen Mobilfunknetz."
+            ]
+          ],
+          "related": [
+            [
+              "/de/articles/product-screenshots-google-image-seo/",
+              "Bildersuche"
+            ],
+            [
+              "/de/articles/googlebot-html-size-test/",
+              "Googlebot / HTML"
+            ],
+            [
+              "https://web.dev/articles/optimize-lcp",
+              "web.dev: LCP"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "一覧の画像はすぐ見えるのに、詳細を開くと粗いまま。どのファイルを確認する？",
+          "description": "WebPの小さなプレビューと元画像を分け、表示確認だけでは見落とす切り替え失敗を調べます。",
+          "lead": "最初に見えている画像と拡大時に必要な画像の取得先を比べます。小さなプレビューをそのまま引き伸ばしている場合、元画像を差し替えても、表示側が切り替わるまでは改善しません。",
+          "source_label": "Google Images",
+          "sections": [
+            [
+              "二つの画像はどれほど違う？",
+              "当サイトの部品デモではグリースのプレビューが 2,898 バイト、別に置いた元の WebP が 34,672 バイトでした。容量は二つのファイルを見分ける手掛かりです。文字が読めるかは実際の表示でも確認します。"
+            ],
+            [
+              "最初の表示だけで判断できる？",
+              "外部への取得を止めたローカル試験でも、幅390ピクセルの一覧で最初の12枚を表示できました。データがHTMLに含まれているためです。これだけでは詳細用のファイルが取得できたとは言えません。"
+            ],
+            [
+              "どの順番で追う？",
+              "詳細を開く前後で画像の参照先と元の画素数を控えます。次に通信記録で目的のファイル名と応答を確認します。取得に成功しても参照先が古いままなら、画像を差し替える処理を確認します。"
+            ],
+            [
+              "公開前の合格条件は？",
+              "対象部品の識別に必要な箇所が実際の表示倍率で読めるか確認します。今回の素材は説明用の例です。見た目が鮮明でも、実物の仕様や適合を証明する写真にはなりません。"
+            ]
+          ],
+          "related": [
+            [
+              "/ja/articles/product-screenshots-google-image-seo/",
+              "画像検索"
+            ],
+            [
+              "/ja/articles/googlebot-html-size-test/",
+              "Googlebot / HTML"
+            ],
+            [
+              "https://web.dev/articles/optimize-lcp",
+              "web.dev: LCP"
+            ]
+          ]
+        },
+        "th": {
+          "title": "ฝังภาพตัวอย่างไว้ใน HTML แล้วต้องทดสอบอะไรบนมือถืออีกบ้าง",
+          "description": "ใช้หน้าตัวอย่างที่มีภาพ WebP ฝังอยู่ 43 ภาพ แยกการแสดงรายการออกจากการโหลดภาพขนาดใหญ่และความเร็วจริง",
+          "lead": "ให้ตรวจอย่างน้อยสามช่วง คือหน้าแรกก่อนแตะปุ่ม รายการหลังโหลดเพิ่ม และภาพที่เปิดดูรายละเอียด ภาพเล็กที่เห็นทันทีอาจมาจากเอกสาร HTML โดยไม่ต้องดาวน์โหลดไฟล์ภาพต้นฉบับ",
+          "source_label": "Google Images",
+          "sections": [
+            [
+              "เราทดลองอย่างไร",
+              "ใช้สำเนาเว็บสาธิตชิ้นส่วนที่มีเนื้อหาตรงกับไฟล์บนเว็บไซต์ เปิดใน Chrome ที่ความกว้าง 390 และ 1440 พิกเซล แล้วปิดกั้นคำขอภายนอกหลังรับเอกสาร เพื่อดูว่าส่วนใดยังแสดงได้จากข้อมูลที่ฝังไว้"
+            ],
+            [
+              "ผลบนหน้าจอแคบเป็นอย่างไร",
+              "ภาพในบัตรแนะนำ 12 ใบแสดงได้ครบ เมื่อขยายรายการจนครบ 130 ใบ เบราว์เซอร์ก็ถอดรหัสภาพได้ทุกใบ แต่มีแหล่งภาพในบัตรเพียง 39 แบบ ส่วนจำนวน 43 ภาพนับทั้งเอกสารรวมพื้นที่อื่นด้วย"
+            ],
+            [
+              "ถ้าต้องการรู้ว่าเร็วขึ้นจริงหรือไม่",
+              "เปิดให้โหลดภาพตามปกติแล้วทดสอบด้วยเครือข่ายและอุปกรณ์เดียวกัน บันทึกปริมาณข้อมูลที่รับ เวลาที่เนื้อหาหลักขนาดใหญ่ปรากฏ และเวลาหลังเปิดรายละเอียด แยกการเข้าเว็บครั้งแรกออกจากครั้งที่มีแคช"
+            ],
+            [
+              "ควรส่งอะไรให้ทีมแก้ไข",
+              "แนบชื่อภาพต้นทาง ภาพหน้าจอก่อนและหลังแตะ และผลการโหลดไฟล์จริง ระบุด้วยว่าทดสอบบนเครื่องจริงหรือเพียงจำลองความกว้าง ครั้งนี้เป็นการจำลองขนาดหน้าจอ ไม่ใช่ผลวัดความเร็วบนโทรศัพท์ของลูกค้า"
+            ]
+          ],
+          "related": [
+            [
+              "/th/articles/product-screenshots-google-image-seo/",
+              "การค้นหารูปภาพ"
+            ],
+            [
+              "/th/articles/googlebot-html-size-test/",
+              "Googlebot / HTML"
+            ],
+            [
+              "https://web.dev/articles/optimize-lcp",
+              "web.dev: LCP"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Vale embutir todas as miniaturas se a maioria só aparece depois de clicar?",
+          "description": "Compare o custo inicial de 43 prévias WebP com a quantidade usada na primeira lista e desenhe um teste com duas versões úteis.",
+          "lead": "O HTML carrega os dados embutidos mesmo quando o cartão ainda não aparece. Para decidir quanto incluir, identifique as imagens necessárias antes da primeira interação e meça o custo de buscar as demais sob demanda.",
+          "source_label": "Google Images",
+          "sections": [
+            [
+              "O que encontramos no catálogo de demonstração?",
+              "O documento continha 43 prévias WebP distintas. A lista inicial usava 12 fontes de imagem e a coleção expandida usava 39. A página também tem áreas fora da lista. A diferença entre 43 e 12 não mede automaticamente o número de imagens dispensáveis."
+            ],
+            [
+              "Qual é o peso da codificação?",
+              "As prévias somavam 86.878 bytes depois de decodificadas e ocupavam 115.884 bytes de texto Base64, sem os prefixos. O arquivo HTML tinha 171.894 bytes antes da compressão. Esses números medem o documento, não a velocidade percebida."
+            ],
+            [
+              "Como montar a versão alternativa?",
+              "Mantenha o mesmo conteúdo e a mesma ordem. Na versão B, incorpore somente as prévias essenciais ao início e forneça URLs funcionais para as restantes. Verifique a imagem principal, a primeira expansão e um detalhe distante. Uma versão sem fotos não serve como concorrente."
+            ],
+            [
+              "Qual resultado orienta a escolha?",
+              "Compare a primeira visita e o retorno com cache, anotando transferência, LCP e tempo até a imagem solicitada ficar legível. Se a primeira tela melhorar, mas o detalhe atrasar, registre as duas consequências. O teste publicado não escolheu uma versão vencedora nem mediu conversões."
+            ]
+          ],
+          "related": [
+            [
+              "/pt-br/articles/product-screenshots-google-image-seo/",
+              "Pesquisa de imagens"
+            ],
+            [
+              "/pt-br/articles/googlebot-html-size-test/",
+              "Googlebot / HTML"
+            ],
+            [
+              "https://web.dev/articles/optimize-lcp",
+              "web.dev: LCP"
+            ]
+          ]
+        }
+      },
+      "wrapLongTokens": true
+    }
+  }
+}
