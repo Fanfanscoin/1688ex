@@ -1,0 +1,605 @@
+{
+  "date": "2026-12-27",
+  "articles": {
+    "robots-txt-group-selection": {
+      "source": "https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec",
+      "locales": {
+        "zh-hans": {
+          "title": "robots.txt 给 Googlebot 单独开一组，会继承星号组的限制吗？",
+          "description": "把两份真实 robots.txt 对照，推演新增 Googlebot 专组后容易漏掉的目录限制。",
+          "lead": "按 Google 的规则，匹配到专用组时不会再叠加星号组。新增一行看似更明确的许可，可能让原来的目录限制对 Googlebot 失效。",
+          "source_label": "Google: robots.txt",
+          "sections": [
+            [
+              "这次实际检查了什么？",
+              "我分别请求了 www.1688ex.com 和 www.psmt5.com 根目录的 robots.txt，两个响应都与本地发布文件一致。前者只有通用组，后者有通用组及六个点名的抓取程序组，两份都没有 Googlebot 专组。"
+            ],
+            [
+              "为什么七组和一组可以得出相同结果？",
+              "只看 Googlebot 网页抓取，两站都回到 User-agent: *，适用 Allow: /。列出其他程序的名称并不等于给 Googlebot 增加了权限。这一判断也不能代替对其他程序行为的调查。"
+            ],
+            [
+              "什么改动最容易出错？",
+              "在一份假设配置中，通用组禁止 /preview/，随后给 Googlebot 新设一组只写 Allow: /。此时用 /preview/a/ 做例子，Googlebot 选中专组，不再继承原来的禁止项。这不是两个站当前的配置。"
+            ],
+            [
+              "上线前如何验收？",
+              "给每个抓取程序各列一条应开放、一条应限制的路径，先圈选适用组，再算路径是否命中。最后从实际域名重新下载文件，与改动前逐项对照。涉及私密资料时还要用身份验证控制访问。"
+            ],
+            [
+              "能证明收录了吗？",
+              "不能。robots.txt 回答的是抓取许可。要确认某个网址是否抓取、是否编入索引，需要另查服务器记录和 Search Console 网址检查结果。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hans/articles/robots-disallow-vs-noindex/",
+              "Disallow / noindex"
+            ],
+            [
+              "/zh-hans/articles/crawl-stats-requests/",
+              "Search Console"
+            ],
+            [
+              "https://www.1688ex.com/robots.txt",
+              "1688EX robots.txt"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "同一份 robots.txt 出現兩段 Googlebot，後一段會蓋掉前一段嗎？",
+          "description": "檢查多個團隊拼接爬蟲規則時，如何區分同名群組合併與通用群組備援。",
+          "lead": "同一個最具體的使用者代理程式若分成兩段，Google 會合併適用規則。只閱讀檔案最後一段，容易漏看前面仍生效的限制。",
+          "source_label": "Google: robots.txt",
+          "sections": [
+            [
+              "為何先數群組再看路徑？",
+              "我核對了兩站公開檔案：1688EX 只有一組，PSMT5 有七組。後者六個具名群組的名稱都不同，沒有兩段 Googlebot。群組多不代表規則重複。"
+            ],
+            [
+              "兩個部門各寫一段會如何？",
+              "假設第一段 Googlebot 禁止 /draft/，第二段 Googlebot 禁止 /old/。檢查 /draft/a/ 和 /old/b/ 時，兩個限制都要納入。把後一段移到檔首不會解除另一段。"
+            ],
+            [
+              "通用規則也一起合併嗎？",
+              "若星號群組另有限制 /test/，上述具名群組不會自動繼承它。請分別寫下三個範例網址的判斷，再對照原本希望開放的範圍。"
+            ],
+            [
+              "要向維護者索取哪些檔案？",
+              "留下各部門的片段、最後產出的純文字、正式網域實際回傳的內容。「原始片段正確」與「合併後正確」是兩項驗收。若來源不明，先找出負責產生檔案的流程。"
+            ],
+            [
+              "如何避免誤報？",
+              "稽核表應列出適用群組和命中的路徑，另欄記錄實際造訪。這裡的合併例子是規格推演，沒有證據顯示搜尋引擎曾要求這些假設網址。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hant/articles/robots-disallow-vs-noindex/",
+              "Disallow / noindex"
+            ],
+            [
+              "/zh-hant/articles/crawl-stats-requests/",
+              "Search Console"
+            ],
+            [
+              "https://www.1688ex.com/robots.txt",
+              "1688EX robots.txt"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Can a Sitemap line accidentally join two robots.txt user agents?",
+          "description": "Review a generated robots file before two teams ship a shared restriction to the wrong crawler.",
+          "lead": "A Sitemap directive does not separate user agents into rule groups for Google's robots parser. If no allow or disallow rule intervenes, the next restriction can apply to both names.",
+          "source_label": "Google: robots.txt",
+          "sections": [
+            [
+              "What prompted the check?",
+              "I fetched the public files from both project hosts. The 1688EX file has a wildcard followed by an allow rule. PSMT5 has seven user-agent declarations, each with its own allow rule. Both put their sitemap reference at the end."
+            ],
+            [
+              "What would break in a generator?",
+              "Consider four lines in this order: User-agent: Googlebot, Sitemap: https://example.org/sitemap.xml, User-agent: GoogleOther, Disallow: /preview/. The first name has no access rule before the second name. Both would be subject to the restriction."
+            ],
+            [
+              "How do you make the intent explicit?",
+              "If web search should be allowed throughout, finish its group with Allow: / before starting the next agent. Put the sitemap declaration somewhere easy to review. Moving that line alone does not supply the missing access rule."
+            ],
+            [
+              "Which test catches this in review?",
+              "Read the final response as ordered lines. Check /preview/item/ and /public/item/ for each named agent. A test of the home page alone would not expose the accidental restriction on the preview path."
+            ],
+            [
+              "What counts as proof?",
+              "Record the fetched file and expected decisions separately from access logs. The example is a parser exercise. A sitemap URL does not show that a crawler fetched a page or included it in a search result."
+            ]
+          ],
+          "related": [
+            [
+              "/en/articles/robots-disallow-vs-noindex/",
+              "Disallow / noindex"
+            ],
+            [
+              "/en/articles/crawl-stats-requests/",
+              "Search Console"
+            ],
+            [
+              "https://www.1688ex.com/robots.txt",
+              "1688EX robots.txt"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Sperrt Disallow: /de auch den Ordner /demos/ für Googlebot?",
+          "description": "Eine kurze Pfadregel an Sprachordner, Demo und Adresse ohne abschließenden Schrägstrich prüfen.",
+          "lead": "Ja, wenn die Regel in der maßgeblichen Gruppe steht und keine spezifischere Ausnahme greift. Google vergleicht hier den Anfang des Pfads, nicht den Namen eines vollständigen Verzeichnisses.",
+          "source_label": "Google: robots.txt",
+          "sections": [
+            [
+              "Warum gerade diese beiden Pfade?",
+              "Auf 1688EX gibt es sowohl /de/ als auch /demos/. Die abgerufene robots.txt enthält für den allgemeinen User-Agent Allow: /. Die folgende Sperre ist ein Gedankenexperiment mit realen Pfaden, keine Änderung am Server."
+            ],
+            [
+              "Was ergibt die kurze Variante?",
+              "Der Anfang /de passt zu /de/method/ und ebenso zu /demos/travel/. Ein Test nur mit der deutschen Startseite würde den zweiten Treffer verschweigen. Auch /de ohne weiteren Schrägstrich beginnt mit derselben Zeichenfolge."
+            ],
+            [
+              "Was ändert der zusätzliche Schrägstrich?",
+              "Das Muster /de/ passt zum deutschen Methodenpfad, aber weder zu /demos/travel/ noch zur Adresse /de. Ein möglicher Redirect von /de auf /de/ ist ein eigener HTTP-Schritt. Beide Adressen getrennt prüfen."
+            ],
+            [
+              "Welche Gruppe ist maßgeblich?",
+              "Zuerst nach einer passenden Googlebot-Gruppe suchen. Existiert eine solche, werden die globalen Regeln nicht zusätzlich geerbt. Im untersuchten Dokument gilt für den Webcrawler die allgemeine Gruppe."
+            ],
+            [
+              "Was gehört ins Abnahmeprotokoll?",
+              "Je eine gewünschte und eine unerwünschte Übereinstimmung sowie den Grenzfall ohne Schrägstrich festhalten. Für die Demo zusätzlich die Indexierungsanweisung im HTML kontrollieren. Ein erlaubter Abruf ist kein Indexierungsnachweis."
+            ]
+          ],
+          "related": [
+            [
+              "/de/articles/robots-disallow-vs-noindex/",
+              "Disallow / noindex"
+            ],
+            [
+              "/de/articles/crawl-stats-requests/",
+              "Search Console"
+            ],
+            [
+              "https://www.1688ex.com/robots.txt",
+              "1688EX robots.txt"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "robots.txtで日本語の資料だけ許可する場合、Allowを先に書く必要はある？",
+          "description": "Googlebotのグループ選択とパスの優先順位を、公開ページと仮の例外設定で確認します。",
+          "lead": "行の上下だけで許可の範囲は決まりません。対象のグループを選び、その中でリクエストのパスに一致する、より具体的な規則を調べます。",
+          "source_label": "Google: robots.txt",
+          "sections": [
+            [
+              "現在の日本語ページはどうか？",
+              "1688EXの公開ファイルを取得すると、共通グループに Allow: / がありました。日本語の /ja/method/ も対象です。以下は変更前に机上で確認する例で、公開設定とは異なります。"
+            ],
+            [
+              "例外を一つ設けると？",
+              "同じグループに Disallow: /ja/ と Allow: /ja/method/ があるとします。後者の方が具体的なので /ja/method/ は許可され、/ja/about/ は禁止のままです。記載順を逆にしても結果は変わりません。"
+            ],
+            [
+              "配下のページも許可される？",
+              "この例の許可規則は末尾を限定していません。仮の /ja/method/sample/ も一致します。単一のパスだけを対象にするなら末尾記号 $ の有無を比較し、クエリ付きのURLも別に調べます。"
+            ],
+            [
+              "別のグループに許可を書いたら？",
+              "Googlebot専用のグループがあると、共通グループの禁止と専用グループの許可を一組として比較できません。先にどのグループに属するかを確定してください。"
+            ],
+            [
+              "公開判定の記録は？",
+              "対象URL、適用グループ、一致する規則、期待値を一行にまとめます。クロール許可と検索結果への掲載は別の判定なので、後者はURL検査で確認します。"
+            ]
+          ],
+          "related": [
+            [
+              "/ja/articles/robots-disallow-vs-noindex/",
+              "Disallow / noindex"
+            ],
+            [
+              "/ja/articles/crawl-stats-requests/",
+              "Search Console"
+            ],
+            [
+              "https://www.1688ex.com/robots.txt",
+              "1688EX robots.txt"
+            ]
+          ]
+        },
+        "th": {
+          "title": "ทำไมตรวจ robots.txt เฉพาะหน้าแรกแล้วจึงยังสรุปไม่ได้ว่าบทความภาษาไทยเปิดให้เก็บข้อมูล?",
+          "description": "เทียบกฎที่ใช้กับหน้าแรกกับกฎสำหรับโฟลเดอร์ภาษาไทย และดูผลของเครื่องหมายดอลลาร์ท้ายเส้นทาง",
+          "lead": "หน้าแรกกับหน้าบทความอาจตรงกับคนละกฎ แม้ทั้งคู่ใช้โดเมนเดียวกัน จึงควรตรวจเส้นทางจริงในกลุ่มที่ตรงกับ Googlebot ก่อนสรุปผล",
+          "source_label": "Google: robots.txt",
+          "sections": [
+            [
+              "ไฟล์จริงของเว็บไซต์ระบุอะไร?",
+              "ผมเปิดไฟล์ robots.txt ของ www.1688ex.com แล้วเทียบกับไฟล์ที่ใช้เผยแพร่ พบกลุ่มทั่วไปหนึ่งกลุ่มที่มี Allow: / และไม่มีส่วนแยกสำหรับ Googlebot กฎนี้ครอบคลุมทั้งหน้าแรกและ /th/method/"
+            ],
+            [
+              "ถ้าเติม $ จะเกิดอะไรขึ้น?",
+              "ลองเขียนตัวอย่างบนกระดาษให้กลุ่มเดียวกันมี Disallow: / และ Allow: /$ เครื่องหมาย $ ระบุจุดสิ้นสุดของเส้นทาง จึงยกเว้นให้เฉพาะรากเว็บไซต์ ส่วน /th/ และ /th/method/ ยังถูกห้าม นี่เป็นตัวอย่างสมมติ ไม่ใช่ไฟล์ที่เผยแพร่"
+            ],
+            [
+              "ควรเลือกหน้าใดเป็นตัวตรวจ?",
+              "ใช้สามชั้น ได้แก่ / ตามด้วย /th/ แล้วตามด้วย URL บทความหนึ่งหน้าที่คัดจากแผนผังเว็บไซต์ หากทั้งสามบรรทัดให้ผลต่างกัน ให้จดกฎที่ตรงกับแต่ละเส้นทางแทนการรายงานว่าทั้งเว็บไซต์ถูกปิด"
+            ],
+            [
+              "ถ้ามีกลุ่มเฉพาะต้องอ่านอย่างไร?",
+              "เลือกกลุ่มผู้เก็บข้อมูลก่อน หากมีส่วนที่เจาะจงกับ Googlebot จะนำข้อห้ามจากกลุ่มดาวมารวมเองไม่ได้ จากนั้นจึงตรวจความเฉพาะเจาะจงของเส้นทางในกลุ่มที่เลือก"
+            ],
+            [
+              "ส่งผลตรวจอย่างไรให้ทีมทำต่อได้?",
+              "บันทึกชื่อโฮสต์ วันตรวจ ไฟล์จริง และผลที่คาดไว้สำหรับสามหน้า แยกหลักฐานการเข้าถึงจากบันทึกของเซิร์ฟเวอร์และสถานะใน Search Console เพราะการอนุญาตไม่ได้ยืนยันว่ามีการจัดทำดัชนีแล้ว"
+            ]
+          ],
+          "related": [
+            [
+              "/th/articles/robots-disallow-vs-noindex/",
+              "Disallow / noindex"
+            ],
+            [
+              "/th/articles/crawl-stats-requests/",
+              "Search Console"
+            ],
+            [
+              "https://www.1688ex.com/robots.txt",
+              "1688EX robots.txt"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Googlebot e Googlebot-News seguem a mesma regra no robots.txt?",
+          "description": "Compare a escolha de grupos para pesquisa na Web e notícias antes de publicar uma exceção editorial.",
+          "lead": "Os dois podem cair no mesmo grupo geral ou seguir grupos distintos. A resposta depende dos nomes presentes no arquivo e do agente que fará a solicitação.",
+          "source_label": "Google: robots.txt",
+          "sections": [
+            [
+              "O que encontrei nos dois domínios?",
+              "O arquivo público do 1688EX tem um grupo geral. O do PSMT5 contém esse grupo e seis agentes nomeados. Nenhum dos dois traz uma seção específica para Googlebot ou Googlebot-News. No recorte analisado, ambos encontram a permissão geral."
+            ],
+            [
+              "Como separar uma seção de notícias?",
+              "Imagine um arquivo com permissão geral e uma seção Googlebot-News que bloqueia /rascunhos/. Para o caminho /rascunhos/a/, o agente de notícias encontra a restrição específica. O Googlebot da Web continua no grupo geral neste exemplo."
+            ],
+            [
+              "E se houver uma seção Googlebot?",
+              "Escreva uma linha de teste por agente. Com os dois nomes declarados, Googlebot-News escolhe sua própria seção. Não some automaticamente as regras de Googlebot nem as do asterisco ao resultado."
+            ],
+            [
+              "Por que testar também uma página pública?",
+              "Compare /rascunhos/a/ com /publicado/a/ para os dois agentes. Os quatro resultados ajudam a distinguir uma restrição de diretório de um bloqueio total. Registre o arquivo final do host, não apenas o trecho sugerido pelo editor."
+            ],
+            [
+              "O que ainda falta demonstrar?",
+              "Esse exercício não comprova que uma matéria entrou no Google Notícias. Para avaliar o efeito real, separe permissões, solicitações observadas e presença na superfície desejada. Não extrapole a regra para outros fornecedores de robôs."
+            ]
+          ],
+          "related": [
+            [
+              "/pt-br/articles/robots-disallow-vs-noindex/",
+              "Disallow / noindex"
+            ],
+            [
+              "/pt-br/articles/crawl-stats-requests/",
+              "Search Console"
+            ],
+            [
+              "https://www.1688ex.com/robots.txt",
+              "1688EX robots.txt"
+            ]
+          ]
+        }
+      },
+      "wrapLongTokens": true
+    },
+    "html-lang-browser-audit": {
+      "source": "https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites",
+      "locales": {
+        "zh-hans": {
+          "title": "504 个网页的 HTML 语言都写对了，为什么还要查链接文字？",
+          "description": "一次七语网站审查发现，根元素合格的页面内仍有 54 处本地语言按钮被标成简体中文。",
+          "lead": "只查 html 元素会漏掉局部覆盖。本站更新前 504 个站点地图页面的默认语言均与目录约定相符，但 54 个演示链接把目标页面的语言写到了链接文字上。",
+          "source_label": "Google: Multilingual sites",
+          "sections": [
+            [
+              "这次检查的分母是什么？",
+              "我先按上个发布版的站点地图读取七个目录，每个目录 72 页，再把七个公开首页与本地文件核对。504 是修改前的页面清单，不是 Google 收录数。未列入地图的演示页作为链接目标另查。"
+            ],
+            [
+              "怎样从异常计数定位模板？",
+              "450 页各有八处显式 lang 声明，包括根元素和七个语言选项。另外 54 页各多一处。按路径归组后发现，六个非简体中文目录的九个行业页都多出同一类演示链接。"
+            ],
+            [
+              "为什么多一个属性会出错？",
+              "例如英文页面上的 Explore the Chinese demo 是英语，点击后才进入中文演示。旧模板把链接本身标成 zh-Hans，覆盖了父级英语。链接目的地的语言和链接文字的语言需要分开描述。"
+            ],
+            [
+              "如何把修复做成可重复的检查？",
+              "模板去掉这处局部 lang，让句子继承当前语言；目标提示改用与演示页一致的 hreflang=\"zh-CN\"。复查时逐条对照原路径、显示文字和目标页，避免顺手改到语言切换器。"
+            ],
+            [
+              "能由此推断排名吗？",
+              "不能。Google 说明页面语言判断主要看可见内容。这次修正解决的是浏览器可读取的语言标记问题；要判断翻译质量仍须通读正文，要判断搜索表现还需查询和页面数据。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hans/articles/hreflang-reciprocal-check/",
+              "hreflang"
+            ],
+            [
+              "/zh-hans/industries/trading-tech/",
+              "1688EX / zh-hans"
+            ],
+            [
+              "https://www.w3.org/International/questions/qa-html-language-declarations",
+              "W3C: HTML lang"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "繁體中文按鈕連到簡體示範，lang 應該跟哪一邊？",
+          "description": "以「查看中文互動示範」為例，分辨文字所用字體系統、連結目的地與替代版本。",
+          "lead": "先看讀者眼前的文字。按鈕寫的是繁體中文，就應保留繁體中文的語言環境；點擊後的示範頁可另行標示目的地語言。",
+          "source_label": "Google: Multilingual sites",
+          "sections": [
+            [
+              "這次看到哪個矛盾？",
+              "我在網站的繁中交易技術頁檢查「查看中文互動示範」。根元素宣告 zh-Hant，舊版連結卻單獨寫了 lang=\"zh-Hans\"。即使畫面上的字沒有改，瀏覽器對這小段文字讀到的宣告已經不同。"
+            ],
+            [
+              "為什麼不直接替換所有 zh-Hans？",
+              "語言選單本來就有一項寫作「简体中文」，那一項需要自己的語言標示。用全站字串取代會把正確選項也改壞。範圍應限制在指向示範的按鈕模板。"
+            ],
+            [
+              "目標寫 zh-CN 又代表什麼？",
+              "這九個示範首頁的根元素實際宣告 zh-CN。連結上的 hreflang 可提示目的地語言；zh-Hant 描述文字使用的書寫系統，CN 是地區子標籤，不宜把兩種資訊當作同一欄。"
+            ],
+            [
+              "是否需要把示範頁列為繁中替代頁？",
+              "這是從研究文章前往功能示範的連結，內容任務不同。不要因此把示範網址加入文章的語言替代清單。驗收時分別點開語言選單及示範按鈕，看兩者是否到達預期內容。"
+            ],
+            [
+              "下一步怎麼查？",
+              "在繁中九個行業頁擷取按鈕文字、最近的 lang 宣告與目標網址。這次改動只處理局部標示，無法證明不同地區的用語都已符合讀者習慣。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hant/articles/hreflang-reciprocal-check/",
+              "hreflang"
+            ],
+            [
+              "/zh-hant/industries/trading-tech/",
+              "1688EX / zh-hant"
+            ],
+            [
+              "https://www.w3.org/International/questions/qa-html-language-declarations",
+              "W3C: HTML lang"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Why does heading.lang return an empty string on an English page?",
+          "description": "Reproduce an inherited HTML language in Chrome, then distinguish a missing attribute from missing language context.",
+          "lead": "An empty heading.lang tells you that the heading has no language attribute of its own. It can still match :lang(en) through the document root. A scanner that treats those results as identical will flag valid headings.",
+          "source_label": "Google: Multilingual sites",
+          "sections": [
+            [
+              "What did the browser see?",
+              "I loaded local copies of seven home pages and seven industry pages with scripts removed and network requests blocked. All 14 main headings had an empty lang property. Each matched the language declared on its own document root."
+            ],
+            [
+              "How can I reproduce one result?",
+              "On the English copy, select main h1 in developer tools. Compare the element’s lang property with matches(':lang(en)'). Inspect closest('[lang]') to locate the declaration in this particular HTML tree. The property was empty while the selector returned true."
+            ],
+            [
+              "What makes this a useful control?",
+              "Removing the root declaration from each isolated copy made the corresponding heading match fail. Putting the value on body restored the heading match but left the document title outside that language context. No production document was altered for this experiment."
+            ],
+            [
+              "Which finding actually needed a fix?",
+              "The old English industry link labelled Explore the Chinese demo had its own Chinese language declaration. It overrode the correct inherited English value. The template now leaves the label in English and describes the Chinese destination separately."
+            ],
+            [
+              "What should the audit report say?",
+              "Report missing document defaults separately from intentional language changes and accidental overrides. Sample the actual words before escalating a mismatch. This experiment measured browser semantics, not pronunciation by a specific screen reader or Google's classification."
+            ]
+          ],
+          "related": [
+            [
+              "/en/articles/hreflang-reciprocal-check/",
+              "hreflang"
+            ],
+            [
+              "/en/industries/trading-tech/",
+              "1688EX / en"
+            ],
+            [
+              "https://www.w3.org/International/questions/qa-html-language-declarations",
+              "W3C: HTML lang"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Warum reicht lang am body für eine deutsche Website nicht aus?",
+          "description": "Ein Kontrollversuch mit Seitentitel und Hauptüberschrift zeigt, welchen Teil des Dokuments eine Sprachangabe tatsächlich erreicht.",
+          "lead": "Eine Angabe am body gilt für dessen Nachfahren. Das title-Element liegt dagegen im head. Wer nur die sichtbare Überschrift prüft, übersieht diesen Unterschied.",
+          "source_label": "Google: Multilingual sites",
+          "sections": [
+            [
+              "Wie sah der Versuch aus?",
+              "Ich verwendete lokale Kopien der Startseite und einer Branchenseite je Sprache. In allen 14 Dokumenten waren Skripte entfernt und externe Abrufe gesperrt. Die deutsche Hauptüberschrift passte zunächst zum Selektor :lang(de), obwohl sie kein eigenes lang trug."
+            ],
+            [
+              "Was passiert ohne Sprachangabe am Stamm?",
+              "Nach dem Entfernen der Angabe am html-Element passte die Hauptüberschrift in keinem der 14 Dokumente mehr zum jeweils geprüften Sprachselektor. Nur in der isolierten Kopie änderte ich dann den body."
+            ],
+            [
+              "Warum wirkt die Reparatur zunächst erfolgreich?",
+              "Mit der Sprachangabe am body bestanden wieder alle 14 Überschriften den Test. Kein einziges title-Element passte aber zum jeweiligen Selektor. Die Prüfung des sichtbaren Bereichs allein hätte diesen Zustand akzeptiert."
+            ],
+            [
+              "Wie sollte eine Vorlage geprüft werden?",
+              "Die Standardsprache am html-Element setzen. Anschließend title, h1 und einen Absatz überprüfen. Anderssprachige Textstücke wie die Auswahl „Português“ dürfen eine eigene Angabe haben. Ein deutsch beschrifteter Verweis auf eine chinesische Demo bleibt dagegen deutsch."
+            ],
+            [
+              "Was sagt das über die Suche aus?",
+              "Der Test erfasst die Vererbung im Browser. Google bestimmt die Sprache anhand sichtbarer Inhalte. Eine bestandene technische Prüfung ersetzt deshalb keine Kontrolle der deutschen Navigation und des eigentlichen Textes."
+            ]
+          ],
+          "related": [
+            [
+              "/de/articles/hreflang-reciprocal-check/",
+              "hreflang"
+            ],
+            [
+              "/de/industries/trading-tech/",
+              "1688EX / de"
+            ],
+            [
+              "https://www.w3.org/International/questions/qa-html-language-declarations",
+              "W3C: HTML lang"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "言語メニューの七つの lang は重複エラー？ 日本語サイトでの見分け方",
+          "description": "日本語ページ内の言語名と、別言語のデモを開く日本語リンクを区別して点検します。",
+          "lead": "一つのページで複数の言語が宣言されていても、それだけで誤りとは判断できません。宣言の付いた要素がどんな文字列を囲んでいるかを確認します。",
+          "source_label": "Google: Multilingual sites",
+          "sections": [
+            [
+              "トップページで何を数えたか？",
+              "更新前の日本語トップには、文書の既定言語 ja のほか、言語メニューの七つのリンクに個別の指定がありました。Deutsch や Português はそれぞれの言語で書かれているため、残すべき指定です。"
+            ],
+            [
+              "業種別ページで一つ増えた理由は？",
+              "取引技術のページでは「中国語のデモを見る」というリンクに zh-Hans が指定されていました。リンク先は中国語ですが、案内文は日本語です。メニュー内の「简体中文」と同じ扱いにはできません。"
+            ],
+            [
+              "どこを直したか？",
+              "業種別ページの共通テンプレートで、この案内文は親から日本語を引き継ぐようにしました。移動先については、実際のデモの言語に合わせてリンクの hreflang に zh-CN を指定しました。"
+            ],
+            [
+              "再発をどう見つけるか？",
+              "変更前後でリンク先、表示文、最も近い言語宣言を並べます。日本語の九つの業種別ページで同じ箇所を確認し、言語メニューの七項目が残っていることも確認します。属性の個数だけを合格条件にしません。"
+            ],
+            [
+              "この確認で分からないことは？",
+              "文書構造を調べても、読み上げソフトごとの発音や検索順位は分かりません。必要なら実際の利用環境でメニューから移動し、案内文が理解できるかを別途確認します。"
+            ]
+          ],
+          "related": [
+            [
+              "/ja/articles/hreflang-reciprocal-check/",
+              "hreflang"
+            ],
+            [
+              "/ja/industries/trading-tech/",
+              "1688EX / ja"
+            ],
+            [
+              "https://www.w3.org/International/questions/qa-html-language-declarations",
+              "W3C: HTML lang"
+            ]
+          ]
+        },
+        "th": {
+          "title": "ปุ่มภาษาไทยที่เปิดหน้าจีนควรทดสอบอย่างไรก่อนส่งเว็บให้ลูกค้า?",
+          "description": "ตรวจข้อความที่ผู้ใช้เห็น ภาษาที่สืบทอด และภาษาของหน้าปลายทางเป็นสามขั้นตอนจากเว็บหลายภาษา",
+          "lead": "เริ่มจากอ่านปุ่มโดยยังไม่คลิก ถ้าคำสั่งเป็นภาษาไทย ปุ่มควรอยู่ในบริบทภาษาไทย แม้หน้าที่จะเปิดเป็นภาษาจีน ตรวจหน้าปลายทางแยกอีกครั้งหลังคลิก",
+          "source_label": "Google: Multilingual sites",
+          "sections": [
+            [
+              "เจออะไรจากหน้าจริง?",
+              "ในสำเนาหน้าเทคโนโลยีการซื้อขายก่อนแก้ไข ปุ่ม “ดูตัวอย่างภาษาจีน” มี lang เป็น zh-Hans ทั้งที่หน้าแม่เป็น th การดูภาพหน้าจออย่างเดียวไม่แสดงความแตกต่างนี้ ต้องเปิดดูองค์ประกอบของปุ่มด้วย"
+            ],
+            [
+              "เก็บหลักฐานก่อนคลิกอย่างไร?",
+              "บันทึกคำบนปุ่ม ที่อยู่ใน href และค่า lang ที่ใกล้ที่สุด เริ่มจากตัวลิงก์แล้วไล่ขึ้นไปยังองค์ประกอบแม่ ถ้าลิงก์ไม่มีค่าเฉพาะแต่รับภาษาไทยจากหน้า ก็ไม่จำเป็นต้องเติมซ้ำทุกปุ่ม"
+            ],
+            [
+              "หลังคลิกต้องดูอะไร?",
+              "เปิด URL ที่บันทึกไว้แล้วอ่านหัวข้อหลักและภาษาที่ประกาศบน html ของหน้าตัวอย่าง ในโครงการนี้หน้าปลายทางทั้งเก้าระบุ zh-CN จึงใช้ hreflang บนลิงก์เพื่อบอกภาษาปลายทาง ส่วนข้อความยังรับภาษาจากหน้าเดิม"
+            ],
+            [
+              "จะรู้ได้อย่างไรว่าแก้ถูกจุด?",
+              "ตรวจปุ่มเดิมในหน้าอุตสาหกรรมภาษาไทยทั้งเก้าหน้า เทียบข้อความและ URL กับฉบับก่อนแก้ แล้วลองเปิดเมนูภาษาอีกครั้ง ตัวเลือกที่เขียนว่า Deutsch ควรคงการระบุภาษาเยอรมันของตัวเองไว้"
+            ],
+            [
+              "สรุปผลให้ลูกค้าอย่างไร?",
+              "ส่งตารางก่อนและหลังพร้อมตัวอย่างหนึ่งรายการต่อแม่แบบ ระบุว่าทดสอบโครงสร้างภาษาในเบราว์เซอร์เท่านั้น การอ่านออกเสียงจริงและการแสดงผลใน Google ต้องตรวจด้วยหลักฐานอีกชุดหนึ่ง"
+            ]
+          ],
+          "related": [
+            [
+              "/th/articles/hreflang-reciprocal-check/",
+              "hreflang"
+            ],
+            [
+              "/th/industries/trading-tech/",
+              "1688EX / th"
+            ],
+            [
+              "https://www.w3.org/International/questions/qa-html-language-declarations",
+              "W3C: HTML lang"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "A pasta /pt-br/ precisa ter a mesma grafia de pt-BR em todos os campos?",
+          "description": "Monte uma auditoria que distinga a rota, o idioma do documento e a propriedade inLanguage dos dados estruturados.",
+          "lead": "Não altere um endereço publicado apenas para reproduzir a grafia de uma etiqueta de idioma. Compare a rota com o mapeamento do projeto e confira separadamente o idioma declarado e o texto visível.",
+          "source_label": "Google: Multilingual sites",
+          "sections": [
+            [
+              "Qual era o contrato deste site?",
+              "Na versão anterior, a pasta /pt-br/ continha 72 URLs no sitemap. O elemento html dessas páginas declarava pt-BR. A diferença entre o nome da pasta e a convenção da etiqueta era esperada, não um motivo para redirecionar 72 páginas."
+            ],
+            [
+              "Como evitar um falso alerta no JSON-LD?",
+              "Na amostra completa de 504 páginas, encontrei 462 com a propriedade inLanguage no formato pesquisado. Todas coincidiam com o idioma da raiz. As outras 42 ficaram em uma categoria separada: campo não encontrado. Não as classifiquei como 42 traduções erradas."
+            ],
+            [
+              "Onde apareceu um problema real?",
+              "No link Ver demonstração em chinês, o texto português tinha uma declaração local de chinês. A comparação entre pasta e raiz não detectaria esse caso. Para encontrá-lo foi preciso examinar o próprio elemento e ler a frase."
+            ],
+            [
+              "Como validar a correção?",
+              "Preserve o endereço do destino. Deixe o texto herdar pt-BR e indique o idioma do destino em hreflang no link. Verifique também o seletor de idiomas: cada nome escrito em outro idioma pode precisar de uma indicação própria."
+            ],
+            [
+              "O que entregar ao editor?",
+              "Separe divergências de rota, idioma herdado, dados estruturados e revisão humana. O relatório técnico identifica onde procurar; não estabelece que o texto soa natural no Brasil nem que houve ganho de posição na pesquisa."
+            ]
+          ],
+          "related": [
+            [
+              "/pt-br/articles/hreflang-reciprocal-check/",
+              "hreflang"
+            ],
+            [
+              "/pt-br/industries/trading-tech/",
+              "1688EX / pt-br"
+            ],
+            [
+              "https://www.w3.org/International/questions/qa-html-language-declarations",
+              "W3C: HTML lang"
+            ]
+          ]
+        }
+      },
+      "wrapLongTokens": true
+    }
+  }
+}
