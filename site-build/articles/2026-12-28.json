@@ -1,0 +1,605 @@
+{
+  "date": "2026-12-28",
+  "articles": {
+    "fragment-link-test": {
+      "source": "https://developers.google.com/search/docs/crawling-indexing/url-structure",
+      "locales": {
+        "zh-hans": {
+          "title": "链接返回 200，为什么点目录却跳不到对应段落？",
+          "description": "用 1688EX 的三个问题锚点和一个故意写错的地址，对比 HTTP 状态与浏览器实际定位。",
+          "lead": "网址中井号后面的片段由浏览器处理。正文文件能正常打开，只能证明文档可访问，还要检查目标元素是否存在、是否唯一以及是否就是读者要找的答案。",
+          "source_label": "Google: URL",
+          "sections": [
+            [
+              "我怎样做了这次对照？",
+              "我先核对线上简体中文交易技术研究页与本地文件一致，再用 390 像素宽的浏览器分别打开 #question-1、#question-2 和 #question-3，另加一个页面上没有的 #question-999。最后这个地址只用于本地测试。"
+            ],
+            [
+              "服务器看到了什么？",
+              "开关 JavaScript 各做一轮，共八次文档请求，服务器收到的都是同一个页面路径，全部返回 200。八条记录里没有井号后的编号，因此只看访问日志分不出哪一次定位失败。"
+            ],
+            [
+              "浏览器里怎么确认？",
+              "在开发者工具查看 :target 对应的元素。三个真实地址在两轮中都选到了相应编号，故意写错的地址两次都找不到目标。还要核对目标标题，防止改稿后编号仍在却指向另一道题。"
+            ],
+            [
+              "哪些链接要另查？",
+              "这次另外看到原型页使用 #/contact 一类地址。它靠脚本切换界面，不要求存在叫 /contact 的段落。若把所有片段都按段落编号检查，便会误报。"
+            ],
+            [
+              "改版后如何验收？",
+              "保存旧分享链接、预期标题和实际目标三列。先直接打开完整地址，再从目录点击。若旧链接仍在对外使用，优先保留稳定编号；需要独立搜索入口的内容则评估单独文档。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hans/articles/javascript-content-visibility/",
+              "JavaScript / HTML"
+            ],
+            [
+              "/zh-hans/articles/catalog-load-more-test/",
+              "Load more"
+            ],
+            [
+              "https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Fragment",
+              "MDN: URI fragment"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "分享指南第二節時，為什麼要一起檢查相對路徑和井號？",
+          "description": "用站內八組示範指南追蹤跨頁連結，避免在來源頁尋找目的頁的段落編號。",
+          "lead": "跨頁連結要先以來源文件的位置解析相對路徑，再到目標文件找段落。只在目前畫面搜尋 guide-2，可能把正確的分享連結誤判為失效。",
+          "source_label": "Google: URL",
+          "sections": [
+            [
+              "實際連結長什麼樣？",
+              "在八組示範目錄裡，入口頁會用 guide/index.html#guide-2 指向指南，指南本身則用 #guide-2 指向同一節。文字片段相同，起點與要開啟的文件不同。"
+            ],
+            [
+              "如何算出檢查量？",
+              "每組指南有三個段落。八個入口頁提供 24 次跨頁指向，八份指南內也有 24 次頁內指向。我逐項解析本地檔案，兩邊的目標編號在各自文件內都只出現一次。"
+            ],
+            [
+              "為何不能只看目的網址尾端？",
+              "不同指南都能有自己的 guide-2。若清單只保留編號，八份指南的第二節會合成一筆；若只保留檔名，又會把同一頁三個問題混在一起。稽核時同時保存完整路徑和片段。"
+            ],
+            [
+              "若搬移入口頁會怎樣？",
+              "把舊入口和新入口分別當成基準解析同一段相對網址。只要目錄層級變了，最後結果便可能不同。將兩個結果直接開啟，核對指南名稱及第二節文字，再更新對外分享連結。"
+            ],
+            [
+              "這表示多了幾個搜尋頁嗎？",
+              "這些是示範區的導覽測試，沒有把段落當成可獨立收錄的頁面。若要讓搜尋者直接進入一份完整指南，應另外評估公開頁的內容與網址。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hant/articles/javascript-content-visibility/",
+              "JavaScript / HTML"
+            ],
+            [
+              "/zh-hant/articles/catalog-load-more-test/",
+              "Load more"
+            ],
+            [
+              "https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Fragment",
+              "MDN: URI fragment"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Why did an anchor checker flag 31 working links in a JavaScript prototype?",
+          "description": "Separate document fragments from hash routes using a 546-file source sample and two browser configurations.",
+          "lead": "A missing element ID can mean the address selects an application view. Before filing a broken-link ticket, identify whether the browser or a script is responsible for resolving the fragment.",
+          "source_label": "Google: URL",
+          "sections": [
+            [
+              "What did a static scan find?",
+              "I examined the 518 sitemap documents in the previous release plus 28 HTML documents under the demo directory. Of 122 internal anchor occurrences with fragments, 91 resolved to exactly one matching ID. The other 31 pointed into the same prototype file."
+            ],
+            [
+              "Why test only eleven routes?",
+              "Those 31 references reduced to nine industry views, home and contact. I opened all eleven unique addresses in separate local browser pages at a width of 390 pixels. Counting references as distinct views would have overstated the test coverage."
+            ],
+            [
+              "What changed with JavaScript?",
+              "With scripts enabled the main region displayed the corresponding prototype content. Without scripts the main region was empty on all eleven visits. The responses still returned 200. This establishes a rendering dependency in the local copy, not a failed server route."
+            ],
+            [
+              "What would a real anchor failure look like?",
+              "On a separate static research page I tried three existing question IDs and one invented ID. Both browser configurations found the three targets and missed the invented one. That control shows why the same missing-ID rule is useful for ordinary sections."
+            ],
+            [
+              "Which outcome warrants a new URL?",
+              "Keep a section link for a location within a document. If a public view needs to stand on its own in search, provide a retrievable path and test a direct visit. The prototype is intentionally excluded from indexing; these checks say nothing about its search performance."
+            ]
+          ],
+          "related": [
+            [
+              "/en/articles/javascript-content-visibility/",
+              "JavaScript / HTML"
+            ],
+            [
+              "/en/articles/catalog-load-more-test/",
+              "Load more"
+            ],
+            [
+              "https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Fragment",
+              "MDN: URI fragment"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Warum fehlt der Abschnitt nach dem Rautezeichen im Serverprotokoll?",
+          "description": "Acht lokale Abrufe zeigen, welche Aussage ein HTTP-Protokoll über Sprungmarken zulässt und wo die Messung im Browser beginnen muss.",
+          "lead": "Der Browser sendet den Fragmentteil einer URL nicht als Teil des HTTP-Abrufs. Wer die Aufrufe einzelner Abschnitte aus dem Dokumentpfad ableitet, kann mehrere unterschiedliche Ziele nicht auseinanderhalten.",
+          "source_label": "Google: URL",
+          "sections": [
+            [
+              "Wie sah die Kontrollgruppe aus?",
+              "Für eine lokale Kopie einer Branchenseite öffnete ich drei vorhandene Fragen und eine erfundene vierte Adresse. Jede Variante wurde mit und ohne JavaScript in einer neuen Seite geladen. Dadurch entstanden acht vergleichbare Dokumentabrufe."
+            ],
+            [
+              "Was steht tatsächlich im Log?",
+              "Alle acht Einträge enthielten denselben Pfad ohne Fragekennung. Auch die beiden Besuche der erfundenen Marke ergaben HTTP 200. Abrufe von Stylesheets oder Symbolen wurden dabei nicht als Dokumentbesuche mitgezählt."
+            ],
+            [
+              "Was misst der Browser zusätzlich?",
+              "Der Selektor :target fand bei sechs Besuchen das gewünschte Element. Bei den beiden Negativkontrollen gab es keinen Treffer. Der Wert von location.hash allein hätte auch dort den eingegebenen Text geliefert."
+            ],
+            [
+              "Wie würde ich die Nutzung messen?",
+              "Für eine freigegebene Messung drei Ereignisse trennen: Klick auf den Verweis, gefundener Abschnitt und tatsächliche Sichtbarkeit. Ein direkter Einstieg über einen geteilten Link hat keinen vorausgehenden Klick auf das eigene Inhaltsverzeichnis."
+            ],
+            [
+              "Was bleibt offen?",
+              "Das Experiment erfasst keine echten Nutzer und keine Lesedauer. Im Bericht würde ich deshalb die sechs technischen Treffer als Prüfergebnis ausweisen und keine Leserquote daraus berechnen."
+            ]
+          ],
+          "related": [
+            [
+              "/de/articles/javascript-content-visibility/",
+              "JavaScript / HTML"
+            ],
+            [
+              "/de/articles/catalog-load-more-test/",
+              "Load more"
+            ],
+            [
+              "https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Fragment",
+              "MDN: URI fragment"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "同じ #guide-1 が16件あると、HTMLのID重複になる？",
+          "description": "リンクの出現回数と文書内のID件数を分け、ガイドの見出しを正しく検査する方法を紹介します。",
+          "lead": "リンク先の文字列が繰り返されても、それだけではIDの重複になりません。確認する単位はリンク一覧全体ではなく、移動先の一つの文書です。",
+          "source_label": "Google: URL",
+          "sections": [
+            [
+              "16件はどこから来たか？",
+              "更新前のデモでは八つのガイドにそれぞれ第1節があります。各入口からのリンクが八件、ガイド内の目次からのリンクが八件で、末尾が guide-1 の参照は合計16件でした。"
+            ],
+            [
+              "何を一件として集計する？",
+              "相対パスを解決し、対象ファイルと断片の組を作ります。今回のローカル版では guide/ と guide/index.html が同じファイルに対応します。別サイトで同じ扱いにする前に配信設定を確認してください。"
+            ],
+            [
+              "重複の判定方法は？",
+              "対象文書の全要素から、指定した文字列と同じ id を数えます。ゼロなら移動先を確認し、二つ以上なら固有の名前に修正します。今回の16参照は対象ファイルごとに一致する要素が一つでした。"
+            ],
+            [
+              "一件なら合格か？",
+              "技術的に一致しても、章の入れ替えで読者の目的と異なる節に移動する場合があります。旧版のリンク文と、移動先にある現在の見出しを並べて編集者に確認してもらいます。"
+            ],
+            [
+              "報告書には何を残す？",
+              "参照数、対象ファイル数、一意なIDの件数を別欄に記載します。今回の数はデモ内の検査結果であり、検索結果に表示されるページ数とは関係ありません。"
+            ]
+          ],
+          "related": [
+            [
+              "/ja/articles/javascript-content-visibility/",
+              "JavaScript / HTML"
+            ],
+            [
+              "/ja/articles/catalog-load-more-test/",
+              "Load more"
+            ],
+            [
+              "https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Fragment",
+              "MDN: URI fragment"
+            ]
+          ]
+        },
+        "th": {
+          "title": "ลิงก์ที่แชร์เปิดได้บนมือถือ แต่จะตรวจอย่างไรว่าพาไปถึงคำถามที่ถูกต้อง?",
+          "description": "ทดสอบลิงก์แบบมีเครื่องหมาย # บนหน้าจอกว้าง 390 พิกเซล พร้อมตัวอย่างลิงก์ผิดที่ยังเปิดหน้าได้",
+          "lead": "ตรวจทั้งชื่อหัวข้อปลายทางและตำแหน่งที่เบราว์เซอร์เลือก เพราะการเห็นหน้าเว็บเปิดขึ้นมายังไม่ยืนยันว่าผู้อ่านไปถึงคำถามที่ต้องการ",
+          "source_label": "Google: URL",
+          "sections": [
+            [
+              "เลือกตัวอย่างแบบไหน?",
+              "ผมใช้สำเนาหน้าบทความภาษาจีนของเว็บไซต์ที่มีคำถามสามข้อ เก็บลิงก์ #question-1 ถึง #question-3 แล้วเพิ่ม #question-999 เป็นตัวควบคุมที่ตั้งใจให้ผิดเฉพาะบนเครื่องทดสอบ"
+            ],
+            [
+              "ทำไมต้องเปิดในหน้าใหม่?",
+              "คนที่ได้รับลิงก์อาจเข้าเว็บโดยตรงโดยไม่ผ่านสารบัญ ผมจึงเปิดแต่ละที่อยู่ในหน้าใหม่ที่ความกว้าง 390 พิกเซล ทั้งแบบเปิดและปิด JavaScript รวมแปดครั้ง เพื่อตัดผลจากตำแหน่งที่เลื่อนค้างไว้"
+            ],
+            [
+              "ผลต่างอยู่ตรงไหน?",
+              "เซิร์ฟเวอร์ตอบ 200 ทุกครั้ง แต่เบราว์เซอร์พบองค์ประกอบเป้าหมายเพียงหกครั้ง อีกสองครั้งเป็นหมายเลขที่ไม่มีอยู่จริง การดูเลขท้าย URL อย่างเดียวจึงยืนยันไม่ได้ว่าหัวข้อนั้นยังอยู่"
+            ],
+            [
+              "ทีมมือถือควรตรวจเพิ่มอะไร?",
+              "หลังพบเป้าหมายแล้ว ให้ดูว่าหัวข้อถูกแถบเมนูบังหรือไม่และอ่านบรรทัดแรกได้หรือเปล่า เปรียบเทียบข้อความบนลิงก์กับหัวข้อจริง โดยเฉพาะหลังสลับลำดับคำถาม การทดสอบด้วยตัวเลือก :target ไม่ได้วัดสิ่งเหล่านี้"
+            ],
+            [
+              "บันทึกอย่างไรให้แก้ซ้ำได้?",
+              "แนบที่อยู่เต็ม ชื่อหัวข้อที่คาดหวัง และภาพหลังเปิดบนอุปกรณ์ที่พบปัญหา แยกการทดสอบหน้าจอจำลองออกจากผลบนโทรศัพท์จริงและข้อมูลผู้เข้าชม"
+            ]
+          ],
+          "related": [
+            [
+              "/th/articles/javascript-content-visibility/",
+              "JavaScript / HTML"
+            ],
+            [
+              "/th/articles/catalog-load-more-test/",
+              "Load more"
+            ],
+            [
+              "https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Fragment",
+              "MDN: URI fragment"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Um catálogo com onze telas depois de # precisa de onze páginas no sitemap?",
+          "description": "Separe estados de navegação de documentos públicos antes de converter um protótipo em site pesquisável.",
+          "lead": "Não conte cada mudança de tela como uma nova página. Primeiro verifique se o endereço recupera um documento próprio ou se o navegador usa o fragmento para escolher um estado da mesma aplicação.",
+          "source_label": "Google: URL",
+          "sections": [
+            [
+              "O que encontramos no protótipo?",
+              "Na versão examinada, 31 referências apontavam para um único arquivo com onze estados distintos: início, contato e nove setores. A página de contato e a de turismo podiam mostrar conteúdos diferentes a partir do mesmo caminho HTTP."
+            ],
+            [
+              "Como confirmar a dependência?",
+              "Abri os onze endereços com JavaScript e repeti o ensaio sem scripts. O servidor local recebeu 22 solicitações do mesmo documento. Sem JavaScript a região principal ficou vazia; com ele o conteúdo variou conforme o estado selecionado."
+            ],
+            [
+              "Quais telas merecem virar documentos?",
+              "Comece pelas que respondem a uma pergunta própria, têm evidência suficiente e fazem sentido quando abertas isoladamente. Um filtro passageiro ou uma etapa de formulário não ganha essa função só por alterar a barra de endereço."
+            ],
+            [
+              "Como testar uma futura migração?",
+              "Escolha uma tela, crie um caminho recuperável e abra-o em uma nova janela. Confira título, texto principal, ligação a partir do catálogo e comportamento ao recarregar. Teste também os links antigos compartilhados antes de remover a navegação anterior."
+            ],
+            [
+              "O que entrou na contagem de hoje?",
+              "O protótipo continua fora do sitemap. O ensaio documenta a navegação de uma demonstração; não cria onze ofertas comerciais nem confirma páginas indexadas pelo Google."
+            ]
+          ],
+          "related": [
+            [
+              "/pt-br/articles/javascript-content-visibility/",
+              "JavaScript / HTML"
+            ],
+            [
+              "/pt-br/articles/catalog-load-more-test/",
+              "Load more"
+            ],
+            [
+              "https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Fragment",
+              "MDN: URI fragment"
+            ]
+          ]
+        }
+      },
+      "wrapLongTokens": true
+    },
+    "link-depth-hub-test": {
+      "source": "https://developers.google.com/search/docs/specialty/ecommerce/help-google-understand-your-ecommerce-site-structure",
+      "locales": {
+        "zh-hans": {
+          "title": "文章目录只留最近 10 篇，老文章还能从首页找到吗？",
+          "description": "用 1688EX 七语站更新前的 406 篇文章做离线删链对照，计算哪些文章会失去同语言入口。",
+          "lead": "在这次站内链接模拟中，每种语言的目录只保留末尾 10 篇后，原有 58 篇中仍有 31 篇可达，另有 27 篇找不到同语言路径。线上没有删掉这些链接。",
+          "source_label": "Google: Navigation",
+          "sections": [
+            [
+              "先确定从哪里出发？",
+              "我读取上版站点地图的 518 份 HTML，以每种语言的首页为零步，只沿同语言、清单内的普通链接前进。去掉重复目标，不把站点地图、语言切换和浏览器后退当作阅读路径。七个首页与七个方法页都和公开文件核对过。"
+            ],
+            [
+              "原来的最短路径有多长？",
+              "从首页到实施方法页算一步，再点文章是第二步。每种语言的 58 篇都能这样到达，七种语言合计 406 篇。两步只表示最短路径，不能说明读者能快速在长列表中选中目标。"
+            ],
+            [
+              "如果只留末尾十条呢？",
+              "在本地链接表中只删栏目到旧文章的直接连接，保留文章之间的引用。每种语言仍有 10 篇两步可达，11 篇需三步，7 篇需四步，3 篇需五步。剩下 27 篇无法从指定起点抵达。"
+            ],
+            [
+              "目录太长应该怎么改？",
+              "先把失去路径的文章按读者任务分组，再为每组建立可以直接打开的归档或分页链接。模拟新结构后重新计算，逐项检查旧网址是否恢复路径、链接文字是否足够明确，然后再调整线上列表。"
+            ],
+            [
+              "这些数字能预测掉多少流量吗？",
+              "不能。离线模型没有计算外链、搜索入口或跨语言访问，更没有测量 Google 的实际抓取和排名。它回答的是本次改版会让哪些文章失去一条可验证的站内路径。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hans/articles/multilingual-internal-links-orphan-pages/",
+              "Sitemap / HTML"
+            ],
+            [
+              "/zh-hans/articles/internal-link-anchor-text-audit/",
+              "1688EX / 238"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
+              "Google: Links"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "同樣留十個文章連結，為何選前十篇和後十篇差這麼多？",
+          "description": "比較兩種目錄裁切方式，找出舊文、新文互相引用時容易忽略的連結方向。",
+          "lead": "文章之間的連結有方向。這次繁中目錄保留前十條時只能到達十篇，改留末十條則能到達三十一篇。兩種方案的直接入口數完全一樣。",
+          "source_label": "Google: Navigation",
+          "sections": [
+            [
+              "兩次實驗固定了什麼？",
+              "我取用更新前繁中目錄的 58 篇文章，以繁中首頁出發，只沿站點地圖內的繁中 HTML 連結前進。兩次都保留文章內的參考連結，只在離線資料中換掉目錄保留的十個目標。"
+            ],
+            [
+              "為何順著參考資料能找到舊文？",
+              "例如新版語言標記檢查文章可以連回早期的 hreflang 核對指南。反過來從舊指南出發，卻未必有指向新文章的連結。核對時要逐條畫箭頭，不能把兩篇相關視為可以雙向通行。"
+            ],
+            [
+              "多出來的二十一篇怎麼算？",
+              "保留末十條時，十篇可從首頁走兩步抵達，另有十一篇要三步、七篇要四步、三篇要五步。合計三十一篇。保留前十條時則沒有額外文章能沿連結找到。"
+            ],
+            [
+              "這代表應該一律只留新文嗎？",
+              "即使採用可達數較多的方案，仍有二十七篇失去同語言路徑。較好的驗收方式是保留完整歸檔，再另設最新文章區。換版前拿不同年份或主題的網址實際走一次。"
+            ],
+            [
+              "這項結果適用到哪裡？",
+              "數字只描述這一版的引用關係。若文章互相補上連結，差距可能改變。它沒有測量讀者偏好，也不能換算成搜尋曝光。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hant/articles/multilingual-internal-links-orphan-pages/",
+              "Sitemap / HTML"
+            ],
+            [
+              "/zh-hant/articles/internal-link-anchor-text-audit/",
+              "1688EX / 238"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
+              "Google: Links"
+            ]
+          ]
+        },
+        "en": {
+          "title": "How can a two-click article depend on a single link?",
+          "description": "Remove one hub edge at a time and compare a recent language audit with an older hreflang guide.",
+          "lead": "Two pages can have the same shortest path and very different fallback routes. In the previous English build, one article became unreachable when I removed its directory link in a local model. Another remained reachable in three steps.",
+          "source_label": "Google: Navigation",
+          "sections": [
+            [
+              "What was in the model?",
+              "I used the 74 English URLs listed in the pre-release sitemap. Starting at the English home page, I followed ordinary anchors to other listed English documents. A breadth-first traversal recorded the fewest links needed to reach each of 58 articles."
+            ],
+            [
+              "Which article lost its route?",
+              "The HTML language audit was two steps away through Method. Removing just that edge left no path from the English home within the model. Its file still existed and its sitemap entry was untouched. The experiment did not alter the public site."
+            ],
+            [
+              "What happened to the older guide?",
+              "I restored the directory, then removed only its direct link to the hreflang reciprocity guide. That guide remained reachable via a third step. One route runs through Method and the canonical URL article, which links to the guide."
+            ],
+            [
+              "How should a team prioritize fixes?",
+              "Record the normal distance, remove the primary directory edge and recompute. Review pages with no fallback before pages that gain a single step. Add a contextual reference where it helps a reader finish a task, or keep a stable archive link."
+            ],
+            [
+              "What would invalidate the conclusion?",
+              "A new referring article can change the answer immediately. Rebuild the graph after publishing. This test excludes external referrals, search results and language switching; it measures an editorial dependency, not a Google ranking threshold."
+            ]
+          ],
+          "related": [
+            [
+              "/en/articles/multilingual-internal-links-orphan-pages/",
+              "Sitemap / HTML"
+            ],
+            [
+              "/en/articles/internal-link-anchor-text-audit/",
+              "1688EX / 238"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
+              "Google: Links"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Wie viele Artikel hängen allein am Verzeichnis der deutschen Website?",
+          "description": "Ein Vergleich von Verzeichnislinks und Verweisen zwischen 58 Artikeln zeigt, welche Seiten beim Umbau besonderen Schutz brauchen.",
+          "lead": "Im untersuchten Stand erhielten 28 von 58 deutschen Artikeln keinen Verweis aus einem anderen deutschen Artikel. Trotzdem waren alle über das Methodenverzeichnis erreichbar. Die beiden Kennzahlen beantworten unterschiedliche Fragen.",
+          "source_label": "Google: Navigation",
+          "sections": [
+            [
+              "Welche Verweise habe ich gezählt?",
+              "Ausgangspunkt waren die 74 deutschen Seiten der vorherigen Sitemap. Für jede Artikelseite erfasste ich die anderen Artikel, die auf sie verwiesen. Mehrere Verweise aus derselben Quelle zählten einmal. Navigation von der Methodenseite zählte in dieser Teilmessung nicht."
+            ],
+            [
+              "Wie verteilen sich die Quellen?",
+              "28 Artikel hatten keine weitere Artikelquelle, neun hatten eine und 13 genau zwei. Die verbleibenden acht hatten mindestens drei. Ein hoher Wert bei einem Grundlagenartikel sagt wenig über die übrigen Seiten aus."
+            ],
+            [
+              "Was ergibt die Gegenprobe?",
+              "Im vollständigen Modell lagen alle 58 Artikel zwei Schritte von der Startseite entfernt. Entfernte ich lokal sämtliche Verweise vom Methodenverzeichnis zu den Artikeln, war keiner über die übrigen erfassten deutschen Seiten erreichbar. Gegenseitige Verweise helfen erst nach dem Einstieg."
+            ],
+            [
+              "Wie lässt sich das beim Umbau nutzen?",
+              "Die 28 Seiten ohne weitere Artikelquelle zuerst in einer Abnahmeliste sichern. Für jede Seite einen dauerhaften Einstieg im Archiv vorsehen. Einen Querverweis nur ergänzen, wenn er eine konkrete Anschlussfrage beantwortet."
+            ],
+            [
+              "Was wurde nicht gemessen?",
+              "Die Auswertung betrifft Links im HTML, nicht tatsächliche Besucherwege. Weder die Zahl externer Verweise noch Suchpositionen oder Indexierung wurden aus diesen Daten abgeleitet."
+            ]
+          ],
+          "related": [
+            [
+              "/de/articles/multilingual-internal-links-orphan-pages/",
+              "Sitemap / HTML"
+            ],
+            [
+              "/de/articles/internal-link-anchor-text-audit/",
+              "1688EX / 238"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
+              "Google: Links"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "URLの階層が深い記事は、トップからも遠いのか？",
+          "description": "同じ形式の日本語記事58本で、パスを変えずにリンクだけを減らした場合の最短経路を比較します。",
+          "lead": "URLに含まれる区切りの数だけでは、トップページから必要な操作数は分かりません。日本語版の記事ではアドレスを変えずにリンク先を絞るだけで、最短経路が二段階から五段階に変わる例がありました。",
+          "source_label": "Google: Navigation",
+          "sections": [
+            [
+              "何を一段階と数える？",
+              "日本語トップを起点にして、同じ言語の掲載対象ページへ通常のリンクを一つ進むたびに一段階と数えました。メニューを開く操作や画面のスクロールは含めていません。"
+            ],
+            [
+              "変更前の構造は？",
+              "更新前の日本語版にはサイトマップ掲載ページが74件あり、そのうち58件が記事でした。トップから実施方法のページへ進むと一覧があり、すべての記事へさらに一回で移動できました。"
+            ],
+            [
+              "リンク先だけを減らすと？",
+              "ローカルの経路表で一覧の末尾十件だけを残すと、二段階が十件、三段階が十一件、四段階が七件、五段階が三件でした。残る二十七件には対象範囲内の経路がありませんでした。"
+            ],
+            [
+              "リニューアル時に何を比較する？",
+              "旧URLを一列目に固定し、変更前後の最短経路と経由ページを記録します。経路が消えた場合は、URLの短縮を検討する前に、一覧のページ送りやテーマ別の入口を確認します。"
+            ],
+            [
+              "順位への影響は分かる？",
+              "この実験に順位や流入のデータは含まれていません。五段階が検索上の失格基準という意味でもありません。重要な手順を読者が見つけられるかは、別途画面上で確かめます。"
+            ]
+          ],
+          "related": [
+            [
+              "/ja/articles/multilingual-internal-links-orphan-pages/",
+              "Sitemap / HTML"
+            ],
+            [
+              "/ja/articles/internal-link-anchor-text-audit/",
+              "1688EX / 238"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
+              "Google: Links"
+            ]
+          ]
+        },
+        "th": {
+          "title": "บทความบนมือถืออยู่ห่างหน้าแรกสองลิงก์ แปลว่าหาเจอง่ายจริงหรือ?",
+          "description": "แยกระยะทางในโครงสร้างลิงก์ออกจากงานที่ผู้อ่านต้องทำเมื่อเลือกบทความจากรายการยาว",
+          "lead": "สองลิงก์บอกเพียงว่ามีเส้นทางสั้นไปถึงบทความ ไม่ได้บอกว่าผู้อ่านรู้ว่าจะกดตรงไหน หรือเลื่อนหน้าจอกี่ครั้งจึงจะเห็นเรื่องที่ต้องการ",
+          "source_label": "Google: Navigation",
+          "sections": [
+            [
+              "ตรวจอะไรจากเว็บภาษาไทย?",
+              "ผมเริ่มจากหน้าแรกภาษาไทยของรุ่นก่อนปรับปรุง ตรวจลิงก์ในเอกสาร 74 หน้าที่อยู่ในแผนผังเว็บไซต์ของภาษานี้ บทความทั้ง 58 เรื่องเข้าถึงได้ผ่านหน้าวิธีดำเนินงานแล้วเลือกลิงก์บทความอีกครั้ง"
+            ],
+            [
+              "ทำไมไม่ตัดรายการให้เหลือสิบเรื่อง?",
+              "ผมจำลองโดยเก็บสิบลิงก์ท้ายรายการและคงลิงก์ระหว่างบทความไว้ พบว่าเข้าถึงได้ทั้งหมด 31 เรื่อง อีก 27 เรื่องไม่มีทางไปจากหน้าแรกภายใต้เงื่อนไขนี้ เป็นการจำลองในเครื่องโดยไม่ได้ตัดลิงก์บนเว็บจริง"
+            ],
+            [
+              "จะออกแบบการทดสอบมือถืออย่างไร?",
+              "ให้ผู้ทดสอบหาเรื่องหนึ่งที่เพิ่งเผยแพร่และอีกเรื่องที่อยู่ต้นรายการ เริ่มจากหน้าแรกเหมือนกัน จดชื่อเมนูที่เลือก เวลาที่ใช้ การเลื่อนและการย้อนกลับ อย่าเฉลยชื่อหมวดก่อนเริ่ม เพราะจะบดบังปัญหาการตั้งชื่อเมนู"
+            ],
+            [
+              "ถ้าคนอ่านหาเรื่องเก่าไม่เจอควรแก้อะไรก่อน?",
+              "ลองเพิ่มสารบัญตามคำถามของผู้อ่าน เช่น การตรวจหน้าที่ค้นหาไม่พบและการอ่านรายงาน โดยเก็บทางไปยังคลังฉบับเต็ม แล้วตรวจทั้งเส้นทางใน HTML และการเลือกบนหน้าจอจริงอีกครั้ง"
+            ],
+            [
+              "ตัวเลขไหนยังไม่มี?",
+              "ผลครั้งนี้เป็นการนับเส้นทาง ไม่ได้เก็บเวลาจากผู้ใช้หรืออัตราการคลิก จึงยังสรุปไม่ได้ว่าการย่อรายการช่วยให้ผู้ใช้มือถือทำงานเสร็จเร็วขึ้น"
+            ]
+          ],
+          "related": [
+            [
+              "/th/articles/multilingual-internal-links-orphan-pages/",
+              "Sitemap / HTML"
+            ],
+            [
+              "/th/articles/internal-link-anchor-text-audit/",
+              "1688EX / 238"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
+              "Google: Links"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Manter um link a cada dois no índice preserva metade do arquivo ou mais?",
+          "description": "Simule a retirada alternada de links e confira os caminhos indiretos antes de redesenhar um arquivo de artigos.",
+          "lead": "No recorte brasileiro, conservar 29 das 58 entradas diretas deixou 38 artigos acessíveis a partir da página inicial. Nove foram recuperados por outros artigos; vinte ficaram sem caminho dentro do conjunto examinado.",
+          "source_label": "Google: Navigation",
+          "sections": [
+            [
+              "Qual foi a regra do ensaio?",
+              "Usei a ordem dos links de artigos no HTML da página de método anterior à publicação. Mantive o primeiro, o terceiro e assim por diante. Removi apenas as outras ligações do índice em uma cópia do grafo, sem excluir arquivos nem modificar a página pública."
+            ],
+            [
+              "Como apareceram os nove adicionais?",
+              "Parti da página inicial em português e segui os links entre as 74 páginas dessa pasta no sitemap. Os 29 artigos mantidos estavam a dois passos. Outros nove foram encontrados no passo seguinte por referências já existentes."
+            ],
+            [
+              "Por que não basta medir a porcentagem de links cortados?",
+              "O resultado depende dos destinos escolhidos. Em outro cenário, mantendo só as dez primeiras entradas, apenas dez artigos continuaram acessíveis. Com as dez últimas, foram 31. O tamanho do menu não descreve a distribuição dos caminhos."
+            ],
+            [
+              "Como transformar a simulação em uma decisão?",
+              "Exporte a lista dos vinte destinos perdidos, agrupe-os por tarefa e projete uma navegação de arquivo que os inclua. Refaça a contagem com os novos links e teste se uma pessoa consegue localizar um texto pelo assunto, sem conhecer o título exato."
+            ],
+            [
+              "Qual é o limite do resultado?",
+              "É um retrato da versão analisada. Acesso direto, outros idiomas, referências externas e buscas não entraram na conta. Os vinte casos não representam vinte páginas removidas do índice do Google."
+            ]
+          ],
+          "related": [
+            [
+              "/pt-br/articles/multilingual-internal-links-orphan-pages/",
+              "Sitemap / HTML"
+            ],
+            [
+              "/pt-br/articles/internal-link-anchor-text-audit/",
+              "1688EX / 238"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
+              "Google: Links"
+            ]
+          ]
+        }
+      },
+      "wrapLongTokens": true
+    }
+  }
+}
