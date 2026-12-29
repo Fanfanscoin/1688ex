@@ -1,0 +1,633 @@
+{
+  "date": "2026-12-29",
+  "articles": {
+    "x-robots-tag-http-audit": {
+      "source": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag",
+      "locales": {
+        "zh-hans": {
+          "title": "HTML 写着 follow，响应头却是 nofollow，Google 看哪一个？",
+          "description": "以 1688EX 原型页实测为例，分开核对网页收录和链接跟踪指令，避免只查源码就判定配置正确。",
+          "lead": "同一抓取程序适用的规则发生冲突时，Google 按较严格的规则处理。本站原型页的两处指令都要求不收录，真正的分歧出现在链接跟踪上。",
+          "source_label": "Google: X-Robots-Tag",
+          "sections": [
+            [
+              "这次取到了什么证据？",
+              "我在 12 月 29 日更新前对 /prototype/ 发起公开 GET 请求。页面返回 200，HTML 的 robots 元标记为 noindex, follow，HTTP 的 X-Robots-Tag 为 noindex, nofollow。解码后的文件与当时本地发布版一致。"
+            ],
+            [
+              "为什么要拆成两列？",
+              "第一列问该文档是否允许进入索引，两处都有 noindex。第二列看页面上的链接，响应头还有 nofollow。用一格“有 noindex”概括整页，会漏掉这项差异；反过来说链接目标本身都被禁止收录也不成立。"
+            ],
+            [
+              "是所有演示页都这样吗？",
+              "抽查 /demos/ 时，两处都是 noindex 和 nofollow。/excavator-parts/ 的响应没有该头，但 HTML 已经声明两项限制。三个入口分别记录，不能把一个目录的结果推到全站。"
+            ],
+            [
+              "在哪里复核最直接？",
+              "在浏览器网络面板选中主文档，检查响应头，再打开同次请求的响应正文找 robots。先核对最终网址，避免拿一条跳转响应的头与另一个页面的正文拼成结论。"
+            ],
+            [
+              "这次需要改线上规则吗？",
+              "原型不在正式文章目录，保留不收录的安排。若后续公开资料依赖原型页的链接才能找到，先从正式栏目补充可用的导航。这里验证了响应内容，尚未取得 Google 最近一次抓取的记录。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hans/articles/robots-disallow-vs-noindex/",
+              "robots.txt / noindex"
+            ],
+            [
+              "/zh-hans/articles/search-console-live-test-vs-index-status/",
+              "Search Console"
+            ],
+            [
+              "https://developers.google.com/search/blog/2025/03/robots-refresher-page-level",
+              "Google: Robots"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "掃描整站沒發現誤設 noindex，還需要逐頁看 HTTP 標頭嗎？",
+          "description": "把 563 份入口檔和 24 個公開 HTML 網址分開記錄，說明檔案稽核與線上抽查各能證明什麼。",
+          "lead": "本機掃描能核對建站程式寫出的標記，無法單獨證明伺服器送出的標頭也符合預期。驗收報告應把兩次檢查的分母分開列出。",
+          "source_label": "Google: X-Robots-Tag",
+          "sections": [
+            [
+              "這次完整掃描的範圍是什麼？",
+              "我讀取更新前 1688EX 的 563 份 index.html，逐一比對網站地圖。清單內 532 份都宣告 index, follow，另外 31 份都帶 noindex。這個範圍不含檔名不同的錯誤頁和驗證檔。"
+            ],
+            [
+              "線上抽樣怎樣選？",
+              "七個語言目錄各取首頁、方法頁及一篇既有文章，共 21 個正式網址，再取三個展示入口。每個網址用三種壓縮偏好重新請求，共 72 次 HTML 回應，仍然只代表 24 個不同網址。"
+            ],
+            [
+              "哪個案例能說明差別？",
+              "原型頁的 HTML 寫著 noindex, follow，公開回應另有 noindex, nofollow。若只盤點本機檔案，報告就會錯過後一項較嚴格的連結規則。三種請求都出現相同差異。"
+            ],
+            [
+              "如何擴大檢查又不誤報？",
+              "按目錄、頁面類型和伺服器規則分組。優先補測不同群組的邊界網址，將實際回應與預期分欄。若某一群組出現意外限制，再查同組其他網址並保存原始回應。"
+            ],
+            [
+              "驗收可以寫「已收錄」嗎？",
+              "不能。此次 21 個正式樣本沒有觀察到額外的 X-Robots-Tag 限制。其餘正式頁仍未逐一抽取標頭，搜尋引擎是否收錄則要另查網址檢查報告。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hant/articles/robots-disallow-vs-noindex/",
+              "robots.txt / noindex"
+            ],
+            [
+              "/zh-hant/articles/search-console-live-test-vs-index-status/",
+              "Search Console"
+            ],
+            [
+              "https://developers.google.com/search/blog/2025/03/robots-refresher-page-level",
+              "Google: Robots"
+            ]
+          ]
+        },
+        "en": {
+          "title": "How do I catch an X-Robots-Tag added after the static site build?",
+          "description": "Compare one deployed response with its matching build artifact and keep repeated header fields intact.",
+          "lead": "Compare the decoded response body with the build artifact first. If those bytes match but a restrictive robots header is present, you have a delivery-layer observation worth investigating without rewriting the HTML.",
+          "source_label": "Google: X-Robots-Tag",
+          "sections": [
+            [
+              "Which result exposed the gap?",
+              "I requested the 1688EX prototype before the December 29 release. Its decoded HTML matched the local file. The page declared noindex, follow, while the public response also carried X-Robots-Tag: noindex, nofollow. A byte comparison alone would have passed."
+            ],
+            [
+              "What does a reproducible capture contain?",
+              "Save the requested URL, final URL, response status, every occurrence of the header, content encoding and body digest. Use a GET for the document so the header and body come from the same response. Keep intermediate redirects separate."
+            ],
+            [
+              "Why preserve multiple values?",
+              "A response can supply more than one field or a comma-separated list. Some rules can name an agent. Overwriting the first field with the last destroys evidence needed to work out which restrictions apply to a particular crawler."
+            ],
+            [
+              "How would I narrow down the source?",
+              "Compare an intended public article, a demo and the affected URL under the same request conditions. Inspect the relevant response configuration only after identifying the pattern. The public capture cannot distinguish an origin rule from a proxy insertion by itself."
+            ],
+            [
+              "What counts as a pass?",
+              "Record indexing and link handling separately against the page owner’s intent. Our prototype is deliberately outside the sitemap. This test checks what a client received; it does not establish what Google last fetched or indexed."
+            ]
+          ],
+          "related": [
+            [
+              "/en/articles/robots-disallow-vs-noindex/",
+              "robots.txt / noindex"
+            ],
+            [
+              "/en/articles/search-console-live-test-vs-index-status/",
+              "Search Console"
+            ],
+            [
+              "https://developers.google.com/search/blog/2025/03/robots-refresher-page-level",
+              "Google: Robots"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Gilt ein X-Robots-Tag für alle Crawler oder nur für Googlebot?",
+          "description": "Eine Prüftabelle trennt allgemeine Regeln von Anweisungen für einzelne Crawler und verhindert falsche Aussagen über Sprachseiten.",
+          "lead": "Entscheidend ist, ob vor der Anweisung ein bestimmter Crawler genannt wird. Für die Prüfung von Googlebot müssen allgemeine und passende spezifische Regeln gemeinsam betrachtet werden.",
+          "source_label": "Google: X-Robots-Tag",
+          "sections": [
+            [
+              "Was war im realen Abruf zu sehen?",
+              "Vor der Veröffentlichung prüfte ich die deutsche Startseite, die Methodenseite und den Artikel zur Linktiefe. Bei keiner dieser drei Adressen kam ein X-Robots-Tag zurück. Die separate Demoseite /demos/ lieferte dagegen noindex, nofollow ohne Agentennamen."
+            ],
+            [
+              "Wie sähe eine gezielte Regel aus?",
+              "Ein konstruiertes Beispiel lautet X-Robots-Tag: googlebot: noindex. Diese Zeile bezieht sich ausdrücklich auf Googlebot. Sie wurde bei den drei deutschen Seiten nicht beobachtet. Für andere Dienste lässt sich daraus keine identische Einstellung ableiten."
+            ],
+            [
+              "Was passiert bei mehreren Zeilen?",
+              "Angenommen, eine allgemeine Zeile verlangt nofollow und eine weitere für Googlebot noindex. Für die Googlebot-Prüfung sind beide Vorgaben relevant. Wer nur die letzte Zeile speichert, verliert eine der beiden Informationen."
+            ],
+            [
+              "Welche Felder braucht die Tabelle?",
+              "Adresse, endgültiger Status, Agent, Originalzeile, HTML-Regel und erwartete Wirkung getrennt eintragen. Bei Widersprüchen für denselben Agenten gilt nach der Google-Dokumentation die strengere Vorgabe. Die Reihenfolge allein entscheidet nicht."
+            ],
+            [
+              "Was ist danach noch offen?",
+              "Den tatsächlichen letzten Abruf über die URL-Prüfung untersuchen. Das Fehlen eines Headers bei drei Stichproben ist kein Beleg für die Indexierung des gesamten deutschen Verzeichnisses."
+            ]
+          ],
+          "related": [
+            [
+              "/de/articles/robots-disallow-vs-noindex/",
+              "robots.txt / noindex"
+            ],
+            [
+              "/de/articles/search-console-live-test-vs-index-status/",
+              "Search Console"
+            ],
+            [
+              "https://developers.google.com/search/blog/2025/03/robots-refresher-page-level",
+              "Google: Robots"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "画像のURLを検索対象から外したいとき、どのレスポンスを調べる？",
+          "description": "HTMLとPNGを別々に取得し、埋め込み元の指定と画像自体のHTTPヘッダーを区別します。",
+          "lead": "画像ファイルそのものに対する指示を確認するなら、画像URLの応答を調べます。埋め込み元のHTMLを開くだけでは、その画像に付いたヘッダーは分かりません。",
+          "source_label": "Google: X-Robots-Tag",
+          "sections": [
+            [
+              "実際に比較したファイルは？",
+              "更新前の日本語トップと、サイト共通の /favicon.png を個別に取得しました。PNGは image/png で6,696バイトでした。今回の三つの圧縮条件では、このファイルに X-Robots-Tag はありませんでした。"
+            ],
+            [
+              "なぜHTMLと同じ方法で探せない？",
+              "PNGにはHTMLのheadがないため、robotsのメタタグを探しても判断できません。Googleは画像やPDFなどの対象に対して、HTTPの X-Robots-Tag で指示を伝える方法を案内しています。"
+            ],
+            [
+              "どのURLを記録する？",
+              "ページ内の参照先を確認し、実際の画像リクエストを選びます。画像配信先が別ホストなら、そのホストの最終応答を記録します。縮小版と原寸版を別URLで提供する場合は、それぞれ調べます。"
+            ],
+            [
+              "確認のために制限を追加する？",
+              "今回のアイコンは公開用です。試験のために禁止設定を加える必要はありません。除外したい資料がある場合は、目的のファイルだけが対象か、公開用の隣接ファイルに影響しないかを確認します。"
+            ],
+            [
+              "何が分からないままか？",
+              "ヘッダーがないことは、検索結果にアイコンが表示される保証にはなりません。閲覧そのものを制限したい資料には、検索向けの指示とは別にアクセス管理が必要です。"
+            ]
+          ],
+          "related": [
+            [
+              "/ja/articles/robots-disallow-vs-noindex/",
+              "robots.txt / noindex"
+            ],
+            [
+              "/ja/articles/search-console-live-test-vs-index-status/",
+              "Search Console"
+            ],
+            [
+              "https://developers.google.com/search/blog/2025/03/robots-refresher-page-level",
+              "Google: Robots"
+            ]
+          ]
+        },
+        "th": {
+          "title": "หน้าเว็บตอบ 200 และไม่มี X-Robots-Tag แปลว่า Google ทำดัชนีได้ทันทีหรือไม่?",
+          "description": "เปรียบเทียบหน้าบทความไทยกับหน้าสาธิตที่ส่งคำสั่งผ่าน HTML อย่างเดียว เพื่อแยกสถานะการเปิดหน้าออกจากการทำดัชนี",
+          "lead": "ยังสรุปไม่ได้ ต้องอ่านคำสั่งในเนื้อหา HTML ด้วย เพราะบางหน้าเปิดได้ตามปกติและไม่มีส่วนหัวนี้ แต่ระบุ noindex ไว้ในตัวเอกสาร",
+          "source_label": "Google: X-Robots-Tag",
+          "sections": [
+            [
+              "เลือกคู่ทดสอบอย่างไร?",
+              "ผมใช้บทความไทยเกี่ยวกับระยะทางของลิงก์กับหน้าสาธิต /excavator-parts/ ก่อนอัปเดตเว็บไซต์ ทั้งสองตอบ 200 และไม่พบ X-Robots-Tag ในการขอข้อมูลสามแบบที่ต่างกันเรื่องการบีบอัด"
+            ],
+            [
+              "ความต่างอยู่ตรงไหน?",
+              "บทความไทยมีคำสั่ง index, follow และอยู่ในแผนผังเว็บไซต์ ส่วนหน้าสาธิตมี noindex,nofollow ใน HTML และอยู่นอกแผนผัง การตรวจเฉพาะสถานะกับส่วนหัวจะทำให้สองหน้านี้ดูเหมือนกัน"
+            ],
+            [
+              "เปิดดูจากเบราว์เซอร์อย่างไร?",
+              "เลือกคำขอเอกสารหลักในแถบเครือข่าย ตรวจที่อยู่สุดท้ายและส่วนหัวตอบกลับ จากนั้นค้นหาคำว่า robots ในเนื้อหาตอบกลับรายการเดียวกัน อย่าใช้ส่วนหัวของรูปภาพหรือไฟล์สไตล์แทนหน้าบทความ"
+            ],
+            [
+              "ถ้าพบ noindex ควรลบทันทีไหม?",
+              "ตรวจเป้าหมายของหน้าก่อน หน้าสาธิตนี้ตั้งใจแยกจากบทความสาธารณะ จึงควรเก็บข้อจำกัดไว้ หากพบกับบทความที่ต้องการเผยแพร่ ให้แก้แหล่งที่สร้างคำสั่งแล้วตรวจคำตอบจริงอีกครั้ง"
+            ],
+            [
+              "รายงานผลได้แค่ไหน?",
+              "บันทึกแยกว่าหน้าเปิดได้หรือไม่ พบคำสั่งใด และสถานะใน Search Console เป็นอย่างไร การตรวจครั้งนี้ยืนยันสองข้อแรกเท่านั้น ยังไม่มีข้อมูลยืนยันว่าบทความไทยถูกจัดทำดัชนีแล้ว"
+            ]
+          ],
+          "related": [
+            [
+              "/th/articles/robots-disallow-vs-noindex/",
+              "robots.txt / noindex"
+            ],
+            [
+              "/th/articles/search-console-live-test-vs-index-status/",
+              "Search Console"
+            ],
+            [
+              "https://developers.google.com/search/blog/2025/03/robots-refresher-page-level",
+              "Google: Robots"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Remover noindex do HTML basta para publicar uma página de demonstração?",
+          "description": "Compare três áreas públicas com restrições diferentes e monte um teste de liberação antes de transformar uma demonstração em página oficial.",
+          "lead": "Não basta editar o modelo se a resposta HTTP ainda enviar uma restrição. Primeiro identifique todas as fontes de noindex e decida se o conteúdo realmente deve sair da área de demonstração.",
+          "source_label": "Google: X-Robots-Tag",
+          "sections": [
+            [
+              "O que encontrei nos três endereços?",
+              "Na verificação anterior à atualização, /demos/ e /prototype/ enviaram noindex tanto no HTML quanto no cabeçalho. Em /excavator-parts/ a restrição apareceu apenas no HTML. Os três documentos responderam com status 200."
+            ],
+            [
+              "Qual mudança seria insuficiente?",
+              "Imagine retirar a meta tag de /demos/ sem mexer na entrega HTTP. O cabeçalho observado ainda pediria a exclusão. O exemplo é uma simulação de revisão; os três endereços continuam destinados a demonstrações."
+            ],
+            [
+              "Como evitar liberar uma pasta inteira?",
+              "Escolha uma URL candidata e uma vizinha que deve permanecer excluída. Compare o documento final e todos os cabeçalhos de ambas antes e depois da mudança. Guarde a configuração anterior para reverter uma alteração ampla demais."
+            ],
+            [
+              "Quando incluir a página no mapa?",
+              "Depois de confirmar conteúdo público próprio, URL canônica adequada, links internos e ausência de restrições indesejadas. Uma demonstração não vira um fornecedor real apenas porque a equipe alterou um cabeçalho."
+            ],
+            [
+              "O que verificar depois?",
+              "Compare a resposta publicada com a inspeção ao vivo e acompanhe o estado registrado no Search Console. A ausência de noindex não permite prometer uma data de inclusão nem uma posição na busca."
+            ]
+          ],
+          "related": [
+            [
+              "/pt-br/articles/robots-disallow-vs-noindex/",
+              "robots.txt / noindex"
+            ],
+            [
+              "/pt-br/articles/search-console-live-test-vs-index-status/",
+              "Search Console"
+            ],
+            [
+              "https://developers.google.com/search/blog/2025/03/robots-refresher-page-level",
+              "Google: Robots"
+            ]
+          ]
+        }
+      },
+      "wrapLongTokens": true
+    },
+    "gzip-response-test": {
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Compression",
+      "locales": {
+        "zh-hans": {
+          "title": "请求了 gzip，为什么网站有的文件压缩了、有的没有？",
+          "description": "对 1688EX 的 28 个网址各做三次 GET，核对压缩协商、实际正文大小和解压后的内容。",
+          "lead": "请求头写着 gzip，只代表客户端愿意接收这种编码。判断网站实际发了什么，要看同次响应的 Content-Encoding，并比较解压前后的正文。",
+          "source_label": "MDN: HTTP Compression",
+          "sections": [
+            [
+              "这次怎么测？",
+              "我在 12 月 29 日发布前选了七语各三个正式页面、三个演示入口和四个公共文件。每个网址分别请求 identity、gzip、gzip;q=0, identity，共 84 次 GET。三次使用相同地址和客户端标识。"
+            ],
+            [
+              "哪些文件没有压缩？",
+              "在允许 gzip 的那组请求中，24 个 HTML 文档和一个样式表返回 gzip。站点地图、robots.txt 和 PNG 图标都没有使用这种编码。这里只描述测试时这三个资源的响应，没有据此推断服务器选择它们的原因。"
+            ],
+            [
+              "一个页面具体省了多少？",
+              "简体中文方法页原始正文为 15,037 字节，压缩后为 5,929 字节，相差 9,108 字节，约 60.6%。这里只算该次 HTML 正文，不含响应头、图片、脚本和网络握手。"
+            ],
+            [
+              "怎样排除拿到不同内容？",
+              "先核对状态和最终网址，再把 gzip 响应解压，逐份计算摘要，与同网址的未编码正文及本地发布文件比对。此次 28 个网址的三组结果均与各自文件一致。"
+            ],
+            [
+              "下一步怎么判断值不值得优化？",
+              "先按访问量和实际传输字节排出优先级。若用户关心打开速度，还要另测首屏显示时间和真实设备表现。不能把节省的 60.6% 直接写成网页提速或排名提升。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hans/articles/googlebot-304-etag-test/",
+              "HTTP 304"
+            ],
+            [
+              "/zh-hans/articles/googlebot-html-size-test/",
+              "Googlebot / HTML"
+            ],
+            [
+              "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Accept-Encoding",
+              "MDN: Accept-Encoding"
+            ],
+            [
+              "https://developers.google.com/crawling/docs/crawl-budget",
+              "Google: Crawling"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "壓縮後找不到 Content-Length，怎麼核對網站到底傳了多少資料？",
+          "description": "以繁中方法頁的三次回應為例，分清未提供長度、內容為空和客戶端已自動解壓。",
+          "lead": "缺少 Content-Length 不代表收到零位元組。要量這一次回應的壓縮正文，先確認工具是否會自動解壓，再讀取內容解碼前的資料長度。",
+          "source_label": "MDN: HTTP Compression",
+          "sections": [
+            [
+              "同一頁出現哪兩個數字？",
+              "我在更新前回讀繁中方法頁。要求 identity 時，正文是 13,690 位元組；接受 gzip 時，讀到 5,312 位元組的壓縮內容，該次回應沒有 Content-Length。解壓後仍是 13,690 位元組。"
+            ],
+            [
+              "如何知道不是少傳了一截？",
+              "我把兩份解碼後的內容分別計算 SHA-256，並比對當時建站輸出。三份內容相符。若長度剛好一樣但摘要不同，應先查版本或個人化內容，再談壓縮是否正確。"
+            ],
+            [
+              "可以用另一筆 HEAD 的數字補上嗎？",
+              "不宜把另一次要求的標頭當成這份正文的實測值。先保留同一筆 GET 的要求編碼、回應編碼與正文，再把缺失欄位標成未提供。另一筆回應只能當對照。"
+            ],
+            [
+              "報告中差了多少？",
+              "這個頁面的兩種正文相差 8,378 位元組。這是內容編碼前後的差距，不包括其他資源、連線與傳輸框架。整頁下載量需要另外彙總每一筆資源。"
+            ],
+            [
+              "何時重測？",
+              "文章目錄會隨發布更新。驗收時先標記版本，再用同一組條件重跑；今天的方法頁內容增加後，不應要求它仍精確等於上版的數字。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hant/articles/googlebot-304-etag-test/",
+              "HTTP 304"
+            ],
+            [
+              "/zh-hant/articles/googlebot-html-size-test/",
+              "Googlebot / HTML"
+            ],
+            [
+              "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Accept-Encoding",
+              "MDN: Accept-Encoding"
+            ],
+            [
+              "https://developers.google.com/crawling/docs/crawl-budget",
+              "Google: Crawling"
+            ]
+          ]
+        },
+        "en": {
+          "title": "How do I test Vary: Accept-Encoding without mistaking a header for a cache hit?",
+          "description": "Compare three public responses per URL, verify decoded content and identify what remains untested at a shared cache.",
+          "lead": "A Vary header tells a cache which request field matters when selecting a stored representation. Seeing it does not show that any response was served from cache. Test the encoding decision and content separately.",
+          "source_label": "MDN: HTTP Compression",
+          "sections": [
+            [
+              "What was the control?",
+              "Before the December 29 release I fetched the English method page with identity, gzip and gzip;q=0, identity. I kept the URL and client identifier fixed. The first and last bodies were unencoded; the middle response used gzip."
+            ],
+            [
+              "What should be compared?",
+              "All three responses listed Accept-Encoding in Vary. The gzip body measured 4,729 bytes. Decoding it produced the same 13,480 bytes as the other two requests, including an exact match to the local release digest."
+            ],
+            [
+              "Why not compare the compressed hashes?",
+              "A compressed representation and its source are different byte sequences. Preserve each encoded length for the transfer comparison. For content identity, decode first and hash the resulting bytes. If the page is personalized, establish an appropriate stable control before requiring equality."
+            ],
+            [
+              "What would reveal a cache problem?",
+              "A client explicitly excluding gzip receiving a gzip representation would warrant investigation. Record the full request, cache diagnostics and response. Repeat in reversed order through the suspected cache; a single unexpected response does not identify which intermediary selected it."
+            ],
+            [
+              "What can this run support?",
+              "The public endpoint returned compatible representations for our three requests. We did not measure cache hits, eviction, geographic edge behavior or search ranking. Keep those claims out of a delivery test unless separately observed."
+            ]
+          ],
+          "related": [
+            [
+              "/en/articles/googlebot-304-etag-test/",
+              "HTTP 304"
+            ],
+            [
+              "/en/articles/googlebot-html-size-test/",
+              "Googlebot / HTML"
+            ],
+            [
+              "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Accept-Encoding",
+              "MDN: Accept-Encoding"
+            ],
+            [
+              "https://developers.google.com/crawling/docs/crawl-budget",
+              "Google: Crawling"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Wie prüfe ich mit gzip;q=0, ob der Server die Ablehnung einer Kodierung beachtet?",
+          "description": "Eine Negativkontrolle an drei deutschen Seiten trennt die angebotene Kompression von der tatsächlich gewählten Antwort.",
+          "lead": "Mit gzip;q=0, identity schließt der Testclient gzip aus und akzeptiert eine unkodierte Darstellung. Diese dritte Anfrage prüft etwas anderes als ein einfacher Vergleich zwischen zwei Dateigrößen.",
+          "source_label": "MDN: HTTP Compression",
+          "sections": [
+            [
+              "Welche Seiten wurden geprüft?",
+              "Vor dem Update rief ich die deutsche Startseite, die Methodenseite und den Beitrag zur Linktiefe je dreimal ab. Adresse und Clientkennung blieben gleich. Nur der Wert von Accept-Encoding wechselte zwischen identity, gzip und der Negativkontrolle."
+            ],
+            [
+              "Wie sah die Antwort aus?",
+              "Alle drei Seiten lieferten bei der zweiten Anfrage gzip. Bei der ersten und dritten kam jeweils der unkodierte Inhalt. Für die Methodenseite waren es 13.363 Byte ohne und 4.832 Byte mit Kompression."
+            ],
+            [
+              "Warum reicht der Status 200 nicht?",
+              "Alle neun Abrufe waren erfolgreich. Der Status sagt jedoch nicht, ob die Kodierung zur Anfrage passt. Deshalb wurden zusätzlich Content-Encoding, Vary und die tatsächlich gelesenen Bytes protokolliert."
+            ],
+            [
+              "Was tun bei einem abweichenden Ergebnis?",
+              "Zuerst prüfen, ob das Werkzeug den eigenen Header überschreibt oder die Antwort vor der Messung entpackt. Dann die Reihenfolge wechseln und bei derselben URL die Antwortfelder sichern. Eine geänderte HTML-Version als eigene Ursache ausschließen."
+            ],
+            [
+              "Welche Aussage bleibt zulässig?",
+              "Der Vergleich belegt das Verhalten dieser drei Seiten unter den geprüften Bedingungen. Er liefert weder eine Messung der Ladezeit für deutsche Nutzer noch eine Aussage zur Indexierung."
+            ]
+          ],
+          "related": [
+            [
+              "/de/articles/googlebot-304-etag-test/",
+              "HTTP 304"
+            ],
+            [
+              "/de/articles/googlebot-html-size-test/",
+              "Googlebot / HTML"
+            ],
+            [
+              "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Accept-Encoding",
+              "MDN: Accept-Encoding"
+            ],
+            [
+              "https://developers.google.com/crawling/docs/crawl-budget",
+              "Google: Crawling"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "日本語ページのgzip圧縮率を、文章量の比較に使ってよい？",
+          "description": "トップ、一覧、記事の三種類で転送する本文の大きさを測り、言語比較の前にそろえる条件を示します。",
+          "lead": "圧縮後のバイト数だけで翻訳の長さや情報量は比較できません。同じ日本語でも、見出しとリンクを繰り返す一覧と、段落中心の記事では構成が異なります。",
+          "source_label": "MDN: HTTP Compression",
+          "sections": [
+            [
+              "何を同じ条件で取得したか？",
+              "更新前の日本語トップ、方法ページ、リンクの深さを扱う記事を選びました。同じURLを非圧縮、gzip許可、gzip拒否の三条件で取得し、展開後の内容を公開用ファイルと照合しました。"
+            ],
+            [
+              "実測値はどう違ったか？",
+              "トップの本文は7,960バイトから2,866バイト、方法ページは14,280バイトから5,268バイト、記事は8,088バイトから2,786バイトになりました。画像やスタイルシートは含めていません。"
+            ],
+            [
+              "数字の順序が逆転する例は？",
+              "記事は元の状態ではトップより128バイト大きいのに、圧縮後は80バイト小さくなりました。圧縮済みの数字だけを読むと、どちらが大きなHTMLだったかを逆に判断します。"
+            ],
+            [
+              "翻訳を比較するなら？",
+              "対応する同じ種類のページから本文だけを取り出し、見出し、説明、例、注意点の有無を確認します。配信量を比較する表には別途、文字コード、取得日、圧縮前後のサイズを残します。"
+            ],
+            [
+              "次に測るべきものは？",
+              "読みやすさは実際の端末で改行や用語を確認します。表示速度を調べたい場合は描画の計測が必要です。今回の九回の取得は翻訳品質や順位を評価する試験ではありません。"
+            ]
+          ],
+          "related": [
+            [
+              "/ja/articles/googlebot-304-etag-test/",
+              "HTTP 304"
+            ],
+            [
+              "/ja/articles/googlebot-html-size-test/",
+              "Googlebot / HTML"
+            ],
+            [
+              "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Accept-Encoding",
+              "MDN: Accept-Encoding"
+            ],
+            [
+              "https://developers.google.com/crawling/docs/crawl-budget",
+              "Google: Crawling"
+            ]
+          ]
+        },
+        "th": {
+          "title": "บีบอัด HTML ได้เกือบ 73% แล้วหน้าเว็บมือถือจะเร็วขึ้นเท่ากันไหม?",
+          "description": "แยกจำนวนไบต์ที่ลดลงออกจากเวลาที่ผู้ใช้เห็นเนื้อหา ด้วยตัวอย่างจากหน้าวิธีทำงานภาษาไทย",
+          "lead": "ยังสรุปเวลาเปิดหน้าไม่ได้ ตัวเลขประมาณ 73% มาจากขนาดเนื้อหา HTML เพียงรายการเดียว ส่วนเวลาแสดงผลบนมือถือยังขึ้นกับคำขออื่นและการทำงานของเบราว์เซอร์",
+          "source_label": "MDN: HTTP Compression",
+          "sections": [
+            [
+              "ตัวเลขนี้มาจากไหน?",
+              "ก่อนอัปเดต ผมขอหน้าวิธีทำงานภาษาไทยแบบไม่บีบอัด ได้เนื้อหา 20,275 ไบต์ เมื่อยอมรับ gzip ได้ 5,507 ไบต์ ส่วนต่าง 14,768 ไบต์ คิดเป็นประมาณ 72.8% ของขนาดเดิม"
+            ],
+            [
+              "รู้ได้อย่างไรว่าไม่ได้ส่งเนื้อหามาน้อยลง?",
+              "ผมคลายการบีบอัดแล้วเปรียบเทียบข้อมูลกับไฟล์ต้นฉบับของรุ่นเดียวกัน จากนั้นขอหน้าเดิมอีกครั้งโดยระบุว่าไม่รับ gzip ทั้งสามครั้งให้เนื้อหาหลังถอดรหัสตรงกัน"
+            ],
+            [
+              "ใช้ตัวเลขเดียวกับบทความไทยได้ไหม?",
+              "บทความเรื่องระยะทางของลิงก์ในชุดเดียวกันมีขนาดเดิม 11,155 ไบต์ หลังบีบอัดเหลือ 2,973 ไบต์ จึงควรแยกผลตามประเภทหน้าและบันทึกว่าตรวจเว็บไซต์รุ่นใด"
+            ],
+            [
+              "ต้องวัดอะไรเพิ่มบนมือถือ?",
+              "ทดสอบหน้าเดิมบนอุปกรณ์และเครือข่ายที่กำหนด แยกการเปิดครั้งแรกจากการกลับมาเปิดซ้ำ ตรวจเวลาที่ข้อความหลักแสดงและรายการทรัพยากรที่ยังต้องดาวน์โหลด อย่ารวมไฟล์ที่ใช้ร่วมกันซ้ำโดยไม่ดูสถานะแคช"
+            ],
+            [
+              "รายงานต่อทีมอย่างไร?",
+              "ระบุขนาดก่อนและหลังพร้อมวิธีคำนวณ แล้วเว้นช่องเวลาแสดงผลไว้จนกว่าจะวัดจริง การตรวจนี้ไม่ได้เก็บเวลาจากผู้ใช้ในประเทศไทยหรือข้อมูลอันดับค้นหา"
+            ]
+          ],
+          "related": [
+            [
+              "/th/articles/googlebot-304-etag-test/",
+              "HTTP 304"
+            ],
+            [
+              "/th/articles/googlebot-html-size-test/",
+              "Googlebot / HTML"
+            ],
+            [
+              "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Accept-Encoding",
+              "MDN: Accept-Encoding"
+            ],
+            [
+              "https://developers.google.com/crawling/docs/crawl-budget",
+              "Google: Crawling"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Como calcular a economia de gzip de um conjunto de páginas sem distorcer a média?",
+          "description": "Use os tamanhos totais de 21 documentos para medir bytes poupados e separar uma amostra técnica do tráfego mensal.",
+          "lead": "Para estimar quantos bytes foram poupados em uma visita a cada URL, some os corpos antes e depois da compressão. A média simples das porcentagens dá o mesmo peso a documentos de tamanhos diferentes.",
+          "source_label": "MDN: HTTP Compression",
+          "sections": [
+            [
+              "Como foi montada a amostra?",
+              "Antes da atualização selecionei a página inicial, a página de método e o artigo sobre profundidade de links em cada um dos sete idiomas. São 21 documentos distintos. Cada endereço foi consultado em três condições, mas só uma resposta por condição entra em cada soma."
+            ],
+            [
+              "Qual foi o resultado?",
+              "Os corpos sem compressão somaram 221.439 bytes. Com gzip foram 75.573 bytes. A diferença de 145.866 bytes dividida pelo total original corresponde a cerca de 65,9%. Os arquivos decodificados coincidiram com a versão local."
+            ],
+            [
+              "Como conferir uma linha?",
+              "Na página de método em português, 13.547 bytes passaram a 4.754. A economia dessa linha foi de 8.793 bytes. Ela entra no total em bytes, não como um voto de peso igual ao de uma página menor."
+            ],
+            [
+              "Posso multiplicar por visitas mensais?",
+              "Só depois de obter o número real de respostas com corpo por URL e por codificação. Uma visita pode reutilizar recursos ou gerar validações sem receber outro documento completo. Pondere os tamanhos pelo volume observado, não pelo número de páginas do site."
+            ],
+            [
+              "O que ficou fora do cálculo?",
+              "Cabeçalhos, imagens, CSS e tempo de renderização não foram somados. A medição descreve um conjunto fixo de HTML e não demonstra redução de custo mensal nem aumento de visibilidade no Google."
+            ]
+          ],
+          "related": [
+            [
+              "/pt-br/articles/googlebot-304-etag-test/",
+              "HTTP 304"
+            ],
+            [
+              "/pt-br/articles/googlebot-html-size-test/",
+              "Googlebot / HTML"
+            ],
+            [
+              "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Accept-Encoding",
+              "MDN: Accept-Encoding"
+            ],
+            [
+              "https://developers.google.com/crawling/docs/crawl-budget",
+              "Google: Crawling"
+            ]
+          ]
+        }
+      },
+      "wrapLongTokens": true
+    }
+  }
+}
