@@ -1,0 +1,617 @@
+{
+  "date": "2026-12-30",
+  "articles": {
+    "sitemap-xml-parser-test": {
+      "source": "https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap",
+      "locales": {
+        "zh-hans": {
+          "title": "Sitemap 打开有几百条网址，为什么 Python 只读出 0 条？",
+          "description": "用本站 546 条网址的发布前快照复现 ElementTree 查询失配，给出可直接核对的命名空间写法。",
+          "lead": "先看根节点的完整名称。XML 声明默认命名空间后，ElementTree 里的 url 和 loc 都属于这个空间，裸写路径可能一条也匹配不到。",
+          "source_label": "Google: Sitemaps",
+          "sections": [
+            [
+              "怎么排除下载了空文件？",
+              "我取了 12 月 30 日更新前本站的 sitemap.xml。先保存原字节，核对根节点是 urlset，并查看第一条地址是否为简体中文首页。若拿到的是 HTML 错误页，应先查响应，不要改解析表达式。"
+            ],
+            [
+              "同一个文件怎么会得到两个数字？",
+              "在解析后的根节点上调用 root.findall('url/loc')，结果是 0。再定义 ns = {'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}，改用 root.findall('s:url/s:loc', ns)，得到 546 条，去重后仍是 546 条。"
+            ],
+            [
+              "把 http 改成 https 更好吗？",
+              "我只在离线副本里替换了命名空间的协议部分，保持查询映射不变。文本里仍有 546 个 loc 开始标签，原查询却再次得到 0。这里比较的是标识符，不能按网站跳转规则替换。"
+            ],
+            [
+              "发布前怎样拦住这种错误？",
+              "先断言根节点的命名空间和本地名，再核对七个语言目录分别为 78 条，并与这一版生成清单做集合差。下次发布要随清单调整预期值。若根节点为 sitemapindex，应先读取子地图，不能照搬这条查询。"
+            ],
+            [
+              "这说明 Google 也读不到吗？",
+              "不能。实验定位的是本地脚本误报。保留原文件和解析器版本，再去 Search Console 核对 Google 最近读取的站点地图和具体错误，两份记录各自回答不同问题。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hans/articles/sitemap-vs-indexing/",
+              "Sitemap / Google"
+            ],
+            [
+              "/zh-hans/articles/search-console-live-test-vs-index-status/",
+              "Search Console"
+            ],
+            [
+              "https://www.sitemaps.org/protocol.html",
+              "Sitemaps.org"
+            ],
+            [
+              "https://docs.python.org/3/library/xml.etree.elementtree.html",
+              "ElementTree"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "含兩個參數的網址寫進 Sitemap，為什麼 XML 在第二個參數前報錯？",
+          "description": "用同一條測試網址比較未跳脫、正確跳脫與重複跳脫，確認解析後的參數是否保留。",
+          "lead": "網址中的參數分隔符在 XML 文字節點需要跳脫一次。驗收要讀回解析後的完整網址；只看檔案能否開啟，抓不到重複跳脫。",
+          "source_label": "Google: Sitemaps",
+          "sections": [
+            [
+              "我怎麼重現錯誤？",
+              "取本站 12 月 30 日改版前的 546 筆站點地圖，在離線副本第一個網址後加上 ?a=1&b=2。直接把這段字串拼進 XML，ElementTree 在第 3 行第 49 欄回報無效字符。這個測試網址沒有提交給搜尋引擎。"
+            ],
+            [
+              "正確的原始碼長什麼樣？",
+              "XML 內寫成 ?a=1&amp;b=2，解析後才會得到 ?a=1&b=2。若交給 XML 序列化工具，通常應傳入未做 XML 跳脫的網址，由工具處理文字節點。先用單一網址驗證輸出。"
+            ],
+            [
+              "為何修完仍可能傳錯網址？",
+              "另一份副本把分隔符寫成 &amp;amp;。解析仍得到 546 筆，但讀回的是 ?a=1&amp;b=2。一般查詢字串解析器看到的第二個鍵會變成 amp;b，已經不是原先的 b。"
+            ],
+            [
+              "交付前應比對哪一層？",
+              "先用網址工具組出預期地址，保留參數順序，再交由 XML 工具寫入、讀回，逐字比對 loc 內容。參數值內本來就含有的符號，還要另按網址編碼規則處理。這項測試不判定帶參數的頁面應否收錄。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hant/articles/sitemap-vs-indexing/",
+              "Sitemap / Google"
+            ],
+            [
+              "/zh-hant/articles/search-console-live-test-vs-index-status/",
+              "Search Console"
+            ],
+            [
+              "https://www.sitemaps.org/protocol.html",
+              "Sitemaps.org"
+            ],
+            [
+              "https://docs.python.org/3/library/xml.etree.elementtree.html",
+              "ElementTree"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Can a sitemap pass XML parsing and still contain the wrong URLs?",
+          "description": "A one-line mutation of a 546-URL sitemap shows why a release check needs both a count and a set comparison.",
+          "lead": "Yes. A parser can return the expected number of distinct strings while one intended address is missing. Check parsed locations against an independent list of public routes, then report both sides of the difference.",
+          "source_label": "Google: Sitemaps",
+          "sections": [
+            [
+              "What did the control contain?",
+              "I used the 1688EX sitemap immediately before the December 30 update. It had 546 locations, 78 under each language prefix. For this experiment I froze the original set before touching a copy. In production, derive the expected set from the release plan."
+            ],
+            [
+              "Which error survived the count?",
+              "I replaced the first absolute address with /zh-hans/. The edited XML still parsed into 546 distinct values. Subtracting the edited set from the control exposed the missing absolute homepage. Reversing the subtraction exposed the unexpected relative path."
+            ],
+            [
+              "Why not resolve it against the sitemap automatically?",
+              "That would repair the input before testing it. Google asks for fully qualified URLs in a sitemap. Check the raw parsed value for scheme and host first. A browser opening a relative link from an HTML page is a different test."
+            ],
+            [
+              "Can a set comparison miss a defect too?",
+              "I inserted a second copy of the first entry instead. The set difference was empty, but the parser returned 547 rows and only 546 unique addresses. Retain a frequency table before deduplication so the duplicate has an address and a count."
+            ],
+            [
+              "What should block a release?",
+              "In this workflow an unexpected origin, missing planned route or malformed XML triggers review. Attach the two differences and duplicate list to the build. The edited copies stayed offline; this test says nothing about which URLs Google selected for indexing."
+            ]
+          ],
+          "related": [
+            [
+              "/en/articles/sitemap-vs-indexing/",
+              "Sitemap / Google"
+            ],
+            [
+              "/en/articles/search-console-live-test-vs-index-status/",
+              "Search Console"
+            ],
+            [
+              "https://www.sitemaps.org/protocol.html",
+              "Sitemaps.org"
+            ],
+            [
+              "https://docs.python.org/3/library/xml.etree.elementtree.html",
+              "ElementTree"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Warum zählt ein Textfilter keine loc-Tags, obwohl die Sitemap gültige Einträge enthält?",
+          "description": "Ein XML-Test mit zwei Schreibweisen desselben Namensraums zeigt, wie ein einfacher Textvergleich scheitert.",
+          "lead": "Ein Präfix verändert die sichtbare Schreibweise eines Elements. Für die Zuordnung im XML-Parser zählen der Namensraum und der lokale Name. Ein Filter für die Zeichenfolge <loc> übersieht daher eine gleichwertige Schreibweise.",
+          "source_label": "Google: Sitemaps",
+          "sections": [
+            [
+              "Wie sah die Ausgangsdatei aus?",
+              "Vor der Aktualisierung am 30. Dezember enthielt die Sitemap von 1688EX 546 verschiedene Adressen. Der Standardnamensraum war am Wurzelelement deklariert. Ein Zähler für das wörtliche Start-Tag und eine Abfrage mit Namensraum lieferten jeweils 546 Treffer."
+            ],
+            [
+              "Was änderte ich in der Kopie?",
+              "Ich gab demselben Namensraum das Präfix s und verwendete es auch für urlset, url und loc, jeweils im Start- und End-Tag. Die Werte der Adressen blieben unverändert. Die Kopie wurde nicht hochgeladen."
+            ],
+            [
+              "Welche Prüfung blieb stabil?",
+              "Die Textsuche ergab null Treffer. ElementTree fand mit der Zuordnung von s zur ursprünglichen Schema-URI weiterhin 546 Einträge. Ein Vergleich beider URL-Mengen ergab weder fehlende noch zusätzliche Adressen. Das Präfix der Abfrage muss nicht wie das der Datei heißen."
+            ],
+            [
+              "Was gehört in die Abnahme?",
+              "Speichern Sie beide Schreibweisen als Testfälle. Ergänzen Sie eine dritte Datei mit absichtlich falscher Schema-URI. Sie darf nicht einfach deshalb bestehen, weil der lokale Name loc vorkommt. Damit prüfen Sie den eigenen Import, nicht die Verarbeitung durch Google."
+            ]
+          ],
+          "related": [
+            [
+              "/de/articles/sitemap-vs-indexing/",
+              "Sitemap / Google"
+            ],
+            [
+              "/de/articles/search-console-live-test-vs-index-status/",
+              "Search Console"
+            ],
+            [
+              "https://www.sitemaps.org/protocol.html",
+              "Sitemaps.org"
+            ],
+            [
+              "https://docs.python.org/3/library/xml.etree.elementtree.html",
+              "ElementTree"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "サイトマップの末尾だけが欠けてもURL件数の検査は通る？",
+          "description": "546件のXMLから最後の閉じタグだけを外し、件数確認と文書全体の解析を比較しました。",
+          "lead": "URLの数だけを確認する検査では、最後の閉じタグがないファイルも通ります。公開の判定には、文書の終端までXMLの解析が完了したことを含めます。",
+          "source_label": "Google: Sitemaps",
+          "sections": [
+            [
+              "どこを変更したか？",
+              "12月30日の更新前に、当サイトのサイトマップをローカルに保存しました。元のファイルは7言語で各78件です。比較用のコピーから最後の </urlset> 以降だけを取り除き、各URLの内容には触れませんでした。"
+            ],
+            [
+              "最後のURLが読めれば十分か？",
+              "コピーにも546個の <loc> が残り、最後のURLも目で確認できます。しかし Python の ElementTree で全体を読み込むと、549行目の先頭で要素が見つからないというエラーになりました。行番号はこのファイル固有です。"
+            ],
+            [
+              "配信の問題と生成の問題をどう分ける？",
+              "生成直後のファイルと公開URLから取得した本文を別々に保存し、圧縮を解除した同じ条件でサイズと末尾を比較します。両方が壊れていれば生成工程から、片方だけなら配信経路も調べます。"
+            ],
+            [
+              "再発を防ぐには？",
+              "一時ファイルを最後まで解析し、予定したURL集合と照合した後で公開先を切り替えます。途中まで取得した件数は診断用に残し、成功件数には含めません。今回の破損は手元で作ったもので、実際の障害報告ではありません。"
+            ]
+          ],
+          "related": [
+            [
+              "/ja/articles/sitemap-vs-indexing/",
+              "Sitemap / Google"
+            ],
+            [
+              "/ja/articles/search-console-live-test-vs-index-status/",
+              "Search Console"
+            ],
+            [
+              "https://www.sitemaps.org/protocol.html",
+              "Sitemaps.org"
+            ],
+            [
+              "https://docs.python.org/3/library/xml.etree.elementtree.html",
+              "ElementTree"
+            ]
+          ]
+        },
+        "th": {
+          "title": "Sitemap มี URL ซ้ำหนึ่งรายการ จะตรวจพบได้อย่างไรถ้าจำนวนหน้าหลังตัดซ้ำยังเท่าเดิม?",
+          "description": "ทดลองเพิ่ม URL เดิมในสำเนาแผนผังเว็บไซต์ แล้วเทียบจำนวนแถว จำนวน URL ไม่ซ้ำ และรายการที่หายไป",
+          "lead": "ให้เก็บจำนวนครั้งที่พบแต่ละ URL ก่อนตัดข้อมูลซ้ำ หากแปลงเป็นเซตทันที รายการที่เพิ่มซ้ำจะหายไปจากหลักฐาน แม้ไฟล์ที่สร้างขึ้นมีจำนวนแถวผิดจากแผน",
+          "source_label": "Google: Sitemaps",
+          "sections": [
+            [
+              "เริ่มจากข้อมูลชุดไหน?",
+              "ก่อนอัปเดตวันที่ 30 ธันวาคม ผมใช้ไฟล์ sitemap.xml ของ 1688EX ซึ่งมี 546 รายการ แบ่งเป็น 7 ภาษา ภาษาละ 78 รายการ ผมเก็บต้นฉบับไว้แล้วแก้เฉพาะสำเนาในเครื่อง ไม่ได้ส่งไฟล์ทดลองให้ Google"
+            ],
+            [
+              "เพิ่มอะไรลงไปในสำเนา?",
+              "ผมคัดลอกทั้งโหนด url ของหน้าแรกภาษาจีนตัวย่อแล้ววางต่อจากรายการเดิม เมื่ออ่าน XML ได้ 547 แถว แต่เหลือ 546 URL หลังตัดซ้ำ เมื่อนำเซตมาเทียบกับต้นฉบับไม่มี URL ใหม่และไม่มี URL หาย"
+            ],
+            [
+              "จะตามกลับไปหาเทมเพลตได้อย่างไร?",
+              "ให้รายงาน URL ที่พบมากกว่าหนึ่งครั้ง พร้อมลำดับแถวและชื่อชุดข้อมูลที่สร้างรายการนั้น ถ้าหน้าแรกมาจากทั้งรายการหน้าหลักและชุดภาษา ให้ตรวจว่าขั้นตอนไหนควรเป็นผู้เพิ่ม URL นี้เพียงครั้งเดียว"
+            ],
+            [
+              "ตรวจซ้ำหลังแก้แบบไหน?",
+              "สร้างไฟล์ใหม่แล้วตรวจทั้งจำนวนแถวและความถี่ของแต่ละ URL จากนั้นเทียบกับรายชื่อหน้าที่ตั้งใจเผยแพร่ของวันนั้น อย่ากำหนด 546 เป็นค่าถาวร การทดลองนี้ตรวจไฟล์ที่สร้างขึ้น ไม่ได้บอกจำนวนหน้าที่ Google จัดทำดัชนี"
+            ]
+          ],
+          "related": [
+            [
+              "/th/articles/sitemap-vs-indexing/",
+              "Sitemap / Google"
+            ],
+            [
+              "/th/articles/search-console-live-test-vs-index-status/",
+              "Search Console"
+            ],
+            [
+              "https://www.sitemaps.org/protocol.html",
+              "Sitemaps.org"
+            ],
+            [
+              "https://docs.python.org/3/library/xml.etree.elementtree.html",
+              "ElementTree"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Um sitemap com BOM em UTF-8 está quebrado ou o teste está lendo os bytes errados?",
+          "description": "Compare os três bytes iniciais, o resultado do parser XML e os endereços de uma cópia controlada.",
+          "lead": "Um teste que exige a sequência inicial <?xml no primeiro byte pode reprovar um arquivo que o leitor XML consegue abrir. Identifique a assinatura antes de atribuir o erro ao conteúdo dos endereços.",
+          "source_label": "Google: Sitemaps",
+          "sections": [
+            [
+              "Como fiz a comparação?",
+              "Antes da atualização de 30 de dezembro, guardei o sitemap do site com 546 endereços distintos. Em uma cópia local acrescentei apenas os bytes EF BB BF antes da declaração XML. Mantive a codificação UTF-8 e os mesmos elementos."
+            ],
+            [
+              "Qual foi o resultado?",
+              "O primeiro byte deixou de ser o sinal de abertura da declaração. Ainda assim, ao receber os bytes completos, o ElementTree retornou 546 endereços em cada arquivo. A diferença entre os dois conjuntos foi vazia. Os arquivos são diferentes em bytes, mas entregaram a mesma lista neste leitor."
+            ],
+            [
+              "Como separar esse caso de um XML incompleto?",
+              "Em outro controle retirei o fechamento de urlset. O leitor acusou erro no fim do documento, mesmo com todas as linhas de endereço presentes. Remover caracteres do começo não corrigiria esse segundo caso."
+            ],
+            [
+              "O que registrar no chamado?",
+              "Anexe os primeiros bytes, a codificação declarada, a mensagem com linha e coluna e a versão do leitor que falhou. Repita a leitura no sistema que importa o arquivo. O resultado local não garante que todos os consumidores aceitem a mesma entrada nem comprova indexação."
+            ]
+          ],
+          "related": [
+            [
+              "/pt-br/articles/sitemap-vs-indexing/",
+              "Sitemap / Google"
+            ],
+            [
+              "/pt-br/articles/search-console-live-test-vs-index-status/",
+              "Search Console"
+            ],
+            [
+              "https://www.sitemaps.org/protocol.html",
+              "Sitemaps.org"
+            ],
+            [
+              "https://docs.python.org/3/library/xml.etree.elementtree.html",
+              "ElementTree"
+            ]
+          ]
+        }
+      },
+      "wrapLongTokens": true
+    },
+    "html-base-url-test": {
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/base",
+      "locales": {
+        "zh-hans": {
+          "title": "给网站加了 base href 后，为什么点常见问题会跳回首页？",
+          "description": "用本站 9 个行业页的 27 个问答链接，复现根目录基准如何改变页内跳转。",
+          "lead": "当页面把链接基准设为站点根目录，原本只写 #question-1 的链接会解析到首页的这个片段。先看浏览器算出的完整地址，再检查目标元素的 id。",
+          "source_label": "MDN: base",
+          "sections": [
+            [
+              "这次检查了多少链接？",
+              "我在 12 月 30 日更新前提取本站站点地图里 546 页的 a[href]，共 17,010 处。其中 27 处只写了片段，来自简体中文的 9 个行业页，每页 3 处。原始页面没有设置 base[href]。"
+            ],
+            [
+              "一条链接是怎么变的？",
+              "以 /zh-hans/industries/trading-tech/ 为例。默认情况下，#question-1 保留当前路径。把基准改成同站的 / 后，解析结果变为 /#question-1。即使原行业页有正确的 id，目标文档也已经换了。"
+            ],
+            [
+              "为什么抽查主导航发现不了？",
+              "我用 URL 解析器在本地重算每个地址。16,366 处以单斜线开头的路径和 617 处绝对地址在本次同源实验中都没变。只点导航会漏掉全部 27 处差异。这些是链接出现次数，不是 27 个坏页面。"
+            ],
+            [
+              "怎么修，怎么验？",
+              "先在测试副本移除多余的 base；确实需要它时，给问答链接写入正确的页面路径和片段。对照 document.baseURI、链接的 href 属性值和解析后的地址，最后实际点击，确认页面路径不变且对应答案可见。实验没有改动线上模板。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hans/articles/fragment-link-test/",
+              "URL #fragment"
+            ],
+            [
+              "/zh-hans/articles/trailing-slash-redirect-test/",
+              "URL /"
+            ],
+            [
+              "https://developer.mozilla.org/en-US/docs/Web/API/URL_API/Resolving_relative_references",
+              "MDN: URL"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
+              "Google: Links"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "預覽站的路徑都以斜線開頭，為何點擊仍可能跳到另一個網域？",
+          "description": "將 546 頁的連結放在跨來源基準下重算，分辨根路徑與完整網址的保護範圍。",
+          "lead": "斜線固定的是路徑起點，沒有固定網域。若文件採用另一個來源的 base，/en/about/ 也會跟著使用那個來源。",
+          "source_label": "MDN: base",
+          "sections": [
+            [
+              "我如何重現跨站問題？",
+              "在 12 月 30 日更新前，我從本站 546 個站點地圖頁面取出連結。原始 HTML 沒有 base[href]。測試只把網址解析器的基準改成 https://preview.invalid/sandbox/，沒有連線到這個示例網域。"
+            ],
+            [
+              "為什麼子目錄消失，主機卻留下？",
+              "/en/about/ 會從基準網址的根目錄開始，解析為 https://preview.invalid/en/about/。sandbox 這一層被捨棄，主機仍沿用預覽站。若原始值已寫完整的正式站網址，則不會跟著換主機。"
+            ],
+            [
+              "實際影響多大？",
+              "這份快照共 17,010 處連結。16,366 處根路徑加上 27 處片段，共 16,393 處的解析結果改變，分布在全部 546 頁。其餘 617 處絕對地址不變。這是離線推演，並非線上發現跨站故障。"
+            ],
+            [
+              "如何做上線前檢查？",
+              "先列出允許使用的正式主機，再逐類檢查導覽、語言切換、詢問入口及頁內目錄。比對解析後的 origin 和 pathname，而非只搜尋原始碼裡的測試網域。外部參考資料要按用途另列，避免誤報。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hant/articles/fragment-link-test/",
+              "URL #fragment"
+            ],
+            [
+              "/zh-hant/articles/trailing-slash-redirect-test/",
+              "URL /"
+            ],
+            [
+              "https://developer.mozilla.org/en-US/docs/Web/API/URL_API/Resolving_relative_references",
+              "MDN: URL"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
+              "Google: Links"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Why does a link checker report a different destination than the browser?",
+          "description": "Compare the literal href, document.baseURI and resolved anchor URL with a controlled replay of 17,010 links.",
+          "lead": "A checker can read the correct attribute and still use the wrong base. Capture the browser’s resolved destination and the document base alongside the original string before deciding which tool is wrong.",
+          "source_label": "MDN: base",
+          "sections": [
+            [
+              "What makes a useful control?",
+              "I extracted 17,010 anchor occurrences from the 546 sitemap pages before the December 30 update. None declared a base href. I used each page URL as the control and resolved every stored value again against a same-origin root. This replay did not send requests to the resulting addresses."
+            ],
+            [
+              "Which result would a status-only check miss?",
+              "On the trading technology page, #question-1 originally kept the industry path. With the root as base it targeted /#question-1. A successful response for the homepage would still leave the visitor on the wrong document. The replay changed 27 links on nine pages."
+            ],
+            [
+              "What should I capture in the browser?",
+              "Select the affected anchor in developer tools. For that element compare getAttribute('href') with its href property, then read document.baseURI and location.href. If a script changed the element, save both the response HTML and the current DOM so the two tools inspect the same version."
+            ],
+            [
+              "How do I reproduce the result outside the page?",
+              "Pass the original string and the observed base to new URL(value, base). Compare origin, path, query and hash separately. If those match but clicking opens another route, inspect event handlers next. URL resolution alone does not simulate application navigation."
+            ],
+            [
+              "Which cases belong in the regression test?",
+              "Keep one root path, one absolute reference and one fragment from a real page. Assert the intended destination before requesting it, then check the destination element for the fragment. A changed URL is a review item, not proof of a broken link or a search ranking change."
+            ]
+          ],
+          "related": [
+            [
+              "/en/articles/fragment-link-test/",
+              "URL #fragment"
+            ],
+            [
+              "/en/articles/trailing-slash-redirect-test/",
+              "URL /"
+            ],
+            [
+              "https://developer.mozilla.org/en-US/docs/Web/API/URL_API/Resolving_relative_references",
+              "MDN: URL"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
+              "Google: Links"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Warum führt method/ bei einer Basis mit /de zu einer anderen URL als bei /de/?",
+          "description": "Zwei Basisadressen, ein identischer relativer Link und ein Kontrollfall aus der deutschen Navigation.",
+          "lead": "Ohne abschließenden Schrägstrich wird das letzte Pfadsegment bei der Auflösung von method/ ersetzt. Mit Schrägstrich bleibt de als Verzeichnis erhalten. Dazu muss der Server noch keine Anfrage erhalten haben.",
+          "source_label": "MDN: base",
+          "sections": [
+            [
+              "Wie lässt sich der Unterschied isolieren?",
+              "Ich habe den URL-Konstruktor mit demselben Host und zwei Basisadressen aufgerufen. Aus method/ mit der Basis https://www.1688ex.com/de wurde /method/. Mit der Basis https://www.1688ex.com/de/ entstand /de/method/. Das sind berechnete Ziele, keine getesteten Weiterleitungen."
+            ],
+            [
+              "Was passiert mit einem Pfad ab der Wurzel?",
+              "Der Kontrollwert /en/about/ blieb in beiden Durchläufen /en/about/. Der Schrägstrich am Anfang legte den Start am Wurzelverzeichnis fest. Ein Wechsel der Basis auf /de/ übersetzt daher keinen englischen Navigationspfad."
+            ],
+            [
+              "Betraf das die bestehende Website?",
+              "Im Stand vor dem Update vom 30. Dezember fand ich auf 546 Seiten keinen gesetzten Basislink. Bei beiden deutschen Testbasen änderten sich gegenüber dem Ausgangszustand jeweils 27 reine Fragmentverweise. Der zusätzliche Test mit method/ war konstruiert und gehörte nicht zu diesen 27 Fällen."
+            ],
+            [
+              "Was sollte ein Sprachwechsel prüfen?",
+              "Notieren Sie die endgültige Dokumentadresse nach eventuellen Weiterleitungen und document.baseURI. Prüfen Sie dann an einer tiefen Artikelseite, ob der aufgelöste Pfad wirklich im gewünschten Sprachordner liegt. Ein erfolgreicher Abruf einer anderen Sprachversion genügt nicht."
+            ]
+          ],
+          "related": [
+            [
+              "/de/articles/fragment-link-test/",
+              "URL #fragment"
+            ],
+            [
+              "/de/articles/trailing-slash-redirect-test/",
+              "URL /"
+            ],
+            [
+              "https://developer.mozilla.org/en-US/docs/Web/API/URL_API/Resolving_relative_references",
+              "MDN: URL"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
+              "Google: Links"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "記事のリンクに「?v=1」だけを書いたのに、別のページが開くのはなぜ？",
+          "description": "クエリだけの参照がどのパスを引き継ぐのか、言語別サイトのURLを使って切り分けます。",
+          "lead": "クエリだけのリンクは基準URLのパスを引き継ぎます。基準が記事自身ではなく言語トップなら、パラメータを付ける対象も言語トップに変わります。",
+          "source_label": "MDN: base",
+          "sections": [
+            [
+              "何を固定して比べた？",
+              "当サイトの12月30日更新前の546ページには base[href] がありませんでした。既存リンクの調査とは別に、テスト用の文字列 ?v=1 を用意し、同じホストで基準だけを変えてURLを計算しました。"
+            ],
+            [
+              "どの部分が変わった？",
+              "基準が /de/ なら結果は /de/?v=1、基準が /de なら /de?v=1 です。さらに基準を / にすると /?v=1 になります。クエリが同じでもパスが異なります。サーバーの転送はこの計算に含めていません。"
+            ],
+            [
+              "元の検索条件は残る？",
+              "例えば表示中のURLが /ja/?page=2 でも、そこに ?v=1 を解決すると /ja/?v=1 です。既存の page を残す要件なら、現在のURLを複製し、searchParams.set で必要な項目だけを変更して結果を確認します。"
+            ],
+            [
+              "公開前に何を確認する？",
+              "記事一覧の2ページ目など、条件のある場所から操作します。クリック前のURL、document.baseURI、リンク先の pathname と search を記録し、移動後に表示される一覧も確認します。今回の追加例は仕様の確認用で、実際の不具合件数には含めません。"
+            ]
+          ],
+          "related": [
+            [
+              "/ja/articles/fragment-link-test/",
+              "URL #fragment"
+            ],
+            [
+              "/ja/articles/trailing-slash-redirect-test/",
+              "URL /"
+            ],
+            [
+              "https://developer.mozilla.org/en-US/docs/Web/API/URL_API/Resolving_relative_references",
+              "MDN: URL"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
+              "Google: Links"
+            ]
+          ]
+        },
+        "th": {
+          "title": "ตรวจลิงก์เฉพาะหน้าภาษาไทยพอไหมเมื่อแก้ base ของเว็บหลายภาษา?",
+          "description": "ดูตัวอย่างจากหน้าเว็บ 7 ภาษา เพื่อเลือกหน้าทดสอบตามชนิดของลิงก์และรูปแบบหน้าจริง",
+          "lead": "ควรเลือกหน้าที่มีรูปแบบลิงก์ต่างกันด้วย การตรวจเฉพาะเมนูของหน้าไทยอาจไม่พบปัญหาที่เกิดกับลิงก์สารบัญในแม่แบบของอีกภาษา แม้ทั้งเว็บไซต์ใช้ส่วนหัวร่วมกัน",
+          "source_label": "MDN: base",
+          "sections": [
+            [
+              "พบอะไรในไฟล์ก่อนเผยแพร่?",
+              "ก่อนอัปเดตวันที่ 30 ธันวาคม ผมตรวจหน้าใน Sitemap 546 หน้า ภาษาละ 78 หน้า ไม่พบการกำหนด base href ในไฟล์ต้นฉบับ ลิงก์ที่เขียนเฉพาะส่วนหลังเครื่องหมาย # ทั้ง 27 จุดอยู่ในหน้าอุตสาหกรรมภาษาจีนตัวย่อ 9 หน้า หน้าละ 3 จุด"
+            ],
+            [
+              "ทำไมตัวอย่างจำนวนเท่ากันจึงไม่พอ?",
+              "หากเลือกเฉพาะหน้าแรกของทุกภาษา จะไม่ได้ทดสอบลิงก์ทั้ง 27 จุดนี้เลย ผมลองใช้รากของโดเมนเดิมเป็นฐานในเครื่อง ผลคือปลายทางของลิงก์เหล่านี้เปลี่ยน แต่ลิงก์ที่เริ่มด้วย / และระบุเส้นทางเต็มจากรากยังเหมือนเดิม"
+            ],
+            [
+              "จะจัดชุดทดสอบอย่างไร?",
+              "เลือกเมนูหลักจากหน้าไทยหนึ่งหน้า ลิงก์เปลี่ยนภาษาจากบทความหนึ่งหน้า และสารบัญจากหน้าที่มี #question-1 บันทึกทั้งหน้าต้นทางและส่วนที่ต้องการให้ผู้อ่านเห็นหลังคลิก อย่านับสามลิงก์ในหน้าเดียวเป็นสามหน้า"
+            ],
+            [
+              "เกณฑ์ผ่านคืออะไร?",
+              "เมนูต้องไปยังภาษาที่ตั้งใจ ส่วนสารบัญต้องคงเส้นทางเดิมและแสดงคำตอบที่ถูกต้อง ให้ตรวจบนมือถืออีกครั้งหลังเปลี่ยนแม่แบบ การคำนวณนี้เป็นการจำลองในเครื่อง ไม่ใช่รายงานว่าหน้าไทยมีลิงก์เสีย"
+            ]
+          ],
+          "related": [
+            [
+              "/th/articles/fragment-link-test/",
+              "URL #fragment"
+            ],
+            [
+              "/th/articles/trailing-slash-redirect-test/",
+              "URL /"
+            ],
+            [
+              "https://developer.mozilla.org/en-US/docs/Web/API/URL_API/Resolving_relative_references",
+              "MDN: URL"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
+              "Google: Links"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Por que contar links alterados não revela quantas páginas precisam de correção?",
+          "description": "Separe ocorrências, páginas de origem e destinos ao testar uma mudança de base no HTML.",
+          "lead": "Uma mudança de base pode alterar vários links da mesma página. Para estimar o trabalho de correção, agrupe por página de origem e por componente antes de abrir uma tarefa para cada ocorrência.",
+          "source_label": "MDN: base",
+          "sections": [
+            [
+              "Qual foi a unidade de contagem?",
+              "Antes da atualização de 30 de dezembro, registrei cada elemento a com href nas 546 páginas do sitemap. Foram 17.010 ocorrências. Uma entrada repetida no cabeçalho e no rodapé contou duas vezes, porque os dois pontos de navegação precisam funcionar."
+            ],
+            [
+              "O que mudou no primeiro cenário?",
+              "Ao simular a raiz do mesmo domínio como base, encontrei 27 destinos alterados em nove páginas. Eram três referências por página. A fração de páginas atingidas foi 9 de 546, cerca de 1,65%. A fração de links foi 27 de 17.010, cerca de 0,16%. Os denominadores respondem a perguntas diferentes."
+            ],
+            [
+              "Por que testar outro domínio?",
+              "Com uma base fictícia em preview.invalid, 16.393 ocorrências mudaram em todas as 546 páginas. O grupo incluiu 16.366 caminhos iniciados na raiz e as 27 referências de fragmento. As 617 referências absolutas mantiveram o destino. A simulação não acessou o domínio fictício."
+            ],
+            [
+              "Como transformar a lista em tarefas?",
+              "Guarde página, componente, valor original e endereço calculado. Comece pela regra compartilhada que alterou o destino e repita o cálculo em todas as ocorrências. Teste depois um clique real por componente e idioma afetado. Não trate uma diferença calculada como falha HTTP confirmada."
+            ]
+          ],
+          "related": [
+            [
+              "/pt-br/articles/fragment-link-test/",
+              "URL #fragment"
+            ],
+            [
+              "/pt-br/articles/trailing-slash-redirect-test/",
+              "URL /"
+            ],
+            [
+              "https://developer.mozilla.org/en-US/docs/Web/API/URL_API/Resolving_relative_references",
+              "MDN: URL"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
+              "Google: Links"
+            ]
+          ]
+        }
+      },
+      "wrapLongTokens": true
+    }
+  }
+}
