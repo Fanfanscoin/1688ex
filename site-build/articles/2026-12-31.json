@@ -1,0 +1,641 @@
+{
+  "date": "2026-12-31",
+  "articles": {
+    "heading-outline-audit": {
+      "source": "https://www.w3.org/WAI/tutorials/page-structure/headings/",
+      "locales": {
+        "zh-hans": {
+          "title": "SEO 工具报 13 页从 H1 跳到 H3，哪些页面值得先改？",
+          "description": "把 560 页的标题按正文和固定区域拆开，找出行业卡片和页脚两种不同的跳级原因。",
+          "lead": "先看下一条 H3 在哪里。本站这次扫描中，7 个行业列表页的跳级发生在正文，另 6 页的下一条标题已经属于页脚。两组不能套用同一个修改规则。",
+          "source_label": "W3C: Headings",
+          "sections": [
+            [
+              "怎么得到 13 页？",
+              "我在 12 月 31 日更新前，按站点地图逐页读取 560 份 HTML，依照文档顺序提取 H1 至 H6。只在向下展开时跨过一级才记一条，例如 H1 接 H3。由 H3 回到 H2 是开始同级新章节，不算跳级。"
+            ],
+            [
+              "先看哪一个模板？",
+              "七语 /industries/ 列表都是一个 H1 后直接出现九个 H3 卡片标题。以德语版为例，第一张是品牌搜索核查，下一张是紧固件询价。若九张卡片直接归属于页面主题，就应评估把同级卡片改为 H2，并用样式保留原来的字号。"
+            ],
+            [
+              "另外六页为什么不同？",
+              "六个非简中需求页的 main 中只有 H1，后面的 H3 属于固定页脚。若为消除告警而补一个空 H2，读者只会多遇到一个没有名称的停靠点。这里更适合审阅整站页脚的导航分组。"
+            ],
+            [
+              "怎么验收一次修改？",
+              "在副本中分别列出全文和 main 的标题，记录每个标题所在区域与实际文案。再用键盘和读屏工具走一遍行业列表，确认能分清九个入口。此次只做源码分析，尚未进行读屏实测，也没有由此推断排名变化。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hans/articles/google-title-link-not-page-title/",
+              "Google / Title"
+            ],
+            [
+              "/zh-hans/articles/html-lang-browser-audit/",
+              "HTML lang"
+            ],
+            [
+              "https://developers.google.com/search/docs/appearance/title-link",
+              "Google: Title"
+            ],
+            [
+              "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html",
+              "W3C: Headings and Labels"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "網站每頁都有一個 H1，為什麼還要單獨檢查建站需求頁？",
+          "description": "比較繁簡兩個需求頁，確認正文的段落標題和固定頁尾有沒有被計入同一份大綱。",
+          "lead": "一個 H1 可以標明頁面主題，卻不能告訴你讀者能否直接找到要準備的資料。驗收需求頁時，我會先排除頁尾，再看表單或清單是否有合適的分組。",
+          "source_label": "W3C: Headings",
+          "sections": [
+            [
+              "兩份頁面差在哪裡？",
+              "在 12 月 31 日更新前的快照中，繁中 /zh-hant/project-brief/ 的正文標題是「開始做網站之前，先把需求寫清楚。」後續兩個 H3 是頁尾的「服務內容」及「產業研究」。簡中同一路徑的正文另有一個 H2，介紹需要準備的六項資料。"
+            ],
+            [
+              "為何不能照搬簡中標題？",
+              "先比對兩頁實際要求的項目。若繁中版本展示的是不同流程，把「六項」直接搬過去反而可能誤導讀者。把讀者要完成的動作逐項列出，再決定是否需要細分。"
+            ],
+            [
+              "哪些頁面應該一起抽查？",
+              "我把全站 560 頁的標題依是否位於 main 分組。只有 6 頁在正文內僅有 H1，全是非簡中版本的需求頁。這個分布讓我先查共用模板，沒有把 6 頁視為 6 個獨立的翻譯錯誤。"
+            ],
+            [
+              "怎樣交給編輯驗收？",
+              "請編輯只看標題和欄位名稱，指出訪客要提供哪些資料、下一步在哪裡。若內容短而單純，保留一層也可以；若有多組問題，補能描述任務的分節標題。這份分析沒有量測詢問轉換率。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hant/articles/google-title-link-not-page-title/",
+              "Google / Title"
+            ],
+            [
+              "/zh-hant/articles/html-lang-browser-audit/",
+              "HTML lang"
+            ],
+            [
+              "https://developers.google.com/search/docs/appearance/title-link",
+              "Google: Title"
+            ],
+            [
+              "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html",
+              "W3C: Headings and Labels"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Why does my SEO crawler find H3s on articles that only use H2 sections?",
+          "description": "A comparison of whole-document and main-only outlines across 448 articles separates shared navigation from editorial headings.",
+          "lead": "The crawler may include headings from the shared footer. Before changing the article template, compare each heading’s nearest region with what the editor actually wrote.",
+          "source_label": "W3C: Headings",
+          "sections": [
+            [
+              "What did the crawl count?",
+              "I parsed the static HTML for the 560 URLs in the December 30 release of 1688EX. Among the 448 article URLs, every main section had an H1 and either four or five H2s. None contained an H3. The full documents still contributed 896 H3 occurrences outside main."
+            ],
+            [
+              "How can I reproduce one discrepancy?",
+              "Open the English article about HTML base URLs. In the console, compare document.querySelectorAll('h3') with document.querySelectorAll('main h3'). Inspect where Services and Industries occur. A heading list without its surrounding region makes those labels look like the article’s closing subsections."
+            ],
+            [
+              "Which count belongs in a ticket?",
+              "For a writing review, report the main outline and the actual section labels. For a navigation review, retain the entire document and group repeated labels by template. Dropping the footer from every check would conceal genuine navigation problems."
+            ],
+            [
+              "How do I avoid counting one change 896 times?",
+              "Record the template, region, heading rank, label and number of affected routes. One shared component may explain many occurrences. Verify that assumption against the source before assigning one task per URL. A translated label can differ while its structural role stays the same."
+            ],
+            [
+              "What remains untested?",
+              "The inventory covers native heading elements in saved HTML. It cannot tell whether a component injects headings later or how a particular screen reader announces them. Compare the rendered accessibility tree and test navigation before declaring a user-facing defect."
+            ]
+          ],
+          "related": [
+            [
+              "/en/articles/google-title-link-not-page-title/",
+              "Google / Title"
+            ],
+            [
+              "/en/articles/html-lang-browser-audit/",
+              "HTML lang"
+            ],
+            [
+              "https://developers.google.com/search/docs/appearance/title-link",
+              "Google: Title"
+            ],
+            [
+              "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html",
+              "W3C: Headings and Labels"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Sollten die neun Karten einer Branchenübersicht als H2 oder H3 ausgezeichnet werden?",
+          "description": "Die deutsche Startseite und der Branchenindex verwenden ähnliche Karten, aber unterschiedliche übergeordnete Abschnitte.",
+          "lead": "Die Ebene einer Karte hängt davon ab, welchen Abschnitt sie untergliedert. Dieselbe optische Komponente kann auf der Startseite eine H3 und im eigenständigen Verzeichnis eine H2 benötigen.",
+          "source_label": "W3C: Headings",
+          "sections": [
+            [
+              "Was zeigt der direkte Vergleich?",
+              "Vor dem Update am 31. Dezember enthielt die deutsche Startseite eine H2 vor der Gruppe mit neun Branchenthemen. Im deutschen Branchenverzeichnis folgten dagegen neun H3 direkt auf die H1. Die zwei weiteren H3 außerhalb des Hauptbereichs gehören nicht zur Kartenliste."
+            ],
+            [
+              "Wie lässt sich die passende Ebene bestimmen?",
+              "Lesen Sie nur die Hauptüberschrift und die Kartentitel vor. Sind die neun Fragen direkte Unterthemen der H1, testen Sie neun gleichrangige H2. Gibt es eine sinnvolle übergeordnete Gruppe neben anderen Bereichen, benennen Sie diese mit einer H2 und lassen Sie die Karten darunter auf H3."
+            ],
+            [
+              "Warum nicht alle Karten global ändern?",
+              "Alle sieben Sprachfassungen des Branchenindex zeigten denselben Sprung. Eine globale Änderung im Kartenbaustein würde aber auch Seiten mit einer vorhandenen Gruppenüberschrift treffen. Übergeben Sie die Ebene aus der aufrufenden Vorlage und lassen Sie die Gestaltung über eine Klasse laufen."
+            ],
+            [
+              "Was sollte ein Vergleich nach der Änderung zeigen?",
+              "Prüfen Sie Startseite und Verzeichnis jeweils mit ausgeblendeten Stilen. Vergleichen Sie Reihenfolge, Wortlaut und Linkziel der neun Fragen. Eine leere Zwischenüberschrift wäre keine hilfreiche Lösung. Die Auswertung beschreibt die bestehende Struktur, keine gemessene Rankingwirkung."
+            ]
+          ],
+          "related": [
+            [
+              "/de/articles/google-title-link-not-page-title/",
+              "Google / Title"
+            ],
+            [
+              "/de/articles/html-lang-browser-audit/",
+              "HTML lang"
+            ],
+            [
+              "https://developers.google.com/search/docs/appearance/title-link",
+              "Google: Title"
+            ],
+            [
+              "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html",
+              "W3C: Headings and Labels"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "見出しの重複がゼロでも、記事の目次が分かりにくいのはなぜ？",
+          "description": "日本語の既存記事から見出しだけを取り出し、前後の文章がなくても調査内容を把握できるか確認します。",
+          "lead": "重複検査で分かるのは、同じ文字列があるかどうかです。短い疑問文で対象を省いていると、全部が異なる見出しでも、目的の節を探しにくい場合があります。",
+          "source_label": "W3C: Headings",
+          "sections": [
+            [
+              "何を集計したのか？",
+              "12月31日の更新前に、当サイトの560ページから H1 から H6 までの文字列を抽出しました。ページごとに前後の空白を除いて比較したところ、空の見出しも、同じページ内で完全に一致する見出しもありませんでした。"
+            ],
+            [
+              "どの例が気になったか？",
+              "日本語のサイトマップ検査記事には「どこを変更したか？」という節があります。本文を順に読めば意味は通りますが、見出し一覧だけでは何を変えたか分かりません。一方、「最後のURLが読めれば十分か？」は確認対象が残っています。"
+            ],
+            [
+              "どう書き換えるか？",
+              "例えば前者を「閉じタグを削除したのはどの部分か？」にすると、検査内容を探す手掛かりになります。これは編集案です。実際の操作と一致するか、節の冒頭に戻って確認します。全見出しに記事名を繰り返す必要はありません。"
+            ],
+            [
+              "次の確認は？",
+              "見出し一覧を別の担当者に渡し、障害の切り分け方を探してもらいます。選んだ節と迷った理由を記録し、変更前後で比較します。今回の集計だけでは読者の理解度や検索順位は判定できません。"
+            ]
+          ],
+          "related": [
+            [
+              "/ja/articles/google-title-link-not-page-title/",
+              "Google / Title"
+            ],
+            [
+              "/ja/articles/html-lang-browser-audit/",
+              "HTML lang"
+            ],
+            [
+              "https://developers.google.com/search/docs/appearance/title-link",
+              "Google: Title"
+            ],
+            [
+              "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html",
+              "W3C: Headings and Labels"
+            ]
+          ]
+        },
+        "th": {
+          "title": "หน้าแรกกับหน้ารวมอุตสาหกรรมใช้การ์ดชุดเดียวกัน ต้องใช้หัวข้อระดับเดียวกันหรือไม่?",
+          "description": "เปรียบเทียบโครงสร้างหน้าภาษาไทยสองหน้า แล้วกำหนดวิธีทดสอบเมื่อย้ายการ์ดไปอยู่ในส่วนอื่น",
+          "lead": "ให้ดูว่าการ์ดแต่ละใบเป็นหัวข้อย่อยของอะไร หากย้ายการ์ดออกจากกลุ่มเดิม ต้องตรวจระดับหัวข้อใหม่ แม้ข้อความและรูปแบบบนหน้าจอจะเหมือนเดิม",
+          "source_label": "W3C: Headings",
+          "sections": [
+            [
+              "หน้าแรกภาษาไทยเรียงหัวข้ออย่างไร?",
+              "ก่อนอัปเดตวันที่ 31 ธันวาคม ผมอ่านเฉพาะส่วน main ของหน้าไทย พบ H1 ตามด้วย H2 ว่า “เก้าอุตสาหกรรม เก้ารูปแบบการตัดสินใจ” แล้วจึงมี H3 เก้ารายการ เช่น คำถามเรื่องการขอราคาและการเลือกเส้นทางท่องเที่ยว"
+            ],
+            [
+              "เปลี่ยนอะไรเมื่อเปิดหน้ารวม?",
+              "ในหน้า /th/industries/ ชุดคำถามอยู่ต่อจาก H1 โดยตรง ไม่มีหัวข้อกลุ่มระดับสองคั่น แต่ตัวการ์ดยังใช้ H3 หากนับเฉพาะจำนวนการ์ด การทดสอบจะผ่านทั้งสองหน้าและไม่พบความแตกต่างนี้"
+            ],
+            [
+              "จะสร้างตัวอย่างทดสอบให้ทีมพัฒนาอย่างไร?",
+              "แยกเป็นสองกรณี กรณีแรกแสดงการ์ดใต้ชื่อกลุ่ม H2 แล้วตรวจว่าชื่อการ์ดเป็น H3 กรณีที่สองแสดงใต้ชื่อหน้าหลักโดยตรง แล้วลองใช้ H2 สำหรับการ์ด ตรวจว่าข้อความและลิงก์ทั้งเก้ายังคงตรงกับต้นฉบับ"
+            ],
+            [
+              "ทำไมต้องตรวจนอกส่วนเนื้อหาด้วย?",
+              "ส่วนท้ายมีหัวข้อบริการและอุตสาหกรรมอีกสองรายการ ถ้ารวมเข้ากับรายชื่อการ์ดจะได้สิบเอ็ดแทนที่จะเป็นเก้า จึงควรส่งรายการหัวข้อพร้อมตำแหน่งให้ผู้ตรวจทาน การตรวจนี้ยังไม่ได้วัดผลจากผู้ใช้โปรแกรมอ่านหน้าจอจริง"
+            ]
+          ],
+          "related": [
+            [
+              "/th/articles/google-title-link-not-page-title/",
+              "Google / Title"
+            ],
+            [
+              "/th/articles/html-lang-browser-audit/",
+              "HTML lang"
+            ],
+            [
+              "https://developers.google.com/search/docs/appearance/title-link",
+              "Google: Title"
+            ],
+            [
+              "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html",
+              "W3C: Headings and Labels"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Uma página com cinco H2 está mais completa do que outra com quatro?",
+          "description": "Uma amostra de 448 artigos mostra como conferir a função de cada seção sem transformar a contagem em meta editorial.",
+          "lead": "A quantidade de subtítulos não mede a cobertura de uma pergunta. Antes de exigir outra seção, identifique qual decisão o leitor ainda não consegue tomar com a resposta atual.",
+          "source_label": "W3C: Headings",
+          "sections": [
+            [
+              "O que encontrei no arquivo do site?",
+              "Antes da publicação de 31 de dezembro, separei os 448 endereços de artigos do sitemap. Dentro de main, 327 artigos tinham cinco H2 e 121 tinham quatro. A soma foi de 2.119 subtítulos. A divisão descreve o acervo, não o desempenho na busca."
+            ],
+            [
+              "Como revisar um caso com quatro seções?",
+              "No artigo brasileiro sobre links alterados, os títulos indicam a unidade de contagem, o primeiro cenário, a mudança de domínio e a criação de tarefas. O leitor consegue localizar o denominador e a próxima ação. Acrescentar uma conclusão que apenas repita o primeiro parágrafo não resolveria outra dúvida."
+            ],
+            [
+              "E quando há cinco títulos?",
+              "Na página de método em português, fora da amostra de artigos, a quinta seção reúne links para outras leituras. Ela cumpre uma função de navegação. Contá-la como mais uma etapa do procedimento confundiria a estrutura com o conteúdo."
+            ],
+            [
+              "Que regra usar na revisão?",
+              "Monte uma tabela com pergunta, evidência e ação para cada subtítulo. Se duas linhas levarem à mesma decisão com os mesmos dados, avalie juntá-las. Se uma condição importante estiver escondida, dê a ela um título próprio. Sem dados de busca por página, não atribuo vantagem a nenhum dos dois grupos."
+            ]
+          ],
+          "related": [
+            [
+              "/pt-br/articles/google-title-link-not-page-title/",
+              "Google / Title"
+            ],
+            [
+              "/pt-br/articles/html-lang-browser-audit/",
+              "HTML lang"
+            ],
+            [
+              "https://developers.google.com/search/docs/appearance/title-link",
+              "Google: Title"
+            ],
+            [
+              "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html",
+              "W3C: Headings and Labels"
+            ]
+          ]
+        }
+      },
+      "wrapLongTokens": true
+    },
+    "text-spacing-layout-test": {
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html",
+      "locales": {
+        "zh-hans": {
+          "title": "手机网页没出现横向滚动条，怎么发现标题已经挤出内容区？",
+          "description": "用七语站 63 组浏览器对照，说明为什么还要检查标题自身的 scrollWidth 和 clientWidth。",
+          "lead": "整页没有横向滚动，只说明页面宽度检查没有发现向外扩张。标题仍可能占用两侧留白。要找出这种情况，需同时比较文档、元素和文字边界。",
+          "source_label": "W3C: Text Spacing",
+          "sections": [
+            [
+              "这次测了哪些页面？",
+              "我在 12 月 31 日更新前，用本地 Chrome 打开七语各自的首页、方法页和上一篇基准网址文章。分别设置 320、390、1280 像素宽度，每个组合先测默认样式，再注入文字间距样式，共 63 组对照。"
+            ],
+            [
+              "怎样让问题出现？",
+              "把行高设为字号的 1.5 倍，段后间距设为 2em，字距设为 0.12em，词距设为 0.16em。这里对不同文字统一施压，目的是找到布局薄弱点。正式验收还要考虑具体语言使用哪些间距属性。"
+            ],
+            [
+              "哪一项差点漏掉？",
+              "63 组加大间距后，文档宽度都没有超出视口。但在 320 像素下，德语方法页 H1 的可用宽度为 280，内容宽度达到 296。标题从距左边 20 像素处开始，最右侧文字约在 315.6 像素处，仍处于屏幕内。"
+            ],
+            [
+              "如何判断该不该修？",
+              "我在副本给这条 H1 加上 overflow-wrap:anywhere，内容宽度回到 280，高度从 270 增至 324。接下来要比较断词是否可读、下方按钮有没有被遮住。发现局部溢出只意味着值得复查，不能据此认定文字已经被裁掉。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hans/articles/mobile-first-content-parity-84-layout-check/",
+              "Mobile"
+            ],
+            [
+              "/zh-hans/articles/html-lang-browser-audit/",
+              "HTML lang"
+            ],
+            [
+              "https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollWidth",
+              "MDN: scrollWidth"
+            ],
+            [
+              "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/letter-spacing",
+              "MDN: letter-spacing"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing",
+              "Google: Mobile-first indexing"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "把網頁字距拉大後，為何繁中首頁反而矮了 13 像素？",
+          "description": "用同一視窗比較首頁、方法頁和文章，說明為何不能只靠總高度判斷閱讀體驗。",
+          "lead": "同時指定行高、字距、詞距和段距時，某些原始設定可能比測試值更大。要解釋高度變化，先追查各區塊的實際樣式，不能只看最後的總數。",
+          "source_label": "W3C: Text Spacing",
+          "sections": [
+            [
+              "這次量的高度是哪裡？",
+              "12 月 31 日更新前，我在本機 Chrome 用 390 像素寬的視窗載入繁中首頁，等待字型就緒後讀取 main.offsetHeight。預設為 3,761 像素，指定測試樣式後為 3,748。這不是整份文件的捲動高度。"
+            ],
+            [
+              "同一語言的其他頁面呢？",
+              "套用相同行高 1.5、段後 2em、字距 0.12em 和詞距 0.16em，繁中方法頁由 3,285 增至 3,469，基準網址文章由 1,636 增至 1,863。首頁的方向不能直接套用到文章模板。"
+            ],
+            [
+              "是否已找出少掉的 13 像素？",
+              "還沒有。這次只保留主區高度與標題等量測，缺少每段原始行高和邊距的逐項對照。下一次可分四輪只改一項，再以各區塊的頂端、底端和計算樣式重建差異。"
+            ],
+            [
+              "應用什麼條件驗收？",
+              "確認導覽、表單提示及正文沒有被固定高度截斷，操作項目仍可看見和使用。中文段落的詞距不能照搬英文判斷。這組數字可用來定位變化，不能直接換算成閱讀速度或排名。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hant/articles/mobile-first-content-parity-84-layout-check/",
+              "Mobile"
+            ],
+            [
+              "/zh-hant/articles/html-lang-browser-audit/",
+              "HTML lang"
+            ],
+            [
+              "https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollWidth",
+              "MDN: scrollWidth"
+            ],
+            [
+              "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/letter-spacing",
+              "MDN: letter-spacing"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing",
+              "Google: Mobile-first indexing"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Does a longer article after a text-spacing override mean the mobile layout failed?",
+          "description": "Measure the space a heading needs, then check what a fixed-height wrapper would hide before filing a layout defect.",
+          "lead": "Extra vertical space can be the correct response to a reader’s settings. The failure to look for is lost content or functionality. A taller main element is a place to start investigating, not a verdict.",
+          "source_label": "W3C: Text Spacing",
+          "sections": [
+            [
+              "What changed on the English article?",
+              "I opened the English base URL article from the December 30 release in local Chrome at 390 CSS pixels. The main element grew from 2,332 to 2,970 pixels. Estimated headline lines rose from four to seven, using the rounded ratio of heading height to computed line height."
+            ],
+            [
+              "Which settings produced that result?",
+              "I set line height to 1.5, paragraph bottom margin to 2em, letter spacing to 0.12em and word spacing to 0.16em in a temporary stylesheet. These values are a stress test based on WCAG text spacing. They are not a prescription for the site’s default typography."
+            ],
+            [
+              "Why look at a second template?",
+              "At the same width the English method page grew from 4,568 to 5,190 pixels while its estimated headline stayed at four lines. Investigating only the title would miss where the additional space was needed. Check the article body, lists and labels independently."
+            ],
+            [
+              "What would I test before approving a fix?",
+              "Find containers with fixed heights, clipping or line limits. Compare the last visible words with the underlying text. Tab through controls in both states and check that their labels and focus indicators remain visible. Save screenshots at the first point where reading or interaction breaks."
+            ],
+            [
+              "What did this run establish?",
+              "The measurements identify where layouts reflowed on one machine. They do not establish full accessibility, actual reading time or a ranking change. A different font can move a line break, so include the browser and font conditions with the report."
+            ]
+          ],
+          "related": [
+            [
+              "/en/articles/mobile-first-content-parity-84-layout-check/",
+              "Mobile"
+            ],
+            [
+              "/en/articles/html-lang-browser-audit/",
+              "HTML lang"
+            ],
+            [
+              "https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollWidth",
+              "MDN: scrollWidth"
+            ],
+            [
+              "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/letter-spacing",
+              "MDN: letter-spacing"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing",
+              "Google: Mobile-first indexing"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Was kostet ein zusätzlicher Wortumbruch bei einer langen deutschen Überschrift auf 320 Pixeln?",
+          "description": "Ein lokaler Vergleich am deutschen Methodenartikel misst die Breite im Element und den Höhenbedarf einer möglichen Korrektur.",
+          "lead": "Ein zusätzlicher Umbruch kann die Überschrift innerhalb ihrer Spalte halten, benötigt aber mehr Platz nach unten. In meinem Test gewann ich 16 Pixel in der Breite und benötigte 54 Pixel zusätzliche Höhe.",
+          "source_label": "W3C: Text Spacing",
+          "sections": [
+            [
+              "Wie sah der Ausgangszustand aus?",
+              "Ich öffnete /de/method/ vor der Aktualisierung vom 31. Dezember in Chrome mit 320 CSS-Pixeln Breite. Die H1 begann bei 20 Pixeln. Sowohl clientWidth als auch scrollWidth betrugen 280 Pixel. Die Höhe lag bei 212 Pixeln."
+            ],
+            [
+              "Wann wurde die Spalte zu schmal?",
+              "Ich setzte die Zeilenhöhe auf 1,5, den Absatzabstand auf 2em, den Zeichenabstand auf 0,12em und den Wortabstand auf 0,16em. Die Inhaltsbreite stieg auf 296 Pixel bei weiterhin 280 Pixeln verfügbarer Breite. Der rechte Textrand lag bei etwa 315,6 Pixeln. Der Text ragte in den Rand, blieb aber im Fenster."
+            ],
+            [
+              "Wie verhielt sich die lokale Variante?",
+              "Mit overflow-wrap:anywhere nur für die H1 sank scrollWidth auf 280 Pixel. Die Höhe stieg von 270 auf 324 Pixel. Der rechte Rand des Textbereichs lag nun bei rund 296,7 Pixeln. Die Änderung galt nur im Testfenster."
+            ],
+            [
+              "Welche Entscheidung bleibt offen?",
+              "Prüfen Sie die Trennstelle im konkreten deutschen Wort und den Abstand zum nächsten Bedienelement. Vergleichen Sie eine sprachgerechte Trennung oder eine kürzere Formulierung. Die Messung belegt weder abgeschnittenen Text noch einen Vorteil in Suchergebnissen."
+            ]
+          ],
+          "related": [
+            [
+              "/de/articles/mobile-first-content-parity-84-layout-check/",
+              "Mobile"
+            ],
+            [
+              "/de/articles/html-lang-browser-audit/",
+              "HTML lang"
+            ],
+            [
+              "https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollWidth",
+              "MDN: scrollWidth"
+            ],
+            [
+              "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/letter-spacing",
+              "MDN: letter-spacing"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing",
+              "Google: Mobile-first indexing"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "日本語ページの文字間隔テストで、英語と同じ単語間隔を指定すれば十分？",
+          "description": "日本語記事を3種類の画面幅で測定し、数値の比較と日本語の読みやすさの確認を分けました。",
+          "lead": "同じ指定で複数言語を比較することはできますが、空白で単語を区切らない日本語の本文では、単語間隔だけで文字の詰まりを判断できません。英数字が混ざる部分も確認します。",
+          "source_label": "W3C: Text Spacing",
+          "sections": [
+            [
+              "何を測定したか？",
+              "12月31日更新前の日本語版で、URLの基準を扱った記事をローカルのChromeで開きました。行の高さを1.5、段落後の余白を2em、字間を0.12em、単語間を0.16emに指定し、変更前後で main の高さを記録しました。"
+            ],
+            [
+              "画面幅でどう変わったか？",
+              "幅320では1,872から2,247、390では1,725から1,900、1,280では1,333から1,513 CSSピクセルになりました。幅390と1,280の増加量は近いものの、見出しの推定行数は前者で4行から5行、後者で3行のままでした。"
+            ],
+            [
+              "どこを目で確認するか？",
+              "この記事には ?v=1 のような欧文記号が入ります。疑問符だけが行末に残らないか、URLの一部が隠れないか、リンクの範囲が読み取れるかを実際の表示で確認します。行数は見出しの高さを行高で割って丸めた参考値です。"
+            ],
+            [
+              "判定には何が必要か？",
+              "言語や文字体系によって利用されない間隔指定もあります。各指定を個別に試し、文章やボタンの情報が失われないことを確認します。この一括測定だけから特定のCSS指定の効果や適合性は断定できません。"
+            ]
+          ],
+          "related": [
+            [
+              "/ja/articles/mobile-first-content-parity-84-layout-check/",
+              "Mobile"
+            ],
+            [
+              "/ja/articles/html-lang-browser-audit/",
+              "HTML lang"
+            ],
+            [
+              "https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollWidth",
+              "MDN: scrollWidth"
+            ],
+            [
+              "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/letter-spacing",
+              "MDN: letter-spacing"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing",
+              "Google: Mobile-first indexing"
+            ]
+          ]
+        },
+        "th": {
+          "title": "ทดสอบระยะห่างตัวอักษรภาษาไทยบนมือถือ ควรตรวจหน้าแรกหรือหน้าบทความก่อน?",
+          "description": "เทียบความสูงของเนื้อหาและการขึ้นบรรทัดใหม่ของหน้าภาษาไทยสามแบบที่ความกว้างเดียวกัน",
+          "lead": "ควรเริ่มจากหน้าที่ผู้อ่านต้องทำงานสำคัญ แล้วตรวจอย่างน้อยหนึ่งหน้าต่อแม่แบบ ตัวเลขจากหน้าแรกเพียงหน้าเดียวใช้แทนบทความและหน้าวิธีทำงานไม่ได้",
+          "source_label": "W3C: Text Spacing",
+          "sections": [
+            [
+              "ผมวัดอะไรบ้าง?",
+              "ก่อนอัปเดตวันที่ 31 ธันวาคม ผมเปิดหน้าไทยใน Chrome ที่ความกว้าง 390 พิกเซล รอให้โหลดแบบอักษรแล้ววัดความสูงของ main จากนั้นกำหนดความสูงบรรทัด 1.5 ระยะหลังย่อหน้า 2em ระยะตัวอักษร 0.12em และระยะคำ 0.16em ในเครื่องทดสอบ"
+            ],
+            [
+              "หน้าไหนเปลี่ยนมากที่สุด?",
+              "หน้าแรกสูงจาก 3,643 เป็น 3,841 พิกเซล หน้าวิธีทำงานจาก 3,758 เป็น 4,132 และบทความเรื่องฐานของลิงก์จาก 1,706 เป็น 1,956 ถ้าวัดส่วนต่างเป็นพิกเซล หน้าวิธีทำงานเพิ่มมากที่สุดที่ 374 พิกเซล แต่เมื่อเทียบกับความสูงเดิม บทความเพิ่มในสัดส่วนมากกว่า"
+            ],
+            [
+              "ควรตรวจภาษาไทยตรงไหนเป็นพิเศษ?",
+              "เลือกข้อความที่มีสระหรือวรรณยุกต์และคำที่ติดกับชื่อภาษาอังกฤษ ดูว่าตัวอักษรถูกตัดด้านบนหรือไม่ และป้ายปุ่มที่ขึ้นบรรทัดใหม่ยังอ่านครบหรือเปล่า ควรทดลองปรับทีละค่า เพราะภาษาไทยไม่ได้ใช้ช่องว่างคั่นทุกคำ"
+            ],
+            [
+              "จะส่งผลให้ทีมแก้อย่างไร?",
+              "แนบความกว้างหน้าจอ แบบอักษร ข้อความจริง และภาพก่อนกับหลังของส่วนที่อ่านไม่ได้ หากเพียงเลื่อนลงไกลขึ้นแต่ยังเข้าถึงทุกส่วนได้ ให้บันทึกว่าเค้าโครงเปลี่ยน การวัดความสูงอย่างเดียวไม่ยืนยันว่าผู้อ่านเสียข้อมูล"
+            ]
+          ],
+          "related": [
+            [
+              "/th/articles/mobile-first-content-parity-84-layout-check/",
+              "Mobile"
+            ],
+            [
+              "/th/articles/html-lang-browser-audit/",
+              "HTML lang"
+            ],
+            [
+              "https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollWidth",
+              "MDN: scrollWidth"
+            ],
+            [
+              "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/letter-spacing",
+              "MDN: letter-spacing"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing",
+              "Google: Mobile-first indexing"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Como comparar o efeito do espaçamento em artigos de tamanhos diferentes?",
+          "description": "Um teste com três larguras mostra por que o aumento em pixels e o aumento percentual podem apontar para telas diferentes.",
+          "lead": "Calcule a diferença em pixels e divida pela altura original de cada página. A primeira medida ajuda a estimar espaço adicional; a segunda mostra a mudança proporcional. Para avaliar uma perda de conteúdo, ainda é preciso verificar o texto e os controles.",
+          "source_label": "W3C: Text Spacing",
+          "sections": [
+            [
+              "Qual foi a base do teste?",
+              "No Chrome local, usei o artigo brasileiro sobre a base dos links antes da atualização de 31 de dezembro. Medi main.offsetHeight com a página carregada e repeti com altura de linha 1,5, margem após parágrafos de 2em, espaço entre letras de 0,12em e entre palavras de 0,16em."
+            ],
+            [
+              "Qual largura exigiu mais espaço?",
+              "Em 320 pixels, a altura passou de 2.421 para 2.904, aumento de 483. Em 390, passou de 2.140 para 2.505, aumento de 365. Em 1.280, passou de 1.412 para 1.910, aumento de 498. Neste artigo, a maior diferença absoluta apareceu na tela larga."
+            ],
+            [
+              "O que muda quando a comparação é proporcional?",
+              "Os aumentos foram de aproximadamente 20,0%, 17,1% e 35,3%, respectivamente. Agora compare duas páginas na largura de 390: a página de método cresceu 590 pixels sobre 4.445, cerca de 13,3%. O artigo cresceu menos em pixels, porém mais em proporção."
+            ],
+            [
+              "Como escolher o próximo teste?",
+              "Para investigar espaço reservado, priorize componentes com altura fixa e mudanças grandes em pixels. Para comparar modelos, mantenha a mesma largura e registre o denominador. Depois procure cortes, sobreposição e botões inacessíveis. Uma página mais alta não demonstra por si só pior experiência nem alteração no Google."
+            ]
+          ],
+          "related": [
+            [
+              "/pt-br/articles/mobile-first-content-parity-84-layout-check/",
+              "Mobile"
+            ],
+            [
+              "/pt-br/articles/html-lang-browser-audit/",
+              "HTML lang"
+            ],
+            [
+              "https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollWidth",
+              "MDN: scrollWidth"
+            ],
+            [
+              "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/letter-spacing",
+              "MDN: letter-spacing"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing",
+              "Google: Mobile-first indexing"
+            ]
+          ]
+        }
+      },
+      "wrapLongTokens": true
+    }
+  }
+}
