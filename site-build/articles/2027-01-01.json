@@ -1,0 +1,657 @@
+{
+  "date": "2027-01-01",
+  "articles": {
+    "article-release-reconciliation": {
+      "source": "https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap",
+      "locales": {
+        "zh-hans": {
+          "title": "发布台账有 462 篇，Sitemap 却有 574 条，怎么查有没有漏发？",
+          "description": "把 1688EX 年末发布记录与实际文件逐条连接，找出总数相差 112 的原因。",
+          "lead": "先从站点地图筛出与台账范围相同的文章网址，再做双向比对。本站 2026 年末的 462 条每日文章记录都找到了对应地址，另外 112 条属于文章目录以外的页面。",
+          "source_label": "Google: Sitemaps",
+          "sections": [
+            [
+              "为什么选择同一版文件？",
+              "我在 2027 年 1 月 1 日发布前，先核对 12 月 31 日服务器版本与本地构建文件，再读取 11 月 27 日至 12 月 31 日的每日台账。若把新一天的站点地图与昨天的记录比较，会平白多出一批待解释网址。"
+            ],
+            [
+              "如何从总数拆到目录？",
+              "站点地图里有 574 条不同地址。按七个语言目录分别筛选 articles 下的文章，每语 66 条，共 462 条。每个语言目录还有 16 个其他页面，合计 112 条。首页、方法页和行业研究都不应冒充当日新稿。"
+            ],
+            [
+              "两个数字一样就能交付吗？",
+              "仍要查缺项和多项。拿完整网址做键，先查台账有而地图没有的文章，再反向查地图有而台账没有的文章，两边结果都为空。若一条旧地址误换成新路径，计数不变，双向差集仍能指出两个地址。"
+            ],
+            [
+              "怎样验证文件确实对应这篇稿？",
+              "我按路径找到每份 HTML，逐条核对正文主标题、页面语言、自指规范网址和 Article 发布日期。462 条均与记录相符。这里使用的是与服务器文件一致的快照，没有把它当成重新请求 462 个公网网址的结果。"
+            ],
+            [
+              "下一步查什么？",
+              "若读者关心搜索曝光，先从重点文章抽样做网址检查，再按国家和页面看实际查询表现。交付清单回答的是稿件是否存在，不能填进 Google 已收录数量那一列。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hans/articles/sitemap-xml-parser-test/",
+              "Sitemap XML"
+            ],
+            [
+              "/zh-hans/articles/seven-language-content-audit-case/",
+              "1688EX / 2026"
+            ],
+            [
+              "https://developers.google.com/search/docs/appearance/structured-data/article",
+              "Google: Article"
+            ],
+            [
+              "https://support.google.com/webmasters/answer/9012289?hl=en",
+              "Google: URL Inspection"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "舊文章的檔案指紋改了，能當成一次內容更新嗎？",
+          "description": "抽查 49 份有初版可比對的 HTML，分開檢查圖示、引用網址與讀者看得到的文字。",
+          "lead": "整份 HTML 的指紋改變，只能證明檔案位元組有差異。要判斷是否改寫正文，應把版型、連結目的地和文字分開比對，再決定要不要列入編輯更新紀錄。",
+          "source_label": "Google: Sitemaps",
+          "sections": [
+            [
+              "先把母體說清楚",
+              "我在 2027 年元旦發布前核對本站 462 筆日更文章。以初次發布時的檔案摘要對照年末版本，287 份相同，175 份不同。這是兩個時間點的差異，無法據此推算中途改過幾次。"
+            ],
+            [
+              "哪些初版可以重查？",
+              "這次按同一套增量包路徑，找到 12 月 8、9、10 和 12 日合計 49 份變動頁的初版。先確認舊檔與當日台帳摘要相符，再與年末版本比較。取樣受檔案可用性限制，並非隨機抽樣。"
+            ],
+            [
+              "哪兩種改動容易混淆？",
+              "42 份檔案差在新增網站圖示引用；另外 7 份是外部說明連結目的地改變。把兩版 HTML 解析成文字後，49 份的文字都相同。只比文字會漏掉引用變化，只比整檔則會高估改稿量。"
+            ],
+            [
+              "怎樣留下可用的編輯紀錄？",
+              "將「共用版型更新」「引用修正」「正文修訂」分欄，記錄差異位置、舊值、新值和核對日期。連結文字相同時也要打開目的頁確認。其餘 126 份未以此方法取得初版的差異仍待歸因，不宜直接套用這個比例。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hant/articles/sitemap-xml-parser-test/",
+              "Sitemap XML"
+            ],
+            [
+              "/zh-hant/articles/seven-language-content-audit-case/",
+              "1688EX / 2026"
+            ],
+            [
+              "https://developers.google.com/search/docs/appearance/structured-data/article",
+              "Google: Article"
+            ],
+            [
+              "https://support.google.com/webmasters/answer/9012289?hl=en",
+              "Google: URL Inspection"
+            ]
+          ]
+        },
+        "en": {
+          "title": "How do I verify a seven-language publishing schedule without counting translated routes as separate release days?",
+          "description": "Audit release dates, topic families and public addresses independently using a 33-day publication ledger.",
+          "lead": "Count distinct publication dates first, then check every language within each date. A total of 462 article URLs can match a plan even when one language missed a day and another was overfilled.",
+          "source_label": "Google: Sitemaps",
+          "sections": [
+            [
+              "What was the calendar denominator?",
+              "I reviewed 1688EX records from November 27 through December 31, 2026, before the January 1 release. The inclusive calendar span was 35 days. I found publication entries on 33 dates, with no daily entries on November 30 or December 3. The ledger alone does not explain the gaps."
+            ],
+            [
+              "How many units did the work produce?",
+              "The site recorded 66 topic identifiers, seven language routes per topic and 462 distinct article URLs. November contributed 42 routes and December 420. These are delivery units. The number of local editorial decisions cannot be derived by multiplying topic identifiers by languages."
+            ],
+            [
+              "What catches a hidden shortfall?",
+              "Build a complete grid of date and language before joining the ledger. With 35 dates and seven languages that gives 245 cells. Keep empty cells visible. An inner join would remove the very dates you are trying to investigate. Count unique URLs and keep a separate duplicate-row report."
+            ],
+            [
+              "How did I check whether those pages survived?",
+              "I matched the addresses to the December 31 sitemap and the release files, then checked the main heading, HTML language, canonical link and publication date. All 462 matched those fields. I did not require the entire file to remain byte-for-byte unchanged to count a surviving page."
+            ],
+            [
+              "What should a client receive?",
+              "Send separate columns for scheduled date, actual release, surviving URL and indexing evidence. A missing date is a scheduling question. A missing file is a deployment question. Search visibility requires a separate observation from the relevant property."
+            ]
+          ],
+          "related": [
+            [
+              "/en/articles/sitemap-xml-parser-test/",
+              "Sitemap XML"
+            ],
+            [
+              "/en/articles/seven-language-content-audit-case/",
+              "1688EX / 2026"
+            ],
+            [
+              "https://developers.google.com/search/docs/appearance/structured-data/article",
+              "Google: Article"
+            ],
+            [
+              "https://support.google.com/webmasters/answer/9012289?hl=en",
+              "Google: URL Inspection"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Wie prüfe ich nach einem Relaunch, ob die richtige Sprachfassung unter jeder Artikeladresse liegt?",
+          "description": "Ein Abgleich von URL, Hauptüberschrift, Sprachangabe und Veröffentlichungsdatum am Beispiel des deutschen Archivs.",
+          "lead": "Eine erreichbare Adresse kann die falsche Sprachfassung ausliefern. Vergleichen Sie jede Route mit dem vorgesehenen Datensatz derselben Sprache. Die Anzahl der Dateien allein entdeckt eine vertauschte Übersetzung nicht.",
+          "source_label": "Google: Sitemaps",
+          "sections": [
+            [
+              "Welche Daten lagen vor?",
+              "Vor dem ersten Januar-Update habe ich den Stand vom 31. Dezember 2026 mit den Veröffentlichungslisten verglichen. Das deutsche Verzeichnis enthielt 66 erfasste Artikel. Insgesamt gab es 66 Themenkennungen mit je sieben Sprachfassungen. Als Schlüssel diente die vollständige Adresse, nicht die Reihenfolge im Export."
+            ],
+            [
+              "Wie sieht ein unauffälliger Fehler aus?",
+              "Angenommen, beim Kopieren bleibt /de/ im Pfad erhalten, aber die englische Datei liegt darunter. Der Pfad besteht den Verzeichnistest. Ein Vergleich mit der erwarteten deutschen H1 und dem lang-Attribut würde den Tausch sichtbar machen. Das ist ein Prüffall, kein beobachteter Fehler."
+            ],
+            [
+              "Was ergab die Gegenprobe?",
+              "Für alle 66 deutschen Artikel stimmten Hauptüberschrift, Sprachkennung, selbstreferenzierende kanonische Adresse und Veröffentlichungsdatum mit der Liste überein. Bei 25 Dateien wich der vollständige Dateiinhalt auf Byteebene vom ersten Stand ab. Beide Befunde sind miteinander vereinbar."
+            ],
+            [
+              "Wo endet die Automatik?",
+              "Ein deutscher Titel über einem fremdsprachigen Absatz kann diese vier Prüfungen bestehen. Öffnen Sie zusätzlich jeweils eine Anleitung und einen Fallbericht, kontrollieren Sie Fließtext, Beschriftungen und Zielseiten. Halten Sie sprachliche Freigabe und technische Zuordnung als getrennte Ergebnisse fest."
+            ]
+          ],
+          "related": [
+            [
+              "/de/articles/sitemap-xml-parser-test/",
+              "Sitemap XML"
+            ],
+            [
+              "/de/articles/seven-language-content-audit-case/",
+              "1688EX / 2026"
+            ],
+            [
+              "https://developers.google.com/search/docs/appearance/structured-data/article",
+              "Google: Article"
+            ],
+            [
+              "https://support.google.com/webmasters/answer/9012289?hl=en",
+              "Google: URL Inspection"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "公開日を照合するとき、ファイルの更新日時と記事の日付のどちらを見る？",
+          "description": "年末の公開台帳と構造化データを比較し、一括ビルドで日付を上書きしないための確認点を整理しました。",
+          "lead": "初回公開を調べるなら、公開時の記録と記事の datePublished を突き合わせます。ファイルの更新日時はコピーや再生成でも変わるため、初回公開の根拠として単独では使いません。",
+          "source_label": "Google: Sitemaps",
+          "sections": [
+            [
+              "どの時点を比べたか？",
+              "2027年1月1日の更新前に、前年12月31日の配信版と、11月27日から保存した当サイトの台帳を使いました。日本語記事は66件です。各URLに対応するHTMLを開き、Article の公開日と台帳の日付を比較しました。"
+            ],
+            [
+              "別の種類の日付を拾わない方法は？",
+              "ページ内のJSON-LDに複数の項目がある場合は、最初のオブジェクトを無条件に採用せず、種類が Article のものを選びます。実務では対象URLと見出しも確認し、記事一覧の別記事の日付を除きます。"
+            ],
+            [
+              "ファイルが変わった記事は？",
+              "日本語版では初回と年末でファイルの内容が異なるものが25件ありました。それでも66件すべてで初回公開日と台帳の日付は一致しました。今回確認したのは日付の部分で、秒単位の配信時刻ではありません。"
+            ],
+            [
+              "修正時には何を残す？",
+              "初回公開日を維持し、本文の変更内容、確認者、実際の変更日を別に記録します。表示日と構造化データが同じ出来事を示すかも確認してください。この照合だけでは検索結果に表示される日付は決まりません。"
+            ]
+          ],
+          "related": [
+            [
+              "/ja/articles/sitemap-xml-parser-test/",
+              "Sitemap XML"
+            ],
+            [
+              "/ja/articles/seven-language-content-audit-case/",
+              "1688EX / 2026"
+            ],
+            [
+              "https://developers.google.com/search/docs/appearance/structured-data/article",
+              "Google: Article"
+            ],
+            [
+              "https://support.google.com/webmasters/answer/9012289?hl=en",
+              "Google: URL Inspection"
+            ]
+          ]
+        },
+        "th": {
+          "title": "ตรวจงานเว็บไซต์หลายภาษาอย่างไรให้รู้ว่าวันไหนขาดบทความภาษาไทย?",
+          "description": "ใช้ตารางวันที่กับภาษาเพื่อตรวจงานส่งมอบ และแยกวันที่ไม่มีบันทึกออกจากหน้าที่หายไปหลังเผยแพร่",
+          "lead": "สร้างรายการวันที่ที่ควรมีงานก่อน แล้วค่อยนำประวัติการเผยแพร่มาเทียบ ถ้าเริ่มจากไฟล์ที่มีอยู่เท่านั้น วันที่ไม่มีไฟล์จะหายไปจากตารางตั้งแต่ต้น",
+          "source_label": "Google: Sitemaps",
+          "sections": [
+            [
+              "ตัวอย่างนี้ครอบคลุมกี่วัน?",
+              "ผมตรวจบันทึกของ 1688EX ตั้งแต่วันที่ 27 พฤศจิกายนถึง 31 ธันวาคม 2026 ก่อนการอัปเดตวันที่ 1 มกราคม เมื่อนับวันแรกและวันสุดท้ายด้วยจะได้ 35 วัน พบรายการเผยแพร่ 33 วัน ส่วนวันที่ 30 พฤศจิกายนและ 3 ธันวาคมไม่มีรายการประจำวันในชุดนี้"
+            ],
+            [
+              "ภาษาไทยขาดอยู่ภาษาเดียวหรือไม่?",
+              "ในวันเผยแพร่ทั้ง 33 วัน แต่ละภาษามีสอง URL ต่อวัน ภาษาไทยจึงมี 66 URL ส่วนวันที่ไม่มีบันทึกนั้นว่างทั้งเจ็ดภาษา ข้อมูลนี้ไม่พอที่จะสรุปว่าเกิดจากนักแปลหรือระบบเผยแพร่"
+            ],
+            [
+              "จะตรวจหน้าที่เคยลงแล้วหายไปได้อย่างไร?",
+              "เก็บ URL เต็มของบทความไทยแต่ละเรื่องแล้วเทียบกับ Sitemap และไฟล์ที่ให้บริการ ณ สิ้นปี ตรวจหัวข้อหลัก ภาษา และลิงก์ canonical ควบคู่กัน ในตัวอย่างนี้พบหน้าที่ตรงกับรายการภาษาไทยครบทั้ง 66 รายการ"
+            ],
+            [
+              "ควรส่งรายงานแบบไหน?",
+              "ให้แต่ละแถวมีวันที่ จำนวนที่คาดไว้ จำนวน URL ไม่ซ้ำ และสถานะไฟล์ปัจจุบัน หากวันหนึ่งมีสี่บทความ อย่านำสองเรื่องส่วนเกินไปเติมวันว่างย้อนหลัง การยืนยันว่า Google จัดทำดัชนีแล้วต้องใช้หลักฐานอีกชุดหนึ่ง"
+            ]
+          ],
+          "related": [
+            [
+              "/th/articles/sitemap-xml-parser-test/",
+              "Sitemap XML"
+            ],
+            [
+              "/th/articles/seven-language-content-audit-case/",
+              "1688EX / 2026"
+            ],
+            [
+              "https://developers.google.com/search/docs/appearance/structured-data/article",
+              "Google: Article"
+            ],
+            [
+              "https://support.google.com/webmasters/answer/9012289?hl=en",
+              "Google: URL Inspection"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Por que dois sites com 462 entregas cada têm totais diferentes na pasta de artigos?",
+          "description": "Uma conferência dos arquivos de dois domínios mostra quando um filtro por caminho inclui páginas fora do contrato editorial.",
+          "lead": "A pasta pode conter artigos anteriores ao acompanhamento, páginas de campanha e até o próprio índice. Para conferir uma entrega, comece pelos endereços registrados no período e classifique as sobras antes de falar em falta ou excesso.",
+          "source_label": "Google: Sitemaps",
+          "sections": [
+            [
+              "Qual foi o recorte?",
+              "Comparei os registros diários de 27 de novembro a 31 de dezembro de 2026 com os sitemaps do fim do ano, antes da primeira atualização de janeiro. Cada domínio tinha 462 endereços distintos no registro. Mantive o domínio na chave para não juntar páginas de sites diferentes."
+            ],
+            [
+              "Onde surgiu a diferença?",
+              "Em 1688EX encontrei 462 endereços contendo /articles/ no sitemap. No outro domínio do projeto, PSMT5, o mesmo filtro trouxe 515. Todos os 462 endereços registrados de cada site estavam na respectiva lista. O segundo filtro incluiu 53 endereços adicionais."
+            ],
+            [
+              "Como investigar as sobras?",
+              "A lista adicional incluía a própria rota /articles/ e guias publicados fora da série diária. Separe índices de navegação, conteúdos anteriores e publicações especiais. Não atribua automaticamente as 53 URLs ao mês analisado. Um caminho comum não comprova uma data de entrega."
+            ],
+            [
+              "O que colocar na planilha?",
+              "Use uma linha por endereço completo, com origem do registro, idioma, data, presença no sitemap e tipo de página. Mantenha uma aba para endereços ainda sem classificação. Para conferir indexação ou cliques, acrescente uma fonte de busca separada, com a data da observação."
+            ]
+          ],
+          "related": [
+            [
+              "/pt-br/articles/sitemap-xml-parser-test/",
+              "Sitemap XML"
+            ],
+            [
+              "/pt-br/articles/seven-language-content-audit-case/",
+              "1688EX / 2026"
+            ],
+            [
+              "https://developers.google.com/search/docs/appearance/structured-data/article",
+              "Google: Article"
+            ],
+            [
+              "https://support.google.com/webmasters/answer/9012289?hl=en",
+              "Google: URL Inspection"
+            ]
+          ]
+        }
+      },
+      "wrapLongTokens": true
+    },
+    "similar-titles-search-intent": {
+      "source": "https://developers.google.com/search/docs/appearance/title-link",
+      "locales": {
+        "zh-hans": {
+          "title": "两篇文章标题都带 Search Console，会不会抢同一个关键词？",
+          "description": "对本站 66 个简中标题做两两比较，再读原文，区分共同产品名和真正重复的搜索任务。",
+          "lead": "重复出现一个产品名，只能说明文章谈到同一工具。判断是否需要合并，先让编辑分别写出读者的问题、要核对的证据和最后要做的动作，再看同一查询下的实际页面表现。",
+          "source_label": "Google: Title links",
+          "sections": [
+            [
+              "这次怎么找候选？",
+              "我取了 2026 年末本站日更台账中的 66 个简中页面，读取 H1，统一字符形式和大小写，保留字母、数字及组合标记。把相邻两个字符组成不重复的集合，用交集大小除以并集大小。66 个标题共有 2,145 对。"
+            ],
+            [
+              "最高的一对到底在说什么？",
+              "得分 0.350 的一篇问新站接入 Search Console 后数据很少该先看什么，另一篇问 24 小时视图为何和 API 差一天。第一篇检查发现与收录进度，第二篇定位跨时区的日期边界。共用的工具名称很长，实际排查步骤却不能互换。"
+            ],
+            [
+              "换一种算法还会选中它们吗？",
+              "改成连续三个字符后，排在最前的变成一篇讲网址前缀资源、另一篇讲移除范围的文章。前者要选对资源，后者要避免误删整组网址。排序依赖拆分方法，不能拿最高分直接决定合并。"
+            ],
+            [
+              "怎样安排编辑工作量？",
+              "用 0.25 作为本次内部抽查线，双字符筛出 45 对，三字符筛出 15 对。它不是 Google 的判断标准。先读候选的首段和结论，把需要不同证据的页面保留，再由编辑复核真正重叠的答案。"
+            ],
+            [
+              "最后需要哪些搜索数据？",
+              "固定国家、设备、日期和搜索类型，用同一查询查看落地页及其变化。若两个页面长期轮换、回答也可互换，再讨论整合。这次没有新的查询导出，不能断言发生了流量争夺。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hans/articles/new-search-console-small-data/",
+              "新站数据少"
+            ],
+            [
+              "/zh-hans/articles/search-console-time-zone-24-hours/",
+              "24 小时与 API"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/canonicalization",
+              "Google: Canonicalization"
+            ],
+            [
+              "https://support.google.com/webmasters/answer/7576553?hl=en",
+              "Google: Performance"
+            ],
+            [
+              "https://docs.python.org/3/library/unicodedata.html",
+              "Python: Unicode"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "同樣談 Search Console 點擊數對不上，兩篇教學該合併嗎？",
+          "description": "用品牌篩選與網頁彙整兩個例子，示範先判斷讀者拿哪兩個數字比較。",
+          "lead": "先問讀者少的是哪一欄。品牌加非品牌不等於圖表總數，和逐頁點擊加總不等於資源總數，雖然都在談點擊，卻需要不同的核對步驟。",
+          "source_label": "Google: Title links",
+          "sections": [
+            [
+              "我是怎麼找到這一對的？",
+              "年末繁中日更文章有 66 篇。我把標題統一字形與大小寫，去掉標點和空白，再比較相鄰雙字元集合的交集與聯集比例。這兩篇的比例約 0.283，在 2,145 對中排第二。分數只用來排閱讀順序。"
+            ],
+            [
+              "第一篇要先取消哪個條件？",
+              "讀者手上是品牌詞、非品牌詞及未篩選的點擊總數。先保留相同的日期與頁面範圍，取消查詢文字條件，核對基準。套用查詢條件時，匿名查詢的處理是應該先查的差異。"
+            ],
+            [
+              "第二篇要重建哪個動作？",
+              "情境換成同一人從搜尋結果先後點進同一網站兩個網址。這時應先確認報表是以整個資源還是網頁彙整，再解釋兩筆網址紀錄與總數的關係。取消品牌詞條件並不會解決彙整單位不同的問題。"
+            ],
+            [
+              "我的編輯決定是什麼？",
+              "保留兩篇各自的問題，讓入口先交代「查詢篩選」或「按頁彙整」。若讀者不知道自己用哪份表，可先提供報表欄名供分流。標題相似度沒有提供實際點擊或排名證據，後續要回到同一查詢與頁面的資料再評估。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hant/articles/search-console-missing-query-clicks/",
+              "查詢篩選"
+            ],
+            [
+              "/zh-hant/articles/search-console-page-vs-property/",
+              "點擊彙整"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/canonicalization",
+              "Google: Canonicalization"
+            ],
+            [
+              "https://support.google.com/webmasters/answer/7576553?hl=en",
+              "Google: Performance"
+            ],
+            [
+              "https://docs.python.org/3/library/unicodedata.html",
+              "Python: Unicode"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Should I merge two SEO guides because their headlines share “multilingual site”?",
+          "description": "A worked review of the highest scoring English title pair in a 66-article archive, with a decision test an editor can repeat.",
+          "lead": "Keep separate guides when the reader needs different evidence to finish each task. In this review, the closest pair linked a language annotation check to a missing-page test. Combining them would make both procedures harder to find.",
+          "source_label": "Google: Title links",
+          "sections": [
+            [
+              "How did the pair surface?",
+              "I used the 66 English H1s in the year-end daily archive. After Unicode normalization and case folding, I kept letters, marks and numbers. For each pair I divided the number of shared distinct two-character sequences by the total distinct sequences in either headline. The leading score across 2,145 pairs was about 0.370."
+            ],
+            [
+              "What did I find on the actual pages?",
+              "One guide asks whether two language equivalents link back to each other. Its evidence is a pair of accessible pages and their alternate declarations. The other asks how to distinguish a real 404 from a soft 404. It starts with a missing address, the response status and the body returned to the visitor."
+            ],
+            [
+              "What is the substitution test?",
+              "Give each guide the other guide’s example. A missing address cannot demonstrate reciprocal language annotations. A pair of working alternates cannot establish what the site returns for a missing route. The reader cannot complete either task with the other procedure."
+            ],
+            [
+              "When would a combined page help?",
+              "If both introductions lead to the same check, same evidence and same corrective action, compare the unique examples before consolidating. Shared context can instead live in a short navigation section. Do not point a distinct troubleshooting guide at another canonical merely to silence a title alert."
+            ],
+            [
+              "What would change this decision?",
+              "I would review actual queries by page, country and device and inspect cases where the wrong guide attracts a task repeatedly. The title comparison is an editorial shortlist. It contains no ranking, impression or conversion data."
+            ]
+          ],
+          "related": [
+            [
+              "/en/articles/hreflang-reciprocal-check/",
+              "Return links"
+            ],
+            [
+              "/en/articles/multilingual-404-vs-soft-404-check/",
+              "Soft 404"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/canonicalization",
+              "Google: Canonicalization"
+            ],
+            [
+              "https://support.google.com/webmasters/answer/7576553?hl=en",
+              "Google: Performance"
+            ],
+            [
+              "https://docs.python.org/3/library/unicodedata.html",
+              "Python: Unicode"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Warum meldet derselbe Ähnlichkeitsfilter bei deutschen SEO-Titeln so viele Treffer?",
+          "description": "Ein Versuch mit 66 deutschen H1 zeigt, wie stark die Länge der verglichenen Zeichenfolgen den Prüfaufwand verändert.",
+          "lead": "Die Trefferzahl hängt von der Zerlegung der Titel ab. Bei gleichen Ausgangsdaten und derselben Prüfgrenze erhielt ich mit Zweiergruppen 180 Paare, mit Dreiergruppen nur vier. Daraus folgt keine Zahl doppelter Artikel.",
+          "source_label": "Google: Title links",
+          "sections": [
+            [
+              "Wie entstand die Stichprobe?",
+              "Ich nahm die 66 deutschen Artikelüberschriften aus der täglichen Publikationsliste bis Ende 2026. Nach NFKC-Normalisierung und Vereinheitlichung der Groß- und Kleinschreibung blieben Buchstaben, kombinierende Zeichen und Zahlen. Jedes Paar wurde nur einmal verglichen."
+            ],
+            [
+              "Was bedeutet die Prüfgrenze?",
+              "Für jeden Titel bildete ich die Menge der unterschiedlichen benachbarten Zeichenfolgen. Die Größe der Schnittmenge geteilt durch die Größe der Vereinigung ergab den Wert. Ab 0,25 kam ein Paar auf die Leseliste. Diese Grenze war eine Arbeitshilfe für 2.145 Vergleiche und keine Vorgabe einer Suchmaschine."
+            ],
+            [
+              "Wie löse ich einen Gleichstand auf?",
+              "Zwei Paare erreichten mit Zweiergruppen jeweils rund 0,441. Ein Leitfaden zum Links-Bericht stand einmal neben einer Anleitung für neue Websites und einmal neben einer CTR-Berechnung für zwei Länder. Mit Dreiergruppen lagen die Werte bei 0,325 und 0,217. Der zweite Fall fiel aus der Liste."
+            ],
+            [
+              "Was sollte die Redaktion tun?",
+              "Lesen Sie in beiden Paaren die Frage und das erwartete Ergebnis. Ein Linkverzeichnis beantwortet keine Rechenaufgabe zur Klickrate. Nehmen Sie zusätzlich Fälle unterhalb der Grenze in die Stichprobe auf, damit umformulierte Fragen nicht allein wegen eines niedrigen Werts entgehen."
+            ]
+          ],
+          "related": [
+            [
+              "/de/articles/new-search-console-small-data/",
+              "Neue Website"
+            ],
+            [
+              "/de/articles/search-console-links-report-backlink-audit/",
+              "Links-Bericht"
+            ],
+            [
+              "/de/articles/search-console-ctr-weighted-average/",
+              "CTR"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/canonicalization",
+              "Google: Canonicalization"
+            ],
+            [
+              "https://support.google.com/webmasters/answer/7576553?hl=en",
+              "Google: Performance"
+            ],
+            [
+              "https://docs.python.org/3/library/unicodedata.html",
+              "Python: Unicode"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "「Search Console」と「なぜ？」が重なる記事は、同じ検索意図なのか？",
+          "description": "日本語の見出し66件から、製品名と語尾が似ていても調べる対象が異なる例を選びました。",
+          "lead": "製品名と疑問文の形が同じでも、読者が確認したい画面や数値が異なる場合があります。まず題名から共通部分を外し、残った質問だけで必要な操作を説明します。",
+          "source_label": "Google: Title links",
+          "sections": [
+            [
+              "どの記事を比較したか？",
+              "2026年末の日本語記事66件から、異なる2件の組み合わせを2,145通り作りました。文字を正規化し、隣り合う2文字の集合で共通部分の大きさを和集合の大きさで割ると、最高値は約0.348でした。"
+            ],
+            [
+              "共通部分を除くと何が残る？",
+              "一方はライブテストに成功しても未登録である理由、もう一方は平均掲載順位が小数になる理由です。どちらにも Search Console と「のはなぜ」が含まれます。ここで共通語を外すのは編集時の読み比べで、記事名そのものは変更していません。"
+            ],
+            [
+              "どの画面を案内するべきか？",
+              "前者では対象URLを固定し、現在の取得テストと記録済みのインデックス状態を見比べます。後者では期間と集計対象を固定し、複数の表示位置から平均値ができる仕組みを確認します。片方の手順ではもう一方の疑問は解けません。"
+            ],
+            [
+              "別の分け方なら判定は変わる？",
+              "3文字単位でも同じ組が約0.304で先頭でした。計算方法を変えても上位に残ることと、検索意図が一致することは別です。実際の検索語と表示ページを確認するまでは、両記事の競合は未確認とします。"
+            ]
+          ],
+          "related": [
+            [
+              "/ja/articles/search-console-live-test-vs-index-status/",
+              "ライブテスト"
+            ],
+            [
+              "/ja/articles/search-console-average-position-explained/",
+              "平均掲載順位"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/canonicalization",
+              "Google: Canonicalization"
+            ],
+            [
+              "https://support.google.com/webmasters/answer/7576553?hl=en",
+              "Google: Performance"
+            ],
+            [
+              "https://docs.python.org/3/library/unicodedata.html",
+              "Python: Unicode"
+            ]
+          ]
+        },
+        "th": {
+          "title": "บทความเรื่องค้นด้วย site: กับการทดสอบ URL แบบสดควรรวมเป็นหน้าเดียวกันไหม?",
+          "description": "เปรียบเทียบคำถามเกี่ยวกับการจัดทำดัชนีสองเรื่องที่ชื่อคล้ายกันมากที่สุดในคลังภาษาไทยปลายปี",
+          "lead": "ควรแยกทางเข้าตามหลักฐานที่ผู้อ่านมี คนที่เห็นผลค้นหาไม่ครบเริ่มจากรายการตัวอย่าง ส่วนคนที่ผ่านการทดสอบแบบสดแล้วเริ่มจากผลตรวจของ URL หนึ่งรายการ ทั้งสองคนต้องการขั้นตอนถัดไปต่างกัน",
+          "source_label": "Google: Title links",
+          "sections": [
+            [
+              "ผมเลือกคู่นี้อย่างไร?",
+              "ก่อนเผยแพร่วันที่ 1 มกราคม ผมนำหัวข้อหลักของบทความภาษาไทย 66 เรื่องมาเทียบกัน 2,145 คู่ หลังปรับรูปแบบตัวอักษร ผมเก็บสระและเครื่องหมายประกอบ แล้วคำนวณสัดส่วนของชุดอักขระติดกันสองตัวที่เหมือนกันต่อชุดทั้งหมดที่ไม่ซ้ำ ค่าสูงสุดอยู่ที่ประมาณ 0.326"
+            ],
+            [
+              "ถ้าผู้อ่านมีเพียงหน้าผลค้นหาล่ะ?",
+              "เริ่มด้วยการระบุ URL ที่คาดว่าจะพบจากรายการเผยแพร่ เลือกตัวอย่างที่ขาดไปแล้วตรวจทีละ URL ใน Search Console การนับผลจากคำสั่ง site: เพียงอย่างเดียวตอบไม่ได้ว่าหน้าไหนยังไม่ถูกจัดทำดัชนี"
+            ],
+            [
+              "ถ้าผู้อ่านผ่านการทดสอบแบบสดแล้วล่ะ?",
+              "ให้เก็บเวลาทดสอบและดูข้อมูลดัชนีที่บันทึกไว้ของ URL เดียวกัน การดึงหน้าได้ในปัจจุบันกับสถานะที่ Google บันทึกไว้เป็นคนละข้อมูล การย้อนกลับไปนับผลค้นหาทั้งเว็บไซต์ไม่ช่วยแยกสองสถานะนี้"
+            ],
+            [
+              "จะเชื่อมสองบทความอย่างไร?",
+              "จากบทความแรกให้ชี้ไปยังขั้นตอนอ่านผลทดสอบเมื่อผู้อ่านมี URL ที่ต้องตรวจแล้ว ส่วนบทความที่สองควรระบุชัดว่าต้องมีผลทดสอบอยู่ในมือ คะแนนจากตัวอักษรไม่ใช่การตัดคำภาษาไทยและไม่ใช่หลักฐานว่าอันดับลดลง"
+            ]
+          ],
+          "related": [
+            [
+              "/th/articles/search-console-live-test-vs-index-status/",
+              "ทดสอบ URL"
+            ],
+            [
+              "/th/articles/google-site-operator-index-count/",
+              "ค้นด้วย site:"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/canonicalization",
+              "Google: Canonicalization"
+            ],
+            [
+              "https://support.google.com/webmasters/answer/7576553?hl=en",
+              "Google: Performance"
+            ],
+            [
+              "https://docs.python.org/3/library/unicodedata.html",
+              "Python: Unicode"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Se a dupla de títulos mais parecida muda com o método, qual revisar primeiro?",
+          "description": "Duas formas de comparar os mesmos 66 títulos em português colocaram pares diferentes no topo da fila editorial.",
+          "lead": "Comece pelo par em que a dúvida do leitor parece intercambiável, mesmo que não lidere todos os cálculos. Compare as duas tarefas com os relatórios abertos antes de decidir pela fusão.",
+          "source_label": "Google: Title links",
+          "sections": [
+            [
+              "Por que houve duas primeiras posições?",
+              "Comparei os 2.145 pares possíveis de H1 do arquivo brasileiro de 2026. Normalizei o texto, mantive letras, marcas e números e dividi a quantidade de sequências distintas compartilhadas pela união das sequências. Mudei apenas o tamanho de cada sequência, de dois para três caracteres."
+            ],
+            [
+              "O que apareceu com dois caracteres?",
+              "A combinação de um guia para sites novos com poucos dados e outro sobre o relatório de links chegou a 0,483. As expressões Search Console e site novo aproximam os títulos. A primeira tarefa é escolher verificações iniciais. A segunda é examinar referências externas."
+            ],
+            [
+              "E com três caracteres?",
+              "O maior valor passou a 0,293 para duas perguntas sobre somas que parecem menores do que um total. Uma compara consultas e cliques do gráfico. A outra compara impressões por URL e por propriedade. O formato da pergunta é parecido, mas o dado que precisa ser reconciliado muda."
+            ],
+            [
+              "Como escolher o texto de entrada?",
+              "Eu verificaria primeiro o segundo par. Daria ao leitor duas opções explícitas: faltam consultas na tabela ou o total muda quando agrupo por página? Se ele conseguir escolher com o relatório em mãos, há motivo para preservar os dois caminhos."
+            ],
+            [
+              "Que evidência ainda falta?",
+              "É preciso conferir as consultas que levam a cada URL em períodos e mercados comparáveis. O teste trabalhou com títulos, sem avaliar perda de tráfego. O valor 0,293 não é uma probabilidade de concorrência entre páginas."
+            ]
+          ],
+          "related": [
+            [
+              "/pt-br/articles/search-console-missing-query-clicks/",
+              "Consultas e cliques"
+            ],
+            [
+              "/pt-br/articles/search-console-page-vs-property/",
+              "Impressões por URL"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/canonicalization",
+              "Google: Canonicalization"
+            ],
+            [
+              "https://support.google.com/webmasters/answer/7576553?hl=en",
+              "Google: Performance"
+            ],
+            [
+              "https://docs.python.org/3/library/unicodedata.html",
+              "Python: Unicode"
+            ]
+          ]
+        }
+      },
+      "wrapLongTokens": true
+    }
+  }
+}
