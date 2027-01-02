@@ -1,0 +1,657 @@
+{
+  "date": "2027-01-02",
+  "articles": {
+    "html-charset-http-header-test": {
+      "source": "https://www.w3.org/International/questions/qa-html-encoding-declarations",
+      "locales": {
+        "zh-hans": {
+          "title": "网页已经写了 UTF-8，为什么上线后中文标题还是乱码？",
+          "description": "用同一份 HTML 改三次响应头，定位静态站部署后中文显示异常的环节。",
+          "lead": "先看浏览器收到的文档响应头，再决定要不要重存文件。我在本站简中文章的本地副本里保留 UTF-8 声明，只把 HTTP 指定的字符集改成 windows-1252，中文标题就变了，英文 Search Console 仍能认出来。",
+          "source_label": "W3C: HTML / UTF-8",
+          "sections": [
+            [
+              "怎样排除编辑失误？",
+              "我取 1 月 1 日讨论相似标题的页面，先核对它与线上发布目录的文件一致。用同一份不带字节顺序标记的 HTML 做三次本地加载，正文和模板都不动。错误响应头只在测试中使用。"
+            ],
+            [
+              "三次各读到了什么？",
+              "响应头声明 UTF-8，或者只给出 text/html 让页面内的声明生效，Chrome 读出的 document.characterSet 都是 UTF-8，标题和首段一致。第三次返回 windows-1252，页面内的 meta 仍是 UTF-8，但浏览器实际采用了前者。"
+            ],
+            [
+              "为什么搜一个英文词会漏报？",
+              "这个标题里既有中文也有英文。只断言页面包含 Search Console，错误样本也能过关。我会同时比对中文开头“两篇文章”、完整主标题与署名，避免只测模板里的固定词。"
+            ],
+            [
+              "线上应该查哪一行？",
+              "打开开发者工具的网络面板，重新加载后选最终 HTML 文档，查响应里的 Content-Type，不要误看请求头或样式表。再核对源文件字节、页面声明和浏览器实际编码，找出第一处不一致。"
+            ],
+            [
+              "怎么验收修复？",
+              "若源文件正确，先检查源站和缓存层对同一路径下发的头，修正后重新取页。若实际编码已是 UTF-8 而保存的文字本身就错了，应回查导入过程。这组实验不代表线上发生过乱码，也不能判断搜索引擎已更新标题。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hans/articles/similar-titles-search-intent/",
+              "两篇文章标题都带 Search Console，会不会抢同一个关键词？"
+            ],
+            [
+              "/zh-hans/articles/html-head-metadata-test/",
+              "源码能搜到 canonical，为什么浏览器的 head 里没有？七语站实测"
+            ],
+            [
+              "https://developer.mozilla.org/en-US/docs/Web/API/Document/characterSet",
+              "MDN: Document.characterSet"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/special-tags",
+              "Google: Content-Type / charset"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "繁中頁的作者姓名變成亂碼，該改署名還是查回應標頭？",
+          "description": "從「張富強」三個字追到瀏覽器實際採用的編碼，區分內容資料與傳輸問題。",
+          "lead": "先把原稿、瀏覽器分頁標題和內文署名放在一起看。若多處中文同時失真，卻仍看得到日期，不要急著重打姓名。我用本站繁中舊文做對照，只改回應標頭便能造出這種差異。",
+          "source_label": "W3C: HTML / UTF-8",
+          "sections": [
+            [
+              "為何選署名當檢查點？",
+              "1 月 1 日的繁中文章有「張富強」、分隔點和日期。作者資料與文章標題出自不同欄位，同時檢查可以判斷問題是否超出單一欄位。單看數字日期很難察覺解碼錯誤。"
+            ],
+            [
+              "對照組怎樣設定？",
+              "取與伺服器版本相符、不帶 BOM 的原始檔，在本機 Chrome 保留頁內 UTF-8 宣告。一次讓 HTTP 明列 UTF-8，一次只送 text/html。兩次的署名、標題及第一段文字相同。"
+            ],
+            [
+              "哪個變數讓結果改變？",
+              "第三次指定 windows-1252。瀏覽器仍能讀到 meta 裡寫著 UTF-8，但 document.characterSet 顯示 windows-1252。署名的三個漢字與分隔點都變了，2027-01-01 卻原樣保留。"
+            ],
+            [
+              "如何區分字形和編碼？",
+              "把畫面文字複製到純文字欄，逐字與原稿比對。若內容相同、只有部分字形顯示成方框，可另查字型支援。若複製出來已是一串不同文字，就要追查檔案與解碼，不能只改字型。"
+            ],
+            [
+              "交付時保留什麼？",
+              "記下最終網址、回應的 Content-Type、實際編碼及預期署名，再重新載入驗收。此處檢查的是瀏覽器讀到的文字，不是搜尋結果的人物識別，也沒有在正式站送出錯誤標頭。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hant/articles/similar-titles-search-intent/",
+              "同樣談 Search Console 點擊數對不上，兩篇教學該合併嗎？"
+            ],
+            [
+              "/zh-hant/articles/html-head-metadata-test/",
+              "七條 hreflang 都在原始碼裡，為什麼多語檢查仍可能漏掉整組？"
+            ],
+            [
+              "https://developer.mozilla.org/en-US/docs/Web/API/Document/characterSet",
+              "MDN: Document.characterSet"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/special-tags",
+              "Google: Content-Type / charset"
+            ]
+          ]
+        },
+        "en": {
+          "title": "Why an English SEO page can pass a paragraph check with the wrong charset",
+          "description": "A controlled Chrome test on an English article shows why a plain text sample can miss a broken headline.",
+          "lead": "The first paragraph of my English test article survived an intentionally wrong response charset unchanged. Its headline did not. If your release check looks for an ordinary English sentence, add a second assertion for punctuation or a name outside ASCII.",
+          "source_label": "W3C: HTML / UTF-8",
+          "sections": [
+            [
+              "Choose a known pair of strings",
+              "I used the January 1 article about merging similar headlines from the verified 1688EX release. Its heading encloses the phrase “multilingual site” in curly quotes. The first paragraph provided a useful control because it showed no change across the three loads."
+            ],
+            [
+              "Change only the document response",
+              "I served the same HTML bytes locally in Chrome, without a byte order mark. With an explicit UTF-8 header or just text/html, the in-page declaration and the browser agreed. With windows-1252 specified over HTTP, the meta value stayed UTF-8 but document.characterSet changed."
+            ],
+            [
+              "Where the test failed",
+              "The words multilingual site were still searchable in the damaged heading. The quotation marks became several characters. The separator between the author and date changed too. Comparing the complete H1 caught a failure that a substring test missed."
+            ],
+            [
+              "Turn this into a deployment check",
+              "Keep the expected text in a separate UTF-8 fixture. On the final document response, capture Content-Type, the effective encoding, document.title and the visible heading. Compare them with the fixture before normalizing punctuation; an aggressive cleanup step can hide the symptom."
+            ],
+            [
+              "What the result does not show",
+              "This was a local fault injection, not evidence of a production outage or of how Google rendered the URL. If the effective encoding is correct but the stored text is already damaged, investigate the export before changing the server."
+            ]
+          ],
+          "related": [
+            [
+              "/en/articles/similar-titles-search-intent/",
+              "Should I merge two SEO guides because their headlines share “multilingual site”?"
+            ],
+            [
+              "/en/articles/html-head-metadata-test/",
+              "Can an SEO test pass while the canonical link is outside the HTML head?"
+            ],
+            [
+              "https://developer.mozilla.org/en-US/docs/Web/API/Document/characterSet",
+              "MDN: Document.characterSet"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/special-tags",
+              "Google: Content-Type / charset"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Warum wird aus „Ähnlichkeit“ im Seitentitel „Ã„hnlichkeit“?",
+          "description": "Mit drei lokalen Antworten lässt sich prüfen, ob ein Umlaut schon im Artikel oder erst beim Laden beschädigt wird.",
+          "lead": "Ein Umlaut kann trotz korrekter Datei falsch erscheinen. Im Test mit dem Titel eines deutschen Artikels genügte eine abweichende Zeichensatzangabe im HTTP-Header. Der übrige Satz blieb streckenweise gut lesbar.",
+          "source_label": "W3C: HTML / UTF-8",
+          "sections": [
+            [
+              "Ein Wort als Prüfmuster",
+              "Die Überschrift meines Beitrags vom 1. Januar enthält das Wort Ähnlichkeitsfilter. Ich verglich den Anfang dieses Wortes, den vollständigen Seitentitel und den ersten Absatz. Damit lässt sich ein Fehler im gemeinsamen Dokument von einem einzelnen Tippfehler unterscheiden."
+            ],
+            [
+              "Die Datei blieb unverändert",
+              "Ich verwendete lokal dieselben Bytes wie im geprüften Stand von 1688EX. Die Datei hatte keine Byte Order Mark und enthielt eine UTF-8-Angabe im Kopf. Chrome las sowohl mit passendem HTTP-Header als auch ohne Zeichensatz im Header das erwartete Ä."
+            ],
+            [
+              "Was die dritte Antwort zeigte",
+              "Bei text/html mit charset=windows-1252 erschien der Wortanfang als Ã„. Das Meta-Element enthielt weiter UTF-8. Entscheidend für die Fehlersuche war document.characterSet: Der Browser meldete tatsächlich windows-1252."
+            ],
+            [
+              "Wo sollte man korrigieren?",
+              "Vergleichen Sie die Antwort des Ursprungsservers mit der ausgelieferten Version derselben URL. Weichen die Header ab, prüfen Sie die zwischengeschaltete Konfiguration. Speichern Sie eine intakte Datei nicht vorsorglich mit einer weiteren Konvertierung ab."
+            ],
+            [
+              "Abnahme nach der Änderung",
+              "Prüfen Sie nach einem neuen Abruf auch den Umlaut im Fließtext und den Trenner in der Autorenzeile. Der Versuch fand nur lokal statt. Er erklärt einen möglichen Darstellungsfehler, aber keine Änderung der Google-Suchergebnisse."
+            ]
+          ],
+          "related": [
+            [
+              "/de/articles/similar-titles-search-intent/",
+              "Warum meldet derselbe Ähnlichkeitsfilter bei deutschen SEO-Titeln so viele Treffer?"
+            ],
+            [
+              "/de/articles/html-head-metadata-test/",
+              "Warum bleibt der Canonical-Link erhalten, während der Seitentitel im HTML-Kopf fehlt?"
+            ],
+            [
+              "https://developer.mozilla.org/en-US/docs/Web/API/Document/characterSet",
+              "MDN: Document.characterSet"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/special-tags",
+              "Google: Content-Type / charset"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "日本語ページの「」だけを目印に文字化けを検出できるか",
+          "description": "英字のサービス名を含む見出しで、文字列の部分一致と全文一致を比較しました。",
+          "lead": "かぎ括弧は異常を見つける手掛かりになりますが、合否は見出し全体で判定します。今回の日本語ページでは誤った文字コードでも Search Console の英字だけは残りました。",
+          "source_label": "W3C: HTML / UTF-8",
+          "sections": [
+            [
+              "検査する見出しを選ぶ",
+              "1月1日の記事にはサービス名を囲むかぎ括弧と「なぜ？」という表現があります。公開版と同じファイルを使い、タイトル、本文の見出し、最初の段落、署名を別々に記録しました。"
+            ],
+            [
+              "三つの応答を比較する",
+              "BOMのない同一のHTMLをローカルのChromeで読み込みました。HTTPでUTF-8を指定した場合と、text/htmlだけを返して文書内の指定を使った場合では、四つの文字列が一致しました。"
+            ],
+            [
+              "誤った指定を加えた結果",
+              "応答に windows-1252 を指定すると、先頭のかぎ括弧も日本語も崩れました。meta要素にはUTF-8が残っています。実際に使われた文字コードは document.characterSet で確認できました。"
+            ],
+            [
+              "公開前の検査に組み込む",
+              "期待値は配信後の画面から作らず、編集時の見出しを保存します。英字の有無、冒頭の記号、見出し全文の順で照合し、どの段階で差が出たかを記録します。記号の一括削除は照合後に行います。"
+            ],
+            [
+              "再取得するときの注意",
+              "転送がある場合は最後のHTML応答を選び、Content-Typeを記録します。今回は公開環境を変更していません。ブラウザの見出しが直ったことと、検索結果の表示が更新されたことは別に確認します。"
+            ]
+          ],
+          "related": [
+            [
+              "/ja/articles/similar-titles-search-intent/",
+              "「Search Console」と「なぜ？」が重なる記事は、同じ検索意図なのか？"
+            ],
+            [
+              "/ja/articles/html-head-metadata-test/",
+              "計測用の画像を head に入れたら、どの SEO タグから影響を受ける？"
+            ],
+            [
+              "https://developer.mozilla.org/en-US/docs/Web/API/Document/characterSet",
+              "MDN: Document.characterSet"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/special-tags",
+              "Google: Content-Type / charset"
+            ]
+          ]
+        },
+        "th": {
+          "title": "หน้าเว็บภาษาไทยอ่านไม่ออก แต่คำว่า site: ยังอยู่ ควรตรวจตรงไหน?",
+          "description": "ทดสอบหน้าเดียวกันด้วยส่วนหัว HTTP สามแบบ เพื่อดูว่าการค้นหาเฉพาะคำอังกฤษพลาดอะไรไปบ้าง",
+          "lead": "ให้ตรวจรหัสอักขระที่เบราว์เซอร์ใช้จริงก่อนแก้คำแปล ในการทดลองของผม คำว่า site: และ URL ยังอ่านได้แม้ข้อความไทยในหัวเรื่องเสียไปแล้ว ระบบที่ค้นแค่สองคำนี้จึงอาจรายงานว่าหน้าปกติ",
+          "source_label": "W3C: HTML / UTF-8",
+          "sections": [
+            [
+              "เลือกข้อความที่จะเทียบ",
+              "ผมใช้บทความภาษาไทยวันที่ 1 มกราคมที่เปรียบเทียบการค้นด้วย site: กับการทดสอบ URL แบบสด ไฟล์ตรงกับรุ่นที่เผยแพร่ ผมเก็บหัวเรื่องเต็ม ย่อหน้าแรก และบรรทัดชื่อผู้เขียนไว้เทียบแยกกัน"
+            ],
+            [
+              "ทดลองโดยไม่แก้ต้นฉบับ",
+              "ผมเปิดไฟล์ HTML เดิมที่ไม่มี BOM ใน Chrome บนเครื่องทดสอบ รอบแรกส่ง UTF-8 ในส่วนหัว รอบที่สองส่งเพียง text/html โดยคงการประกาศ UTF-8 ในหน้าไว้ ทั้งสองรอบได้ข้อความเหมือนกัน"
+            ],
+            [
+              "เมื่อส่วนหัวขัดกับหน้าเว็บ",
+              "รอบที่สามกำหนด windows-1252 ในส่วนหัว HTTP ค่าในแท็ก meta ยังเป็น UTF-8 แต่ document.characterSet แสดง windows-1252 ข้อความไทยต้นหัวเรื่องเปลี่ยนไป ในขณะที่ตัวเลขวันที่ยังอ่านได้"
+            ],
+            [
+              "วิธีตรวจหลังแก้",
+              "เปิดแถบเครือข่ายแล้วเลือกเอกสาร HTML ปลายทาง ดู Content-Type ของคำตอบจริง จากนั้นเทียบคำว่า บทความเรื่องค้นด้วย และหัวเรื่องเต็มกับต้นฉบับ อย่าใช้เฉพาะชื่อบริการภาษาอังกฤษเป็นเกณฑ์"
+            ],
+            [
+              "ขอบเขตของผล",
+              "ผมจำลองความผิดพลาดเฉพาะในเครื่อง ไม่ได้เปลี่ยนเว็บจริง หากเบราว์เซอร์ใช้ UTF-8 อยู่แล้วแต่ไฟล์ต้นทางมีตัวอักษรผิด ให้ย้อนตรวจขั้นตอนนำเข้าข้อมูล การทดสอบนี้ไม่ได้บอกว่าหน้าใดติดอันดับใน Google"
+            ]
+          ],
+          "related": [
+            [
+              "/th/articles/similar-titles-search-intent/",
+              "บทความเรื่องค้นด้วย site: กับการทดสอบ URL แบบสดควรรวมเป็นหน้าเดียวกันไหม?"
+            ],
+            [
+              "/th/articles/html-head-metadata-test/",
+              "เพิ่มวิดีโอแล้วลิงก์ภาษาหายจาก head ต้องตรวจส่วนใดของหน้าเว็บ"
+            ],
+            [
+              "https://developer.mozilla.org/en-US/docs/Web/API/Document/characterSet",
+              "MDN: Document.characterSet"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/special-tags",
+              "Google: Content-Type / charset"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Acentos quebrados após publicar: como separar erro de exportação e de servidor?",
+          "description": "Um teste com as palavras títulos e método mostra quando revisar o arquivo e quando conferir o Content-Type.",
+          "lead": "Compare o texto salvo com o que o navegador realmente decodificou. Se o arquivo ainda contém os acentos corretos, mudar a exportação antes de conferir a resposta HTTP pode introduzir outro erro.",
+          "source_label": "W3C: HTML / UTF-8",
+          "sections": [
+            [
+              "Dois pontos de controle",
+              "Usei a página brasileira de 1º de janeiro sobre semelhança de títulos. No mesmo H1 aparecem títulos e método. As duas palavras permitem conferir acentos diferentes sem depender do nome do autor, que nesta versão é escrito sem acentos."
+            ],
+            [
+              "O que mantive constante",
+              "Carreguei no Chrome local os mesmos bytes da versão verificada, sem BOM e com UTF-8 no HTML. Com UTF-8 no cabeçalho e, depois, apenas com text/html, o título, o primeiro parágrafo e a assinatura ficaram iguais."
+            ],
+            [
+              "O que provocou a falha",
+              "Ao declarar windows-1252 no cabeçalho, o í de títulos virou uma sequência iniciada por Ã e o acento de método também se perdeu. A declaração interna ainda dizia UTF-8. O valor de document.characterSet mostrou qual opção o navegador usou."
+            ],
+            [
+              "Como decidir onde mexer",
+              "Se a cópia salva já contém a sequência errada ao ser lida como UTF-8, volte ao sistema de origem e examine uma exportação anterior. Se o arquivo está íntegro e só a resposta entregue diverge, compare os cabeçalhos da origem e do cache para a mesma URL."
+            ],
+            [
+              "Critério de aceite",
+              "Faça uma nova requisição e compare o H1 inteiro com o texto aprovado, sem remover acentos. O teste com o cabeçalho incorreto ocorreu somente em ambiente local. Não mede a indexação nem reproduz a escolha do título no Google."
+            ]
+          ],
+          "related": [
+            [
+              "/pt-br/articles/similar-titles-search-intent/",
+              "Se a dupla de títulos mais parecida muda com o método, qual revisar primeiro?"
+            ],
+            [
+              "/pt-br/articles/html-head-metadata-test/",
+              "O JSON-LD saiu do head depois de uma mudança. Preciso duplicar o bloco?"
+            ],
+            [
+              "https://developer.mozilla.org/en-US/docs/Web/API/Document/characterSet",
+              "MDN: Document.characterSet"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/special-tags",
+              "Google: Content-Type / charset"
+            ]
+          ]
+        }
+      },
+      "wrapLongTokens": true
+    },
+    "external-source-dependency-audit": {
+      "source": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
+      "locales": {
+        "zh-hans": {
+          "title": "一条外部资料改版，要重查哪些文章？我给 1688EX 做了一张反向引用表",
+          "description": "从 476 篇七语文章提取正文外链，把需要跟进的来源变成可执行的复核清单。",
+          "lead": "把来源网址放在第一列，引用它的文章放在第二列，再补上它具体支持的那句话。本站有一条 Google 链接指南被 35 个语言页面引用。原文若变动，先查这批页面，比从最新文章倒翻有效。",
+          "source_label": "Google Search Central: Links",
+          "sections": [
+            [
+              "这批数字从哪里来？",
+              "我在 1 月 2 日发文前核对服务器和本地构建文件，遍历每种语言 68 篇，共 476 篇。只取 article 正文里指向站外的 HTTP 和 HTTPS 链接，保留查询参数与片段。七语合计 728 次链接出现，不等于 728 个不同来源。"
+            ],
+            [
+              "怎样定位这 35 页？",
+              "用完整的 Google 链接最佳实践网址作键，同一文章重复指向它只记一次。每语命中 5 页：加载更多、相对链接基准、锚文本、目录深度、孤儿页。七种语言加起来是 35 个网址，不是 35 份独立研究。"
+            ],
+            [
+              "哪几句应该先查？",
+              "例如锚文本文章要查的是链接文字能否让读者预判目标；目录深度文章里，从首页走几步则来自本站的路径计算。外部指南改写后，需要复核前者，但不能拿它替代后者的历史数据。"
+            ],
+            [
+              "表格怎样维护？",
+              "为每一对来源和文章补上引用段落、支持的判断、上次核对时间和处理人。遇到地址跳转，先核对新页面是否仍回答原问题，再决定换链接、改句子还是保留历史说明。"
+            ],
+            [
+              "这张表不能证明什么？",
+              "本轮提取的是 HTML 里的目标，没有逐一访问全部外站，也没有验证每句引文。如果今天只做一步，先挑复用最多的一个来源，打开每个不同用途的代表文章，核对引用范围。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hans/articles/internal-link-anchor-text-audit/",
+              "内链写“查看详情”还是文章标题？我检查了 238 条目录链接"
+            ],
+            [
+              "/zh-hans/articles/multilingual-internal-links-orphan-pages/",
+              "多语言网站文章进了 sitemap，为什么仍要做内链？"
+            ],
+            [
+              "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+              "Google: Helpful content"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/links-crawlable?hl=zh-cn",
+              "Google Search Central / zh-hans"
+            ]
+          ]
+        },
+        "zh-hant": {
+          "title": "教學列了三個網址，就有三份獨立證據嗎？從 Search Console 時區文章拆解",
+          "description": "把網站主機、發布機構與能支持的主張分開，避免誤算 SEO 文章的證據數量。",
+          "lead": "不一定。本站談 Search Console 時間範圍的繁中教學連到三份文件，分布在兩個主機名稱，發布者卻都是 Google。它們可以解答不同問題，但不能當成三個互相獨立的觀察者。",
+          "source_label": "Google Search Central: Links",
+          "sections": [
+            [
+              "我怎麼點算？",
+              "我從 1 月 2 日發文前核對過的版本，抽出 68 篇繁中文章正文的站外網頁連結。保留完整網址共 104 次，依字串去重後有 80 個目標。這只是整理工作量的起點。"
+            ],
+            [
+              "把三份文件分工",
+              "官方網誌可用來追溯當時對近期資料的說明，API 參考文件用來查可提交的參數，說明中心則對照報表介面。若問題是某次匯出究竟採用哪個時段，三個網址都不能代替當次請求與匯出檔。"
+            ],
+            [
+              "同一主機是否只有一種用途？",
+              "這批文章中，53 篇的站外連結只涉及一個主機，12 篇涉及兩個，3 篇涉及三個。相同主機可以有不同規格文件；不同主機也可能由同一機構維護。不能把主機欄直接改名成獨立來源數。"
+            ],
+            [
+              "遇到數據差異怎麼補證？",
+              "我會把報表時段、擷取時間、篩選條件及去識別化結果放在同一列，旁邊標出哪份文件解釋哪個欄位。沒有原始紀錄，就把當次差異保留為待查，不用補更多連結來替代。"
+            ],
+            [
+              "下一步先做哪件事？",
+              "選出一篇會影響報表決策的教學，逐句標成平台規則、本站觀察或推論。此次盤點沒有測量外部網站可用率，也無法據此評估搜尋排名。"
+            ]
+          ],
+          "related": [
+            [
+              "/zh-hant/articles/search-console-time-zone-24-hours/",
+              "同一張 Search Console 小時圖，台北和東京同事為何相差一格？"
+            ],
+            [
+              "/zh-hant/articles/multilingual-internal-links-orphan-pages/",
+              "文章已在 sitemap，多語網站為何仍要安排內部連結？"
+            ],
+            [
+              "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+              "Google: Helpful content"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/links-crawlable?hl=zh-tw",
+              "Google Search Central / zh-hant"
+            ]
+          ]
+        },
+        "en": {
+          "title": "What breaks if one documentation host disappears from an SEO article archive?",
+          "description": "A host-level dependency test on 68 English articles shows which claims need a fallback and which require fresh measurements.",
+          "lead": "Removing one host from a local link inventory would leave 43 of my 68 English articles without an external web link in the article body. It would not erase their internal evidence. That distinction changes which pages I would review first.",
+          "source_label": "Google Search Central: Links",
+          "sections": [
+            [
+              "Define the failure precisely",
+              "Before the January 2 release I extracted off-site HTTP and HTTPS targets inside each article element from the verified build. There were 103 link occurrences and 78 distinct literal targets. I kept query strings and fragments. This was a file analysis, not an uptime test."
+            ],
+            [
+              "Subtract a host, not a publisher",
+              "Links to developers.google.com appeared on 58 pages. On 43 it was the only external host. The other 15 retained at least one off-site destination after exclusion. The ten remaining articles never linked to that host. A surviving link may still belong to the same publisher."
+            ],
+            [
+              "Inspect the surviving evidence",
+              "My article on the HTML base element links to two MDN references and Google’s link guidance. The MDN pages help reproduce how a relative URL resolves. They do not independently establish what Google recommends for crawlable links. A green count of two would conceal that gap."
+            ],
+            [
+              "Set a recovery order",
+              "Start with claims that quote a platform rule and have no other route to the original policy. For a local measurement, preserve the input URL, expected result and test method. For a moved document, compare the relevant paragraph before replacing the destination across the archive."
+            ],
+            [
+              "Retest the claim, not the quota",
+              "Choose one high-use reference and list the exact sentence it supports on each page. Do not add unrelated hosts to improve a diversity score. No host was actually blocked, and this exercise did not measure ranking or AI citations."
+            ]
+          ],
+          "related": [
+            [
+              "/en/articles/html-base-url-test/",
+              "Why does a link checker report a different destination than the browser?"
+            ],
+            [
+              "/en/articles/multilingual-internal-links-orphan-pages/",
+              "If an Article Is in the Sitemap, Why Does a Multilingual Site Need Internal Links?"
+            ],
+            [
+              "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+              "Google: Helpful content"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Wie viele Quellen braucht ein SEO-Prüfbericht zu Überschriften?",
+          "description": "An einem deutschen Beitrag trenne ich Hinweise zur Barrierefreiheit, Empfehlungen für die Suche und eigene Messwerte.",
+          "lead": "Für eine Prüfung der Überschriften zählt, welche Aussage sich belegen lässt. Drei Links im deutschen Beitrag von 1688EX erfüllen unterschiedliche Aufgaben. Keiner davon beweist, wie viele Überschriften in meinem eigenen HTML stehen.",
+          "source_label": "Google Search Central: Links",
+          "sections": [
+            [
+              "Den Bestand eingrenzen",
+              "Vor der Veröffentlichung am 2. Januar habe ich die 68 deutschen Artikel der geprüften Version ausgewertet. Im Artikelbereich fand ich 104 externe HTTP- oder HTTPS-Verweise und 80 verschiedene Zieladressen. Navigation und Sprachumschalter außerhalb des Artikels blieben unberücksichtigt."
+            ],
+            [
+              "Die Belegstellen zuordnen",
+              "Das W3C-Tutorial hilft beim Aufbau einer verständlichen Gliederung. Die Erläuterung zu Überschriften und Beschriftungen behandelt deren Aussagekraft. Für die Bildung von Titellinks in der Suche verweist der Beitrag auf Google. Diese Fragen sollte man im Prüfbericht getrennt beantworten."
+            ],
+            [
+              "Woher kommt der Messwert?",
+              "Für die Behauptung, eine Seite habe genau eine Hauptüberschrift, brauche ich die geprüfte URL, den Stand und die gefundenen Elemente. Ich notiere zusätzlich den Wortlaut und den Abschnitt. Eine richtige Anzahl allein schließt einen unklaren Titel nicht aus."
+            ],
+            [
+              "Warum ich nicht nach Hosts bewerte",
+              "53 Artikel verwiesen jeweils auf einen externen Host, zwölf auf zwei und drei auf drei. Zwei W3C-Dokumente können verschiedene Fragen klären. Umgekehrt garantieren zwei Hostnamen noch keine voneinander unabhängigen Herausgeber."
+            ],
+            [
+              "Vorschlag für die nächste Abnahme",
+              "Legen Sie je eine Spalte für Aussage, Fundstelle, eigenen Befund und offene Frage an. Markieren Sie einen nicht gemessenen Wert als offen. Die Auswertung prüfte Verweise im Quelltext, weder die Erreichbarkeit aller Ziele noch die tatsächliche Darstellung in der Suche."
+            ]
+          ],
+          "related": [
+            [
+              "/de/articles/heading-outline-audit/",
+              "Sollten die neun Karten einer Branchenübersicht als H2 oder H3 ausgezeichnet werden?"
+            ],
+            [
+              "/de/articles/multilingual-internal-links-orphan-pages/",
+              "Artikel in der Sitemap, aber ohne interne Links: Wo liegt das Problem?"
+            ],
+            [
+              "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+              "Google: Helpful content"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/links-crawlable?hl=de",
+              "Google Search Central / de"
+            ]
+          ]
+        },
+        "ja": {
+          "title": "Googleの資料が更新されたら、過去の内部リンク実験もやり直すべきか",
+          "description": "同じ資料を参照する日本語記事5件を例に、説明の更新と再計測の判断を分けます。",
+          "lead": "外部資料の変更だけで、過去の実測値まで書き換える必要はありません。まず資料に依存する説明と、当時のサイト構造から得た数字を分けます。現在の構造を説明したい場合には改めて測ります。",
+          "source_label": "Google Search Central: Links",
+          "sections": [
+            [
+              "同じ参照先を探す",
+              "1月2日の公開作業前に、配信版と照合した日本語記事68件の本文から外部リンクを抽出しました。Googleのリンクに関するガイドと完全に同じURLを参照する記事は5件でした。1記事内で同じ宛先が重なる場合は1件とします。"
+            ],
+            [
+              "5件を同じ扱いにしない",
+              "対象は追加読み込み、相対URLの基準、アンカーテキスト、記事一覧からの距離、孤立ページです。ガイドの変更点がリンク文言に限られるなら、最初にその説明を使う箇所を読みます。"
+            ],
+            [
+              "一覧ページの実験はどうするか",
+              "過去の記事では、一覧に残すリンクを10件に絞った場合をローカルで試しました。その際の到達件数は当時のページ集合とリンクの結果です。ガイドの一節を読み直しても、現在の到達件数は得られません。"
+            ],
+            [
+              "再計測の条件を決める",
+              "一覧の構造、対象記事の集合、起点のいずれかが変わり、現在の使いやすさを説明するなら再計算します。旧結果には対象日と条件を残し、新結果を別の行に追加します。"
+            ],
+            [
+              "更新票に書くこと",
+              "参照先、引用した主張、実験条件、再確認の要否を記録します。今回の5件は参照関係の集計です。実際にGoogleの文書が変更されたことや、検索順位への影響を示すものではありません。"
+            ]
+          ],
+          "related": [
+            [
+              "/ja/articles/link-depth-hub-test/",
+              "URLの階層が深い記事は、トップからも遠いのか？"
+            ],
+            [
+              "/ja/articles/multilingual-internal-links-orphan-pages/",
+              "サイトマップに記事があっても、内部リンクが必要なのはなぜ？"
+            ],
+            [
+              "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+              "Google: Helpful content"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/links-crawlable?hl=ja",
+              "Google Search Central / ja"
+            ]
+          ]
+        },
+        "th": {
+          "title": "คู่มือ Google ยืนยันได้ไหมว่าปุ่มโหลดเพิ่มบนเว็บของเราทำงานจริง?",
+          "description": "แยกหลักฐานเรื่องลิงก์ที่ค้นพบได้ออกจากผลทดสอบหน้าเว็บ โดยใช้บทความภาษาไทยของ 1688EX",
+          "lead": "คู่มือช่วยกำหนดสิ่งที่ควรตรวจ แต่ยืนยันไม่ได้ว่าปุ่มบนเว็บของเราทำงานจริง บทความเรื่องโหลดเพิ่มของผมอ้างถึงคู่มือ Google สองหน้า ถ้าจะรายงานว่าผู้ใช้เข้าถึงรายการถัดไปได้ ยังต้องมีผลทดสอบของเว็บเอง",
+          "source_label": "Google Search Central: Links",
+          "sections": [
+            [
+              "เริ่มจากรายการอ้างอิง",
+              "ก่อนเผยแพร่วันที่ 2 มกราคม ผมอ่านลิงก์ออกจากเนื้อหาบทความภาษาไทย 68 หน้าในรุ่นที่ตรวจตรงกับเซิร์ฟเวอร์ พบลิงก์ภายนอกแบบ HTTP และ HTTPS รวม 104 ครั้ง เมื่อนับที่อยู่เต็มแบบไม่ซ้ำเหลือ 80 ที่อยู่ ไม่ได้รวมเมนูนอกบทความ"
+            ],
+            [
+              "เอกสารสองหน้าตอบคนละเรื่อง",
+              "คู่มือการแบ่งหน้าช่วยวางแผนเส้นทางไปยังรายการชุดถัดไป ส่วนคู่มือเรื่องลิงก์ใช้ตรวจว่าปลายทางอยู่ในลิงก์ที่อ่านได้หรือไม่ ทั้งสองอยู่บนโฮสต์เดียวกัน แต่ใช้ตอบคนละคำถาม จึงไม่ควรตัดออกหนึ่งหน้าเพียงเพราะชื่อโฮสต์ซ้ำ"
+            ],
+            [
+              "หลักฐานที่ต้องเก็บเอง",
+              "จด URL เริ่มต้น รหัสรายการสุดท้ายก่อนกด และรหัสแรกที่เพิ่มหลังจากกด จากนั้นลองเปิดปลายทางในแท็บใหม่โดยไม่ผ่านปุ่มเดิม บันทึกแยกว่าปุ่มแสดงผลเพิ่มได้หรือไม่ และมีที่อยู่ให้เปิดตรงหรือไม่"
+            ],
+            [
+              "กรณีใดต้องทดสอบซ้ำ",
+              "ถ้าเปลี่ยนสคริปต์หรือวิธีแบ่งชุดข้อมูล ให้ทดสอบจุดต่อระหว่างชุดอีกครั้ง แม้ลิงก์เอกสารอ้างอิงจะยังเหมือนเดิม หากมีเพียงภาพหลังคลิก ให้ระบุว่ายังไม่ได้ตรวจการเข้าถึงจากลิงก์โดยตรง"
+            ],
+            [
+              "ขอบเขตของตัวเลข",
+              "การนับครั้งนี้ตรวจเฉพาะลิงก์ในไฟล์ ไม่ได้ทดสอบปุ่มทุกหน้าและไม่ได้วัดการจัดทำดัชนี ขั้นต่อไปคือเลือกหน้าที่มีรายการหลายชุดหนึ่งหน้า แล้วบันทึกผลทั้งสองแบบลงในรายงานเดียวกัน"
+            ]
+          ],
+          "related": [
+            [
+              "/th/articles/catalog-load-more-test/",
+              "ปุ่มโหลดเพิ่มทำงานบนมือถือ แต่จะรู้ได้อย่างไรว่ารายการสุดท้ายไม่หาย"
+            ],
+            [
+              "/th/articles/multilingual-internal-links-orphan-pages/",
+              "มีบทความใน sitemap แล้ว ทำไมเว็บหลายภาษายังต้องมีลิงก์ภายใน?"
+            ],
+            [
+              "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+              "Google: Helpful content"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/links-crawlable?hl=th",
+              "Google Search Central / th"
+            ]
+          ]
+        },
+        "pt-br": {
+          "title": "Uma referência em português e outra em inglês contam como duas fontes?",
+          "description": "Veja por que preservei o parâmetro de idioma ao auditar referências do Search Console, sem contar a tradução como confirmação independente.",
+          "lead": "Guardo os dois endereços para testar a experiência do leitor, mas não os apresento como duas confirmações independentes. No artigo brasileiro sobre remoções, dois links abrem o mesmo identificador de ajuda do Google com idiomas diferentes.",
+          "source_label": "Google Search Central: Links",
+          "sections": [
+            [
+              "Qual foi o universo?",
+              "Na versão conferida antes da publicação de 2 de janeiro, extraí os links externos HTTP e HTTPS do corpo de 68 artigos em português. Foram 105 ocorrências, 81 endereços literais distintos e oito nomes de host. Mantive parâmetros e fragmentos nessa primeira lista."
+            ],
+            [
+              "O que muda entre os endereços?",
+              "Na ajuda sobre remoções, o caminho termina em 9689846. Um link usa hl=en e o outro usa hl=pt-BR. O artigo também aponta para uma orientação do Google Search Central em outro caminho. Três destinos não equivalem a três avaliações independentes da ferramenta."
+            ],
+            [
+              "Monte duas chaves",
+              "Para testar a navegação, use a URL completa e registre o idioma que aparece ao abrir a página. Para agrupar a documentação dessa central, use o host e o identificador do artigo, mantendo os idiomas como variantes. Não retire parâmetros de todos os sites por padrão: alguns selecionam conteúdos diferentes."
+            ],
+            [
+              "Quando as versões discordam",
+              "Compare o trecho que define o alcance da remoção e registre a data da consulta. Se houver diferença relevante, deixe a interpretação em aberto até conferir a documentação aplicável. Não escolha automaticamente o texto que promete o resultado mais rápido."
+            ],
+            [
+              "Como usar a planilha",
+              "Comece pelas páginas que orientam uma decisão operacional. Ao lado de cada frase, marque qual documento sustenta a regra e qual registro comprova a ação feita. A contagem veio do HTML, não de um teste de disponibilidade nem de uma medição de tráfego."
+            ]
+          ],
+          "related": [
+            [
+              "/pt-br/articles/search-console-removals/",
+              "Removi uma pasta inteira da busca por engano. Como cancelar o pedido e medir o alcance?"
+            ],
+            [
+              "/pt-br/articles/multilingual-internal-links-orphan-pages/",
+              "Se o artigo está no sitemap, por que um site multilíngue precisa de links internos?"
+            ],
+            [
+              "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+              "Google: Helpful content"
+            ],
+            [
+              "https://developers.google.com/search/docs/crawling-indexing/links-crawlable?hl=pt-br",
+              "Google Search Central / pt-br"
+            ]
+          ]
+        }
+      },
+      "wrapLongTokens": true
+    }
+  }
+}
